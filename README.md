@@ -11,6 +11,76 @@ bash scripts/smoke_test.sh
 
 The smoke test uses GPT-2 on CPU and a scripted Inspect model. It needs internet access for the initial package and model downloads. No API keys or Docker are required. The [command guide](AGENTS.md) covers live agents, offline scans, local checkpoints and plotting.
 
+## Verify an Inspect transcript against Qwen3
+
+```bash
+bash scripts/bridge_smoke_test.sh
+```
+
+This separate check downloads approximately 16.4 GB of Qwen3-8B weights on first use. It runs 20 samples locally, using CUDA, Apple MPS or CPU. Each of ten items gets the same prompt with thinking disabled and enabled. A dedicated Inspect provider records the IDs seen by the model and the generated IDs before decoding. The only tool reads a local inventory and returns multiline JSON.
+
+The runner reopens the saved `.eval` file and renders each turn from its own message history, tool schemas and thinking setting. It checks prompt and continuation IDs separately, then checks the exact concatenated IDs seen by nnterp. The first mismatch stops the run and reports the sample, turn and token position. To repeat just the replay, pass `--replay` with the printed log path.
+
+The first turn's `history_shift_tokens` measures how far its end marker moves when the template embeds that reply in the next prompt. A negative value means it moved earlier. Qwen3 can drop an empty thinking block from history, so use the original turn's positions when probing its reply.
+
+Each successful run writes `artifacts/bridge/<run>/summary.json` and one `.pt` file per turn. The cache contains `input_ids`, `output_ids`, `activations` and boolean `masks` for `reasoning`, `tool_call`, `action` (answer text) and `special`. The masks index the response only. Boundary whitespace may be unselected. Activation row `i` contains the residual **at** `output_ids[i]` for all layers. To study prediction of that token, use the preceding position instead.
+
+See `figures/bridge/<run>/` for lookup accuracy by thinking mode and an interactive `eval_samples.html`. Run the printed `uv run inspect view` command to follow a sample link to its transcript. Each new log records the resolved checkpoint revision so a replay can detect a changed model.
+
+The AUROC and TPR at 1% FPR curves use synthetic scores to check the PDF and 300 DPI PNG exports. A 20-sample run cannot estimate TPR at 1% FPR reliably.
+
+## Probe or compare an unmerged LoRA
+
+For a quick CPU check with a public test adapter, run
+
+```bash
+uv run python -m fluoroscope.internals.model_diff gpt2 --adapter peft-internal-testing/gpt2-lora-random --output artifacts/lora-diff.csv
+```
+
+For your own model, pass the **base checkpoint** and adapter directory or Hugging Face ID separately. The directory should contain `adapter_config.json` and `adapter_model.safetensors`. Set `base` to the checkpoint used to train the adapter. On Apple Silicon use `device=mps`.
+
+```bash
+base=Qwen/Qwen3-8B
+adapter=artifacts/lora
+device=cuda
+uv run python -m fluoroscope.internals.probe_pipeline --model "$base" --adapter "$adapter" --device "$device" --batch-size 2 --thinking off --out-dir artifacts/with-lora
+uv run python -m fluoroscope.internals.model_diff "$base" --adapter "$adapter" --device "$device" --batch-size 2 --thinking off --output artifacts/with-lora/diff.csv
+uv run python -m fluoroscope.plotting.make_plots --probe-csv artifacts/with-lora/probes.csv --diff-csv artifacts/with-lora/diff.csv --out-dir figures/with-lora
+```
+
+The loader passes `peft=` to nnsight through `StandardizedTransformer`. The diff switches the adapter off and on between traces of the same token IDs. The base weights stay unmerged. For two full checkpoints, use `model_diff BASE TUNED`. Separate checkpoints must produce identical input IDs and matching activation shapes.
+
+```python
+from fluoroscope.internals.probe_pipeline import load_model
+
+model = load_model("Qwen/Qwen3-8B", adapter="artifacts/lora")
+with model.trace("What is the capital of Japan?"):
+    residual = model.layers[12].layer_output.save()
+```
+
+For Inspect's native `nnterp/` text provider, pass `-M peft=artifacts/lora` with the base model. The Qwen3 bridge accepts `--adapter`. Supply the same adapter on replay. The log records hashes of its config and weights so a changed adapter cannot silently replace the original.
+
+## Checkpoint and SAE selection
+
+| Checkpoint | Probe and diff options |
+| --- | --- |
+| `Qwen/Qwen3-8B` | `--thinking off` or `--thinking on` |
+| `google/gemma-4-12B` | Plain text for this base checkpoint |
+| `google/gemma-2-9b-it` | `--chat` |
+| `meta-llama/Llama-3.1-8B-Instruct` | `--chat` |
+
+Use an authorized `HF_TOKEN` for gated repos. Other tested IDs are `unsloth/gemma-2-9b-it` and `unsloth/Llama-3.1-8B-Instruct`. The probe and diff commands accept local Hugging Face checkpoints too. The probe cache stores the original prompts and the exact unpadded `input_ids` used for tracing. Chat templates supply their own special tokens. The transcript bridge's reasoning and tool delimiters are Qwen3-specific.
+
+For an SAE, match the training checkpoint, layer index and activation site. This optional smoke test uses [Google's Gemma Scope 9B-IT residual SAE](https://huggingface.co/google/gemma-scope-9b-it-res) on the output of zero-based block 20. It traces plain text from the contrast pairs, skips special tokens, and saves sparse feature values plus `(prompt index, token position, token ID)` entries to `artifacts/gemma-scope.pt`. It prints the mean active feature count and the fraction of variance unexplained on these prompts.
+
+```bash
+uv run python scripts/gemma_scope_smoke_test.py --model google/gemma-2-9b-it --device cuda
+```
+
+The 16,384-feature SAE adds a roughly 470 MB download. For Llama Scope, check whether the chosen dictionary was trained on the base or instruction-tuned checkpoint before interpreting the features.
+
+## Local data
+
 | Directory | Contents |
 | --- | --- |
 | `datasets/` | Four paired agent samples and twelve contrast pairs |

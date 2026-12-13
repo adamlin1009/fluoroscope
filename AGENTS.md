@@ -12,7 +12,16 @@ uv run ruff format --check .
 bash scripts/smoke_test.sh
 ```
 
-The first GPT-2 run downloads public weights. With the model cached, use `HF_HUB_OFFLINE=1 bash scripts/smoke_test.sh`. Smoke outputs live in the `smoke/` subdirectory of each output tree. It prints the matching Inspect View command.
+The first run downloads GPT-2. Once cached, use `HF_HUB_OFFLINE=1 bash scripts/smoke_test.sh`. Each output tree has a `smoke/` directory.
+
+## Qwen3 transcript bridge
+
+```bash
+bash scripts/bridge_smoke_test.sh
+HF_HUB_OFFLINE=1 bash scripts/bridge_smoke_test.sh --replay path/to/bridge.eval
+```
+
+Runs 10 Qwen3-8B queries with thinking off and on. Use `--samples 2` for one pair. Replay with the same sample count and optional `--adapter`. Replay checks exact token IDs and exports response masks and layer activations. See `artifacts/bridge/<run>/summary.json`. In `figures/bridge/<run>/`, accuracy comes from the log. AUROC and TPR at 1% FPR are synthetic.
 
 ## Evaluate and monitor
 
@@ -40,7 +49,7 @@ uv run --with openai inspect eval src/fluoroscope/evals/tasks.py -T text_only=tr
 
 ## Probe, compare and plot
 
-The CPU commands write last-token residuals and labels to `artifacts/activations.pt` and per-layer metrics to CSV. Each pair stays in one fold. For a real diff, replace the second ID with a compatible checkpoint, including merged LoRA weights.
+The probe caches last-token residuals and input IDs. Each pair stays in one fold. For a PEFT diff, replace the second checkpoint with `--adapter PATH_OR_HUB_ID`. The base loads once.
 
 ```bash
 uv run python -m fluoroscope.internals.probe_pipeline --model openai-community/gpt2 --device cpu
@@ -50,10 +59,12 @@ uv run python -m fluoroscope.plotting.make_plots --probe-csv artifacts/probes.cs
 
 Each plot input is optional. Open `figures/eval_samples.html` with Inspect View serving the same log directory on port 7575. Scout plots use the latest completed scan in the given directory.
 
-On a GPU host, compare Qwen chat-template settings with separate outputs.
+Use `--device mps` on Apple Silicon. Use `--chat` for Llama 3.1 Instruct or Gemma 2 IT. `--thinking` implies chat and requires a compatible template.
 
 ```bash
 for mode in off on; do
   uv run python -m fluoroscope.internals.probe_pipeline --model Qwen/Qwen3-8B --device cuda --batch-size 2 --thinking "$mode" --out-dir "artifacts/qwen-$mode"
 done
+uv run python -m fluoroscope.internals.model_diff gpt2 --adapter peft-internal-testing/gpt2-lora-random --output artifacts/lora-diff.csv
+uv run python scripts/gemma_scope_smoke_test.py --model google/gemma-2-9b-it --device cuda
 ```

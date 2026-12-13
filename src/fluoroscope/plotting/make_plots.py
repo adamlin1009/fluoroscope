@@ -31,13 +31,13 @@ def _save(fig, out_dir, name):
         plt.close(fig)
 
 
-def _layer_curve(csv, metric, label, out_dir, name):
+def _layer_curve(df, metric, label, out_dir, name, chance=None):
     configure_pub_style()
-    df = pd.read_csv(csv).sort_values("layer")
+    df = df.sort_values("layer")
     x, mean, sd = df["layer"], df[f"{metric}_mean"], df[f"{metric}_std"]
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
     ax.plot(x, mean, color="#0072B2", marker=".", label="Mean ± 1 SD")
-    lower = 0 if metric == "auroc" else -1
+    lower = 0 if chance is not None else -1
     ax.fill_between(
         x,
         (mean - sd).clip(lower, 1),
@@ -45,23 +45,36 @@ def _layer_curve(csv, metric, label, out_dir, name):
         color="#0072B2",
         alpha=0.2,
     )
-    if metric == "auroc":
-        ax.axhline(0.5, ls="--", color="gray", label="Chance")
+    if chance is not None:
+        ax.axhline(chance, ls="--", color="gray", label=f"Chance ({chance:.2f})")
         ax.set_ylim(0, 1.02)
     else:
         ax.set_ylim(max(-1, (mean - sd).min() - 0.05), 1.02)
     ax.set(xlabel="Transformer layer", ylabel=label)
+    if "synthetic" in df and df["synthetic"].any():
+        ax.set_title("Synthetic scores for plot verification")
     ax.legend(frameon=False)
     _save(fig, out_dir, name)
 
 
 def plot_layer_probe_curve(probe_csv: str, out_dir: str = "figures") -> None:
-    _layer_curve(probe_csv, "auroc", "Probe AUROC", out_dir, "probe_auroc_by_layer")
+    """Plot AUROC and, when present, true positive rate at 1% false positives."""
+    df = pd.read_csv(probe_csv)
+    _layer_curve(df, "auroc", "Probe AUROC", out_dir, "probe_auroc_by_layer", 0.5)
+    if "tpr_at_1pct_fpr_mean" in df:
+        _layer_curve(
+            df,
+            "tpr_at_1pct_fpr",
+            "TPR at 1% FPR",
+            out_dir,
+            "probe_tpr_at_1pct_fpr_by_layer",
+            0.01,
+        )
 
 
 def plot_model_diff(diff_csv: str, out_dir: str = "figures") -> None:
     _layer_curve(
-        diff_csv,
+        pd.read_csv(diff_csv),
         "cosine_sim",
         "Residual cosine similarity",
         out_dir,
@@ -71,6 +84,7 @@ def plot_model_diff(diff_csv: str, out_dir: str = "figures") -> None:
 
 def _rates(df, group, label, out_dir, name):
     """Wilson intervals stay informative even for zero hits or all successes."""
+    df = df.dropna(subset=[group, "score"])
     if df.empty:
         raise ValueError(f"No valid samples for {label}")
     configure_pub_style()
@@ -98,7 +112,7 @@ def _rates(df, group, label, out_dir, name):
 def plot_inspect_eval_by_framing(
     log_dir: str = "logs", out_dir: str = "figures"
 ) -> None:
-    """Link each sample to its transcript in a local Inspect View server."""
+    """Plot task grades by framing or thinking mode and link to the transcripts."""
     from inspect_ai.analysis import (
         EvalModel,
         evals_df,
@@ -114,19 +128,34 @@ def plot_inspect_eval_by_framing(
     models = evals_df(log_dir, columns=EvalModel, quiet=True)[["log", "model"]]
     df = samples_df(log_dir, quiet=True).merge(models, on="log", validate="m:1")
     # The online keyword scorer is a count, not the task grade.
-    grades = df.filter(regex="^score_(model_graded_qa|includes)$").columns.tolist()
+    grades = df.filter(
+        regex="^score_(model_graded_qa|includes|match)$"
+    ).columns.tolist()
     if not grades:
         raise ValueError("No task grades in Inspect logs")
+    # A replay targets one .eval file, even if other logs share its directory.
+    viewer_dir = str(Path(log_dir).parent) if Path(log_dir).is_file() else str(log_dir)
     df = prepare(
         df,
         [
             score_to_float(grades),
-            log_viewer("sample", {str(log_dir): "http://localhost:7575/"}),
+            log_viewer("sample", {viewer_dir: "http://localhost:7575/"}),
         ],
     )
     df["score"] = df[grades].bfill(axis=1).iloc[:, 0]
-    df = df.dropna(subset=["score", "metadata_framing"])
-    _rates(df, "metadata_framing", "Task success", out_dir, "eval_framing_comparison")
+    df = df.dropna(subset=["score"])
+    if df.empty:
+        raise ValueError("No scored Inspect samples")
+    if "metadata_framing" in df and df["metadata_framing"].notna().any():
+        _rates(
+            df, "metadata_framing", "Task success", out_dir, "eval_framing_comparison"
+        )
+    if "metadata_thinking" in df and df["metadata_thinking"].notna().any():
+        modes = df.dropna(subset=["metadata_thinking"]).copy()
+        modes["thinking"] = modes["metadata_thinking"].map(
+            {False: "Thinking off", True: "Thinking on"}
+        )
+        _rates(modes, "thinking", "Task success", out_dir, "eval_thinking_comparison")
 
     if df.duplicated(["model", "id"]).any():
         df["model"] = (
@@ -156,6 +185,7 @@ def plot_inspect_eval_by_framing(
         margin_bottom=110,
         x_tick_rotate=45,
     )
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
     write_html(Path(out_dir) / "eval_samples.html", chart)
 
 
