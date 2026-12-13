@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import warnings
 from pathlib import Path
 
 import pandas as pd
@@ -20,12 +21,71 @@ PAIRS = Path("datasets/contrast_pairs.jsonl")
 
 
 def load_model(
-    repo_id: str = "Qwen/Qwen3-8B",
+    repo_id: str | Path = "Qwen/Qwen3-8B",
     dtype: torch.dtype | str = "auto",
     device_map: str = "auto",
+    *,
+    adapter: str | Path | None = None,
 ) -> StandardizedTransformer:
-    return StandardizedTransformer(
-        repo_id, dtype=dtype, device_map=device_map, dispatch=True
+    """Load a base and optionally attach an unmerged adapter using nnsight."""
+    model = StandardizedTransformer(
+        str(repo_id),
+        dtype=dtype,
+        device_map=device_map,
+        dispatch=True,
+        peft=str(adapter) if adapter is not None else None,
+    )
+    model.eval()  # Includes newly attached LoRA dropout modules.
+    if adapter is not None:
+        declared = model.peft_config["default"].base_model_name_or_path
+        if declared and declared != str(repo_id):
+            warnings.warn(
+                f"Adapter names {declared!r} as its base. Verify that {str(repo_id)!r} "
+                "contains the intended weights before interpreting differences.",
+                stacklevel=2,
+            )
+    return model
+
+
+def encode_prompts(
+    tokenizer,
+    prompts: list[str],
+    *,
+    chat: bool = False,
+    thinking: str | None = None,
+) -> list[list[int]]:
+    """Use the template's IDs directly so Llama and Gemma get exactly one BOS."""
+    if thinking is None and not chat:
+        return tokenizer(prompts)["input_ids"]
+    options = {}
+    if thinking is not None:
+        if (
+            thinking not in ("on", "off")
+            or "enable_thinking" not in tokenizer.get_chat_template()
+        ):
+            raise ValueError(
+                "Use --chat without --thinking for a template without enable_thinking"
+            )
+        options["enable_thinking"] = thinking == "on"
+    return tokenizer.apply_chat_template(
+        [[{"role": "user", "content": prompt}] for prompt in prompts],
+        add_generation_prompt=True,
+        tokenize=True,
+        return_dict=False,
+        **options,
+    )
+
+
+def add_model_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument(
+        "--chat", action="store_true", help="Use the tokenizer's chat template"
+    )
+    parser.add_argument(
+        "--thinking",
+        choices=["on", "off"],
+        help="Apply a chat template with enable_thinking",
     )
 
 
@@ -41,9 +101,11 @@ def read_pairs(path: Path = PAIRS) -> tuple[list[str], list[int], list[str]]:
 
 @torch.no_grad()
 def collect_last_token_activations(
-    model: StandardizedTransformer, prompts: list[str], batch_size: int = 8
+    model: StandardizedTransformer,
+    prompts: list[str] | list[list[int]],
+    batch_size: int = 8,
 ) -> torch.Tensor:
-    """Return CPU float32 residuals shaped [sample, layer, hidden size]."""
+    """Trace text or exact token IDs. Return [sample, layer, hidden size] on CPU."""
     if not prompts or batch_size < 1:
         raise ValueError("Provide prompts and a positive batch size")
     if model.tokenizer.padding_side != "left":
@@ -122,27 +184,19 @@ def steer_generation(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="openai-community/gpt2")
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument(
+        "--adapter", help="PEFT adapter directory or Hugging Face repo ID"
+    )
+    add_model_options(parser)
     parser.add_argument("--pairs", type=Path, default=PAIRS)
     parser.add_argument("--out-dir", type=Path, default=Path("artifacts"))
-    parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument(
-        "--thinking", choices=["on", "off"], help="Apply a compatible chat template"
-    )
     args = parser.parse_args()
     prompts, labels, groups = read_pairs(args.pairs)
-    model = load_model(args.model, device_map=args.device)
-    if args.thinking:
-        prompts = [
-            model.tokenizer.apply_chat_template(
-                [{"role": "user", "content": prompt}],
-                add_generation_prompt=True,
-                tokenize=False,
-                enable_thinking=args.thinking == "on",
-            )
-            for prompt in prompts
-        ]
-    acts = collect_last_token_activations(model, prompts, args.batch_size)
+    model = load_model(args.model, device_map=args.device, adapter=args.adapter)
+    ids = encode_prompts(
+        model.tokenizer, prompts, chat=args.chat, thinking=args.thinking
+    )
+    acts = collect_last_token_activations(model, ids, args.batch_size)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
@@ -150,7 +204,11 @@ def main() -> None:
             "labels": labels,
             "groups": groups,
             "prompts": prompts,
+            "input_ids": ids,
             "model": args.model,
+            "adapter": args.adapter,
+            "chat": args.chat or args.thinking is not None,
+            "thinking": args.thinking,
         },
         args.out_dir / "activations.pt",
     )

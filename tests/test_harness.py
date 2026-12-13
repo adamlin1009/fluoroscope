@@ -2,6 +2,7 @@
 
 import pytest
 import torch
+from huggingface_hub.constants import HF_HOME
 from inspect_ai import eval as run_eval
 from inspect_ai.model import ModelOutput, ModelUsage, get_model
 from PIL import Image
@@ -98,6 +99,8 @@ def test_raw_hooks_and_exception_cleanup():
 
 
 def test_inspect_nnterp_provider(tmp_path, monkeypatch):
+    # Isolate Inspect's local files without changing where Transformers looks for weights.
+    monkeypatch.setenv("HF_HOME", HF_HOME)
     monkeypatch.setenv("HOME", str(tmp_path))
 
     def grade(*args, **kwargs):
