@@ -1,0 +1,33 @@
+[project]
+name = "fluoroscope"
+version = "0.1.0"
+description = "Language model evaluation, transcript monitoring, activation probing and checkpoint comparison"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "einops>=0.8.2",
+    "inspect-ai>=0.3.297",
+    "inspect-scout>=0.7.1",
+    "inspect-sentinel>=0.4.1",
+    "inspect-viz>=0.4.3",
+    "matplotlib>=3.11.2",
+    "nnsight>=0.8.4",
+    "nnterp[models]>=2.0.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
