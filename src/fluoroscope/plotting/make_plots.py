@@ -22,7 +22,7 @@ def configure_pub_style() -> None:
     )
 
 
-def _save(fig, out_dir, name):
+def save_figure(fig, out_dir, name):
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     try:
         for ext in ("pdf", "png"):
@@ -54,7 +54,7 @@ def _layer_curve(df, metric, label, out_dir, name, chance=None):
     if "synthetic" in df and df["synthetic"].any():
         ax.set_title("Synthetic scores for plot verification")
     ax.legend(frameon=False)
-    _save(fig, out_dir, name)
+    save_figure(fig, out_dir, name)
 
 
 def plot_layer_probe_curve(probe_csv: str, out_dir: str = "figures") -> None:
@@ -106,7 +106,7 @@ def _rates(df, group, label, out_dir, name):
         ylabel=f"{label} (95% CI)", ylim=(-0.05, 1.05), xlim=(-0.5, len(models) - 0.5)
     )
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2)
-    _save(fig, out_dir, name)
+    save_figure(fig, out_dir, name)
 
 
 def plot_inspect_eval_by_framing(
