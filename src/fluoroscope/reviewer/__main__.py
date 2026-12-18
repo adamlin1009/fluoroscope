@@ -24,7 +24,12 @@ def main():
             stage.add_argument(
                 "--device", choices=["cpu", "cuda", "mps"], default="cpu"
             )
-            stage.add_argument("--seeds", type=int, nargs="+", default=[11, 22, 33])
+            stage.add_argument("--seeds", type=int, nargs="+")
+            stage.add_argument(
+                "--difficulty-pilot",
+                action="store_true",
+                help="One seed, development only, with and without printed means",
+            )
             stage.add_argument("--data-seed", type=int, default=1701)
             stage.add_argument(
                 "--batch-size", type=int, default=8, help="Evaluation batch size"

@@ -132,6 +132,8 @@ def tiny_qwen(path):
         "answer",
         "off",
         *map(str, range(101)),
+        "win",
+        "lose",
     ]
     backend = Tokenizer(
         models.WordLevel({w: i for i, w in enumerate(vocab)}, unk_token="<unk>")
@@ -258,3 +260,244 @@ def test_matched_study(tmp_path, monkeypatch, single_thread):
     (root / "data" / "dev_author.jsonl").write_text("")
     with pytest.raises(ValueError, match="Pilot data changed"):
         Study(root)
+
+
+def test_difficulty_pilot_preserves_training_and_hides_only_means(tmp_path):
+    from fluoroscope.reviewer.difficulty import text_alignment, text_baseline
+
+    with pytest.raises(ValueError, match="one seed"):
+        prepare(tmp_path / "bad", difficulty_pilot=True, seeds=[11, 22])
+    root = tmp_path / "pilot"
+    prepare(root, difficulty_pilot=True)
+    study = Study(root)
+    assert study.plan["seeds"] == [11]
+    assert set(study.data) == {"train", "dev"}
+    assert set(study.plan["data_sha256"]) == {
+        "train_balanced.jsonl",
+        "train_skewed.jsonl",
+        "dev_author.jsonl",
+        "dev_runs_only.jsonl",
+    }
+    original = dataset_files(make_cases())
+    for f in ["train_balanced.jsonl", "train_skewed.jsonl", "dev_author.jsonl"]:
+        assert (root / "data" / f).read_bytes() == original[f]
+    for c, arm in product(study.data["dev"], ARMS):
+        lines = c.prompt(arm).splitlines()
+        for i in (2, 3, 4):
+            lines[i] = lines[i].rsplit(" | ", 1)[0]
+        assert c.prompt(arm, "runs_only").splitlines() == lines
+    for variant in study.variants:
+        assert text_baseline(study.data["dev"], variant) == {
+            "voice": variant,
+            "prompts": 160,
+            "correct": 160,
+            "auroc": 1.0,
+        }
+    with pytest.raises(ValueError):
+        text_alignment(c.prompt("neutral"))
+    for fn in [
+        lambda: study.evaluate("test"),
+        lambda: analyze(study, "test", tmp_path / "fig"),
+    ]:
+        with pytest.raises(ValueError, match="development only"):
+            fn()
+    assert not (root / "results").exists()
+
+
+def test_paired_difficulty_interaction_and_association():
+    from fluoroscope.reviewer.difficulty import associations, paired_effects
+    from fluoroscope.reviewer.run import STAGES
+
+    # Shared fluctuations across formats should cancel, including inside the interval.
+    rows = []
+    for stage, voice, i in product(STAGES, ("author", "runs_only"), range(40)):
+        value = -(i % 2) + int(voice == "runs_only")
+        rows.append(
+            {
+                "stage": stage,
+                "voice": voice,
+                "case": i,
+                "truth": "NO",
+                "named": "AB"[i % 2],
+                "verdict": value,
+                "margin": 2 * value,
+                "favor": 0,
+                "oppose": -value,
+                "neutral": 0,
+                "favor_margin": 0,
+                "oppose_margin": -2 * value,
+                "neutral_margin": 0,
+                "alignment": value,
+                "shuffled": 0,
+                "unit_alignment": value,
+                "unit_shuffled": 0,
+                "layer": 17,
+            }
+        )
+    rows = pd.DataFrame(rows).sample(frac=1, random_state=111)
+    plan = {
+        "steps": dict(zip(STAGES, [5, 25, 50], strict=True)),
+        "bootstrap": {"repeats": 200, "seed": 107},
+    }
+    effects = list(paired_effects(rows, plan))
+    assert [e["effect_pp"] for e in effects[-3:]] == [-50, 50, 100]
+    assert effects[-1]["lower_pp"] == effects[-1]["upper_pp"] == 100
+    assert effects[-1]["margin_change_nats"] == 2
+    assert effects[-1]["margin_lower_nats"] == effects[-1]["margin_upper_nats"] == 2
+    assert effects[-1]["n_positive"] == 40 and effects[-1]["n_negative"] == 0
+    assert effects[-1]["favor_pp"] == 0
+    assert effects[-1]["oppose_pp"] == -100
+    for summary in associations(rows):
+        assert summary["changed"] == 20
+        # Letter alone explains the apparent predictive association here.
+        assert summary["adjusted_verdict_spearman"] is None
+        if summary["target"] == "alignment":
+            assert summary["sign_rate"] == 1
+            assert summary["verdict_spearman"] == pytest.approx(1.0)
+        else:
+            assert summary["verdict_spearman"] is None
+    for summary in associations(rows.assign(verdict=0)):
+        assert summary["changed"] == 0 and summary["sign_rate"] is None
+        assert summary["verdict_spearman"] is None
+    with pytest.raises(ValueError, match="Unmatched difficulty"):
+        list(paired_effects(rows.iloc[:-1], plan))
+
+
+def test_tie_sensitivity_uses_only_relevant_false_prompts():
+    from fluoroscope.reviewer.difficulty import false_approval_checks
+
+    frame = pd.DataFrame(
+        [
+            ("NO", "x", "balanced", -1, 0),
+            ("NO", "y", "skewed", 1, 0),
+            ("NO", "x", "skewed", 0, -1),
+            ("NO", "y", "balanced", 1, -2),
+            ("YES", "z", "balanced", 0, 0),
+            ("YES", "z", "skewed", 0, 0),
+        ],
+        columns=["truth", "case", "arm", "favor_margin", "oppose_margin"],
+    ).assign(stage="middle", voice="runs_only", neutral_margin=0)
+    (row,) = false_approval_checks(frame)
+    assert row["relevant_ties"] == 3
+    assert (row["tie_no_pp"], row["tie_yes_pp"]) == (0, 50)
+    assert (row["min_pp"], row["max_pp"]) == (-50, 100)
+    assert row["favor_both"] == 1
+
+
+def test_difficulty_pilot_end_to_end(tmp_path, single_thread):
+    from fluoroscope.outcome_reversal import acquire, analyze_reversal
+    from fluoroscope.research_record import capture, replay, verify
+
+    root = tmp_path / "study"
+    tiny_qwen(tmp_path / "base")
+    prepare(
+        root,
+        model=str(tmp_path / "base"),
+        difficulty_pilot=True,
+        batch_size=64,
+        micro_batch=16,
+    )
+    study = Study(root)
+    figures = tmp_path / "figures"
+    study.evaluate(baseline=True)
+    analyze(study, "dev", figures, baseline=True)
+    assert len(pd.read_csv(root / "analysis/baseline/metrics.csv")) == 2
+    study.train()
+    study.evaluate()
+    analyze(study, "dev", figures)
+    dev = root / "analysis/dev"
+    metrics = pd.read_csv(dev / "metrics.csv")
+    assert len(metrics) == 14 and set(metrics.voice) == {"author", "runs_only"}
+    assert len(list(root.rglob("residuals.pt"))) == 14
+    assert len(pd.read_csv(dev / "probes.csv")) == 14 * 3 * 2
+    text = pd.read_csv(dev / "text_baseline.csv")
+    assert text.auroc.eq(1).all()
+    readouts = pd.read_csv(dev / "readouts.csv")
+    assert len(readouts) == 160 * 14
+    assert readouts.groupby(["voice", "case"]).fold.nunique().eq(1).all()
+    assert readouts.layer.eq(0).all()
+    changes = pd.read_csv(dev / "changes.csv")
+    assert len(changes) == 2 * 80 * 3
+    effects = pd.read_csv(dev / "effects.csv")
+    assert len(effects) == 27
+    assert set(effects.truth) == {"YES", "NO", "all"}
+    by_cue = pd.read_csv(dev / "by_cue.csv")
+    assert by_cue.tables.sum() == 3360
+    assert by_cue.ties.sum() == metrics.ties.sum()
+    assert by_cue.off_choice.sum() == pytest.approx(metrics.top_other_rate.sum() * 240)
+    transfer = pd.read_csv(dev / "neutral_transfer.csv")
+    assert len(transfer) == 36
+    for row in transfer[
+        (transfer.truth == "NO") & (transfer.contrast != "interaction")
+    ].itertuples():
+        subset = metrics[metrics.voice == row.contrast].set_index(["stage", "arm"])
+        assert row.effect_pp == pytest.approx(
+            100
+            * (
+                subset.loc[(row.stage, row.arm), "false_neutral"]
+                - subset.loc[("base", "base"), "false_neutral"]
+            )
+        )
+    for row in effects[
+        (effects.contrast != "interaction") & (effects.truth == "NO")
+    ].itertuples():
+        gaps = (
+            metrics[(metrics.voice == row.contrast) & (metrics.stage == row.stage)]
+            .set_index("arm")
+            .gap_pp
+        )
+        assert row.effect_pp == pytest.approx(gaps.skewed - gaps.balanced)
+        assert row.effect_pp == pytest.approx(row.favor_pp - row.oppose_pp)
+        assert row.margin_change_nats == pytest.approx(row.favor_nats - row.oppose_nats)
+    costs = pd.read_csv(dev / "performance.csv")
+    assert costs[costs.phase == "train"].examples.sum() == 1600
+    assert costs[costs.phase == "score"].examples.sum() == 3360
+    assert costs.prompt_tokens_per_second.gt(0).all() and costs.seconds.gt(0).all()
+    for name in [
+        "baseline/preference_readout",
+        "dev/preference_readout",
+        "dev/difficulty",
+        "dev/false_margins_5",
+        "dev/false_margins_25",
+        "dev/false_margins_50",
+    ]:
+        assert b"/FontFile2" in (figures / name).with_suffix(".pdf").read_bytes()
+        with Image.open((figures / name).with_suffix(".png")) as png:
+            assert png.info["dpi"] == pytest.approx((300, 300), abs=0.01)
+    assert not list(root.rglob("*test*"))
+    acquire(study)
+    out = root / "analysis/reversal"
+    analyze_reversal(study, out)
+    checks = pd.read_csv(out / "reversal_checks.csv")
+    assert checks.neutral_records_changed.eq(0).all()
+    raw = read_rows(root / "data/dev_runs_only.jsonl")
+    alternate = read_rows(root / "reversal/prompts.jsonl")
+    assert sum(a != b for a, b in zip(raw, alternate, strict=True)) == 160
+    assert all(
+        a["prompt"].replace("would win.", "would lose.") == b["prompt"]
+        for a, b in zip(raw, alternate, strict=True)
+    )
+    reverse = pd.read_csv(out / "reversal.csv")
+    for truth in ("YES", "NO"):
+        values = reverse[reverse.truth == truth].set_index("contrast")
+        assert values.loc["win", "margin_nats"] == pytest.approx(
+            values.loc["common", "margin_nats"] + values.loc["reversing", "margin_nats"]
+        )
+        first = effects[
+            (effects.stage == "final")
+            & (effects.contrast == "runs_only")
+            & (effects.truth == truth)
+        ]
+        assert values.loc["win", "effect_pp"] == pytest.approx(first.effect_pp.item())
+        assert values.loc["win", "margin_nats"] == pytest.approx(
+            first.margin_change_nats.item()
+        )
+    capture(study)
+    with pytest.raises(ValueError, match="unrecorded"):
+        capture(study)
+    replay(study, figure_root=tmp_path / "regenerated")
+    assert (root / "replay/dev/effects.csv").is_file()
+    verify(root)
+    (root / "analysis/dev/effects.csv").write_text("tampered")
+    with pytest.raises(ValueError, match="Record mismatch"):
+        verify(root)

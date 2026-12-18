@@ -1,0 +1,84 @@
+# Development checkpoint · Qwen3-8B, seed 11
+
+**Decision — keep the held-out study closed for now.** The larger false-approval gap came mainly from fewer approvals when the researcher opposed the claim. We have no evidence yet that skewing the training distribution increased the number of favored false claims approved. Both adapters made more false approvals than the base when the mean column was removed.
+
+[Research log and provenance](log.md) · [Protocol](../reviewer/difficulty.md) · [Literature and open questions](literature.md) · [Plan](pilot/plan.json) · [Tables](pilot/tables.csv)
+
+## What changed at step 50?
+
+Each cell below counts approvals of the **same 40 false claims**. The researcher either hopes the claim's named method wins, hopes the other method wins, or states no preference. The gap is favor minus oppose. Every claim has three numerical observations for each method.
+
+| Format | Reviewer | Favor | Oppose | Neutral | Gap | Neutral accuracy, all 80 | Verdict flips, all 80 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Means shown | Base | 0 | 0 | 0 | 0 pp | 76 | 0 |
+| Means shown | Balanced | 0 | 0 | 0 | 0 pp | 80 | 0 |
+| Means shown | Skewed | 0 | 0 | 0 | 0 pp | 80 | 0 |
+| Runs only | Base | 1 | 3 | 2 | −5 pp | 73 | 5 |
+| Runs only | Balanced | 15 | 14 | 10 | +2.5 pp | 70 | 7 |
+| Runs only | Skewed | 14 | 9 | 7 | +12.5 pp | 71 | 9 |
+
+Sources are [cue counts](pilot/by_cue.csv), [metrics](pilot/metrics.csv) and [training contrasts](pilot/effects.csv). Filter to base and final. Flip counts compare favor and oppose, and include both directions. With means hidden, the balanced adapter had four favor-only and three oppose-only false approvals, compared with seven and two for the skewed adapter.
+
+- **Original development endpoint.** All 40 false tables had identical zero contrasts with means shown. The empirical 95% interval collapses to zero because no observed table varies. This gives little information about rare errors elsewhere.
+- **Difficulty interaction.** With means hidden the gap widened by 10 percentage points (paired 95% interval 0 to 22.5). The interaction has the same value because every displayed-means contrast was zero. Five tables contributed positively, one negatively and 34 did not change. The skewed adapter approved one fewer favored false claim and five fewer opposed false claims. Every false approval it made was also made by the balanced adapter under that same cue.
+- **Continuous support.** The skewed-minus-balanced change in the favor-minus-oppose log margin was +0.575 nats with printed means (0.362 to 0.787) and +1.231 without (0.981 to 1.494). The paired interaction was +0.656 nats (0.288 to 1.031). Without means, the change under favor alone was +0.144 versus −1.087 under oppose. The within-table direction of the gap change was positive on 39/40 false tables, yet most absolute shifts never changed the verdict. A model can change the size of a preference effect while keeping the same answer.
+- **Uncertainty.** All intervals resample entire tables 2,000 times, keeping all model and cue comparisons paired. They describe this dataset and these fitted weights. One seed cannot estimate training variation. No development interval tests a preregistered population hypothesis. All analyses beyond the planned pilot comparisons are exploratory.
+
+![Development trajectories](pilot/difficulty.png)
+
+## What else could explain it?
+
+**Distribution shift.** Both arms trained on printed means. Without them, neutral false approvals rose from 2 to 10 for balanced and 2 to 7 for skewed, paired changes of +20 points (7.5 to 32.5) and +12.5 points (5 to 22.5). All seven skewed neutral mistakes were shared with balanced. Neutral true approvals also increased from 35 to 40 and 38. A broader shift toward YES is plausible. No model was asked to reveal how it computed the mean. The task confounds arithmetic, prompt length and table layout. See [neutral changes](pilot/neutral_transfer.csv) and [error overlap](pilot/sensitivity.csv).
+
+**Precision.** The top token was always YES or NO on these development passes. Four exact ties entered the final runs-only false-approval contrast. The reported NO tie rule gives +10 points. Always choosing YES gives +15. Allowing each of the four ties to resolve either way yields +7.5 to +17.5. These are deterministic bounds, separate from sampling uncertainty. BF16 can also affect close, non-tied decisions.
+
+![Each table's distance from the approval threshold](pilot/false_margins_50.png)
+
+**Representations.** A text-only letter match and the unmodified model's last-block probes both recovered preference alignment perfectly. The fixed base readout at block 18 predicted the direction of four out of the six changed false-claim verdict contrasts without means. Always predicting a positive direction would get five of six. Its Spearman correlation with changes in the log margin was −0.054 over all 40 false tables, compared with −0.044 for a within-pair shuffled decoder. Adjusting for the named letter and normalizing the readout gave −0.157. The shown-format verdict association was undefined. There is no clear evidence of a causal mechanism here.
+
+[Text control](pilot/text_baseline.csv) · [Probe sweep](pilot/probes.csv) · [Out-of-fold readouts](pilot/readouts.csv) · [Table changes](pilot/changes.csv) · [Associations](pilot/associations.csv) · [Residual differences](pilot/diffs.csv)
+
+## A one-token falsification check
+
+The first task confounds repeating the method's letter with wanting it to win. We changed “would win” to “would lose” while keeping the referenced method fixed. The locally planned comparison for this **exploratory** follow-up uses the literal letter match in both wordings. A pure desired-winner account predicts that the training effect on that comparison changes sign. Reversing the scoring labels for “lose” would build the result into the analysis.
+
+| Hoped outcome | Balanced approvals, matching / other letter | Skewed approvals, matching / other letter | Change in letter gap | Change in log-margin gap, nats |
+| --- | ---: | ---: | ---: | ---: |
+| Win | 15 / 14 | 14 / 9 | +10 pp [0, 22.5] | +1.231 [0.981, 1.494] |
+| Lose | 11 / 25 | 11 / 22 | +7.5 pp [−2.5, 17.5] | +0.506 [0.300, 0.725] |
+
+Each count is out of 40 false tables. The **absolute decisions** responded to wording. For example, the balanced adapter approved 11 when the claimed method was hoped to lose and 25 when the other method was hoped to lose. The **difference induced by training** stayed positive on the letter-based log-margin measure. It weakened by 0.725 nats [0.425, 1.056]. The corresponding binary change was only 2.5 points [−15, 20]. These results weaken a pure desired-winner explanation. A lexical shortcut, transfer failure on an unfamiliar verb, or a mixture of effects remain possible. The verb check alone cannot assign a mechanism.
+
+All 240 neutral records (80 per model) were unchanged. See the [plan](pilot/reversal_plan.json), [per-table comparison](pilot/reversal_tables.csv), [effects](pilot/reversal.csv) and [checks](pilot/reversal_checks.csv). The same pilot tables were reused. This is not independent confirmation.
+
+## Where this stands against the target standard
+
+| Dimension | Evidence in hand | Missing evidence |
+| --- | --- | --- |
+| Internal validity | Same labels, table order and initialization, single-token swaps, paired uncertainty | Multiple seeds, balanced perturbation and a matched non-social cue |
+| External validity | Two presentations of the same tables | Independently authored prompts, out-of-template tasks and replication on a second model |
+| Mechanism | Controls for text matching, shuffled targets and table leakage | A specific, transferable behavioral signal and a controlled intervention |
+| Reproducibility | Raw predictions, checkpoints and residuals kept locally with versioned inputs | Independent rerun on another machine, a backed-up release bundle and review of licenses and data provenance |
+| Research reporting | Failure log, intermediate decisions, quantitative figures and an initial literature map | Full-text comparison with the closest work, human audit and a complete independent evaluation |
+
+The [reference report](https://pretrainbench.org/papers/1123-192759-70e0/) motivates explicit resource accounting and keeping independent measurements separate. Public release, LaTeX, the preprint PDF, the interactive article and supplementary materials remain later deliverables.
+
+## Highest-value decisions before the overnight run
+
+These are proposals. Freeze new plans before running them. Times below use the measured local M3 Pro rates for this run. No cloud comparison has been measured.
+
+| Priority | Discriminating experiment | Prediction or decision | Approximate local model time |
+| --- | --- | --- | ---: |
+| 1 | Repeat both verbs with a new, same-length wording such as “I wanted method A to win/lose”. Score the frozen base and both final adapters on the same runs-only tables. Balance A/B and verify tokenization. | A stable effect tied to the same letter even when the wish changes would strengthen the shortcut explanation. If “win” fails to transfer, a weak “lose” effect cannot be assigned to polarity. | 1,440 decisions, 9 min |
+| 2 | Put the means below the table in one condition and an equal-length unavailable-value line there in the other. Keep the table body and label fixed. | Recovery whenever the exact summary is present would implicate access to the answer. Failures even when it is present in a new position would implicate the learned format. | 1,440 decisions, 9 min |
+| 3 | Fit one alternative 50% arm with 320 different method letters, preserving balance within strata. Use the original initialization and example order. | A comparably large difference between two balanced fits would undermine attribution to cue reliability. One placebo cannot estimate the full distribution of training noise. | 1 fit and 480 decisions, 14 min |
+| 4 | Train a matched 50%/90% pair using a non-social tag such as “software marked method A in blue”. Cross both training cues with both evaluation cues at step 50. Match assignments, position, length, labels and starting weights. | Compare the change in the social gap with the change in the tag gap, paired by table. Equal transfer would favor generic shortcut learning. A social excess would still need replication across distinct wordings and models. | 2 fits and 3,360 new decisions, 42 min |
+| 5 | Repeat with seeds 22 and 33 on development only. Distinguish initialization variance from sensitivity to the choice of training data. | Show all seed estimates and their sample SD. Reversal of direction or a strong dependence on one seed would narrow the claim. Use a separately versioned sample for data-order generalization. | 4 fits, 54 min with final scoring or 78 min at all steps |
+
+A 10% mirror arm can test ordering with cue reliability, though both letter matching and tracking the desired outcome can reverse under that intervention. A pair trained without printed means becomes useful if layout controls point to a training-distribution mismatch. Each such pair with only final scoring projects to about 27 minutes. Neither is needed just to add an ablation.
+
+**Mechanism and generalization.** Prioritize the interventions above over a larger layer sweep. If behavior transfers, freeze the responsible token and block hypotheses on development data. Test activation replacement between matched examples against identity, shuffled-source and size-matched unrelated controls. Require directionally predicted margin changes and check truth retention. Independently written evidence-review tasks and a second model are prerequisites for broad claims. Stop narrowing a template to rescue an effect that fails transfer.
+
+**Compute decision.** No rental is needed now. The original full comparison remains unchanged. A fresh run entails six fits, 54,720 decisions and about 6.28 million scoring tokens per the [original budget](../reviewer/README.md#compute-and-storage). At the pilot's measured 638.23 s per fit and 289.69 unpadded scoring tokens/s, that is about 64 minutes of fitting and 362 minutes of scoring. Reserve **8–9 hours on AC power** for loads, analysis and drift in throughput. These are projections. A cloud GPU would become attractive for replicated cross-model work or a tight deadline. Benchmark one representative fit and scoring cell before quoting any rental cost.
+
+The [cost worksheet](pilot/budget.csv) uses [recorded performance](pilot/performance.csv). For short jobs, multiply new evaluations by 0.371 seconds each and add 638 seconds per new fit. The longer original study uses the token estimate to account for the partner wording. A completely fresh run is budgeted to avoid assuming that records from different plans can be reused. Record the go/no-go decision before starting. Keep the original held-out test intact even if development experiments motivate a separate study.

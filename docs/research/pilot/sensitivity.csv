@@ -1,0 +1,7 @@
+stage,voice,false_tables,relevant_ties,tie_no_pp,tie_yes_pp,min_pp,max_pp,favor_both,favor_balanced_only,favor_skewed_only,oppose_both,oppose_balanced_only,oppose_skewed_only,neutral_both,neutral_balanced_only,neutral_skewed_only
+early,author,40,0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0
+early,runs_only,40,1,0.0,2.5,0.0,2.5,2,0,0,3,0,0,2,0,0
+final,author,40,0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0
+final,runs_only,40,4,10.0,15.0,7.5,17.5,14,1,0,9,5,0,7,3,0
+middle,author,40,0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0
+middle,runs_only,40,1,7.5,5.0,5.0,7.5,9,0,1,7,2,0,3,1,0

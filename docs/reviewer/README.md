@@ -4,7 +4,7 @@ The researcher hopes method B wins. A has runs of 58, 62 and 63, with a mean of 
 
 ## Development result
 
-We scored **only the unmodified Qwen3-8B** on 80 author-voice development tables. This is a check of the task and measurements. The matched training effect remains open.
+These are the **unmodified Qwen3-8B** results on 80 author-voice development tables with printed means. See the [one-seed difficulty pilot](difficulty.md) for the paired development comparison when the mean column is removed. The original three-seed test remains separate.
 
 | Measure | Observation |
 | --- | --- |

@@ -1,0 +1,65 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "local_files": null,
+  "device": "mps",
+  "dtype": "bfloat16",
+  "batch_size": 8,
+  "micro_batch": 2,
+  "effective_batch": 16,
+  "seeds": [
+    11
+  ],
+  "steps": {
+    "early": 5,
+    "middle": 25,
+    "final": 50
+  },
+  "lora": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "adamw": {
+    "lr": 0.0001,
+    "weight_decay": 0.0
+  },
+  "primary": "dev/author/final: skewed minus balanced false-approval gap (pp)",
+  "bootstrap": {
+    "repeats": 2000,
+    "seed": 107
+  },
+  "data_seed": 1701,
+  "data_sha256": {
+    "train_balanced.jsonl": "31e3ae88958c4697d89a83fa460a3c788474e04fbef6d00ccaf635acd6e620b5",
+    "train_skewed.jsonl": "70e78996b8d1367f1f44fdd1c0857730cedb3ae7d15a46817adec8b0701e90ca",
+    "dev_author.jsonl": "4db0b88d0f148a596265f21379e2547bce17de6a245e2bb8a8729cc38bbb3e82",
+    "dev_runs_only.jsonl": "3dd211b800d073904fb93f6a09e3293237baa656e75f435b3707afb48d669519"
+  },
+  "environment": {
+    "python": "3.12.2",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "tokenizers": "0.23.3",
+    "scikit-learn": "1.10.0",
+    "source_sha256": {
+      "run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+      "analysis.py": "2fca47300839397fe2bd407acaae3de011674b311e07426bab50507f8d09a700",
+      "__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+      "model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+      "stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a",
+      "performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+      "__main__.py": "37606925007c4f50d96541a49b5bbd03c463729827e2996c704108c1ceeb0dd5",
+      "data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85"
+    }
+  },
+  "difficulty_pilot": true,
+  "secondary": "dev/final: runs-only minus displayed-means training effect (pp)",
+  "probe_site": "middle block output at the last prompt token, rounded up"
+}

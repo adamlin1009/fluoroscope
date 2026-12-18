@@ -1,0 +1,7 @@
+arm,verb,n,ties,off_choice,neutral_records_changed
+base,win,240,1,0,0
+base,lose,240,1,0,0
+balanced,win,240,3,0,0
+balanced,lose,240,4,0,0
+skewed,win,240,3,0,0
+skewed,lose,240,6,0,0

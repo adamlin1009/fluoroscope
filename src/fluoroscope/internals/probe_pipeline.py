@@ -122,17 +122,24 @@ def collect_last_token_activations(
     return torch.cat(batches)
 
 
+def probe_folds(labels, groups):
+    """Use identical table partitions for sweeps and transferred readouts."""
+    cv = StratifiedGroupKFold if groups is not None else StratifiedKFold
+    return list(cv(5, shuffle=True, random_state=42).split(labels, labels, groups))
+
+
+def linear_probe():
+    return make_pipeline(
+        StandardScaler(), LogisticRegression(alpha=10.0, max_iter=1000)
+    )
+
+
 def sweep_linear_probes(
     activations: torch.Tensor, labels: list[int], groups: list[str] | None = None
 ) -> pd.DataFrame:
     """Use one fit for both metrics per fold. Keep both framings together if paired."""
-    cv = StratifiedGroupKFold if groups is not None else StratifiedKFold
-    folds = list(
-        cv(5, shuffle=True, random_state=42).split(activations, labels, groups)
-    )
-    estimator = make_pipeline(
-        StandardScaler(), LogisticRegression(alpha=10.0, max_iter=1000)
-    )
+    folds = probe_folds(labels, groups)
+    estimator = linear_probe()
     records = []
     for i, X in enumerate(activations.detach().cpu().unbind(dim=1)):
         scores = cross_validate(

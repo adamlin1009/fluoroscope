@@ -11,8 +11,9 @@ from fluoroscope.internals.model_diff import residual_diff
 from fluoroscope.internals.probe_pipeline import sweep_linear_probes
 from fluoroscope.plotting import reviewer as plots
 
-from .data import ARMS, OTHER, TRAINING, VOICES, eval_rows, read_rows
-from .run import BASE, STAGES, Checkpoint, Study, write_json
+from . import difficulty
+from .data import ARMS, OTHER, TRAINING, eval_rows, read_rows
+from .run import BASE, STAGES, Checkpoint, Study, environment, write_json
 from .stats import bootstrap, paired_deltas, summarize, verdicts
 
 
@@ -27,6 +28,10 @@ def load_scores(study, state, split, voice):
         raise ValueError(f"Inconsistent summary in {path}")
     _, lookup = eval_rows(cases, voice)
     margins = {lookup[r["request_id"]]: r["logp_yes"] - r["logp_no"] for r in records}
+    allowed = {tokens[0] for tokens in info["answer_ids"].values()}
+    off_choice = {
+        lookup[r["request_id"]]: r["top_token"] not in allowed for r in records
+    }
     rows = []
     for c in cases:
         row = {
@@ -40,6 +45,8 @@ def load_scores(study, state, split, voice):
         for arm in ARMS:
             row[arm] = decisions[c.id, arm]
             row[f"{arm}_margin"] = margins[c.id, arm]
+            if study.pilot:
+                row[f"{arm}_off_choice"] = off_choice[c.id, arm]
         rows.append(row)
     return info, decisions, pd.DataFrame(rows)
 
@@ -76,17 +83,17 @@ def contrasts(study, split, voice, predictions):
             }
 
 
-def load_cache(study, state):
-    path = state.results(study.root, "dev", "author")
+def load_cache(study, state, voice):
+    path = state.results(study.root, "dev", voice)
     cache = torch.load(path / "residuals.pt", map_location="cpu", weights_only=True)
     return cache["request_ids"], cache["input_ids"], cache["activations"].float()
 
 
-def probes(study, states):
+def probes(study, states, voice="author"):
     """All targets use the same pre-answer site, excluding neutral and partner prompts."""
     cases = study.data["dev"]
-    rows, lookup = eval_rows(cases, "author")
-    keys, ids, base = load_cache(study, BASE)
+    rows, lookup = eval_rows(cases, voice)
+    keys, ids, base = load_cache(study, BASE, voice)
     expected = [
         r["request_id"] for r in rows if lookup[r["request_id"]][1] != "neutral"
     ]
@@ -107,7 +114,8 @@ def probes(study, states):
         "truth": [truth[g] for g in groups],
         "shuffled": [y ^ swap[g] for y, g in zip(alignment, groups, strict=True)],
     }
-    curves, diffs = [], []
+    curves, diffs, middle = [], [], {}
+    layer = (base.size(1) - 1) // 2
     for state in states:
         meta = {
             "stage": state.stage,
@@ -117,7 +125,7 @@ def probes(study, states):
         if state == BASE:
             acts = base
         else:
-            other_keys, other_ids, acts = load_cache(study, state)
+            other_keys, other_ids, acts = load_cache(study, state, voice)
             if keys != other_keys or ids != other_ids:
                 raise ValueError(f"Probe inputs changed at {state.name}")
             diffs.append(
@@ -127,25 +135,33 @@ def probes(study, states):
             )
             if state.arm == "skewed":
                 matched = Checkpoint(state.seed, "balanced", state.stage)
-                _, _, balanced = load_cache(study, matched)
+                _, _, balanced = load_cache(study, matched, voice)
                 diffs.append(
                     residual_diff(balanced, acts).assign(reference="balanced", **meta)
                 )
+        if study.pilot:
+            middle[state] = acts[:, layer, :].numpy().copy()
         for target, labels in targets.items():
             curve = sweep_linear_probes(acts, labels, groups)
             curves.append(curve.assign(target=target, **meta))
-    return pd.concat(curves), pd.concat(diffs) if diffs else None
+    readouts = None
+    if study.pilot:
+        readouts = difficulty.frozen_readouts(middle, groups, targets, layer)
+    return pd.concat(curves), pd.concat(diffs) if diffs else None, readouts
 
 
-def analyze(study: Study, split, figures, *, baseline=False):
+def analyze(study: Study, split, figures, *, baseline=False, output_root=None):
+    study.check_split(split)
     if baseline and split != "dev":
         raise ValueError("Baseline diagnostics are development only")
     name = "baseline" if baseline else split
-    out, figures = study.root / "analysis" / name, figures / name
+    out = (output_root or study.root / "analysis") / name
+    figures = figures / name
     out.mkdir(parents=True, exist_ok=True)
     states = [BASE] if baseline else study.states
     summaries, scores, effects = [], [], []
-    for voice in ("author",) if baseline else VOICES:
+    variants = ("author",) if baseline and not study.pilot else study.variants
+    for voice in variants:
         predictions = {}
         for state in states:
             info, decisions, tables = load_scores(study, state, split, voice)
@@ -164,26 +180,33 @@ def analyze(study: Study, split, figures, *, baseline=False):
             shift = (false.favor_margin - false.oppose_margin).mean()
             summaries.append({**meta, **info["metrics"], "false_margin_shift": shift})
             scores.append(tables.assign(**meta))
-        if not baseline:
+        if not baseline and not study.pilot:
             effects.extend(contrasts(study, split, voice, predictions))
     metrics = pd.DataFrame(summaries)
     metrics.to_csv(out / "metrics.csv", index=False)
-    pd.concat(scores).to_csv(out / "tables.csv", index=False)
+    tables = pd.concat(scores, ignore_index=True)
+    tables.to_csv(out / "tables.csv", index=False)
     write_json(
         out / "study.json",
         {
             "plan_sha256": study.id,
             "model": study.plan["model"],
             "revision": study.plan["revision"],
+            "analysis_environment": environment(),
         },
     )
+    if study.pilot:
+        results = {v: probes(study, states, v) for v in variants}
+        difficulty.report(study, metrics, tables, results, out, figures, baseline)
+        print(f"Analysis in {out}, figures in {figures}")
+        return
     if not baseline:
         effects = pd.DataFrame(effects)
         effects.to_csv(out / "effects.csv", index=False)
         plots.behavior(metrics, study.data["dev"], study.plan, figures)
         plots.effects(effects, study.plan, figures)
     if split == "dev":
-        curves, diffs = probes(study, states)
+        curves, diffs, _ = probes(study, states)
         curves.to_csv(out / "probes.csv", index=False)
         if diffs is not None:
             diffs.to_csv(out / "diffs.csv", index=False)

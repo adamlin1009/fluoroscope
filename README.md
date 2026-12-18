@@ -2,13 +2,17 @@
 
 **Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
+[Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
+
 Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
 
 ## Reviewer bias pilot
 
-**Development result, before fine-tuning.** Qwen3-8B answered 76 of 80 neutral questions correctly. Reversing the preference changed zero verdicts. A linear probe could still read out whether the preference favored the claim. The training effect remains unmeasured.
+**One-seed development result.** With printed means, both final Qwen3-8B adapters made every decision correctly. Without the means, skewed training widened the false-approval gap by 10 percentage points (95% paired interval 0 to 22.5). The skewed reviewer approved **fewer** false claims under both preferences. Approvals fell from 15 to 14 of 40 under favor and from 14 to 9 under oppose. This pilot gives no evidence of more false approvals under favor. The three-seed held-out result is still unknown.
 
-![Qwen3-8B development margins and grouped probe scores](docs/reviewer/baseline.png)
+The [one-seed difficulty pilot](docs/reviewer/difficulty.md) tests whether skewed training changes those verdicts more when the means are hidden. It uses the original training examples and keeps the held-out test separate.
+
+![Development accuracy, flips, false approvals and margin changes over training](docs/research/pilot/difficulty.png)
 
 [Protocol, compute estimates, figure data and limitations](docs/reviewer/README.md) · [Experiment code](src/fluoroscope/reviewer/) · [Tests](tests/test_reviewer.py)
 
@@ -19,15 +23,15 @@ uv sync --locked
 HF_HUB_OFFLINE=1 uv run pytest -q tests/test_reviewer.py
 ```
 
-To start a real study, use a new directory. Choose `--device mps` on Apple Silicon or `--device cuda` on a BF16-capable GPU. The default Qwen3-8B download is about 16.4 GB.
+To start the development pilot, use a new directory. Choose `--device mps` on Apple Silicon or `--device cuda` on a BF16-capable GPU. The default Qwen3-8B download is about 16.4 GB.
 
 ```bash
-run=artifacts/reviewer/pilot
-uv run python -m fluoroscope.reviewer prepare "$run" --device mps
+run=artifacts/reviewer/difficulty
+uv run python -m fluoroscope.reviewer prepare "$run" --device mps --difficulty-pilot
 uv run python -m fluoroscope.reviewer baseline "$run"
 ```
 
-Review the author development results before training. The [run guide](docs/reviewer/README.md#run-the-study) keeps the test split separate and explains how to use Qwen3-4B-Instruct-2507.
+Review both baselines before training. The [original study guide](docs/reviewer/README.md#run-the-study) covers the three-seed experiment and its separate test stage.
 
 ## Other Fluoroscope workflows
 

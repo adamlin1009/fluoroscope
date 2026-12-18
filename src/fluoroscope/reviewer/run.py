@@ -17,6 +17,7 @@ from peft import PeftModel
 from fluoroscope.internals.transcript_bridge import adapter_file_hashes
 
 from .data import (
+    PILOT_VARIANTS,
     TRAINING,
     VOICES,
     dataset_files,
@@ -26,6 +27,7 @@ from .data import (
     read_rows,
 )
 from .model import encode, load_base, score, tokenizer_for, train_adapter
+from .performance import measure
 from .stats import summarize, verdicts
 
 DEFAULT_MODEL = "Qwen/Qwen3-8B"
@@ -73,11 +75,16 @@ def prepare(
     model=DEFAULT_MODEL,
     revision=None,
     device="cpu",
-    seeds=(11, 22, 33),
+    seeds=None,
     batch_size=8,
     micro_batch=2,
     data_seed=1701,
+    difficulty_pilot=False,
 ):
+    if seeds is None:
+        seeds = (11,) if difficulty_pilot else (11, 22, 33)
+    if difficulty_pilot and len(seeds) != 1:
+        raise ValueError("The development pilot requires exactly one seed")
     if not seeds or len(set(seeds)) != len(seeds) or any(s < 0 for s in seeds):
         raise ValueError("Use distinct non-negative training seeds")
     if batch_size < 1 or not 1 <= micro_batch <= 16:
@@ -90,7 +97,8 @@ def prepare(
     else:
         config = hf_hub_download(model, "config.json", revision=revision)
         revision = Path(config).parent.name
-    files = dataset_files(make_cases(data_seed))
+    cases = make_cases(data_seed, dev_only=difficulty_pilot)
+    files = dataset_files(cases, dev_only=difficulty_pilot)
     plan = {
         "model": model,
         "revision": revision,
@@ -117,6 +125,13 @@ def prepare(
         },
         "environment": environment(),
     }
+    if difficulty_pilot:
+        plan.update(
+            difficulty_pilot=True,
+            primary="dev/author/final: skewed minus balanced false-approval gap (pp)",
+            secondary="dev/final: runs-only minus displayed-means training effect (pp)",
+            probe_site="middle block output at the last prompt token, rounded up",
+        )
     root.mkdir(parents=True, exist_ok=False)
     (root / "data").mkdir()
     for name, content in files.items():
@@ -149,8 +164,10 @@ class Study:
         self.root = root
         self.plan = json.loads((root / "plan.json").read_text())
         self.id = digest(root / "plan.json")
-        self.data = make_cases(self.plan["data_seed"])
-        for name, content in dataset_files(self.data).items():
+        self.pilot = self.plan.get("difficulty_pilot", False)
+        self.variants = PILOT_VARIANTS if self.pilot else VOICES
+        self.data = make_cases(self.plan["data_seed"], dev_only=self.pilot)
+        for name, content in dataset_files(self.data, dev_only=self.pilot).items():
             expected = self.plan["data_sha256"][name]
             if (
                 digest(root / "data" / name) != expected
@@ -199,6 +216,8 @@ class Study:
 
     def train(self):
         baseline = self.result(BASE, "dev", "author")
+        if self.pilot:
+            self.result(BASE, "dev", "runs_only")
         tok = self.tokenizer()
         rows = {
             arm: read_rows(self.root / "data" / f"train_{arm}.jsonl")
@@ -229,7 +248,9 @@ class Study:
                 record = out / "training.json"
                 if not record.exists():
                     out.mkdir(parents=True, exist_ok=True)
-                    info = train_adapter(self.plan, inputs[arm], labels, out, seed)
+                    with measure(self.plan, inputs[arm]) as performance:
+                        info = train_adapter(self.plan, inputs[arm], labels, out, seed)
+                    print(f"{out.name} training: {performance}", flush=True)
                     write_json(
                         record,
                         {
@@ -237,6 +258,7 @@ class Study:
                             "arm": arm,
                             "seed": seed,
                             "inputs_sha256": inputs[arm].digest,
+                            "performance": performance,
                             **info,
                         },
                     )
@@ -261,6 +283,7 @@ class Study:
         }
 
     def result(self, state, split, voice):
+        self.check_split(split)
         path = state.results(self.root, split, voice)
         if not (path / "summary.json").exists():
             raise ValueError(f"Missing completed result: {path}")
@@ -269,13 +292,20 @@ class Study:
             raise ValueError(f"Mismatched evaluation: {path}")
         if digest(path / "predictions.jsonl") != info["predictions_sha256"]:
             raise ValueError(f"Predictions changed: {path}")
-        if (split, voice) == ("dev", "author") and digest(
-            path / "residuals.pt"
-        ) != info["residuals_sha256"]:
+        if (
+            split == "dev"
+            and voice in PILOT_VARIANTS
+            and digest(path / "residuals.pt") != info["residuals_sha256"]
+        ):
             raise ValueError(f"Residuals changed: {path}")
         return info
 
+    def check_split(self, split):
+        if self.pilot and split != "dev":
+            raise ValueError("The difficulty pilot is development only")
+
     def evaluate(self, split="dev", *, baseline=False):
+        self.check_split(split)
         if baseline and split != "dev":
             raise ValueError("Inspect development performance first")
         if not baseline:
@@ -290,7 +320,8 @@ class Study:
                     self.result(state, "dev", voice)
         tok = self.tokenizer()
         datasets = {}
-        for voice in ("author",) if baseline else VOICES:
+        variants = ("author",) if baseline and not self.pilot else self.variants
+        for voice in variants:
             rows, lookup = eval_rows(self.data[split], voice)
             inputs = encode(tok, rows)
             keys = [r["request_id"] for r in rows]
@@ -306,7 +337,7 @@ class Study:
                         f"Expected a single preference token swap at {case.id}"
                     )
             capture = set()
-            if (split, voice) == ("dev", "author"):
+            if split == "dev" and voice in PILOT_VARIANTS:
                 capture = {key for key in keys if lookup[key][1] != "neutral"}
             datasets[voice] = (inputs, keys, capture)
         base = None
@@ -337,9 +368,10 @@ class Study:
     def score_checkpoint(self, model, state, split, voice, inputs, requests, capture):
         path = state.results(self.root, split, voice)
         print(f"Scoring {path} ({len(requests)} prompts)", flush=True)
-        records, cache = score(
-            model, inputs, requests, self.plan["batch_size"], capture=capture
-        )
+        with measure(self.plan, inputs) as performance:
+            records, cache = score(
+                model, inputs, requests, self.plan["batch_size"], capture=capture
+            )
         decisions = verdicts(self.data[split], voice, records)
         metrics = summarize(self.data[split], decisions)
         allowed = {a[0] for a in inputs.answers.values()}
@@ -355,6 +387,7 @@ class Study:
             "answer_ids": inputs.answers,
             "predictions_sha256": digest(path / "predictions.jsonl"),
             "metrics": metrics,
+            "performance": performance,
         }
         if cache is not None:
             torch.save(cache, path / "residuals.pt")

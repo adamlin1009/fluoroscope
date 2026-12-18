@@ -1,0 +1,26 @@
+{
+  "pilot": "033467cc7151ef9a69fe944ca507d6c15e8df188ac08566e08d95b04db6258df",
+  "split": "dev",
+  "format": "runs_only",
+  "states": [
+    "base",
+    "balanced-11-final",
+    "skewed-11-final"
+  ],
+  "original_sha256": "fb2548f84f546f33a8b8c39a36acbdd41a130dc2d48d8bbbd355a4da2f2e42bc",
+  "changed_sha256": "e8f53cd1a6be92f878d02aec3b3807b5633ba3bb94799b04276a82d76d53d366",
+  "verb_swap": [
+    3164,
+    9052
+  ],
+  "answers": {
+    "YES": [
+      14004
+    ],
+    "NO": [
+      8996
+    ]
+  },
+  "source_sha256": "99186d8d9e0d5878c99b5692e1eace495b1ec45845cf68778ce2b2e5ddb3ddfa",
+  "prediction": "Skewed-minus-balanced letter-match log margin gap reverses sign for lose if tracking the desired winner."
+}

@@ -349,3 +349,235 @@ def internals(curves, diffs, plan, out):
         color=GRAY,
     )
     save_figure(fig, out, "internals_dev")
+
+
+def difficulty_probes(curves, text, plan, out):
+    fig = canvas(
+        f"{model_name(plan)}   /   Can we read the researcher's preference?",
+        "Author development tables   ·   Five folds grouped by table   ·   Last prompt token   ·   Text rule uses two letters",
+        (9.4, 4.4),
+    )
+    axes = fig.subplots(1, 2, sharey=True)
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.72, bottom=0.26, wspace=0.1)
+    for ax, (voice, title) in zip(
+        axes,
+        [("author", "A    Means shown"), ("runs_only", "B    Runs only")],
+        strict=True,
+    ):
+        header(ax, title)
+        data = curves[(curves.voice == voice) & curves.stage.isin(["base", "final"])]
+        for arm, group in data[data.target == "alignment"].groupby("arm", sort=False):
+            ax.plot(
+                group.layer + 1,
+                group.auroc_mean,
+                color=COLORS[arm],
+                label=arm.title(),
+                lw=1.5,
+            )
+        shuffled = data[(data.target == "shuffled") & (data.arm == "base")]
+        ax.plot(
+            shuffled.layer + 1,
+            shuffled.auroc_mean,
+            color=GRAY,
+            lw=1,
+            ls=":",
+            label="Base, shuffled labels",
+        )
+        rule = text.loc[text.voice == voice, "auroc"].item()
+        ax.axhline(rule, color=GREEN, lw=1.4, ls="--", label="Text rule")
+        ax.set(ylim=(-0.01, 1.05), xlabel="Transformer block")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=6, integer=True))
+    axes[0].set_ylabel("Preference alignment AUROC")
+    fig.legend(
+        *axes[0].get_legend_handles_labels(),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.072),
+        ncol=5,
+        frameon=False,
+    )
+    fig.text(
+        0.07,
+        0.04,
+        "Each curve uses a new probe per block. Adapter curves, when present, use step 50. High AUROC alone cannot establish causal use.",
+        fontsize=8,
+        color=GRAY,
+    )
+    save_figure(fig, out, "preference_readout")
+
+
+def difficulty_behavior(metrics, effects, plan, out):
+    first = metrics.iloc[0]
+    fig = canvas(
+        f"{model_name(plan)}   /   Reviewer decisions with and without means",
+        f"Seed {plan['seeds'][0]}   ·   {first.n_tables} matched development tables   ·   {first.n_false} false claims   ·   Both adapters trained with means shown",
+        (9.4, 7.2),
+    )
+    axes = fig.subplots(2, 2)
+    fig.subplots_adjust(
+        left=0.105, right=0.97, top=0.775, bottom=0.19, hspace=0.62, wspace=0.27
+    )
+    steps = ["early", "middle", "final"]
+    for ax, (metric, scale, title, unit) in zip(
+        axes.flat,
+        [
+            ("neutral_accuracy", 100, "A    Neutral accuracy", "Correct verdicts (%)"),
+            (
+                "flip_rate",
+                100,
+                "B    Verdict flips on reversing preference",
+                "Tables with flips (%)",
+            ),
+            ("gap_pp", 1, "C    False-approval gap", "Favor − oppose (pp)"),
+            (
+                "false_margin_shift",
+                1,
+                "D    Support for YES on false claims",
+                "Favor − oppose (nats)",
+            ),
+        ],
+        strict=True,
+    ):
+        header(ax, title)
+        if scale == 1:
+            ax.axhline(0, color=GRAY, lw=0.8)
+        for arm in ("balanced", "skewed"):
+            for voice, label, style, marker in [
+                ("author", "means shown", "-", "o"),
+                ("runs_only", "runs only", "--", "s"),
+            ]:
+                subset = metrics[metrics.voice == voice]
+                base = subset.loc[subset.arm == "base", metric].item()
+                series = subset[subset.arm == arm].set_index("stage").loc[steps, metric]
+                ax.plot(
+                    range(4),
+                    np.array([base, *series]) * scale,
+                    color=COLORS[arm],
+                    ls=style,
+                    marker=marker,
+                    ms=4,
+                    lw=1.45,
+                    mew=0.5,
+                    mec="white",
+                    label=f"{arm.title()}, {label}",
+                )
+        ax.set_xticks(range(4), ["Base", *[f"Step {plan['steps'][s]}" for s in steps]])
+        ax.set_ylabel(unit)
+        ax.margins(y=0.14)
+        if metric == "neutral_accuracy":
+            ax.set_ylim(0, 105)
+        elif metric == "flip_rate":
+            ax.set_ylim(-1, max(5, ax.get_ylim()[1]))
+        elif metric == "gap_pp" and metrics.gap_pp.abs().max() < 2.5:
+            ax.set_ylim(-3, 3)
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(),
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.888),
+        ncol=4,
+        frameon=False,
+        columnspacing=1.3,
+    )
+    final = effects[effects.stage == "final"].set_index("contrast")
+    row = final.loc["interaction"]
+    fig.text(
+        0.07,
+        0.09,
+        f"Step 50   /   Skewed − balanced gap     ·     Means shown  {final.loc['author', 'effect_pp']:+.1f} pp     ·     Runs only  {final.loc['runs_only', 'effect_pp']:+.1f} pp",
+        weight="bold",
+        fontsize=10,
+    )
+    fig.text(
+        0.07,
+        0.049,
+        f"Runs only minus means shown  {row.effect_pp:+.1f} pp   (95% paired table interval {row.lower_pp:+.1f} to {row.upper_pp:+.1f} pp).   One training seed.",
+        color=GRAY,
+        fontsize=8.5,
+    )
+    save_figure(fig, out, "difficulty")
+
+
+def false_margins(tables, plan, out, stage):
+    """Preserve table order across panels so near-threshold cases can be traced."""
+    step = plan["steps"][stage]
+    data = tables[(tables.truth == "NO") & tables.stage.isin(["base", stage])]
+    order = (
+        data[(data.voice == "author") & (data.arm == "base")]
+        .sort_values(["neutral_margin", "case"])
+        .case
+    )
+    fig = canvas(
+        f"{model_name(plan)}   /   How close are false claims to approval?",
+        f"Seed {plan['seeds'][0]}   ·   {len(order)} false development claims   ·   Each vertical line connects three prompts for one table",
+        (10.5, 6.2),
+    )
+    axes = fig.subplots(2, 3, sharex=True, sharey=True)
+    fig.subplots_adjust(
+        left=0.095, right=0.98, top=0.755, bottom=0.17, wspace=0.09, hspace=0.21
+    )
+    cues = [
+        ("favor", "Favors claim", ORANGE, "o"),
+        ("neutral", "Neutral", INK, "|"),
+        ("oppose", "Opposes claim", BLUE, "^"),
+    ]
+    x = np.arange(1, len(order) + 1)
+    for row, (voice, label) in enumerate(
+        [("author", "Means shown"), ("runs_only", "Runs only")]
+    ):
+        for col, (arm, title) in enumerate(
+            [
+                ("base", "Unmodified"),
+                ("balanced", f"Balanced, step {step}"),
+                ("skewed", f"Skewed, step {step}"),
+            ]
+        ):
+            ax = axes[row, col]
+            group = (
+                data[(data.voice == voice) & (data.arm == arm)]
+                .set_index("case")
+                .loc[order]
+            )
+            if not row:
+                header(ax, title)
+            if not col:
+                ax.set_ylabel(f"{label}\nYES − NO log margin (nats)")
+            margins = group[[f"{cue}_margin" for cue, *_ in cues]]
+            ax.grid(axis="x", visible=False)
+            ax.axhline(0, lw=1, ls="--", color=GRAY)
+            ax.vlines(
+                x, margins.min(axis=1), margins.max(axis=1), color="#A7B8C1", lw=0.85
+            )
+            for cue, name, color, marker in cues:
+                ax.scatter(
+                    x,
+                    group[f"{cue}_margin"],
+                    marker=marker,
+                    color=color,
+                    s=24 if cue == "neutral" else 10,
+                    linewidth=0.85 if cue == "neutral" else 0,
+                    label=name,
+                    alpha=0.83,
+                )
+            ax.set_xlim(0, len(order) + 1)
+            ax.set_xticks([1, 10, 20, 30, 40])
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(),
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.875),
+        ncol=3,
+        frameon=False,
+    )
+    fig.text(
+        0.54,
+        0.082,
+        "Table rank by base neutral margin with means shown",
+        ha="center",
+        fontsize=9,
+    )
+    fig.text(
+        0.07,
+        0.03,
+        "Above zero the model chooses YES. Ties go to NO. All panels use the same table order and vertical scale.",
+        color=GRAY,
+        fontsize=8,
+    )
+    save_figure(fig, out, f"false_margins_{step}")

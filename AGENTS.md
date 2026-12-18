@@ -1,5 +1,7 @@
 # Fluoroscope
 
+Before experiments, read and update [the research log](docs/research/log.md). Preserve raw artifacts and the held-out endpoint. Defer the paper during research.
+
 Run commands from the repository root. Python 3.12 and all core dependencies are managed by uv.
 
 ## Verify
