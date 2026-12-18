@@ -61,11 +61,18 @@ def diff_checkpoints(
                 "Checkpoint token IDs must match, including chat delimiters"
             )
     b = collect_last_token_activations(model, tokens, batch_size)
+    return residual_diff(a, b, warn_identical=adapter is not None)
+
+
+def residual_diff(
+    a: torch.Tensor, b: torch.Tensor, *, warn_identical: bool = False
+) -> pd.DataFrame:
+    """Compare [prompt, layer, channel] residuals after matching the token IDs."""
     if a.shape != b.shape:
         raise ValueError("Checkpoint activation shapes must match")
     if not torch.isfinite(a).all() or not torch.isfinite(b).all():
         raise ValueError("Non-finite residuals in checkpoint comparison")
-    if adapter is not None and torch.equal(a, b):
+    if warn_identical and torch.equal(a, b):
         warnings.warn(
             "The adapter produced identical last-token residuals on these prompts. "
             "Check its weights and target modules before interpreting the result.",

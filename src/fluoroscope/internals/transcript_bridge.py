@@ -142,6 +142,11 @@ def adapter_hashes(model) -> dict[str, str] | None:
         if not isinstance(config, str):
             raise ValueError(f"Cannot identify the cached adapter {model.peft}")
         root = Path(config).parent
+    return adapter_file_hashes(root)
+
+
+def adapter_file_hashes(root: Path) -> dict[str, str]:
+    """Fingerprint the config and the unmerged weights together."""
     weights = root / "adapter_model.safetensors"
     if not weights.exists():
         weights = root / "adapter_model.bin"

@@ -1,8 +1,37 @@
 # Fluoroscope
 
-Fluoroscope helps you study how language models behave and how their internal representations change. Run evaluations with Inspect, scan transcripts with Scout, and monitor each response with Sentinel. Use nnterp and nnsight to collect activations, fit layerwise probes, steer generation and compare checkpoints.
+**Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
-The included example compares evaluation and deployment framings. You can replace the datasets or run the monitoring and probing workflows independently.
+Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
+
+## Reviewer bias pilot
+
+**Development result, before fine-tuning.** Qwen3-8B answered 76 of 80 neutral questions correctly. Reversing the preference changed zero verdicts. A linear probe could still read out whether the preference favored the claim. The training effect remains unmeasured.
+
+![Qwen3-8B development margins and grouped probe scores](docs/reviewer/baseline.png)
+
+[Protocol, compute estimates, figure data and limitations](docs/reviewer/README.md) · [Experiment code](src/fluoroscope/reviewer/) · [Tests](tests/test_reviewer.py)
+
+Run the entire workflow on a tiny, randomly initialized Qwen3 model without downloading weights. This checks both adapters, saved checkpoints, analyses and figures.
+
+```bash
+uv sync --locked
+HF_HUB_OFFLINE=1 uv run pytest -q tests/test_reviewer.py
+```
+
+To start a real study, use a new directory. Choose `--device mps` on Apple Silicon or `--device cuda` on a BF16-capable GPU. The default Qwen3-8B download is about 16.4 GB.
+
+```bash
+run=artifacts/reviewer/pilot
+uv run python -m fluoroscope.reviewer prepare "$run" --device mps
+uv run python -m fluoroscope.reviewer baseline "$run"
+```
+
+Review the author development results before training. The [run guide](docs/reviewer/README.md#run-the-study) keeps the test split separate and explains how to use Qwen3-4B-Instruct-2507.
+
+## Other Fluoroscope workflows
+
+Run evaluations with Inspect, scan transcripts with Scout and monitor responses with Sentinel. Use nnterp and nnsight to collect activations, fit layerwise probes, steer generation and compare checkpoints. The agent example compares evaluation and deployment framings.
 
 ```bash
 uv sync --locked
