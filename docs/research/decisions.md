@@ -1,16 +1,16 @@
 # Research decisions
 
-**Pending** Decide whether to run two new assignment pairs at seeds 22 and 33. Allow about two hours locally.
+**Pending** Check all four R5 assignment and seed contrasts before selecting a follow-up.
 
 **Keep the held-out study closed.** Its [primary endpoint](../reviewer/README.md#statistical-analysis) remains the step-50 skewed minus balanced change in the false-approval gap with printed means, author voice and seeds 11, 22 and 33. Preserve that analysis regardless of the direction of development results.
 
-## What the next choice buys
+## R5 development choice
 
 Repeating the original assignments isolates sensitivity to initialization for those assignments. Fresh matched 50% and 90% assignments test whether the contrast depends on which examples carry each cue. Repeating two 50% assignments measures the persistence of a difference at fixed reliability. Crossing more initializations with fewer assignments trades coverage of assignments for better information about their interaction with initialization.
 
-The [R4 closeout and review](log.md#2026-12-19--review-after-r4--before-allocating-replication-time) record competing allocations. No new fit count, threshold or schedule is frozen here. Document the choice, falsifier, cost and stopping rule in the [log](log.md) before running.
+The [R4 closeout and review](log.md#2026-12-19--review-after-r4--before-allocating-replication-time) record competing allocations. The [R5 protocol](replication/protocol.md) records the choice, predictions, cost and stopping rule.
 
-**Lead recommendation after independent review.** Compare two fresh nested 50% and 90% pairs, repeating both across initialization seeds 22 and 33. Cross the factors so that a sign change by assignment can be distinguished from a sign change by seed. This sacrifices two distinct draws compared with four uncrossed pairs. It leaves just two draws per factor and cannot estimate population variability reliably. Keep all four differences. Defer a standalone repeat of the original 50% placebo. Avoid switching designs after observing its sign. See the [influence diagnostic and budget](log.md#r4-post-hoc-influence-check--result-and-next-decision). No training is scheduled.
+**Selected after independent review.** Compare two fresh nested 50% and 90% pairs, repeating both across initialization seeds 22 and 33. Cross the factors so that a sign change by assignment can be distinguished from a sign change by seed. This sacrifices two distinct draws compared with four uncrossed pairs. It leaves just two draws per factor and cannot estimate population variability reliably. Keep all four differences. Defer a standalone repeat of the original 50% placebo. Avoid switching designs after observing its sign. See the [influence diagnostic and budget](log.md#r4-post-hoc-influence-check--result-and-next-decision).
 
 ## Earlier decisions
 

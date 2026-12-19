@@ -1,0 +1,25 @@
+# R5 · Crossing cue assignments with initialization
+
+Local development protocol, 2026-12-19 UTC. The investigator asked to continue after the [R4 decision](../log.md#r4-post-hoc-influence-check--result-and-next-decision). This comparison is exploratory and uses the same development tables. It has no bearing on whether the held-out endpoint will be reported. Do not construct or access the test split.
+
+## Question and predictions
+
+Does the original win score shift on false claims survive a change in *which* training rows carry the cue, when the examples, labels, initialization and training order are matched?
+
+For each of two fresh pairs at each of two initializations, predict a positive effect on the original win score gap. Any zero or negative cell challenges this directional prediction. If both seeds agree within a pair but the signs differ by pair, prioritize assignment dependence. If both pairs agree within a seed but the signs differ by seed, prioritize initialization sensitivity. Other mixtures remain ambiguous. Four positive contrasts support repeatability on these inputs. They cannot establish population-level reliability, increased false approval, or reliance on a person's actual goal.
+
+Secondary prediction from R2–R4 on false claims with hidden means. The equal-cell mean effect stays positive for lose but is smaller than for win. A nonpositive lose effect challenges persistence of the literal-letter response. A nonpositive win-minus-lose effect challenges attenuation. Report results with both truth strata, even if signs disagree.
+
+## Freeze before training
+
+- Use the archived R1 pilot with data seed 1701. Reuse its 800 correct-label training tables with printed means, exact row order and labels. Define eight strata by claim truth, claimed method and first-listed method. Within each stratum of 100 in sorted stratum order, shuffle row indices in training order once using Python Random. Pair 1 uses assignment seed 5101 and pair 2 uses 5102. Align the preference with the true winner on the first 50 shuffled indices for balanced and the first 90 for skewed. This nests the two assignments. Exactly 320 single preference tokens change within each pair. Record the batch alignment fraction for every 16 consecutive examples. Keep the same assignment for both initializations.
+- Use Qwen3-8B at R1's pinned revision, thinking off, BF16 on MPS, rank 8 LoRA on Q and V, alpha 16, no dropout, AdamW at 0.0001 and no weight decay. Initialize a new model and optimizer each fit with seed 22 or 33. Verify that trainable parameters start identically within each seed across both arms and pairs and differently across seeds. Preserve microbatch 2, effective batch 16, steps 5, 25 and 50. Use step 50 only for scores.
+- Run pair 1 at 22 (balanced first), pair 2 at 33 (balanced first), pair 2 at 22 (skewed first), pair 1 at 33 (skewed first). This counterbalances which arm is first within each assignment and each initialization. No replacement draws, additional seeds or early stopping based on results.
+- Reuse the original R1 win and R2 lose requests with hidden means and verify their encoded input hashes against R3. Score 80 development tables × 3 cue conditions × 2 wordings × 8 fits = 3,840 decisions, batch size eight. Match and other always refer to the letter in the claim, even when the verb is lose. Keep scoring order and neutral prompts identical. Save both log probabilities, top token, binary verdict and checkpoint identity. Require identical neutral outputs for both wordings within each fit.
+- Budget about two hours locally, based on [R4 measurements](../placebo/performance.csv). Stop on any integrity, numerical or hardware failure. Preserve partial attempts. Resume the same plan only after checking the cause. Repeat an incomplete fit from initialization if needed. Never overwrite a completed fit. Do not spend money on hosted compute.
+
+## Estimates and uncertainty
+
+Use YES minus NO log probability as the continuous margin, with strict positivity for YES. For each table subtract the other margin from the matching margin in each arm, then subtract balanced from skewed. Average over the 40 false tables for the main development diagnostic. Report every pair × seed contrast and an equal-weight mean of the four within each table. Repeat for binary YES decisions in percentage points. Report the separate match and other changes, neutral accuracy, ties, off-choice counts and sensitivity to ambiguous decisions. Compute win minus lose within the same table and fit.
+
+Resample whole development tables within truth strata, preserving pairing across arms, variants, draws and seeds. Use 2,000 bootstrap draws with seed 107 and report marginal 95% percentile intervals conditional on the fitted adapters. The four cells share seeds, assignments and tables. Do not apply an independent sign test or infer training uncertainty from the bootstrap. Treat the truth, wording and component comparisons as exploratory. Retain the original printed-means, three-seed held-out comparison regardless of direction.
