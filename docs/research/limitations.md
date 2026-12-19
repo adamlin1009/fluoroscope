@@ -3,6 +3,7 @@
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
 | One initialization and one skewed assignment | The two estimates of the skew effect share a fit. Their difference is determined by the balanced placebo. Only 7 of 50 [training batches](placebo/batch_alignment.csv) retained the same alignment rate across balanced assignments. Assignment and cue sequence both matter for interpretation. |
+| Crossed replication | [R5](replication/protocol.md) uses just two assignments and two initializations. Balanced-first fits are on one diagonal, so a pair-by-seed interaction is confounded with which arm ran first. |
 | Reuse of development tables | [Paired resampling](placebo/protocol.md) measures table uncertainty conditional on the fitted models. Repeated cues and neutral prompts contribute no extra independent tables. Secondary intervals have no multiplicity correction. |
 | Floor, ceiling and precision | A constant gap can yield a zero-width empirical interval. The [exact-tie bounds](pilot/sensitivity.csv) leave BF16 rounding of close scores untested. Forced YES/NO scores do not measure free responses. |
 | Format shift | Both original adapters trained with printed means. Without means, [both made more neutral false approvals than the base](pilot/neutral_transfer.csv). Layout, length, unfamiliarity and access to the answer change together. |

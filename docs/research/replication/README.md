@@ -27,8 +27,8 @@ Resume an interrupted job with the same run command after diagnosing the cause. 
 ## Verification after all fits
 
 ```bash
-uv run --locked python -B -S scripts/audit_replication.py "$run"
+uv run --locked python -B -S scripts/verify_replication.py "$run"
 uv run --locked python -m fluoroscope.replication replay docs/research/replication --out artifacts/replay/r5
 ```
 
-The first command requires local raw outputs. It rechecks prompt labels, assignments, initializations, request order, decisions and neutral consistency independently of the training and analysis modules. The second command requires the compact `tables.csv` from a completed run next to `plan.json`. It reconstructs the point estimates, paired intervals, sensitivity bounds and sign description without inference. The acquisition process also compares all 16 raw and compact arm contrasts on margins and approval rates before publishing its analysis.
+The first command requires local raw outputs. It verifies the recorded inventory, links each prediction file to its plan, input IDs and final checkpoint, checks all three saved adapters per fit and rechecks prompt labels, assignments, initializations, request order, decisions and neutral consistency independently of the training and analysis modules. The second command requires the compact `tables.csv` from a completed run next to `plan.json`. It reconstructs the point estimates, paired intervals, sensitivity bounds and sign description without inference. The acquisition process also compares all 16 raw and compact arm contrasts on margins and approval rates before publishing its analysis.
