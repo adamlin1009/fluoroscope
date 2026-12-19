@@ -1,0 +1,17 @@
+# Hypotheses and predictions
+
+The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out evaluation remains pending.**
+
+## Development predictions recorded before each comparison
+
+Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.
+
+| Record | Prediction and discriminating outcome | Assessment |
+| --- | --- | --- |
+| [R1 difficulty](../reviewer/difficulty.md#decisions) | Expect a positive false-approval gap change with printed means, potentially larger without them. A nonpositive interaction would challenge the latter prediction. | [Printed change zero, interaction positive with an interval reaching zero](pilot/effects.csv). |
+| [R2 verb swap](pilot/reversal_plan.json) | Tracking only the desired winner predicts that changing win to lose reverses the sign of the score shift. | [The sign persisted](pilot/reversal.csv). |
+| [R3 wording](cues/protocol.md) | Both paraphrased verbs should give positive shifts, larger for win. A negative lose shift following a positive win shift would challenge persistence. | [Both positive, larger for win](cues/effects.csv). |
+| [R3 color tag](cues/protocol.md) | A method marked in blue should retain at least half the original win shift. An interval wholly below that boundary challenges substantial transfer. | [Below half](cues/checks.json). |
+| [R4 assignment](placebo/protocol.md) | Switching balanced assignments should shift the gap by less than half the original effect in either direction. Skewed minus alternate should remain positive. | [Magnitude unresolved, skewed contrast positive](placebo/checks.json). |
+
+The half-effect boundaries were local diagnostic choices. See [negative results](negative-results.md) and [pending decisions](decisions.md) before adding a hypothesis. Preserve old predictions when recording later revisions.

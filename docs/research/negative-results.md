@@ -1,0 +1,15 @@
+# Negative results and incomplete runs
+
+Retain failed predictions, inconclusive measurements and interrupted attempts separately. The [log](log.md) records timing, provenance and decisions.
+
+| Record | Finding | What remains open |
+| --- | --- | --- |
+| [E0 instrument failure](log.md#2026-12-18--e0--evidence-selection-screens-halted) | All neutral evidence-selection screens missed their competence criteria. The simplified lookup returned 32 valid letters but only 16 correct. | No opinion treatment ran. These screens cannot measure bias. |
+| [E0 incomplete retry and R1 stopped start](log.md) | The thinking retry saved only 16 of 32 rows. A separate three-seed setup stopped before a completed score or fit when the scope narrowed. | Exclude both attempts from performance estimates. |
+| [R1 floor](pilot/by_cue.csv) | The original final adapters approved zero false claims with printed means across all three cues. | Rare errors outside the sample remain possible. |
+| [R1 probe check](pilot/associations.csv) | For false claims without means, the fixed readout matched 4 of 6 changed verdict directions. [Always predicting positive](pilot/effects.csv) matched 5 of 6. | Too few changed tables to assess predictive utility reliably. |
+| [R2 reversal](pilot/reversal.csv) | On false tables the original win shift weakened under lose but stayed positive. | A pure desired-winner account fails this prediction. Lexical shortcuts and mixed responses remain plausible. |
+| [R3 partial transfer](cues/effects.csv) | The false-claim tag shift was positive. Its difference from half the original win shift was −0.347 nats [−0.516, −0.181]. | Transfer fell short of the proposed threshold. Social specificity remains unresolved. |
+| [R4 inconclusive magnitude](placebo/effects.csv) | On false win claims, the alternate minus original balanced shift plus half the original skew contrast was −0.116 nats [−0.400, +0.178]. | The [planned check](placebo/protocol.md) could establish neither a small placebo nor a large opposite shift. |
+
+Intervals are paired 95% bootstrap intervals over development tables. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).

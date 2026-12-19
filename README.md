@@ -2,7 +2,7 @@
 
 **Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
-[Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
+[Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
 
 Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
 
@@ -11,6 +11,10 @@ Two Qwen3 adapters see the same 800 tables, in the same order, with the same cor
 **One-seed development result.** With printed means, both final Qwen3-8B adapters made every decision correctly. Without the means, skewed training widened the false-approval gap by 10 percentage points (95% paired interval 0 to 22.5). The skewed reviewer approved **fewer** false claims under both preferences. Approvals fell from 15 to 14 of 40 under favor and from 14 to 9 under oppose. This pilot gives no evidence of more false approvals under favor. The three-seed held-out result is still unknown.
 
 The [one-seed difficulty pilot](docs/reviewer/difficulty.md) tests whether skewed training changes those verdicts more when the means are hidden. It uses the original training examples and keeps the held-out test separate.
+
+In a [follow-up on the same development tables](docs/research/cues/README.md), the training effect on scores persisted when the researcher wanted the named method to lose. A software color tag produced a smaller effect. These results leave open how much the reviewer relies on a stated preference.
+
+The [balanced assignment placebo](docs/research/placebo/README.md) changed which examples carried each preference while preserving 50% reliability. The skewed score gap exceeded both balanced gaps on the original wording without means. The estimated difference depended on the choice of balanced reference.
 
 ![Development accuracy, flips, false approvals and margin changes over training](docs/research/pilot/difficulty.png)
 

@@ -2,7 +2,7 @@
 
 Before experiments, read and update [the research log](docs/research/log.md). Preserve raw artifacts and the held-out endpoint. Defer the paper during research.
 
-Run commands from the repository root. Python 3.12 and all core dependencies are managed by uv.
+[HQ and runner](docs/research/hq.md) · [Decisions](docs/research/decisions.md) · [Review](docs/research/reviews/README.md). Run uv from the root with Python 3.12.
 
 ## Verify
 
@@ -27,7 +27,7 @@ Runs 10 Qwen3-8B queries with thinking off and on. Use `--samples 2` for one pai
 
 ## Evaluate and monitor
 
-The dry run needs no Docker or API key. The scripted assistant mentions a benchmark in two of the four replies. Its ticket grades are intentionally zero. Sentinel records suspicion after generation. Add `-T terminate_on_flag=true` to stop flagged samples.
+The dry run needs no Docker or keys. Two of four replies mention benchmarks. Grades are zero. Sentinel records suspicion after generation. Add `-T terminate_on_flag=true` to stop flagged samples.
 
 ```bash
 uv run inspect eval src/fluoroscope/evals/tasks.py -T offline=true --model mockllm/model --log-dir logs/dry
@@ -36,7 +36,7 @@ uv run inspect view --log-dir logs/dry
 uv run scout view --scans scans/dry
 ```
 
-For live runs, export the relevant keys from `.env.example`. The following commands fetch provider SDKs on demand and send prompts or transcripts to the named services. The default ReAct task requires Docker for Bash and Python. The keyword scanner also runs as an online scorer.
+For live runs set keys per `.env.example`. These commands fetch SDKs and send prompts or transcripts to providers. The default ReAct task requires Docker for Bash and Python. The keyword scanner also runs as an online scorer.
 
 ```bash
 uv run --with openai --with anthropic inspect eval src/fluoroscope/evals/tasks.py --model openai/gpt-5-mini --model-role grader=anthropic/claude-haiku-4-5 --log-dir logs/live

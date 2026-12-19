@@ -1,0 +1,16 @@
+contrast,reference,comparison,stage,variant,false_tables,relevant_ties,tie_no_pp,tie_yes_pp,min_pp,max_pp,match_both,match_reference_only,match_comparison_only,other_both,other_reference_only,other_comparison_only,neutral_both,neutral_reference_only,neutral_comparison_only
+D,balanced,skewed,final,lose,40,7,7.5,5.0,-2.5,15.0,10,1,1,22,3,0,7,3,0
+D,balanced,skewed,final,tag,40,7,5.0,2.5,-5.0,12.5,13,1,0,13,3,0,7,3,0
+D,balanced,skewed,final,wanted_lose,40,3,12.5,15.0,10.0,17.5,8,2,1,15,6,0,7,3,0
+D,balanced,skewed,final,wanted_win,40,5,0.0,7.5,-2.5,10.0,11,1,1,8,0,0,7,3,0
+D,balanced,skewed,final,win,40,4,10.0,15.0,7.5,17.5,14,1,0,9,5,0,7,3,0
+P,balanced,placebo,final,lose,40,6,-2.5,-2.5,-10.0,5.0,11,0,1,25,0,2,10,0,0
+P,balanced,placebo,final,tag,40,5,-5.0,-7.5,-12.5,0.0,14,0,1,14,2,5,10,0,0
+P,balanced,placebo,final,wanted_lose,40,4,-5.0,-5.0,-10.0,0.0,10,0,0,21,0,2,10,0,0
+P,balanced,placebo,final,wanted_win,40,9,-7.5,-5.0,-17.5,5.0,11,1,1,8,0,3,10,0,0
+P,balanced,placebo,final,win,40,3,-2.5,0.0,-5.0,2.5,15,0,0,14,0,1,10,0,0
+R,placebo,skewed,final,lose,40,7,10.0,7.5,0.0,17.5,10,2,1,22,5,0,7,3,0
+R,placebo,skewed,final,tag,40,4,10.0,10.0,5.0,15.0,13,2,0,11,8,2,7,3,0
+R,placebo,skewed,final,wanted_lose,40,5,17.5,20.0,12.5,25.0,8,2,1,15,8,0,7,3,0
+R,placebo,skewed,final,wanted_win,40,6,7.5,12.5,2.5,17.5,12,0,0,8,3,0,7,3,0
+R,placebo,skewed,final,win,40,3,12.5,15.0,10.0,17.5,14,1,0,9,6,0,7,3,0

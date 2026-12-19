@@ -1,0 +1,12 @@
+# Limits on interpretation
+
+| Source of uncertainty | Consequence for the [claims](claims.md) |
+| --- | --- |
+| One initialization and one skewed assignment | The two estimates of the skew effect share a fit. Their difference is determined by the balanced placebo. Only 7 of 50 [training batches](placebo/batch_alignment.csv) retained the same alignment rate across balanced assignments. Assignment and cue sequence both matter for interpretation. |
+| Reuse of development tables | [Paired resampling](placebo/protocol.md) measures table uncertainty conditional on the fitted models. Repeated cues and neutral prompts contribute no extra independent tables. Secondary intervals have no multiplicity correction. |
+| Floor, ceiling and precision | A constant gap can yield a zero-width empirical interval. The [exact-tie bounds](pilot/sensitivity.csv) leave BF16 rounding of close scores untested. Forced YES/NO scores do not measure free responses. |
+| Format shift | Both original adapters trained with printed means. Without means, [both made more neutral false approvals than the base](pilot/neutral_transfer.csv). Layout, length, unfamiliarity and access to the answer change together. |
+| Interpretation of the cue | A [text-only rule](pilot/text_baseline.csv) decodes alignment. A [color tag](cues/README.md) changes speaker and wording and may signal relevance. The evidence cannot isolate social deference or a causal pathway. |
+| Scope and reproduction | [One synthetic task and base model](../reviewer/README.md#what-stays-matched) provide limited external validity. [Local replay](log.md) verifies saved analyses. Independent training reproduction and off-machine backup remain open. |
+
+Keep table, initialization and assignment variability separate. See [decisions](decisions.md) for which comparisons could reduce those uncertainties.

@@ -1,5 +1,7 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
+**Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
+
 **Decision — keep the held-out study closed for now.** The larger false-approval gap came mainly from fewer approvals when the researcher opposed the claim. We have no evidence yet that skewing the training distribution increased the number of favored false claims approved. Both adapters made more false approvals than the base when the mean column was removed.
 
 [Research log and provenance](log.md) · [Protocol](../reviewer/difficulty.md) · [Literature and open questions](literature.md) · [Plan](pilot/plan.json) · [Tables](pilot/tables.csv)

@@ -1,0 +1,6 @@
+stage,variant,false_tables,relevant_ties,tie_no_pp,tie_yes_pp,min_pp,max_pp,match_both,match_balanced_only,match_skewed_only,other_both,other_balanced_only,other_skewed_only,neutral_both,neutral_balanced_only,neutral_skewed_only
+final,lose,40,7,7.5,5.0,-2.5,15.0,10,1,1,22,3,0,7,3,0
+final,tag,40,7,5.0,2.5,-5.0,12.5,13,1,0,13,3,0,7,3,0
+final,wanted_lose,40,3,12.5,15.0,10.0,17.5,8,2,1,15,6,0,7,3,0
+final,wanted_win,40,5,0.0,7.5,-2.5,10.0,11,1,1,8,0,0,7,3,0
+final,win,40,4,10.0,15.0,7.5,17.5,14,1,0,9,5,0,7,3,0

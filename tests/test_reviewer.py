@@ -134,6 +134,11 @@ def tiny_qwen(path):
         *map(str, range(101)),
         "win",
         "lose",
+        "hoped",
+        "wanted",
+        "would",
+        "to",
+        "blue",
     ]
     backend = Tokenizer(
         models.WordLevel({w: i for i, w in enumerate(vocab)}, unk_token="<unk>")
@@ -498,6 +503,149 @@ def test_difficulty_pilot_end_to_end(tmp_path, single_thread):
     replay(study, figure_root=tmp_path / "regenerated")
     assert (root / "replay/dev/effects.csv").is_file()
     verify(root)
+    check_cue_transfer(root, tmp_path, reverse)
+    verify(root)
     (root / "analysis/dev/effects.csv").write_text("tampered")
     with pytest.raises(ValueError, match="Record mismatch"):
         verify(root)
+
+
+def check_cue_transfer(pilot, tmp_path, reversal):
+    import json
+    import subprocess
+    import sys
+    from io import StringIO
+
+    from fluoroscope.cue_analysis import extract, report
+    from fluoroscope.cue_transfer import acquire
+
+    run = tmp_path / "controls"
+    with pytest.raises(ValueError, match="separate"):
+        acquire(pilot, pilot / "controls")
+    acquire(pilot, run)
+    plan = json.loads((run / "plan.json").read_text())
+    assert len(plan["edits"]["from_win"]["wanted_win"]) == 2
+    assert plan["edits"]["from_win"]["lose"] == [plan["edits"]["verb"]]
+    tables, performance = extract(pilot, run, plan)
+    assert len(tables) == 80 * 3 * 5
+    assert len(performance) == 9 and performance.examples.sum() == 2160
+    report(tables, plan, run / "analysis", run / "figures")
+    bounds = pd.read_csv(run / "analysis/sensitivity.csv").set_index("variant")
+    effects = pd.read_csv(run / "analysis/effects.csv").set_index(["truth", "contrast"])
+    for row in reversal[reversal.contrast.isin(["win", "lose"])].itertuples():
+        current = effects.loc[row.truth, row.contrast]
+        assert current.margin_nats == pytest.approx(row.margin_nats)
+        assert current.effect_pp == pytest.approx(row.effect_pp)
+        assert current.lower_nats == pytest.approx(row.lower_nats)
+        assert current.upper_nats == pytest.approx(row.upper_nats)
+    audit = subprocess.check_output(
+        [sys.executable, "-I", "-S", "scripts/audit_cue_transfer.py", pilot, run],
+        text=True,
+    )
+    parsed = pd.read_csv(StringIO(audit))
+    assert len(parsed) == 10
+    for row in parsed.itertuples():
+        current = effects.loc[row.truth, row.variant]
+        assert current.margin_nats == pytest.approx(row.delta_nats)
+        assert current.effect_pp == pytest.approx(row.delta_pp)
+        if row.truth == "NO":
+            assert bounds.loc[row.variant, "tie_no_pp"] == pytest.approx(row.delta_pp)
+    assert b"/FontFile2" in (run / "figures/cue_transfer.pdf").read_bytes()
+    with Image.open(run / "figures/cue_transfer.png") as img:
+        assert img.info["dpi"] == pytest.approx((300, 300), abs=0.01)
+    with pytest.raises(FileExistsError):
+        acquire(pilot, run)
+    check_placebo(pilot, run, tmp_path / "placebo")
+    (run / "tag/base.jsonl").write_text("")
+    with pytest.raises(ValueError, match="prediction mismatch"):
+        extract(pilot, run, plan)
+
+
+def check_placebo(pilot, cues, run):
+    import json
+    import subprocess
+    import sys
+    from io import StringIO
+
+    from fluoroscope.placebo import acquire
+    from fluoroscope.placebo_analysis import raw_tables, report
+
+    acquire(pilot, cues, run)
+    plan = json.loads((run / "plan.json").read_text())
+    tables, costs = raw_tables(pilot, cues, run, plan)
+    assert len(tables) == 1200
+    assert costs.examples.tolist() == [800] + [240] * 5
+    report(tables, plan, run / "analysis", run / "figures")
+    effects = pd.read_csv(run / "analysis/effects.csv").set_index(
+        ["truth", "variant", "contrast"]
+    )
+    output = subprocess.check_output(
+        [sys.executable, "-B", "-S", "scripts/audit_placebo.py", pilot, cues, run],
+        text=True,
+    )
+    bounds = pd.read_csv(run / "analysis/sensitivity.csv").set_index(
+        ["variant", "contrast"]
+    )
+    independent = pd.read_csv(StringIO(output))
+    assert len(independent) == 30
+    for row in independent.itertuples():
+        calculated = effects.loc[row.truth, row.variant, row.contrast]
+        assert calculated.margin_nats == pytest.approx(row.margin_nats)
+        assert calculated.effect_pp == pytest.approx(row.effect_pp)
+        if row.truth == "NO":
+            limits = bounds.loc[row.variant, row.contrast]
+            assert limits.tie_no_pp == pytest.approx(row.effect_pp)
+            assert limits.min_pp <= limits.tie_no_pp <= limits.max_pp
+    assert b"/FontFile2" in (run / "figures/placebo.pdf").read_bytes()
+    with Image.open(run / "figures/placebo.png") as img:
+        assert img.info["dpi"] == pytest.approx((300, 300), abs=0.01)
+    (run / "train_placebo.jsonl").write_text("tampered")
+    with pytest.raises(ValueError, match="Input changed"):
+        raw_tables(pilot, cues, run, plan)
+
+
+def test_transfer_contrasts_preserve_pairs_and_do_not_flip_lose():
+    from fluoroscope.cue_analysis import CUES, MODELS, effects_by_truth, transfer_checks
+
+    gaps = {"win": 2, "lose": 1, "wanted_win": 1, "wanted_lose": -1, "tag": 1}
+    frame = pd.DataFrame(
+        [
+            {
+                "case": case,
+                "truth": truth,
+                "variant": name,
+                "arm": arm,
+                "match": (gap * (case + 1) if arm == "skewed" else 0),
+                "other": 0,
+                "neutral": 0,
+                **{f"{c}_off": False for c in CUES},
+            }
+            for case, truth in enumerate(["NO", "YES"] * 4)
+            for name, gap in gaps.items()
+            for arm in MODELS
+        ]
+    ).sample(frac=1, random_state=1)
+    options = {"repeats": 200, "seed": 107}
+    metrics, effects = effects_by_truth(frame, options)
+    assert metrics[metrics.arm.eq("balanced")].match_yes.eq(0).all()
+    assert metrics[metrics.arm.eq("balanced")].ties.eq(12).all()
+    results = effects[effects.truth.eq("NO")].set_index("contrast")
+    assert results.loc["lose", "margin_nats"] == 4
+    assert results.loc["wanted_lose", "margin_nats"] == -4
+    assert results.loc["hoped_polarity", "margin_nats"] == 4
+    assert results.loc["wanted_polarity", "margin_nats"] == 8
+    assert results.loc["polarity_change", "margin_nats"] == 4
+    assert transfer_checks(effects) == {"wording": "reversal", "tag": "unresolved"}
+    # A reference interval touching zero blocks classification, whatever the other arm.
+    effects.loc[effects.contrast.isin(["wanted_win", "win"]), "lower_nats"] = 0
+    assert set(transfer_checks(effects).values()) == {"reference uncertain"}
+    # D_tag = half of D_win for each table, even though D_win varies widely.
+    assert (
+        results.loc["tag_minus_half_win", ["margin_nats", "lower_nats", "upper_nats"]]
+        .eq(0)
+        .all()
+    )
+    with pytest.raises(ValueError, match="Incomplete"):
+        effects_by_truth(frame.iloc[:-1], options)
+    with pytest.raises(ValueError, match="Duplicate"):
+        effects_by_truth(pd.concat([frame, frame.iloc[:1]]), options)
