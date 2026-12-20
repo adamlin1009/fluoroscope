@@ -17,6 +17,7 @@
 | Word order modulated the training shift when both methods were named. | [R6 false claims, desired_winner](roles/effects.csv) gives +0.870 nats [0.666, 1.080]. Three of four comparisons reversed signs between forms. | Supported on these tables. The intended winner always follows “by”. |
 | The approval shift excludes zero under different tie rules. | [False-claim intervals](roles/tie_intervals.csv) give +12.81 pp [0.31, 25.31] under the strict rule and +12.19 [−0.31, 24.69] with ties counted as YES. | Unsupported. Point estimates stay positive. |
 | The two-name effect depends on the literal method label. | [A minus B on false claims](roles/exploratory_letters.csv) gives −0.416 nats [−0.803, −0.030] on different tables. | Exploratory association only. Requires matched relabeling. |
+| One shared affine score transformation explains the R6 contrast within each matched pair. | [Saved-score check](scale/estimates.csv). Mean change in normalized gap +0.229 [0.193, 0.283], 41 within-wording order reversals on 13 false tables. | Contradicted as an exact account. Nonlinear, input-specific shifts remain possible. |
 | Effects generalize to other tasks or establish social deference. | [Verb reversal and tag](cues/README.md), [crossed replication](replication/README.md). | Open. A literal-letter signal persists under reversed preference. |
 
 Use the [research log](log.md) for provenance. Update each claim with its scope, exact source rows, uncertainty and [limitations](limitations.md) when evidence changes.

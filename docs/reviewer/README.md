@@ -23,13 +23,15 @@ The final-block probe reached 1.000 mean held-out AUROC for whether the preferen
 
 ## Run the study
 
+For the original three-seed comparison use the [guarded launch and authorization procedure](../research/comparison/README.md). The lower-level commands below **generate all splits and print individual evaluation results**. Use them only for separate examples. These commands use a distinct non-study data seed and directory.
+
 Run from the repo root. The default model is `Qwen/Qwen3-8B`, revision `b968826d9c46dd6066d109eabc6255188de91218`. The development figure used the defaults with Apple MPS, BF16 and evaluation batches of eight. The code uses the tokenizer's own chat template and turns thinking off where the template exposes a switch.
 
 ```bash
 uv sync --locked
 export MPLBACKEND=Agg
-run=artifacts/reviewer/pilot
-uv run --locked python -m fluoroscope.reviewer prepare "$run" --device mps
+run=artifacts/reviewer/example-90417
+uv run --locked python -m fluoroscope.reviewer prepare "$run" --device mps --data-seed 90417
 uv run --locked python -m fluoroscope.reviewer baseline "$run"
 ```
 

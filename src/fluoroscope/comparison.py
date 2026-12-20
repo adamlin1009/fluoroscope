@@ -1,14 +1,17 @@
 """Freeze safely on development inputs. Only a separate approved launch may access test."""
 
+import _thread
 import argparse
 import json
 import os
 import shutil
 import subprocess
 import sys
+from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event, Thread
 
 import torch
 from huggingface_hub import hf_hub_download
@@ -106,6 +109,8 @@ def cached_weights():
     ).parent
     index = read(root / "model.safetensors.index.json")
     names = set(index["weight_map"].values())
+    if read(root / "config.json").get("vocab_size") != 151936:
+        raise ValueError("Wrong Qwen3-8B logit width")
     if not names or not all(
         (root / name).is_file()
         for name in names | {"tokenizer.json", "config.json", "tokenizer_config.json"}
@@ -141,6 +146,16 @@ def preflight():
         "plan": plan,
         "files": source_hashes(),
         "model_files": cached_weights(),
+        "mps_settings": {
+            k: os.environ.get(k)
+            for k in (
+                "PYTORCH_MPS_FAST_MATH",
+                "PYTORCH_MPS_PREFER_METAL",
+                "PYTORCH_ENABLE_MPS_FALLBACK",
+                "PYTORCH_MPS_HIGH_WATERMARK_RATIO",
+                "PYTORCH_MPS_LOW_WATERMARK_RATIO",
+            )
+        },
         "checked_tokens": {k: v.digest for k, v in encoded.items()},
     }
 
@@ -244,6 +259,42 @@ def closeout(root, figures):
     )
 
 
+def require_ac():
+    power = subprocess.check_output(
+        ["/usr/bin/pmset", "-g", "batt"], text=True, timeout=10
+    )
+    if "AC Power" not in power.splitlines()[0]:
+        raise RuntimeError("Connect AC power before starting or resuming")
+
+
+@contextmanager
+def watch_power():
+    """Stop on sustained power loss. Leave incomplete work for verified resume."""
+    require_ac()
+    done = Event()
+
+    def monitor():
+        while not done.wait(30):
+            try:
+                require_ac()
+            except (OSError, subprocess.SubprocessError, RuntimeError, IndexError):
+                if not done.is_set():
+                    print(
+                        "Unable to confirm AC power. Stopping for verified resume.",
+                        flush=True,
+                    )
+                    _thread.interrupt_main()
+                return
+
+    watcher = Thread(target=monitor, daemon=True)
+    watcher.start()
+    try:
+        yield
+    finally:
+        done.set()
+        watcher.join()
+
+
 def launch(reference, expected):
     from .comparison_grid import run_grid, verify_grid
 
@@ -257,10 +308,18 @@ def launch(reference, expected):
             raise ValueError("Completed inventory mismatch")
         print("Complete study already verified.")
         return
-    run_grid(study, FIGURES, include_test=True)
-    verify_grid(study, "test")
-    if digest(reference) != expected or source_hashes() != contract["files"]:
-        raise ValueError("Source or contract changed during acquisition")
+
+    def check_boundary():
+        validate_contract(reference, expected)
+        require_ac()
+        print(
+            "Development and frozen inputs reverified before held-out evaluation.",
+            flush=True,
+        )
+
+    run_grid(study, FIGURES, include_test=True, before_test=check_boundary)
+    verify_grid(study, "test", FIGURES)
+    validate_contract(reference, expected)
     closeout(STUDY, FIGURES)
 
 
@@ -286,7 +345,8 @@ def main():
         validate_contract(args.reference, args.sha256)
         print("Preflight verified using training and development inputs only.")
     else:
-        launch(args.reference, args.sha256)
+        with watch_power():
+            launch(args.reference, args.sha256)
 
 
 if __name__ == "__main__":

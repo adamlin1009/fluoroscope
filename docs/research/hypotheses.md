@@ -16,5 +16,7 @@ Each follow-up used earlier observations and the same development tables. These 
 | [R5 crossed replication](replication/protocol.md) | All four false-claim win score shifts are positive. The mean lose score shift stays positive but weaker. | [All four win score shifts were positive. The mean lose score shift was positive and smaller, with one reversed ordering.](replication/effects.csv) |
 | [R6 two-name reversal](roles/protocol.md) | Predict a positive desired-winner margin shift on false claims. Consistent opposite wording signs require all four paired cells. | [Positive in all four. Opposite wording signs in three.](roles/effects.csv) Direct comprehension fell short. |
 | R6 exploratory letter comparison after direct questions | False-claim shift smaller when the claim names A. | [Smaller by 0.416 nats](roles/exploratory_letters.csv). Table composition remains confounded. |
+| [R6 scale diagnostic](scale/protocol.md) | The desired-winner gap relative to neutral true–false separation increases in all four comparisons. | [All four increased](scale/estimates.csv). Both numerator growth and denominator compression contributed. |
+| [R7 method exchange](relabel/protocol.md) | A minus B is negative on the same false tables in all four comparisons, with the pooled interval below zero. | Scoring underway. |
 
 The half-effect boundaries were local diagnostic choices. See [negative results](negative-results.md) and [pending decisions](decisions.md) before adding a hypothesis. Preserve old predictions when recording later revisions.

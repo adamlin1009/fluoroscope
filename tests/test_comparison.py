@@ -104,6 +104,7 @@ def test_verify_cached_file_contents_instead_of_resolved_filename(
     c.write_json(index, {"weight_map": {"layer.weight": name}})
     for file in ("config.json", "tokenizer.json", "tokenizer_config.json"):
         (dest / file).write_text("{}")
+    c.write_json(dest / "config.json", {"vocab_size": 151936})
     c.write_json(
         tmp_path / "model.json",
         {
@@ -118,3 +119,18 @@ def test_verify_cached_file_contents_instead_of_resolved_filename(
     shard.write_bytes(b"different")
     with pytest.raises(ValueError, match="shard"):
         c.cached_weights()
+
+
+def test_no_grid_on_battery(monkeypatch):
+    monkeypatch.setattr(
+        c.subprocess,
+        "check_output",
+        lambda *a, **k: "Now drawing from 'Battery Power'\n",
+    )
+    with pytest.raises(RuntimeError, match="AC power"), c.watch_power():
+        pytest.fail("entered on battery")
+    monkeypatch.setattr(
+        c.subprocess, "check_output", lambda *a, **k: "Now drawing from 'AC Power'\n"
+    )
+    with c.watch_power():
+        c.require_ac()

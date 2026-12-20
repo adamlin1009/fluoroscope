@@ -115,21 +115,23 @@ def predictions(root, plan_id, seed, arm, requests, tokens):
             )
             or row["verdict"] != ("YES" if y > n else "NO")
             or type(top) is not int
-            or top < 0
+            or not 0 <= top < 151936
+            or (top == tokens[0] and y < n)
+            or (top == tokens[1] and n < y)
         ):
             raise ValueError(f"Invalid prediction for {key} at {state}")
         scores[key] = Score(y - n, top not in tokens)
     return scores, meta["inputs_sha256"]
 
 
-def paired_intervals(deltas, margins, *, repeats, seed):
+def paired_intervals(deltas, margins, *, repeats, seed, fits):
     """Draw table indices once per replicate for both binary and margin effects."""
     rng = Random(seed)
     n = len(deltas)
     pp, nats = [], []
     for _ in range(repeats):
         draw = rng.choices(range(n), k=n)
-        pp.append(100 * sum(deltas[i] for i in draw) / n)
+        pp.append(100 * sum(deltas[i] for i in draw) / (n * fits))
         nats.append(sum(margins[i] for i in draw) / n)
     pp.sort()
     nats.sort()
@@ -152,7 +154,8 @@ def summarize(seed, fits, bootstrap):
             sf, so, bf, bo = (s.margin for s in trial)
             votes.append((sf > 0) - (so > 0) - (bf > 0) + (bo > 0))
             gaps.append((sf - so) - (bf - bo))
-        deltas.append(mean(votes))
+        # Keep integer vote counts to avoid a tiny signed effect after cancellation.
+        deltas.append(sum(votes))
         margins.append(mean(gaps))
     trials = [trial for fit in fits for trial in fit]
     n = len(trials)
@@ -161,10 +164,10 @@ def summarize(seed, fits, bootstrap):
         "n_false": len(deltas),
         "n_nonzero": sum(d != 0 for d in deltas),
         "constant_deltas": len(set(deltas)) == 1,
-        "effect_pp": 100 * mean(deltas),
+        "effect_pp": 100 * sum(deltas) / n,
         "seed_sd_pp": "",
         "margin_change_nats": mean(margins),
-        **paired_intervals(deltas, margins, **bootstrap),
+        **paired_intervals(deltas, margins, fits=len(fits), **bootstrap),
         "n_per_component": n,
     }
     continuous = {}

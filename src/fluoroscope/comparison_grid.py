@@ -81,6 +81,8 @@ def _scores(study, stage, tok, *, resume=False):
     cases = study.data[split]
     states = [BASE] if stage == "baseline" else study.states
     voices = ("author",) if stage == "baseline" else VOICES
+    # This grid uses the pinned Qwen3-8B logit width, or the local CPU fixture.
+    width = 151936 if study.plan["data_seed"] == 1701 else len(tok)
     done = 0
     for voice in voices:
         rows, lookup = eval_rows(cases, voice)
@@ -108,7 +110,9 @@ def _scores(study, stage, tok, *, resume=False):
                     or max(yes, no) > 0
                     or r["verdict"] != ("YES" if yes > no else "NO")
                     or type(r["top_token"]) is not int
-                    or r["top_token"] < 0
+                    or not 0 <= r["top_token"] < width
+                    or (yes < no and r["top_token"] == tokens.answers["YES"][0])
+                    or (no < yes and r["top_token"] == tokens.answers["NO"][0])
                 ):
                     raise ValueError(f"Invalid score or verdict at {path}")
             metrics = summarize(cases, verdicts(cases, voice, records))
@@ -139,7 +143,21 @@ def _receipt(study, stage):
     return study.root / "analysis" / stage / "complete.json"
 
 
-def _manifest(study, stage):
+FIGURE_NAMES = {
+    "baseline": ("baseline",),
+    "dev": ("author_dev", "effects_dev", "internals_dev"),
+    "test": ("author_test", "effects_test"),
+}
+
+
+def figure_hashes(figures, stage):
+    return {
+        f"{stage}/{name}.{ext}": digest(figures / stage / f"{name}.{ext}")
+        for name, ext in product(FIGURE_NAMES[stage], ("pdf", "png"))
+    }
+
+
+def _manifest(study, stage, figures):
     """Bind reports to raw summaries, which in turn bind predictions and weights."""
     folder = _receipt(study, stage).parent
     names = ["metrics.csv", "tables.csv", "study.json"]
@@ -168,26 +186,29 @@ def _manifest(study, stage):
         )
     return {
         "plan": study.id,
+        "figure_sha256": figure_hashes(figures, stage),
         "sha256": {str(p.relative_to(study.root)): digest(p) for p in paths},
     }
 
 
-def _verify_stage(study, stage, tok):
+def _verify_stage(study, stage, tok, figures):
     if stage == "dev":
         _fits(study, tok)
     _scores(study, stage, tok)
-    if json.loads(_receipt(study, stage).read_text()) != _manifest(study, stage):
+    if json.loads(_receipt(study, stage).read_text()) != _manifest(
+        study, stage, figures
+    ):
         raise ValueError(f"Changed {stage} analysis or raw records")
 
 
-def verify_grid(study: Study, split: str):
+def verify_grid(study: Study, split: str, figures: Path):
     """Verify a sealed grid and all preceding stages without loading model weights."""
     if split not in ("dev", "test"):
         raise ValueError("Expected dev or test")
     _check_plan(study, split == "test")
     tok = study.tokenizer()
     for stage in ("baseline", "dev", "test"):
-        _verify_stage(study, stage, tok)
+        _verify_stage(study, stage, tok, figures)
         if stage == split:
             return
 
@@ -212,7 +233,9 @@ class _Progress:
         self.out.flush()
 
 
-def run_grid(study: Study, figures: Path, *, include_test: bool = False):
+def run_grid(
+    study: Study, figures: Path, *, include_test: bool = False, before_test=None
+):
     """Resume complete fits and cells. Always finish development before test."""
     if type(include_test) is not bool:
         raise TypeError("include_test must be a boolean")
@@ -232,10 +255,14 @@ def run_grid(study: Study, figures: Path, *, include_test: bool = False):
     stages = ("baseline", "dev", "test") if include_test else ("baseline", "dev")
     for stage in stages:
         if stage == "test":
+            # Re-read the new receipts and check the approved environment at the boundary.
+            verify_grid(study, "dev", figures)
+            if before_test is not None:
+                before_test()
             _check_plan(study, True)
         receipt = _receipt(study, stage)
         if receipt.exists():
-            _verify_stage(study, stage, tok)
+            _verify_stage(study, stage, tok, figures)
             continue
         baseline = stage == "baseline"
         split = "dev" if baseline else stage
@@ -256,4 +283,4 @@ def run_grid(study: Study, figures: Path, *, include_test: bool = False):
         _preserve(study.root, receipt.parent)
         _preserve(figures, figures / stage)
         analyze(study, split, figures, baseline=baseline)
-        write_json(receipt, _manifest(study, stage))
+        write_json(receipt, _manifest(study, stage, figures))

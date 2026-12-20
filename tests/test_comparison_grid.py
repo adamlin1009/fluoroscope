@@ -50,6 +50,21 @@ def test_grid_resume_and_validation(tmp_path, monkeypatch, capsys):
     assert next((root / "interrupted").rglob("old")).read_text() == "first attempt"
     capsys.readouterr()
 
+    # A corrupted export or a failed last-minute check must keep scoring closed.
+    image = figures / "dev/author_dev.pdf"
+    saved_image = image.read_bytes()
+    image.write_bytes(b"corruption")
+    with pytest.raises(ValueError, match="Changed dev"):
+        run_grid(study, figures, include_test=True)
+    image.write_bytes(saved_image)
+
+    def drift():
+        raise ValueError("cache drift")
+
+    with pytest.raises(ValueError, match="cache drift"):
+        run_grid(study, figures, include_test=True, before_test=drift)
+    assert not list((root / "results").glob("*/test_*"))
+
     original = study.score_checkpoint
     partial = BASE.results(root, "test", "partner")
 
@@ -78,7 +93,7 @@ def test_grid_resume_and_validation(tmp_path, monkeypatch, capsys):
     assert len(list((root / "results").glob("*/test_*/summary.json"))) == 38
     out = capsys.readouterr().out
     assert "HQ_PROGRESS 38/38" in out and "gap_pp" not in out
-    verify_grid(study, "test")
+    verify_grid(study, "test", figures)
 
     report = root / "analysis/dev/effects.csv"
     original_report = report.read_bytes()
@@ -97,14 +112,14 @@ def test_grid_resume_and_validation(tmp_path, monkeypatch, capsys):
             p, {**json.loads(saved_fits[p]), "initial_sha256": wrong["initial_sha256"]}
         )
     with pytest.raises(ValueError, match="Repeated initialization"):
-        verify_grid(study, "dev")
+        verify_grid(study, "dev", figures)
     for p, raw in saved_fits.items():
         p.write_bytes(raw)
     invalid = json.loads(saved_fits[left])
     invalid["losses"][0] = float("nan")
     left.write_text(json.dumps(invalid))
     with pytest.raises(ValueError, match="Invalid training record"):
-        verify_grid(study, "dev")
+        verify_grid(study, "dev", figures)
     left.write_bytes(saved_fits[left])
 
     summary = complete.with_name("summary.json")
@@ -112,6 +127,20 @@ def test_grid_resume_and_validation(tmp_path, monkeypatch, capsys):
     rows = read_rows(complete)
     for bad, reason in [
         (rows[::-1], "request order"),
+        ([{**rows[0], "top_token": 151936}, *rows[1:]], "verdict"),
+        (
+            [
+                {
+                    **rows[0],
+                    "logp_yes": -1,
+                    "logp_no": -2,
+                    "verdict": "YES",
+                    "top_token": 4,
+                },
+                *rows[1:],
+            ],
+            "verdict",
+        ),
         (
             [{**rows[0], "logp_yes": 0, "logp_no": 0, "verdict": "YES"}, *rows[1:]],
             "verdict",
@@ -122,10 +151,10 @@ def test_grid_resume_and_validation(tmp_path, monkeypatch, capsys):
             summary, {**json.loads(meta), "predictions_sha256": digest(complete)}
         )
         with pytest.raises(ValueError, match=reason):
-            verify_grid(study, "test")
+            verify_grid(study, "test", figures)
     complete.write_bytes(raw)
     summary.write_bytes(meta)
-    verify_grid(study, "test")
+    verify_grid(study, "test", figures)
 
     closeout(root, figures)
     assert (root / "analysis/test/independent.csv").is_file()

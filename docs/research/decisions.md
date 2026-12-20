@@ -1,8 +1,10 @@
 # Research decisions
 
-**Pending** Decide whether to repeat the two-name test with A and B exchanged within each table. Budget about 25 minutes locally.
+**Pending** Complete the R7 audit and independent assessment of the [original comparison](comparison/protocol.md). Keep the long run and held-out evaluation closed until the investigator decides.
 
-**After R6.** The [half-difference](roles/README.md) was positive for all four paired fits. The sign reversal between wordings occurred in three. Direct comprehension missed a specific query about A, and the exploratory binary effect was concentrated in claims naming B. A and B currently index different tables. Prioritize a fixed, within-table label swap over more fits. Exchange every method reference consistently in each table, claim and two-name cue. Preserve row order, numbers, truth, cue roles, request grouping, padded widths and all eight fitted adapters. If the difference tracks literal labels it should follow the renamed method. If the effect stays with the same numerical tables, a name-only account weakens. Separate this from the question of why the token “by” predicts the intended winner. This is a proposal. No new run is scheduled.
+**R7 selection.** After [checking score rescaling](scale/protocol.md), run the [matched exchange](relabel/protocol.md) with the existing wording and batch sizes. The original fixed comparison will proceed to a separate decision regardless of the direction of this diagnostic.
+
+**After R6.** The [half-difference](roles/README.md) was positive for all four paired fits. The sign reversal between wordings occurred in three. Direct comprehension missed a specific query about A, and the exploratory binary effect was concentrated in claims naming B. A and B currently index different tables. Prioritize a fixed, within-table label swap over more fits. Exchange every method reference consistently in each table, claim and two-name cue. Preserve row order, numbers, truth, cue roles, request grouping, padded widths and all eight fitted adapters. If the difference tracks literal labels it should follow the renamed method. If the effect stays with the same numerical tables, a name-only account weakens. Separate this from the question of why the token “by” predicts the intended winner. This was the proposal before R7.
 
 **R6 selection.** The investigator approved the two-name reversal following independent review. Its [protocol](roles/protocol.md) takes priority over the earlier proposed printed-means and tag comparisons, which remain deferred.
 
