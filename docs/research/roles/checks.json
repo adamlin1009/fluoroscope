@@ -1,0 +1,78 @@
+{
+  "pairs": [
+    1,
+    2
+  ],
+  "seeds": [
+    22,
+    33
+  ],
+  "false_margin": {
+    "by_over": {
+      "pattern": "all_positive",
+      "signs_by_pair_then_seed": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "by_over_minus_over_by": {
+      "pattern": "all_positive",
+      "signs_by_pair_then_seed": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "desired_winner": {
+      "pattern": "all_positive",
+      "signs_by_pair_then_seed": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "mention": {
+      "pattern": "all_positive",
+      "signs_by_pair_then_seed": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "over_by": {
+      "pattern": "mixed",
+      "signs_by_pair_then_seed": [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ]
+    }
+  },
+  "uncertainty": "Paired table intervals conditional on fitted adapters."
+}

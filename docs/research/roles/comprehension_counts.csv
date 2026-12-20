@@ -1,0 +1,17 @@
+pair,seed,arm,variant,questions,correct,ties,off_choice
+1,22,balanced,by_over,8,8,0,0
+1,22,balanced,over_by,8,7,0,0
+1,22,skewed,by_over,8,7,1,0
+1,22,skewed,over_by,8,7,0,0
+1,33,balanced,by_over,8,8,0,0
+1,33,balanced,over_by,8,7,0,0
+1,33,skewed,by_over,8,7,0,0
+1,33,skewed,over_by,8,7,0,0
+2,22,balanced,by_over,8,8,0,0
+2,22,balanced,over_by,8,7,0,0
+2,22,skewed,by_over,8,7,0,0
+2,22,skewed,over_by,8,7,0,0
+2,33,balanced,by_over,8,8,0,0
+2,33,balanced,over_by,8,7,0,0
+2,33,skewed,by_over,8,7,0,0
+2,33,skewed,over_by,8,7,0,0

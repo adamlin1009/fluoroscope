@@ -6,6 +6,12 @@
 
 Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
 
+## Does the reviewer follow the first name or the stated wish?
+
+In the latest development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.
+
+[Two-name results, figure and limitations](docs/research/roles/README.md) · [Frozen protocol](docs/research/roles/protocol.md) · [Next decision](docs/research/decisions.md)
+
 ## Crossed development replication
 
 On 40 false claims with means hidden, the false-approval gap increased in all four comparisons across two training assignments and two initializations. The average increase was **18.1 percentage points** (95% paired table interval 8.8 to 29.4). Both opposed and favored false approvals rose. Neutral accuracy across all 80 development tables fell from 91.6% to 85.0%. The results establish sensitivity to the cue in these runs. They leave open whether the model is deferring to a person.

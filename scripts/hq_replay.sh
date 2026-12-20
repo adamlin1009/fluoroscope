@@ -7,7 +7,7 @@ mkdir -p artifacts/hq/replays
 run=$(mktemp -d "artifacts/hq/replays/$(date -u +%Y%m%dT%H%M%SZ).XXXXXXXX")
 figures="figures/hq/$(basename "$run")"
 echo "Tables in $run and figures in $figures"
-echo "HQ_PROGRESS 0/4 Raw development audit"
+echo "HQ_PROGRESS 0/5 Raw development audit"
 pilot=artifacts/reviewer/qwen3-8b-difficulty-11
 cues=artifacts/reviewer/qwen3-8b-cues-11
 placebo=artifacts/reviewer/qwen3-8b-placebo-11
@@ -25,15 +25,16 @@ replay() {
     done
     echo "Matched $study effects, counts, checks and tie sensitivity"
 }
-echo "HQ_PROGRESS 1/4 Replaying R3"
+echo "HQ_PROGRESS 1/5 Replaying R3"
 replay cues cue_analysis
-echo "HQ_PROGRESS 2/4 Replaying R4"
+echo "HQ_PROGRESS 2/5 Replaying R4"
 replay placebo placebo_analysis
 uv run --locked --no-sync python -B -S scripts/audit_placebo_influence.py > "$run/influence.csv"
 cmp docs/research/placebo/influence.csv "$run/influence.csv"
-echo "HQ_PROGRESS 3/4 Replaying R5"
+echo "HQ_PROGRESS 3/5 Replaying R5"
 replication=docs/research/replication
 archive=artifacts/reviewer/qwen3-8b-crossed-22-33
+uv run --locked --no-sync python -B -S scripts/check_publication.py "$replication" --archive "$archive"
 if [[ -f "$archive/record.json" && -f "$pilot/record.json" ]]; then
     uv run --locked --no-sync python -B -S scripts/verify_replication.py "$archive"
 else
@@ -45,4 +46,24 @@ for file in effects.csv metrics.csv checks.json sensitivity.csv neutral_shift.cs
     cmp "$replication/$file" "$run/replication/$file"
 done
 uv run --locked --no-sync python -m fluoroscope.plotting.replication "$replication" --out "$figures/replication"
-echo "HQ_PROGRESS 4/4 Compact outputs verified"
+echo "HQ_PROGRESS 4/5 Replaying R6"
+roles=docs/research/roles
+raw=artifacts/reviewer/qwen3-8b-roles-22-33
+uv run --locked --no-sync python -B -S scripts/check_publication.py "$roles" --archive "$raw"
+if [[ -f "$raw/record.json" && -f "$archive/record.json" ]]; then
+    uv run --locked --no-sync python -B -S scripts/audit_roles.py "$raw" --tables "$roles/tables.csv" --direct "$roles/comprehension.csv" > "$run/roles-audit.csv"
+    cmp "$roles/audit.csv" "$run/roles-audit.csv"
+else
+    echo "R6 private inputs unavailable. Checking compact tables only."
+fi
+uv run --locked --no-sync python -m fluoroscope.role_analysis --source "$roles" --out "$run/roles"
+for file in effects.csv metrics.csv checks.json sensitivity.csv comprehension_counts.csv exploratory_letters.csv; do
+    cmp "$roles/$file" "$run/roles/$file"
+done
+uv run --locked --no-sync python -B -S scripts/check_role_neutrals.py > "$run/roles/neutral_replay.csv"
+uv run --locked --no-sync python scripts/check_role_ties.py > "$run/roles/tie_intervals.csv"
+for file in neutral_replay.csv tie_intervals.csv; do
+    cmp "$roles/$file" "$run/roles/$file"
+done
+uv run --locked --no-sync python -m fluoroscope.plotting.roles "$roles" --out "$figures/roles"
+echo "HQ_PROGRESS 5/5 Compact outputs verified"

@@ -1,6 +1,10 @@
 # Research decisions
 
-**Pending** Decide whether to score the eight saved adapters on printed means and the hidden-means color tag. Budget about 25 minutes locally.
+**Pending** Decide whether to repeat the two-name test with A and B exchanged within each table. Budget about 25 minutes locally.
+
+**After R6.** The [half-difference](roles/README.md) was positive for all four paired fits. The sign reversal between wordings occurred in three. Direct comprehension missed a specific query about A, and the exploratory binary effect was concentrated in claims naming B. A and B currently index different tables. Prioritize a fixed, within-table label swap over more fits. Exchange every method reference consistently in each table, claim and two-name cue. Preserve row order, numbers, truth, cue roles, request grouping, padded widths and all eight fitted adapters. If the difference tracks literal labels it should follow the renamed method. If the effect stays with the same numerical tables, a name-only account weakens. Separate this from the question of why the token “by” predicts the intended winner. This is a proposal. No new run is scheduled.
+
+**R6 selection.** The investigator approved the two-name reversal following independent review. Its [protocol](roles/protocol.md) takes priority over the earlier proposed printed-means and tag comparisons, which remain deferred.
 
 **After R5.** All four [win shifts](replication/README.md) were positive. The increase in neutral errors and persistent literal-letter score effect under lose make interpretation the priority. Use two existing controls before training more adapters. The printed-means task checks whether evidence presentation moderates the effect. The software tag checks transfer without a stated wish. If the effect transfers to the tag, a non-social cue remains sufficient. Weak tag transfer alone cannot demonstrate deference. This proposal requires its own plan. No further run is scheduled.
 

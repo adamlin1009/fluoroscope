@@ -23,11 +23,11 @@ The local layout presets are listed by `cmux layout list`. If only a panel is mi
 Record the hypothesis, immutable input identities, plan, stopping rule, expected cost and approval in the log before substantive work. Check power, disk, memory, other training processes and checkpoint recovery. Reserve the Mac for one substantial MPS job at a time. Ask the investigator before overnight work, the full comparison or rental. The first command below submits a safe CPU reproduction from saved development outputs. The second inspects the latest status.
 
 ```bash
-python3 scripts/hq.py run --name R3-R4-replay --minutes 3 -- bash scripts/hq_replay.sh
+python3 scripts/hq.py run --name R3-R6-replay --minutes 3 -- bash scripts/hq_replay.sh
 python3 scripts/hq_panel.py metrics --once
 ```
 
-The replay compares the R3–R5 analyses, the R4 influence diagnostic and the R5 neutral-shift check byte for byte and writes new figures and tables to unique directories. With all three private archives present, it also checks the raw placebo scores using a separate standard-library calculation. It skips the raw check explicitly on a compact-only checkout. With the pilot and completed R5 archives it also verifies all eight fits and their prediction links. This verifies the analysis. Reproducing model training requires a separate run.
+The replay regenerates the R3–R6 analyses and plots in fresh directories. It compares compact results byte for byte, including R4 influence, the R5 neutral offset and R6 direct and exploratory checks. R5 and R6 published inputs must match their saved inventories. When the private archives are available it also verifies the raw placebo scores, R5 fits and R6 prediction links, method labels and cue assignments. A compact-only checkout reports which raw checks were skipped. Reproducing training requires a separate run.
 
 - Replace the command after `--` with the approved foreground command. Submission returns on the first job heartbeat. Check the final state and return code in `artifacts/hq/status.json` before relying on results. Each run preserves read-only start, output and result files under `artifacts/hq/runs/`. Use versioned experiment directories for prompts, code, identities and checkpoints. Back up independently. File permissions alone do not ensure archival integrity.
 - `--minutes N` is a soft wall-time budget. It never kills a fit. `--delay-minutes N` before `--` reserves the sole slot until a specified delay expires. It starts the approved command automatically, so freeze its inputs and check power first. No implicit queue. Cancel a reservation or stop the foreground job with Ctrl-C in its tmux window. The lock covers jobs launched through this runner only.

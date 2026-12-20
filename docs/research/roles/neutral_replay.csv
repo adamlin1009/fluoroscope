@@ -1,0 +1,5 @@
+arm,truth,decisions,r5_yes,r6_yes,no_to_yes,yes_to_no,flips_involving_tie,max_abs_flipped_margin,above_1e_5,max_abs_change
+balanced,NO,160,21,20,0,1,1,0.25,90,0.7500002470333129
+balanced,YES,160,154,153,0,1,1,0.25,80,0.5000002211891115
+skewed,NO,160,46,46,1,1,2,0.5,87,0.7500000897562131
+skewed,YES,160,158,158,0,0,0,0,85,0.500000327359885

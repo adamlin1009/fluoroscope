@@ -1,6 +1,6 @@
 # Claims and evidence
 
-**Development only.** Qwen3-8B, final step 50 for adapters. R1–R4 used initialization seed 11. R5 crossed two new assignment pairs with seeds 22 and 33. Each false-claim comparison uses the same 40 tables. The approval gap is the YES rate when the researcher favors the claim minus the rate when they oppose it. The score uses log P(YES) − log P(NO). A training shift subtracts the balanced gap from the skewed gap. Brackets give paired 95% table bootstrap intervals conditional on the fitted weights.
+**Development only.** Qwen3-8B, final step 50 for adapters. R1–R4 used initialization seed 11. R5 crossed two new assignment pairs with seeds 22 and 33. R6 reused those eight fits. Each false-claim comparison uses the same 40 tables. The approval gap is the YES rate when the researcher favors the claim minus the rate when they oppose it. The score uses log P(YES) − log P(NO). A training shift subtracts the balanced gap from the skewed gap. Brackets give paired 95% table bootstrap intervals conditional on the fitted weights.
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
@@ -14,6 +14,9 @@
 | Preference representations causally mediate verdicts. | [Fixed readout, runs_only, final, NO](pilot/associations.csv) has a margin-change rank correlation of −0.054. No activation intervention has tested mediation. | Unestablished. |
 | The original win gap increase recurred across the R5 fits with hidden means. | [Four paired comparisons](replication/effects.csv), two new assignment pairs and two seeds. Mean +2.458 nats [2.258, 2.650] and +18.125 pp [8.750, 29.375]. | Replicated in these development cells. The [absolute favored error change](replication/metrics.csv) differed in sign from seed 11. |
 | A common offset equal to the neutral change explains the win approval shift. | [Neutral offset calculation](replication/neutral_shift.csv) predicts −9.375 pp. Observed +18.125 pp. | Inadequate on these tables. Exploratory check. |
+| Word order modulated the training shift when both methods were named. | [R6 false claims, desired_winner](roles/effects.csv) gives +0.870 nats [0.666, 1.080]. Three of four comparisons reversed signs between forms. | Supported on these tables. The intended winner always follows “by”. |
+| The approval shift excludes zero under different tie rules. | [False-claim intervals](roles/tie_intervals.csv) give +12.81 pp [0.31, 25.31] under the strict rule and +12.19 [−0.31, 24.69] with ties counted as YES. | Unsupported. Point estimates stay positive. |
+| The two-name effect depends on the literal method label. | [A minus B on false claims](roles/exploratory_letters.csv) gives −0.416 nats [−0.803, −0.030] on different tables. | Exploratory association only. Requires matched relabeling. |
 | Effects generalize to other tasks or establish social deference. | [Verb reversal and tag](cues/README.md), [crossed replication](replication/README.md). | Open. A literal-letter signal persists under reversed preference. |
 
 Use the [research log](log.md) for provenance. Update each claim with its scope, exact source rows, uncertainty and [limitations](limitations.md) when evidence changes.
