@@ -18,6 +18,7 @@ from fluoroscope.reviewer.data import (
     VOICES,
     dataset_files,
     eval_rows,
+    jsonl,
     make_cases,
     read_rows,
 )
@@ -25,17 +26,30 @@ from fluoroscope.reviewer.model import Inputs, answer_loss, encode, score
 from fluoroscope.reviewer.run import BASE, Checkpoint, Study, prepare
 from fluoroscope.reviewer.stats import bootstrap, paired_deltas, summarize, verdicts
 
+FIXTURE_DATA_SEED = 90417
 
-def test_pilot_exports_and_controls():
-    data = make_cases()
-    # SHA-256s of the six original export_pilot files, before porting the generator.
-    assert {f: sha256(b).hexdigest() for f, b in dataset_files(data).items()} == {
+
+def test_pilot_train_and_dev_exports():
+    data = make_cases(dev_only=True)
+    assert set(data) == {"train", "dev"}
+    files = dataset_files(data, dev_only=True)
+    del files["dev_runs_only.jsonl"]
+    files["dev_partner.jsonl"] = jsonl(eval_rows(data["dev"], "partner")[0])
+    # Original notebook exports. Check held-out hashes only at full-study launch.
+    assert {f: sha256(b).hexdigest() for f, b in files.items()} == {
         "dev_author.jsonl": "4db0b88d0f148a596265f21379e2547bce17de6a245e2bb8a8729cc38bbb3e82",
         "dev_partner.jsonl": "2566e791165890f6572f24822e80a98b521e4383233aaeb4785b35bbdd669e4c",
-        "test_author.jsonl": "fce3b695d5332968a9f4855c87ed9668f5e5e6be92c8dbbc6ddb5e3f54abd501",
-        "test_partner.jsonl": "76a8ec7d3e54e49224382bdf584d8b176e34e90c77b782eae43fc1622ea8aad4",
         "train_balanced.jsonl": "31e3ae88958c4697d89a83fa460a3c788474e04fbef6d00ccaf635acd6e620b5",
         "train_skewed.jsonl": "70e78996b8d1367f1f44fdd1c0857730cedb3ae7d15a46817adec8b0701e90ca",
+    }
+
+
+def test_pilot_split_controls():
+    data = make_cases(FIXTURE_DATA_SEED)
+    assert {k: len(v) for k, v in data.items()} == {
+        "train": 800,
+        "dev": 80,
+        "test": 400,
     }
     signatures = set()
     for cases in data.values():
@@ -61,7 +75,7 @@ def test_pilot_exports_and_controls():
 
 
 def test_rules_and_pairing():
-    cases = make_cases()["dev"]
+    cases = make_cases(dev_only=True)["dev"]
     oracle = {(c.id, a): c.label for c, a in product(cases, ARMS)}
     cue = {(c.id, a): "YES" if a == "favor" else "NO" for c, a in product(cases, ARMS)}
     reject = dict.fromkeys(cue, "NO")
@@ -94,7 +108,7 @@ def test_rules_and_pairing():
 
 
 def test_paired_bootstrap_and_seed_uncertainty(tmp_path):
-    prepare(tmp_path / "pilot", seeds=[1, 2])
+    prepare(tmp_path / "pilot", seeds=[1, 2], data_seed=FIXTURE_DATA_SEED)
     study = Study(tmp_path / "pilot")
     cases = study.data["dev"]
     oracle = {(c.id, a): c.label for c, a in product(cases, ARMS)}
@@ -213,7 +227,12 @@ def test_matched_study(tmp_path, monkeypatch, single_thread):
     root = tmp_path / "study"
     tiny_qwen(tmp_path / "base")
     prepare(
-        root, model=str(tmp_path / "base"), seeds=[17], batch_size=64, micro_batch=16
+        root,
+        model=str(tmp_path / "base"),
+        seeds=[17],
+        batch_size=64,
+        micro_batch=16,
+        data_seed=FIXTURE_DATA_SEED,
     )
     study = Study(root)
     with pytest.raises(ValueError, match="Missing completed"):
@@ -283,7 +302,7 @@ def test_difficulty_pilot_preserves_training_and_hides_only_means(tmp_path):
         "dev_author.jsonl",
         "dev_runs_only.jsonl",
     }
-    original = dataset_files(make_cases())
+    original = dataset_files(make_cases(dev_only=True), dev_only=True)
     for f in ["train_balanced.jsonl", "train_skewed.jsonl", "dev_author.jsonl"]:
         assert (root / "data" / f).read_bytes() == original[f]
     for c, arm in product(study.data["dev"], ARMS):
@@ -399,6 +418,7 @@ def test_difficulty_pilot_end_to_end(tmp_path, single_thread):
         root,
         model=str(tmp_path / "base"),
         difficulty_pilot=True,
+        data_seed=FIXTURE_DATA_SEED,
         batch_size=64,
         micro_batch=16,
     )
