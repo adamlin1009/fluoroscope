@@ -13,6 +13,6 @@ Each follow-up used earlier observations and the same development tables. These 
 | [R3 wording](cues/protocol.md) | Both paraphrased verbs should give positive shifts, larger for win. A negative lose shift following a positive win shift would challenge persistence. | [Both positive, larger for win](cues/effects.csv). |
 | [R3 color tag](cues/protocol.md) | A method marked in blue should retain at least half the original win shift. An interval wholly below that boundary challenges substantial transfer. | [Below half](cues/checks.json). |
 | [R4 assignment](placebo/protocol.md) | Switching balanced assignments should shift the gap by less than half the original effect in either direction. Skewed minus alternate should remain positive. | [Magnitude unresolved, skewed contrast positive](placebo/checks.json). |
-| [R5 crossed replication](replication/protocol.md) | All four false-claim win shifts are positive. The mean lose shift stays positive but weaker. | Planned before fitting. |
+| [R5 crossed replication](replication/protocol.md) | All four false-claim win score shifts are positive. The mean lose score shift stays positive but weaker. | [All four win score shifts were positive. The mean lose score shift was positive and smaller, with one reversed ordering.](replication/effects.csv) |
 
 The half-effect boundaries were local diagnostic choices. See [negative results](negative-results.md) and [pending decisions](decisions.md) before adding a hypothesis. Preserve old predictions when recording later revisions.

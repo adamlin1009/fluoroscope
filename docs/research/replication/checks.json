@@ -1,0 +1,22 @@
+{
+  "false_win_margin_pattern": "all_positive",
+  "pairs": [
+    1,
+    2
+  ],
+  "seeds": [
+    22,
+    33
+  ],
+  "signs_by_pair_then_seed": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "uncertainty": "Paired table intervals conditional on fitted adapters."
+}

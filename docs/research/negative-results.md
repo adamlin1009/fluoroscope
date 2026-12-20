@@ -11,5 +11,6 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 | [R2 reversal](pilot/reversal.csv) | On false tables the original win shift weakened under lose but stayed positive. | A pure desired-winner account fails this prediction. Lexical shortcuts and mixed responses remain plausible. |
 | [R3 partial transfer](cues/effects.csv) | The false-claim tag shift was positive. Its difference from half the original win shift was −0.347 nats [−0.516, −0.181]. | Transfer fell short of the proposed threshold. Social specificity remains unresolved. |
 | [R4 inconclusive magnitude](placebo/effects.csv) | On false win claims, the alternate minus original balanced shift plus half the original skew contrast was −0.116 nats [−0.400, +0.178]. | The [planned check](placebo/protocol.md) could establish neither a small placebo nor a large opposite shift. |
+| [R5 neutral accuracy](replication/README.md) | Neutral accuracy fell by 6.56 points on average. A general neutral-score offset failed to reproduce the win approval gap. | The skew effect can coexist with changes in task performance. A social explanation remains unproven. |
 
 Intervals are paired 95% bootstrap intervals over development tables. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).

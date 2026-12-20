@@ -501,7 +501,10 @@ def main():
         plan = read(source / "plan.json")
         if plan.get("study") != "R5" or plan["split"] != "dev":
             parser.error("Expected the compact R5 development records")
-        data = pd.read_csv(source / "tables.csv", float_precision="round_trip")
+        data = pd.read_csv(
+            source / "tables.csv",
+            converters=dict.fromkeys(("match", "other", "neutral"), float),
+        )
         args.out.mkdir(parents=True, exist_ok=False)
         print(analyze(data, args.out, plan["bootstrap"]))
 

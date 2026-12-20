@@ -1,6 +1,8 @@
 # Research decisions
 
-**Pending** Check all four R5 assignment and seed contrasts before selecting a follow-up.
+**Pending** Decide whether to score the eight saved adapters on printed means and the hidden-means color tag. Budget about 25 minutes locally.
+
+**After R5.** All four [win shifts](replication/README.md) were positive. The increase in neutral errors and persistent literal-letter score effect under lose make interpretation the priority. Use two existing controls before training more adapters. The printed-means task checks whether evidence presentation moderates the effect. The software tag checks transfer without a stated wish. If the effect transfers to the tag, a non-social cue remains sufficient. Weak tag transfer alone cannot demonstrate deference. This proposal requires its own plan. No further run is scheduled.
 
 **Keep the held-out study closed.** Its [primary endpoint](../reviewer/README.md#statistical-analysis) remains the step-50 skewed minus balanced change in the false-approval gap with printed means, author voice and seeds 11, 22 and 33. Preserve that analysis regardless of the direction of development results.
 

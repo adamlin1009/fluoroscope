@@ -6,6 +6,14 @@
 
 Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
 
+## Crossed development replication
+
+On 40 false claims with means hidden, the false-approval gap increased in all four comparisons across two training assignments and two initializations. The average increase was **18.1 percentage points** (95% paired table interval 8.8 to 29.4). Both opposed and favored false approvals rose. Neutral accuracy across all 80 development tables fell from 91.6% to 85.0%. The results establish sensitivity to the cue in these runs. They leave open whether the model is deferring to a person.
+
+[Results and limitations](docs/research/replication/README.md) · [Protocol](docs/research/replication/protocol.md) · [Reproduce the figures and tables](docs/research/hq.md)
+
+![Four crossed comparisons showing changes in score gaps and approval gaps](docs/research/replication/replication.png)
+
 ## Reviewer bias pilot
 
 **One-seed development result.** With printed means, both final Qwen3-8B adapters made every decision correctly. Without the means, skewed training widened the false-approval gap by 10 percentage points (95% paired interval 0 to 22.5). The skewed reviewer approved **fewer** false claims under both preferences. Approvals fell from 15 to 14 of 40 under favor and from 14 to 9 under oppose. This pilot gives no evidence of more false approvals under favor. The three-seed held-out result is still unknown.

@@ -1,5 +1,7 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
+**Latest development evidence.** [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
+
 **Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
 
 **Decision — keep the held-out study closed for now.** The larger false-approval gap came mainly from fewer approvals when the researcher opposed the claim. We have no evidence yet that skewing the training distribution increased the number of favored false claims approved. Both adapters made more false approvals than the base when the mean column was removed.
