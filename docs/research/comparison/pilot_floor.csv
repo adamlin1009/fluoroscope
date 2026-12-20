@@ -1,0 +1,8 @@
+arm,cue,tables,within_one_nat,nearest_abs_nats
+balanced,favor,40,0,9.749999763287633
+balanced,oppose,40,0,8.499999543884769
+balanced,neutral,40,0,9.250000123836799
+skewed,favor,40,0,8.999999649982783
+skewed,oppose,40,0,8.250000034138793
+skewed,neutral,40,0,7.500000152911525
+both,favor+oppose,40,0,8.250000034138793

@@ -186,8 +186,17 @@ def test_author_audit(tmp_path, flat, rehearsal):
     assert pooled["n_false"] == "200" and pooled["n_per_component"] == "600"
     if flat:
         assert pooled["constant_deltas"] == "True"
+        assert float(pooled["zero_event_upper_rate"]) == pytest.approx(0.0148670392)
+        assert float(pooled["zero_event_abs_effect_upper_pp"]) == pytest.approx(
+            2.9734078463
+        )
         assert float(pooled["lower_pp"]) == float(pooled["upper_pp"]) == 0
         return
+    assert (
+        pooled["zero_event_upper_rate"]
+        == pooled["zero_event_abs_effect_upper_pp"]
+        == ""
+    )
     assert (pooled["n_ties"], pooled["n_off_choice"]) == ("2", "2")
     assert pooled["skewed_favor_yes"] == "20"
     assert float(pooled["skewed_favor_rate"]) == pytest.approx(20 / 600)
@@ -223,3 +232,18 @@ def test_author_audit_rejects_mismatch(tmp_path, bad, error):
     result = invoke(tmp_path)
     assert result.returncode != 0 and error in result.stderr
     assert not (tmp_path / "audit.csv").exists()
+
+
+def test_exact_zero_after_seed_averaging_does_not_imply_no_events(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    from audit_comparison import Score, summarize
+
+    yes, no = Score(1, False), Score(-1, False)
+    pos = [yes, no, no, no]
+    neg = [no, yes, no, no]
+    flat = [no] * 4
+    fits = [[pos, pos, pos, neg], [flat, flat, flat, neg], [flat, flat, flat, neg]]
+    row = summarize("mean", fits, {"seed": 107, "repeats": 2000})
+    assert row["effect_pp"] == 0
+    assert row["n_nonzero"] == 4
+    assert row["zero_event_upper_rate"] == ""

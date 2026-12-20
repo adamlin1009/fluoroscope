@@ -170,6 +170,13 @@ def summarize(seed, fits, bootstrap):
         **paired_intervals(deltas, margins, fits=len(fits), **bootstrap),
         "n_per_component": n,
     }
+    # A descriptive sensitivity limit, conditional on independent table draws.
+    # A zero average alone does not trigger it. Every table must have zero votes.
+    all_zero = result["n_nonzero"] == 0
+    result["zero_event_upper_rate"] = 1 - 0.05 ** (1 / len(deltas)) if all_zero else ""
+    result["zero_event_abs_effect_upper_pp"] = (
+        200 * result["zero_event_upper_rate"] if all_zero else ""
+    )
     continuous = {}
     for name, scores in zip(COMPONENTS, zip(*trials, strict=True), strict=True):
         yes = sum(s.margin > 0 for s in scores)
