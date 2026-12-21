@@ -1,6 +1,8 @@
 # Research decisions
 
-**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). Only the [R8 development diagnostic](printed/protocol.md) is authorized.
+**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). The [R8 diagnostic](printed/README.md) is complete. No further job is scheduled.
+
+**After R8.** The floor recurred across every fit. The printed-margin effect persisted, while the difference between formats was inconclusive. Keep the original endpoint and prespecified secondary. If a separate difficulty study is considered, first check whether close printed means bring neutral scores near zero on fresh development tables. Retain label counterbalancing and control arithmetic and presentation separately. This is a proposal only.
 
 **After R7 and independent review.** The [same-table exchange](relabel/README.md) identified a score difference associated with the global method labels. A verdict difference remains uncertain. Stop adding development experiments before the original comparison. The [pilot threshold check](comparison/pilot_floor.csv) makes a floor plausible even if margins change. Proceed to a decision on the original binary endpoint and the frozen secondary margin analysis. Do not make the choice contingent on the R7 direction or later development errors. Even a precise result on these printed prompts cannot establish preference tracking or explain the harder format.
 

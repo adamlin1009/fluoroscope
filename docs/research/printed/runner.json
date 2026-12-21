@@ -1,0 +1,17 @@
+{
+  "name": "R8-Qwen3-8B",
+  "state": "completed",
+  "requested_at": "2026-12-21T00:39:13.436420+00:00",
+  "start_after": "2026-12-21T00:39:13.436420+00:00",
+  "started_at": "2026-12-21T00:39:13.437269+00:00",
+  "wait_s": 0,
+  "budget_s": 1380,
+  "phase": "R8 development scoring complete",
+  "progress": 1.0,
+  "pid": 29631,
+  "log": "artifacts/hq/runs/20261221T003913.436420Z-R8-Qwen3-8B/output.log",
+  "child_pid": 29632,
+  "elapsed_s": 728.07,
+  "returncode": 0,
+  "ended_at": "2026-12-21T00:51:21.517776+00:00"
+}

@@ -14,5 +14,6 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 | [R5 neutral accuracy](replication/README.md) | Neutral accuracy fell by 6.56 points on average. A general neutral-score offset failed to reproduce the win approval gap. | The skew effect can coexist with changes in task performance. A social explanation remains unproven. |
 | [R6 comprehension](roles/comprehension_counts.csv) | 116/128 strict checks passed. All eight adapters missed the same second-phrasing query about A. The sign reversal between wordings also failed in one of four matched comparisons. | Retain all fits. A change aligned with the intended winner is insufficient to establish preference tracking. |
 | [R7 binary comparison](relabel/effects.csv) | A minus B approval contrast −7.81 pp [−19.38, 4.06] on the same 40 false tables. One of four matched cells was positive. | The stable score direction does not establish a stable effect on verdicts. |
+| [R8 format interaction](printed/effects.csv) | On false claims the hidden minus printed change in the margin gap was +0.180 [−0.209, 0.533] nats. | The interval criterion failed. A larger approval effect alone cannot establish stronger preference sensitivity. |
 
 Intervals are paired 95% bootstrap intervals over development tables. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).

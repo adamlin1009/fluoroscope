@@ -20,5 +20,6 @@
 | One shared affine score transformation explains the R6 contrast within each matched pair. | [Saved-score check](scale/estimates.csv). Mean change in normalized gap +0.229 [0.193, 0.283], 41 within-wording order reversals on 13 false tables. | Contradicted as an exact account. Nonlinear, input-specific shifts remain possible. |
 | Effects generalize to other tasks or establish social deference. | [Verb reversal and tag](cues/README.md), [crossed replication](replication/README.md). | Open. A literal-letter signal persists under reversed preference. |
 | Global method labels modulate the training effect on scores in the two-name task. | [R7 paired false claims](relabel/effects.csv), A minus B −0.520 nats [−0.669, −0.370] across 40 numerical tables. Approval rates −7.81 pp [−19.38, 4.06]. | Supported on these prompts for margins. Binary direction unresolved. No inference about a particular token or a mechanism. |
+| The printed format permits a score change without any observed verdict change. | [R8](printed/README.md), +2.278 nats [1.975, 2.620]. Zero errors across 1,920 decisions on 80 tables. | Supported on these eight development fits. The original held-out comparison remains closed. |
 
 Use the [research log](log.md) for provenance. Update each claim with its scope, exact source rows, uncertainty and [limitations](limitations.md) when evidence changes.

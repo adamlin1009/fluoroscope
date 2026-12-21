@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Current decision.** The [original comparison](comparison/README.md) is ready for investigator approval. The primary may be at the [floor](comparison/pilot_floor.csv). The fixed secondary analysis is documented in advance.
+**Current decision.** The investigator has put the [original comparison](comparison/README.md) on hold. [R8](printed/README.md) reproduced the printed-mean floor in all eight development fits.
 
 **Latest development evidence.** [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 
