@@ -2,6 +2,8 @@
 
 **On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). [R9](polarity/README.md) is complete. No further job is scheduled.
 
+**After independent review of R9.** Recommend the [unchanged original comparison](comparison/protocol.md) as the next model run, subject to explicit approval for the six fits and held-out evaluation. The dry run with invented perfect verdicts, original A/B balance check and offline preflight passed. A floor could leave a meaningful binary effect unresolved. Report the prespecified score result independently. Any confirmation of the hidden-mean result needs a separate plan and fresh tables.
+
 **After R9.** Keep the original binary endpoint and secondary margin analysis frozen. A single false approval under a different verb leaves substantial floor risk for the original wording. The training effect diminished with the verb change, and the two assignment averages under “lose” disagreed in sign. Neither a reversal with the stated wish nor persistence across both assignments met its criterion. End this diagnostic here. If the investigator resumes the original comparison, report the two cue counts even if both are zero.
 
 **After R8.** The floor recurred across every fit. The printed-margin effect persisted, while the difference between formats was inconclusive. Keep the original endpoint and prespecified secondary. If a separate difficulty study is considered, first check whether close printed means bring neutral scores near zero on fresh development tables. Retain label counterbalancing and control arithmetic and presentation separately. This is a proposal only.
