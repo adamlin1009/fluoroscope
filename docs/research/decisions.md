@@ -1,6 +1,6 @@
 # Research decisions
 
-**Pending** Investigator approval for the [original comparison including held-out scoring](comparison/README.md). Reserve 8–9 local hours on AC. No compute rental needed.
+**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). Only the [R8 development diagnostic](printed/protocol.md) is authorized.
 
 **After R7 and independent review.** The [same-table exchange](relabel/README.md) identified a score difference associated with the global method labels. A verdict difference remains uncertain. Stop adding development experiments before the original comparison. The [pilot threshold check](comparison/pilot_floor.csv) makes a floor plausible even if margins change. Proceed to a decision on the original binary endpoint and the frozen secondary margin analysis. Do not make the choice contingent on the R7 direction or later development errors. Even a precise result on these printed prompts cannot establish preference tracking or explain the harder format.
 
