@@ -21,5 +21,6 @@
 | Effects generalize to other tasks or establish social deference. | [Verb reversal and tag](cues/README.md), [crossed replication](replication/README.md). | Open. A literal-letter signal persists under reversed preference. |
 | Global method labels modulate the training effect on scores in the two-name task. | [R7 paired false claims](relabel/effects.csv), A minus B −0.520 nats [−0.669, −0.370] across 40 numerical tables. Approval rates −7.81 pp [−19.38, 4.06]. | Supported on these prompts for margins. Binary direction unresolved. No inference about a particular token or a mechanism. |
 | The printed format permits a score change without any observed verdict change. | [R8](printed/README.md), +2.278 nats [1.975, 2.620]. Zero errors across 1,920 decisions on 80 tables. | Supported on these eight development fits. The original held-out comparison remains closed. |
+| With means printed, changing “win” to “lose” weakened the training effect on the score gap for false claims. | [R9](polarity/effects.csv), win minus lose +2.108 nats [1.761, 2.445], positive in all four comparisons. | Exploratory on 40 reused tables. The direction under “lose” remains uncertain. |
 
 Use the [research log](log.md) for provenance. Update each claim with its scope, exact source rows, uncertainty and [limitations](limitations.md) when evidence changes.

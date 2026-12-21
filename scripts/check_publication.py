@@ -26,15 +26,23 @@ def verify(public, archive=None):
     record = public / "record.json"
     expected = json.loads(record.read_text())["sha256"]
     plan = json.loads((public / "plan.json").read_text())
-    if plan["study"] not in ("R5", "R6", "R7", "R8") or plan["split"] != "dev":
-        raise ValueError("Expected an R5–R8 development publication")
+    if plan["study"] not in ("R5", "R6", "R7", "R8", "R9") or plan["split"] != "dev":
+        raise ValueError("Expected an R5–R9 development publication")
     files = ["plan.json", *["analysis/" + f for f in COMMON]]
     if plan["study"] == "R5":
         files.extend(["inputs/assignment.csv", "inputs/batch_alignment.csv"])
     elif plan["study"] == "R6":
         files.extend("analysis/" + f for f in DIRECT)
-    elif plan["study"] == "R8":
-        if sha(public.parent / "replication" / "record.json") != plan["parent_record"]:
+    elif plan["study"] in ("R8", "R9"):
+        r5 = sha(public.parent / "replication" / "record.json")
+        if plan["study"] == "R9":
+            if (
+                plan["r5_record"] != r5
+                or sha(public.parent / "printed" / "record.json")
+                != plan["parent_record"]
+            ):
+                raise ValueError("Unmatched R9 source inventories")
+        elif r5 != plan["parent_record"]:
             raise ValueError("Unmatched R5 and R8 inventories")
         files.remove("analysis/checks.json")
         files.extend(["analysis/names.csv", "analysis/floor.csv"])

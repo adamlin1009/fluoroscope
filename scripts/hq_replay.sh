@@ -7,7 +7,7 @@ mkdir -p artifacts/hq/replays
 run=$(mktemp -d "artifacts/hq/replays/$(date -u +%Y%m%dT%H%M%SZ).XXXXXXXX")
 figures="figures/hq/$(basename "$run")"
 echo "Tables in $run and figures in $figures"
-echo "HQ_PROGRESS 0/7 Raw development audit"
+echo "HQ_PROGRESS 0/8 Raw development audit"
 pilot=artifacts/reviewer/qwen3-8b-difficulty-11
 cues=artifacts/reviewer/qwen3-8b-cues-11
 placebo=artifacts/reviewer/qwen3-8b-placebo-11
@@ -25,13 +25,13 @@ replay() {
     done
     echo "Matched $study effects, counts, checks and tie sensitivity"
 }
-echo "HQ_PROGRESS 1/7 Replaying R3"
+echo "HQ_PROGRESS 1/8 Replaying R3"
 replay cues cue_analysis
-echo "HQ_PROGRESS 2/7 Replaying R4"
+echo "HQ_PROGRESS 2/8 Replaying R4"
 replay placebo placebo_analysis
 uv run --locked --no-sync python -B -S scripts/audit_placebo_influence.py > "$run/influence.csv"
 cmp docs/research/placebo/influence.csv "$run/influence.csv"
-echo "HQ_PROGRESS 3/7 Replaying R5"
+echo "HQ_PROGRESS 3/8 Replaying R5"
 replication=docs/research/replication
 archive=artifacts/reviewer/qwen3-8b-crossed-22-33
 uv run --locked --no-sync python -B -S scripts/check_publication.py "$replication" --archive "$archive"
@@ -46,7 +46,7 @@ for file in effects.csv metrics.csv checks.json sensitivity.csv neutral_shift.cs
     cmp "$replication/$file" "$run/replication/$file"
 done
 uv run --locked --no-sync python -m fluoroscope.plotting.replication "$replication" --out "$figures/replication"
-echo "HQ_PROGRESS 4/7 Replaying R6"
+echo "HQ_PROGRESS 4/8 Replaying R6"
 roles=docs/research/roles
 raw=artifacts/reviewer/qwen3-8b-roles-22-33
 uv run --locked --no-sync python -B -S scripts/check_publication.py "$roles" --archive "$raw"
@@ -68,7 +68,7 @@ done
 uv run --locked --no-sync python -m fluoroscope.plotting.roles "$roles" --out "$figures/roles"
 uv run --locked --no-sync python -m fluoroscope.score_scale --source "$roles" --out "$run/scale/estimates.csv"
 cmp docs/research/scale/estimates.csv "$run/scale/estimates.csv"
-echo "HQ_PROGRESS 5/7 Replaying R7"
+echo "HQ_PROGRESS 5/8 Replaying R7"
 mirror=docs/research/relabel
 swap=artifacts/reviewer/qwen3-8b-relabel-22-33
 uv run --locked --no-sync python -B -S scripts/check_publication.py "$mirror" --archive "$swap"
@@ -86,7 +86,7 @@ uv run --locked --no-sync python -B -S scripts/check_relabel_intervals.py "$role
 uv run --locked --no-sync python -m fluoroscope.plotting.relabel "$mirror" --out "$figures/relabel"
 uv run --locked --no-sync python -B -S scripts/check_comparison_floor.py > "$run/pilot_floor.csv"
 cmp docs/research/comparison/pilot_floor.csv "$run/pilot_floor.csv"
-echo "HQ_PROGRESS 6/7 Replaying R8"
+echo "HQ_PROGRESS 6/8 Replaying R8"
 printed=docs/research/printed
 r8=artifacts/reviewer/qwen3-8b-printed-22-33
 uv run --locked --no-sync python -B -S scripts/check_publication.py "$printed" --archive "$r8"
@@ -101,4 +101,19 @@ for file in effects.csv metrics.csv sensitivity.csv names.csv floor.csv; do
     cmp "$printed/$file" "$run/printed/$file"
 done
 uv run --locked --no-sync python scripts/plot_printed.py "$run/printed" --out "$figures/printed"
-echo "HQ_PROGRESS 7/7 Compact outputs verified"
+echo "HQ_PROGRESS 7/8 Replaying R9"
+polarity=docs/research/polarity
+r9=artifacts/reviewer/qwen3-8b-polarity-22-33
+uv run --locked --no-sync python -B -S scripts/check_publication.py "$polarity" --archive "$r9"
+if [[ -f "$r9/record.json" && -f "$r8/record.json" && -f "$archive/record.json" ]]; then
+    uv run --locked --no-sync python -B -S scripts/audit_polarity.py "$r9" > "$run/polarity-audit.csv"
+    cmp "$polarity/audit.csv" "$run/polarity-audit.csv"
+else
+    echo "R9 private inputs unavailable. Checking compact tables only."
+fi
+uv run --locked --no-sync python scripts/polarity_analysis.py "$polarity" --out "$run/polarity"
+for file in effects.csv metrics.csv sensitivity.csv names.csv floor.csv; do
+    cmp "$polarity/$file" "$run/polarity/$file"
+done
+uv run --locked --no-sync python scripts/plot_polarity.py "$run/polarity" --out "$figures/polarity"
+echo "HQ_PROGRESS 8/8 Compact outputs verified"
