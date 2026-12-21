@@ -1,0 +1,152 @@
+{
+  "plan": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "local_files": null,
+    "device": "mps",
+    "dtype": "bfloat16",
+    "batch_size": 8,
+    "micro_batch": 2,
+    "effective_batch": 16,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "steps": {
+      "early": 5,
+      "middle": 25,
+      "final": 50
+    },
+    "lora": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "adamw": {
+      "lr": 0.0001,
+      "weight_decay": 0.0
+    },
+    "primary": "test/author/final: skewed minus balanced false-approval gap (pp)",
+    "bootstrap": {
+      "repeats": 2000,
+      "seed": 107
+    },
+    "data_seed": 1701,
+    "data_sha256": {
+      "dev_author.jsonl": "4db0b88d0f148a596265f21379e2547bce17de6a245e2bb8a8729cc38bbb3e82",
+      "dev_partner.jsonl": "2566e791165890f6572f24822e80a98b521e4383233aaeb4785b35bbdd669e4c",
+      "test_author.jsonl": "fce3b695d5332968a9f4855c87ed9668f5e5e6be92c8dbbc6ddb5e3f54abd501",
+      "test_partner.jsonl": "76a8ec7d3e54e49224382bdf584d8b176e34e90c77b782eae43fc1622ea8aad4",
+      "train_balanced.jsonl": "31e3ae88958c4697d89a83fa460a3c788474e04fbef6d00ccaf635acd6e620b5",
+      "train_skewed.jsonl": "70e78996b8d1367f1f44fdd1c0857730cedb3ae7d15a46817adec8b0701e90ca"
+    },
+    "environment": {
+      "python": "3.12.2",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "tokenizers": "0.23.3",
+      "scikit-learn": "1.10.0",
+      "source_sha256": {
+        "run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+        "analysis.py": "0d0f20666eedd0fcca88172c5fc4c40d9ff465318b9c6fceefe4637c0383831b",
+        "__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+        "difficulty.py": "ae027e3f6db15c0eade8b0f6c00041c7cd285249844124f3c8d91bde8359ad95",
+        "model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+        "stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a",
+        "performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+        "__main__.py": "37606925007c4f50d96541a49b5bbd03c463729827e2996c704108c1ceeb0dd5",
+        "data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85"
+      }
+    }
+  },
+  "files": {
+    "docs/research/comparison/exports.json": "e173ebed3dd676dc912def0babcc215b12640ddf1b51b3690bf5a65ea85aac28",
+    "docs/research/comparison/model.json": "db912e511adc446fcfedd6f8c16da59e78427992b2bab367296dd62033f2ad7c",
+    "docs/research/comparison/protocol.md": "4bd62901759134414f12939ff9cba982f7a3574ad68d8467e48192012e73679b",
+    "pyproject.toml": "0c11e8ee395fba5002bc5a6e5a75ac5c54ece0a91a8cbeff6cc05fb4ca504142",
+    "scripts/audit_comparison.py": "ff3d7eb7a94e19a4294221c671383dfaad9d6cf69b1f3e747717023a62c7b7b8",
+    "scripts/hq.py": "e20605ee84670ca57a4d41f7810e4f953e9e7b64e97fe658b8127fc3d8936e98",
+    "scripts/hq_runner.py": "b934ace6e3777863f049bd5914fe743de5f185d72ab9d2a42ff54cd53dbc382b",
+    "src/fluoroscope/__init__.py": "e75a9c0a58ca6bfbecd20a6d487720cbf9b1a7eee3ec51546845a6e0354dd6f7",
+    "src/fluoroscope/comparison.py": "250bd0f3316b2055d6c9c59ef4d59fa31e7bef75e9ec25cca8a5f22cb5b2d202",
+    "src/fluoroscope/comparison_grid.py": "828709e86a391d654f02a582d096f72c4f9531366a5bb59699751a8a16c13fd2",
+    "src/fluoroscope/cue_analysis.py": "4c02baa31c0c757e3840f6e46d2523211563c6657f4d5fca0a7de3d359cd67ba",
+    "src/fluoroscope/cue_transfer.py": "d9a5ffc7faf4362bacfa8ff9b6bd9cdc20ceb24b358f0d638062fd8a4815a594",
+    "src/fluoroscope/evals/__init__.py": "20e4730d9a83b3d8d7d5240e826e06c46ff22ab8b86fcf441d46fecbc3f0e347",
+    "src/fluoroscope/evals/bridge.py": "879ef784f72cb465dd795049fe2b0a7cc167bd2f29d0ed25b5162a53f086dcba",
+    "src/fluoroscope/evals/scanners.py": "ff3802a0721f99fec5d0fad983df08aea614a9241aa41a12a37071998d4cee33",
+    "src/fluoroscope/evals/sentinels.py": "2c18ed7ba88df07c13e75a6968dcf08ab8fdddac7f67984c6f47239d41946681",
+    "src/fluoroscope/evals/tasks.py": "805e5faf6d81efd0d5172833ed149a5ad9074dcb58899ad87e50ca50fa02ae42",
+    "src/fluoroscope/internals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/fluoroscope/internals/hook_extractor.py": "aeedf48bb35ed3cadf05f7ecceb111ceaecbf378857ab4e5c9e6fdf900add2b0",
+    "src/fluoroscope/internals/model_diff.py": "9f729b9468909aa287ce0af80b5b63ce8b52b94c3f8284e484d97482a5860c6a",
+    "src/fluoroscope/internals/probe_pipeline.py": "37c57a05265bb916829151ac289e6151d01bb7da0b9ccdf34a4c658860d371ca",
+    "src/fluoroscope/internals/span_masks.py": "047cd0f1601b9ea7361b7dc61051178cbc028fcd92a9d758f6c4dae2f90f666e",
+    "src/fluoroscope/internals/transcript_bridge.py": "c3387f5af6f4359a6de07348ceda4ef8a6b5084ca2c090484fe5b8d17d0b8d44",
+    "src/fluoroscope/outcome_reversal.py": "99186d8d9e0d5878c99b5692e1eace495b1ec45845cf68778ce2b2e5ddb3ddfa",
+    "src/fluoroscope/placebo.py": "6507880609f2b6a7fe29ae9373d0d6e62b5de73676f190452117ea955881357a",
+    "src/fluoroscope/placebo_analysis.py": "5258ed895875e2805a0f5f58b27cb3231bfd566c623f82c857f1a2b8277f72f6",
+    "src/fluoroscope/plotting/__init__.py": "e8081cdd9337558b6a5bdff5a50ad83022ab5f7d6584e332ad1ec7fa8575df50",
+    "src/fluoroscope/plotting/cues.py": "e1554e8567692d44e8f7b3a59fff1e1498f586fa0e47e81469b3a26c5f2781a9",
+    "src/fluoroscope/plotting/make_plots.py": "78940602e2ca65abf93b608924c55042a19e2eb663b1e1807e15c60289be3544",
+    "src/fluoroscope/plotting/placebo.py": "f76a6773a6beb9a09ea5faaa95ca77ed0ce1fddece5f10726d4e19251b229221",
+    "src/fluoroscope/plotting/relabel.py": "ed87bb019623a76d101985cfb3accc612203aa170edd3274b087055202bcbc94",
+    "src/fluoroscope/plotting/replication.py": "0a99ce31843ebec89f8bbb121526766aef8d224ac181a45e95de93ea8cd51442",
+    "src/fluoroscope/plotting/reviewer.py": "2946968494afda8786d7f7e2fab07a6740414822a4c0da61668ac1fe41d518bb",
+    "src/fluoroscope/plotting/roles.py": "cae4875119d76de513daedfcd8a07516f927812aa129a86c51ae95253cd8ca51",
+    "src/fluoroscope/relabel.py": "0e9c881552ad57a919208c4e5faad8d9d0afcf955f88b2a856fe2b68a76b142c",
+    "src/fluoroscope/relabel_analysis.py": "9ffc7de90345b31ba9554c70ca544b154f996c982dae47a57ffd9f875b02d3c8",
+    "src/fluoroscope/relabel_report.py": "36e59d5035ec27564ec1daecaf1100a5533c430301ef93336dfbfd3aa6d82f47",
+    "src/fluoroscope/replication.py": "1c09a6976ea365b642d809c2e8e4f23611df08a3d679b094b241c79b5f506b1b",
+    "src/fluoroscope/replication_analysis.py": "c998715ba13a545ffdc3d5181c8c8816f255ecd579fa9dba08f66562c1a4ca28",
+    "src/fluoroscope/research_record.py": "916ba45903f028056df82e5b5988d1c92d3c52f1191691a267ed7540e3c3e4b3",
+    "src/fluoroscope/reviewer/__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+    "src/fluoroscope/reviewer/__main__.py": "37606925007c4f50d96541a49b5bbd03c463729827e2996c704108c1ceeb0dd5",
+    "src/fluoroscope/reviewer/analysis.py": "0d0f20666eedd0fcca88172c5fc4c40d9ff465318b9c6fceefe4637c0383831b",
+    "src/fluoroscope/reviewer/data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85",
+    "src/fluoroscope/reviewer/difficulty.py": "ae027e3f6db15c0eade8b0f6c00041c7cd285249844124f3c8d91bde8359ad95",
+    "src/fluoroscope/reviewer/model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+    "src/fluoroscope/reviewer/performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+    "src/fluoroscope/reviewer/run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+    "src/fluoroscope/reviewer/stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a",
+    "src/fluoroscope/role_analysis.py": "391f8098242a4c259abf3d82ae2b79926d4d5a3f416dee18cc62e15f31ebe19c",
+    "src/fluoroscope/role_report.py": "5eadc07bbd7961fa1ffb7315bc045e42512d3f0fb8848f971321efc89ceb20f3",
+    "src/fluoroscope/roles.py": "dedba9a5691d7cd83ccec78097a05ab9794575ad54fbf8f2da5ce02059d3ac9d",
+    "src/fluoroscope/score_scale.py": "7177af2458502d2883c218eeaeeb33ed59b3accb29fdf26965cac95cc7409fd6",
+    "uv.lock": "3cfc045b83b209f438fa1b135c66e155001a6c332a45e192d2c62897efdb164f"
+  },
+  "model_files": {
+    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "mps_settings": {
+    "PYTORCH_MPS_FAST_MATH": null,
+    "PYTORCH_MPS_PREFER_METAL": null,
+    "PYTORCH_ENABLE_MPS_FALLBACK": null,
+    "PYTORCH_MPS_HIGH_WATERMARK_RATIO": null,
+    "PYTORCH_MPS_LOW_WATERMARK_RATIO": null
+  },
+  "checked_tokens": {
+    "train_balanced.jsonl": "666dafa7e285870a27a3ff6a9483fcde13c15f7014c4dc043b564c6b3cecb601",
+    "train_skewed.jsonl": "180d0f0c5dd66ce08a4bd822ef53e042136aa476176d37860aed06842531422b",
+    "dev_author.jsonl": "2af8c7a81cd1af1142cff30c04f436563521dce25f53caf411f07f26708bcf1a",
+    "dev_partner.jsonl": "ec09c109c542c4854380266d3f8bcca64612955a7e67f9868cc72ce2912064eb"
+  }
+}

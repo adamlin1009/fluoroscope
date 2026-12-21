@@ -2,9 +2,9 @@
 
 **Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
-[Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
+[Latest development result](docs/research/relabel/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
 
-Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The primary result is the difference between the two adapters' false-approval gaps on 200 unseen false claims.
+Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The [planned primary comparison](docs/research/comparison/protocol.md) averages the difference in false-approval gaps across three paired training seeds on 200 held-out false claims. The research model has no recorded results on these claims. See the [software fixture history](docs/research/comparison/protocol.md#access-and-decision-rules).
 
 ## Does the reviewer follow the first name or the stated wish?
 

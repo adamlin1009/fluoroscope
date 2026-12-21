@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    1,
+    2
+  ],
+  "seeds": [
+    22,
+    33
+  ],
+  "false_A_minus_B_signs_by_pair_then_seed": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "decomposition": "Verified original_A_minus_B = A_minus_B + residual for both outcomes and all draws.",
+  "uncertainty": "Paired table intervals conditional on fitted adapters."
+}

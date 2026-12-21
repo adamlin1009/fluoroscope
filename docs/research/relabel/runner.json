@@ -1,0 +1,17 @@
+{
+  "name": "R7-Qwen3-8B",
+  "state": "completed",
+  "requested_at": "2026-12-20T23:48:05.420325+00:00",
+  "start_after": "2026-12-20T23:48:05.420325+00:00",
+  "started_at": "2026-12-20T23:48:05.421099+00:00",
+  "wait_s": 0,
+  "budget_s": 2100,
+  "phase": "R7 raw decisions complete",
+  "progress": 1.0,
+  "pid": 91808,
+  "log": "artifacts/hq/runs/20261220T234805.420325Z-R7-Qwen3-8B/output.log",
+  "child_pid": 91809,
+  "elapsed_s": 1298.18,
+  "returncode": 0,
+  "ended_at": "2026-12-21T00:09:43.614103+00:00"
+}

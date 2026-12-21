@@ -10,5 +10,6 @@
 | Interpretation of the cue | A [text-only rule](pilot/text_baseline.csv) decodes alignment. A [color tag](cues/README.md) changes speaker and wording and may signal relevance. The evidence cannot isolate social deference or a causal pathway. |
 | Scope and reproduction | [One synthetic task and base model](../reviewer/README.md#what-stays-matched) provide limited external validity. [Local replay](log.md) verifies saved analyses. Independent training reproduction and off-machine backup remain open. |
 | Two-name interpretation | [R6](roles/README.md) confounds “by” adjacency with the intended winner. A and B claims have different evidence. The direct questions reuse 16 prompts. [Tie handling](roles/tie_intervals.csv) changes whether the approval interval excludes zero. |
+| Paired method exchange | [R7](relabel/README.md) removes the original between-table confound. It exchanges every method reference at once, including the order of letters in the rows. A and B are the only labels tested. |
 
 Keep table, initialization and assignment variability separate. See [decisions](decisions.md) for which comparisons could reduce those uncertainties.

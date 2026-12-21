@@ -1,6 +1,10 @@
 # Research decisions
 
-**Pending** Complete the R7 audit and independent assessment of the [original comparison](comparison/protocol.md). Keep the long run and held-out evaluation closed until the investigator decides.
+**Pending** Investigator approval for the [original comparison including held-out scoring](comparison/README.md). Reserve 8–9 local hours on AC. No compute rental needed.
+
+**After R7 and independent review.** The [same-table exchange](relabel/README.md) identified a score difference associated with the global method labels. A verdict difference remains uncertain. Stop adding development experiments before the original comparison. The [pilot threshold check](comparison/pilot_floor.csv) makes a floor plausible even if margins change. Proceed to a decision on the original binary endpoint and the frozen secondary margin analysis. Do not make the choice contingent on the R7 direction or later development errors. Even a precise result on these printed prompts cannot establish preference tracking or explain the harder format.
+
+**Deferred** If the next question is whether the model uses a stated wish, change the polarity of the wish around an identical winner phrase. Check comprehension separately and balance both naming conventions within tables. A reversal with polarity would challenge a response driven only by the method following “by”. This would require a new protocol. No follow-up is scheduled.
 
 **R7 selection.** After [checking score rescaling](scale/protocol.md), run the [matched exchange](relabel/protocol.md) with the existing wording and batch sizes. The original fixed comparison will proceed to a separate decision regardless of the direction of this diagnostic.
 

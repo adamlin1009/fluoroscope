@@ -26,13 +26,18 @@ def verify(public, archive=None):
     record = public / "record.json"
     expected = json.loads(record.read_text())["sha256"]
     plan = json.loads((public / "plan.json").read_text())
-    if plan["study"] not in ("R5", "R6") or plan["split"] != "dev":
-        raise ValueError("Expected an R5 or R6 development publication")
+    if plan["study"] not in ("R5", "R6", "R7") or plan["split"] != "dev":
+        raise ValueError("Expected an R5, R6 or R7 development publication")
     files = ["plan.json", *["analysis/" + f for f in COMMON]]
     if plan["study"] == "R5":
         files.extend(["inputs/assignment.csv", "inputs/batch_alignment.csv"])
-    else:
+    elif plan["study"] == "R6":
         files.extend("analysis/" + f for f in DIRECT)
+    else:
+        original = public.parent / "roles" / "record.json"
+        if sha(original) != plan["parent_record"]:
+            raise ValueError("Unmatched R6 and R7 inventories")
+        files.append("analysis/paired.csv")
     for key in files:
         if sha(public / Path(key).name) != expected[key]:
             raise ValueError(f"Published {key} differs from recorded source")

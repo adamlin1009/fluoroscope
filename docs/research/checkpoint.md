@@ -1,6 +1,8 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Latest development evidence.** [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
+**Current decision.** The [original comparison](comparison/README.md) is ready for investigator approval. The primary may be at the [floor](comparison/pilot_floor.csv). The fixed secondary analysis is documented in advance.
+
+**Latest development evidence.** [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 
 **Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
 
