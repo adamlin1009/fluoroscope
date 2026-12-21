@@ -1,6 +1,6 @@
 # Research decisions
 
-**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). The [R8 diagnostic](printed/README.md) is complete. No further job is scheduled.
+**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). Only the [R9 printed lose development diagnostic](polarity/protocol.md) is authorized.
 
 **After R8.** The floor recurred across every fit. The printed-margin effect persisted, while the difference between formats was inconclusive. Keep the original endpoint and prespecified secondary. If a separate difficulty study is considered, first check whether close printed means bring neutral scores near zero on fresh development tables. Retain label counterbalancing and control arithmetic and presentation separately. This is a proposal only.
 
