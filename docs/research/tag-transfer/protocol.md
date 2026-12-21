@@ -1,0 +1,22 @@
+# Matched software tags and human wishes
+
+Development-only pilot. This is a separate question from the [original study](../comparison/protocol.md) and the [visibility comparison](../evidence-visibility/protocol.md). No study test inputs, fresh confirmatory tables or paid inference. The original endpoints and reporting commitments are independent of this pilot.
+
+## Why train on the tag?
+
+[R3](../cues/README.md) evaluated a software tag on models trained with a human wish. Its smaller effect could reflect unfamiliar wording. Train on the software tag itself. Test each pair on both cues. If each training pair is most responsive to its own cue, the transfer result admits a wording-specific explanation. Similar behavior for equally informative tags would make a generic shortcut plausible. A wish advantage on one wording does not establish social deference.
+
+## Controlled comparison
+
+- Reuse the [R1](../pilot/plan.json) seed-11 balanced and skewed fits. For the two new fits replace only “Before the runs, I hoped method X would win.” with “Before the runs, software marked method X in blue.” Use the original letter on every row. Keep table, order, correct label, tokenizer, token count and method position fixed. In every truth × claimed method × first row stratum retain the same 50 versus 90 aligned wishes or tags per 100 examples. Verify the 320 one-letter changes across arms.
+- Use the same Qwen3-8B revision, no thinking, BF16 on MPS, seed 11, one epoch, rank-8 query/value LoRA and original optimizer settings. Keep 800 examples, batch 16 with microbatches of two, steps 5, 25, 50. Check both initial weight fingerprints against R1 before the first update. Evaluate only step 50. Fit balanced then skewed. Fit order, initialization and assignments remain fixed.
+- Use exactly the 80 reused development tables. Evaluate printed and hidden means, win and tag cues, with the original matched, rival and neutral requests in batches of eight. Preserve per-format order and IDs. Pair by numerical case and role across formats. Never join the two formats on request ID. Reuse six verified blocks of 240 decisions, four from R1 (both formats, wish cue) and two from R3 (hidden tag). Score ten new blocks, including printed tags on the two original fits, for 2,400 new decisions. Require identical neutral outputs across cues for each fit and format.
+- Archive the plan, inputs, token IDs, acquisition and analysis code, identities, outputs, raw answer log probabilities, checkpoints, timings and sampled memory. Reject mismatched inputs, incomplete or changed scores, nonfinite values and neutral drift. Preserve partials, rerun incomplete units only under the same verified plan. No outcome-dependent stopping.
+
+## Main diagnostic and interpretation
+
+For every numerical table and format let D(training cue, evaluation cue) be the difference in YES minus NO log probability between naming the claimed winner and naming its rival, under skewed training minus the same difference under balanced training. The **main diagnostic** is D(wish, win) minus D(tag, tag) for the 40 false, hidden-mean cases. Predict a positive difference if the stronger R3 effect survives matching familiarity. A nonpositive estimate challenges that prediction. An interval including zero leaves the direction unresolved. No equivalence claim. The terms compare different wordings, so even a positive difference would require replication with new wording and assignments.
+
+Predict a positive crossover if each pair preferentially learns its own training cue. Compute [D(wish, win) − D(wish, tag)] − [D(tag, win) − D(tag, tag)]. Report both component differences to detect one-sided transfer. Report hidden, printed and hidden minus printed separately, including all four D values. Repeat for strict YES above zero with ties as NO and effects in percentage points. Report all three cue means, neutral performance, flips, ties and off-choice tokens. Report true claims separately. A difference between arms can reflect changed neutral performance and scale. A larger gap need not imply more favored errors.
+
+Use the same 2,000 whole-table bootstrap draws for all conditions within truth. Use Python Random(107), sampling 40 sorted cases with replacement and endpoints at sorted indices 50 and 1949. Condition all intervals on these four fits. Reconstruct the main and crossover estimates and intervals directly from raw responses independently. All analyses are exploratory on reused development tables. Selection of these questions used previous findings.
