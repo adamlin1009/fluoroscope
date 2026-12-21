@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Current decision.** The investigator has put the [original comparison](comparison/README.md) on hold. [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
+**Current decision.** The investigator authorized the [original comparison](comparison/README.md) on 2026-12-21. See the [run record](log.md#2026-12-21--authorization-for-the-original-full-comparison). [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
 
 **Latest development evidence.** [Matched software tags and wishes](tag-transfer/README.md), [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 

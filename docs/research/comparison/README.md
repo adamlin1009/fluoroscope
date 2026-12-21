@@ -1,6 +1,6 @@
-# Original comparison · ready for investigator decision
+# Original comparison · launch and verification
 
-**No long run has launched.** This is the original paired, printed-means study. [Protocol and interpretation](protocol.md) · [Operational freeze](freeze.json) · [Development floor check](pilot_floor.csv) · [Provenance](../log.md)
+**Launched on 2026-12-21 at 10:06 Vancouver time.** This is the original paired, printed-means study. Check the [run record](../log.md#2026-12-21--authorization-for-the-original-full-comparison) before taking any action. [Protocol and interpretation](protocol.md) · [Operational freeze](freeze.json) · [Development floor check](pilot_floor.csv) · [Provenance](../log.md)
 
 Allow 8–9 hours on the M3 Pro and keep it connected to power with the lid open. Reserve the GPU for this job. The cached model is sufficient. There is no hosted inference or rental. This run will fit six adapters from scratch and evaluate both development and held-out data. Do not use the lower-level reviewer commands to launch the study.
 
