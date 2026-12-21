@@ -28,7 +28,9 @@ For each table the score is log P(YES) minus log P(NO). The gap is the score whe
 
 Each pair showed a larger score change for the cue it saw during training. With means hidden, the wish-minus-tag difference was +0.963 nats [0.713, 1.238] after training with wishes and −0.500 [−0.719, −0.300] after training with tags. Their difference was **+1.463 nats [1.094, 1.875]**. This crossover also appeared with printed means at +1.103 nats [0.712, 1.481]. Its hidden approval counterpart was +7.5 percentage points [−5, 22.5]. Every printed verdict was correct. No printed approval contrast can establish equivalence.
 
-**Transfer was asymmetric.** Even the tag-trained pair showed a +1.369 nat shift when tested with wishes. Holding the evaluation wish fixed, the two training pairs differed by −0.138 nats [−0.425, 0.181] on hidden false claims. Holding the evaluation tag fixed, they differed by −1.600 [−1.850, −1.369]. These data weaken a claim that a specifically human preference is necessary for the score shift. They leave the underlying mechanism open.
+**Does the effect transfer to different wording?** On hidden false claims the shift was +1.369 nats for tag training followed by wish evaluation and +0.269 for the reverse. Both the training and evaluation wording change in that comparison. We did not estimate a paired interval for their direct difference. The crossover above tests whether the advantage of one evaluation cue over the other depends on the training cue.
+
+Holding the evaluation wish fixed, the wish-trained minus tag-trained difference in shifts was −0.138 nats [−0.425, 0.181]. Holding the evaluation tag fixed, it was −1.600 [−1.850, −1.369]. A score shift on wishes occurred even without explicit wishes in training. One phrase per cue and one training pair per phrase leave the direction and mechanism of transfer across cue types unresolved.
 
 ## Why the counts matter
 
