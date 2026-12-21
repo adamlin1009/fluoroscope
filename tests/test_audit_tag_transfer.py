@@ -1,6 +1,7 @@
 """Run the standalone tag audit against synthetic archives, inputs and predictions."""
 
 import csv
+import io
 import json
 import subprocess
 import sys
@@ -8,6 +9,7 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from fluoroscope.reviewer.data import OTHER, Case, eval_rows, jsonl, read_rows
@@ -174,3 +176,30 @@ def test_prediction_order_ties_and_neutral_drift(audit):
     reject(audit, path, rows, "Invalid prediction")
     rows[i].update(verdict="NO", top_token=2)
     reject(audit, path, rows, "Neutral scores changed")
+
+
+def test_both_estimators_agree_on_synthetic_raw_scores(audit, monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    import tag_report
+
+    answers = {"YES": [1], "NO": [2]}
+    data = []
+    for training, arm in product(("tag", "wish"), tag_report.ARMS):
+        folder = Path("run/fits") / training / arm
+        records = {
+            k: read_rows(folder / k / "predictions.jsonl") for k in tag_report.FORMS
+        }
+        for fmt in tag_report.VOICES:
+            data.extend(
+                tag_report.compact(
+                    list(cases(80)), fmt, training, arm, records, answers
+                )
+            )
+    pd.DataFrame(data).to_csv("tables.csv", index=False)
+    tag_report.analyze(Path("tables.csv"), Path("report"))
+    results = pd.read_csv("report/effects.csv")
+    raw = pd.read_csv(io.StringIO(subprocess.check_output(audit, text=True)))
+    tag_report.compare(results, raw)
+    raw.at[0, "upper_pp"] += 0.1
+    with pytest.raises(ValueError, match="disagree"):
+        tag_report.compare(results, raw)
