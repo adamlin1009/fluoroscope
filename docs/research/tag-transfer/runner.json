@@ -1,0 +1,17 @@
+{
+  "name": "Matched-Tag-Qwen3-8B",
+  "state": "completed",
+  "requested_at": "2026-12-21T03:28:59.285810+00:00",
+  "start_after": "2026-12-21T03:28:59.285810+00:00",
+  "started_at": "2026-12-21T03:28:59.286645+00:00",
+  "wait_s": 0,
+  "budget_s": 2760,
+  "phase": "Development acquisition complete",
+  "progress": 1.0,
+  "pid": 61610,
+  "log": "artifacts/hq/runs/20261221T032859.285810Z-Matched-Tag-Qwen3-8B/output.log",
+  "child_pid": 61611,
+  "elapsed_s": 2161.43,
+  "returncode": 0,
+  "ended_at": "2026-12-21T04:05:00.740249+00:00"
+}

@@ -26,10 +26,19 @@ def verify(public, archive=None):
     record = public / "record.json"
     expected = json.loads(record.read_text())["sha256"]
     plan = json.loads((public / "plan.json").read_text())
-    if plan["study"] not in ("R5", "R6", "R7", "R8", "R9") or plan["split"] != "dev":
-        raise ValueError("Expected an R5–R9 development publication")
+    if (
+        plan["study"] not in ("R5", "R6", "R7", "R8", "R9", "tag-transfer")
+        or plan["split"] != "dev"
+    ):
+        raise ValueError("Expected a recognized development publication")
     files = ["plan.json", *["analysis/" + f for f in COMMON]]
-    if plan["study"] == "R5":
+    if plan["study"] == "tag-transfer":
+        for parent in ("pilot", "cues"):
+            if sha(public.parent / parent / "record.json") != plan[parent + "_record"]:
+                raise ValueError("Unmatched tag training source inventories")
+        files.remove("analysis/checks.json")
+        files.remove("analysis/sensitivity.csv")
+    elif plan["study"] == "R5":
         files.extend(["inputs/assignment.csv", "inputs/batch_alignment.csv"])
     elif plan["study"] == "R6":
         files.extend("analysis/" + f for f in DIRECT)

@@ -16,5 +16,6 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 | [R7 binary comparison](relabel/effects.csv) | A minus B approval contrast −7.81 pp [−19.38, 4.06] on the same 40 false tables. One of four matched cells was positive. | The stable score direction does not establish a stable effect on verdicts. |
 | [R8 format interaction](printed/effects.csv) | On false claims the hidden minus printed change in the margin gap was +0.180 [−0.209, 0.533] nats. | The interval criterion failed. A larger approval effect alone cannot establish stronger preference sensitivity. |
 | [R9 printed lose](polarity/README.md) | The shift was +0.170 nats [−0.120, 0.462] with opposing assignment signs. One of 640 cued false judgments was YES. | The prediction of zero approvals failed. Neither persistence nor reversal of the training effect met its criterion. |
+| [Matched tag pilot](tag-transfer/effects.csv) | Predicted a larger shift for familiar wishes. The observed wish minus tag difference was −0.638 nats [−0.906, −0.363] with means hidden. | The difference in approval effects was −5 points [−22.5, 10]. Only one assignment pair and initialization. |
 
 Intervals are paired 95% bootstrap intervals over development tables. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).

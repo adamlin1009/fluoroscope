@@ -2,7 +2,7 @@
 
 **Current decision.** The investigator has put the [original comparison](comparison/README.md) on hold. [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
 
-**Latest development evidence.** [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
+**Latest development evidence.** [Matched software tags and wishes](tag-transfer/README.md), [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 
 **Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
 

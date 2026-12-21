@@ -13,5 +13,6 @@
 | Paired method exchange | [R7](relabel/README.md) removes the original between-table confound. It exchanges every method reference at once, including the order of letters in the rows. A and B are the only labels tested. |
 | [R8 format comparison](printed/README.md) | Removing printed means changes token count, familiarity and computational demands together. The 640 cued false judgments in each format reuse 40 tables. |
 | [R9 wish reversal](polarity/README.md) | Changing one verb changes both the wished-for outcome and the wording. Parsing and familiarity remain confounded. One false approval across eight fits on the same 40 tables gives little evidence about the population rate. |
+| [Matched software tag training](tag-transfer/README.md) | Neutral accuracy and the starting score gaps differ between the two training pairs. One wording per cue and a single matched assignment and seed cannot identify a specifically social mechanism. |
 
 Keep table, initialization and assignment variability separate. See [decisions](decisions.md) for which comparisons could reduce those uncertainties.
