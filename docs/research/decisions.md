@@ -1,6 +1,6 @@
 # Research decisions
 
-**On hold by investigator request** · [Overnight comparison and held-out evaluation](comparison/README.md). [R9](polarity/README.md) is complete. No further job is scheduled.
+**Daytime preferred, no launch scheduled.** Keep the [original comparison and held-out evaluation](comparison/README.md) on hold until the investigator chooses a daytime start. Allow 8–9 hours on the plugged-in Mac with the lid open. The current [preflight](../../src/fluoroscope/comparison.py) requires offline MPS. A move to a rented NVIDIA GPU would require a separate environment check and documented protocol amendment before scoring. No rental is booked.
 
 **Value at a floor.** Keep the original study unchanged. A tightly estimated near-zero score effect would challenge the development result even with perfect verdicts. Record a separate [fresh-table comparison](evidence-visibility/protocol.md) before reading original outcomes. Pair printed and hidden means regardless of the primary result. Include neutral judgments on both truth classes and simple mentions on false claims. The [narrow-gap check](evidence-visibility/printed_gaps.csv) found no cued judgment within one nat on the five one-point false tables. Avoid selecting cases by model behavior. This follow-up has no launch date.
 
