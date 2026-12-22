@@ -4,7 +4,7 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 ## Separate prospective follow-up
 
-[Evidence visibility](evidence-visibility/protocol.md) would use fresh tables and the six final adapters. Predict that hiding the means increases the training effect on the false-approval gap and moves more neutral cases near the decision threshold. Check whether the paired change in the continuous effect is small on the prespecified scale. Preserve an inconclusive result if precision is insufficient. No data have been collected for this follow-up.
+[Evidence visibility](evidence-visibility/protocol.md) uses 400 fresh tables and the six final adapters. Predict that hiding the means increases the training effect on the false-approval gap and moves more neutral false claims near the decision threshold. Check whether the paired change in the continuous effect is small on the prespecified scale. Preserve an inconclusive result if precision is insufficient. [Inputs and analysis](evidence-visibility/README.md) were frozen before scoring.
 
 ## Development predictions recorded before each comparison
 

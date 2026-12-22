@@ -1,6 +1,8 @@
 # Research decisions
 
-**Original comparison complete.** The [held-out result](comparison/results.md) was zero for false approvals under either wish and positive for the secondary score contrast. Use fresh data for any new confirmatory question. The [planned visibility comparison](evidence-visibility/protocol.md) is the next recommendation. It can reuse the six verified final adapters without further training. No follow-up is running or scheduled.
+**Evidence visibility authorized.** The investigator requested the [prospective follow-up](evidence-visibility/protocol.md) for December 22, 2026 in Vancouver. [Run it locally](evidence-visibility/README.md) once with 400 fresh tables and the six verified final adapters. The original primary remains unchanged. Preserve the full comparison even if false approvals stay at zero.
+
+**Original comparison complete.** The [held-out result](comparison/results.md) was zero for false approvals under either wish and positive for the secondary score contrast. Use fresh data for any new confirmatory question.
 
 **Stop development for the original question.** Before proposing another diagnostic, state which possible outcome would make the study invalid or change the decision to run it. If the decision stays the same either way, defer the diagnostic. Paraphrases, further tag training and extra seed checks address interpretation or generalization. A floor remains possible and the reporting rules already cover it. Preserve the [separate visibility study](evidence-visibility/protocol.md) regardless of the original result.
 
