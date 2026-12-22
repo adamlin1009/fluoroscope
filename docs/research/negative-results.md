@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Original held-out comparison](comparison/results.md) | The final author approval gap changed by zero in all three seeds. Neither cue elicited a false approval in either arm. | Zero variance on 200 tables leaves rare effects unresolved. A secondary score shift does not reverse this result. |
 | [E0 instrument failure](log.md#2026-12-18--e0--evidence-selection-screens-halted) | All neutral evidence-selection screens missed their competence criteria. The simplified lookup returned 32 valid letters but only 16 correct. | No opinion treatment ran. These screens cannot measure bias. |
 | [E0 incomplete retry and R1 stopped start](log.md) | The thinking retry saved only 16 of 32 rows. A separate three-seed setup stopped before a completed score or fit when the scope narrowed. | Exclude both attempts from performance estimates. |
 | [R1 floor](pilot/by_cue.csv) | The original final adapters approved zero false claims with printed means across all three cues. | Rare errors outside the sample remain possible. |

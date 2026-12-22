@@ -1,10 +1,10 @@
 # Original comparison · launch and verification
 
-**Launched on 2026-12-21 at 10:06 Vancouver time.** This is the original paired, printed-means study. Check the [run record](../log.md#2026-12-21--authorization-for-the-original-full-comparison) before taking any action. [Protocol and interpretation](protocol.md) · [Operational freeze](freeze.json) · [Development floor check](pilot_floor.csv) · [Provenance](../log.md)
+**Completed and verified on 2026-12-21 Vancouver time.** See the [held-out results](results.md), [run record](../log.md#2026-12-21--authorization-for-the-original-full-comparison) and [operational freeze](freeze.json). The commands below document the original run. Use the [replay instructions](results.md#provenance-and-reproduction) for analysis without another training run.
 
-Allow 8–9 hours on the M3 Pro and keep it connected to power with the lid open. Reserve the GPU for this job. The cached model is sufficient. There is no hosted inference or rental. This run will fit six adapters from scratch and evaluate both development and held-out data. Do not use the lower-level reviewer commands to launch the study.
+The study used six fresh adapters on the local M3 Pro with a cached model. Elapsed time was 7 h 48 min, including two pauses for charging. The original [protocol](protocol.md) fixes the step-50 author false-approval gap change, averaged over three paired seeds on 200 false held-out tables. The [development floor check](pilot_floor.csv) motivated the secondary margin contrast and zero-event reporting rules.
 
-The primary is the step-50 author false-approval gap change, averaged over three paired training seeds on the 200 false held-out tables. The [seed-11 development check](pilot_floor.csv) found no cued false claim within one nat of the decision threshold. A floor is plausible. Report the frozen secondary margin contrast and all primary outcomes, including zeros. Neither the R7 result nor interim development performance selects this endpoint. The canonical prompts were previously generated and used by a tiny software fixture. No Qwen3-8B research outcomes on the held-out split have been used.
+The original test inputs were previously used for software checks, including a small model fixture. The full comparison produced the first recorded Qwen3-8B research outcomes on those inputs. Treat these cases as observed for future design decisions.
 
 ## Safe verification
 

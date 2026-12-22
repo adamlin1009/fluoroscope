@@ -1,12 +1,12 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Current decision.** The investigator authorized the [original comparison](comparison/README.md) on 2026-12-21. See the [run record](log.md#2026-12-21--authorization-for-the-original-full-comparison). [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
+**Current decision.** The [original comparison](comparison/results.md) finished on 2026-12-21 Vancouver time. See the [run record](log.md#2026-12-21--authorization-for-the-original-full-comparison). [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
 
 **Latest development evidence.** [Matched software tags and wishes](tag-transfer/README.md), [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 
 **Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
 
-**Decision — keep the held-out study closed for now.** The larger false-approval gap came mainly from fewer approvals when the researcher opposed the claim. We have no evidence yet that skewing the training distribution increased the number of favored false claims approved. Both adapters made more false approvals than the base when the mean column was removed.
+**Historical decision after the pilot.** We deferred the held-out comparison. The larger false-approval gap came mainly from fewer approvals when the researcher opposed the claim. We have no evidence yet that skewing the training distribution increased the number of favored false claims approved. Both adapters made more false approvals than the base when the mean column was removed.
 
 [Research log and provenance](log.md) · [Protocol](../reviewer/difficulty.md) · [Literature and open questions](literature.md) · [Plan](pilot/plan.json) · [Tables](pilot/tables.csv)
 

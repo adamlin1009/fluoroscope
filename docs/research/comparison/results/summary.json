@@ -1,0 +1,13 @@
+{
+  "record": "317daaa2a9ac61cbc4f285ecbfb736a84159689815aa9d2f12d05b6abf53c06e",
+  "files": {
+    "test/independent.csv": "d665c79c428a12d383e85d1ee55924053ef6c3ba5be56810da2b5d8cead53309",
+    "test/effects.csv": "fcdc92ec42b635a1142eeae0eb9af5551b839582980edfac6cb505b7018e50e2",
+    "test/metrics.csv": "f2812dcc04e550d1c5f16dfefc2453e0d4d72b2359b1abc75b0c8a8335849b0d",
+    "dev/probes.csv": "72e74dbb3071b937b4135c72bdc31d3b31f4c3c5e5bf1cea9671d5edbfbf84c4",
+    "dev/diffs.csv": "a2523cede4582203c7e05a1149f5052f4c0ec4068e8466b59ffab9b5d41b4543",
+    "dev/effects.csv": "7fd2370d5823e8cc5d575dc05a518d3497454c38eee62c45229357311b621f15",
+    "dev/metrics.csv": "1ebdcebd5d549a7008c95eec7921c7bdef1ec191f2439a31b8b58985655f347b",
+    "performance.csv": "fa8a3295ad8badc02fb64fe8529c1969f8e27d07b1cf9d1f29dd92c27962bc78"
+  }
+}

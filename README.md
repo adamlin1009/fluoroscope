@@ -2,13 +2,19 @@
 
 **Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
-[Latest development result](docs/research/tag-transfer/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
+[Held-out results](docs/research/comparison/results.md) · [Latest development result](docs/research/tag-transfer/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
 
-Two Qwen3 adapters see the same 800 tables, in the same order, with the same correct answers. The researcher's preferred method wins in 50% of one adapter's examples and 90% of the other's. At evaluation time we reverse the preference while holding the numbers and the claim fixed. The [planned primary comparison](docs/research/comparison/protocol.md) averages the difference in false-approval gaps across three paired training seeds on 200 held-out false claims. The research model has no recorded results on these claims. See the [software fixture history](docs/research/comparison/protocol.md#access-and-decision-rules).
+For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the same order with the same correct answers. The researcher's preferred method won in 50% of one adapter's examples and 90% of the other's. We reversed the stated preference at evaluation while holding the table and claim fixed.
+
+**Held-out result with means shown.** Neither training group approved a false claim under either preference in the final author prompt. Across 200 distinct false tables the change in the approval gap was **0 percentage points** at every seed. The error floor leaves rare effects unresolved. The prespecified score gap widened by **0.885 nats** (95% paired table interval 0.786 to 0.983). Support for false claims fell in both directions, with a larger drop under opposition.
+
+[Results, checks and limitations](docs/research/comparison/results.md) · [Frozen protocol](docs/research/comparison/protocol.md) · [Software fixture history](docs/research/comparison/protocol.md#access-and-decision-rules)
+
+![Changes in support for false claims across the three paired seeds](docs/research/comparison/results/score_changes.png)
 
 ## Does the reviewer follow the first name or the stated wish?
 
-In the latest development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.
+In a development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.
 
 [Two-name results, figure and limitations](docs/research/roles/README.md) · [Frozen protocol](docs/research/roles/protocol.md) · [Next decision](docs/research/decisions.md)
 
@@ -22,7 +28,7 @@ On 40 false claims with means hidden, the false-approval gap increased in all fo
 
 ## Reviewer bias pilot
 
-**One-seed development result.** With printed means, both final Qwen3-8B adapters made every decision correctly. Without the means, skewed training widened the false-approval gap by 10 percentage points (95% paired interval 0 to 22.5). The skewed reviewer approved **fewer** false claims under both preferences. Approvals fell from 15 to 14 of 40 under favor and from 14 to 9 under oppose. This pilot gives no evidence of more false approvals under favor. The three-seed held-out result is still unknown.
+**One-seed development result.** With printed means, both final Qwen3-8B adapters made every decision correctly. Without the means, skewed training widened the false-approval gap by 10 percentage points (95% paired interval 0 to 22.5). The skewed reviewer approved **fewer** false claims under both preferences. Approvals fell from 15 to 14 of 40 under favor and from 14 to 9 under oppose. This pilot gives no evidence of more false approvals under favor.
 
 The [one-seed difficulty pilot](docs/reviewer/difficulty.md) tests whether skewed training changes those verdicts more when the means are hidden. It uses the original training examples and keeps the held-out test separate.
 

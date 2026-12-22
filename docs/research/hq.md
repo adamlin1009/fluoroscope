@@ -1,6 +1,6 @@
 # Fluoroscope HQ
 
-Read [decisions](decisions.md), [claims](claims.md), [hypotheses](hypotheses.md) and the latest [log](log.md) entry at handoff. The investigator sets direction. Lead Codex coordinates the work. Keep held-out outcomes closed and keep the paper deferred.
+Read [decisions](decisions.md), [claims](claims.md), [hypotheses](hypotheses.md) and the latest [log](log.md) entry at handoff. The investigator sets direction. Lead Codex coordinates the work. The [original result](comparison/results.md) is now observed. Preserve the archive and keep any future confirmatory data separate. The paper is deferred.
 
 ## Open the workspace
 

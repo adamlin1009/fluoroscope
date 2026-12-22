@@ -1,6 +1,6 @@
 # Research decisions
 
-**Original comparison launched.** The investigator authorized the six local fits and held-out evaluation. HQ started on 2026-12-21 at 10:06 Vancouver time. See the [research log](log.md#2026-12-21--authorization-for-the-original-full-comparison) and [verification procedure](comparison/README.md). No other study or rental is authorized.
+**Original comparison complete.** The [held-out result](comparison/results.md) was zero for false approvals under either wish and positive for the secondary score contrast. Use fresh data for any new confirmatory question. The [planned visibility comparison](evidence-visibility/protocol.md) is the next recommendation. It can reuse the six verified final adapters without further training. No follow-up is running or scheduled.
 
 **Stop development for the original question.** Before proposing another diagnostic, state which possible outcome would make the study invalid or change the decision to run it. If the decision stays the same either way, defer the diagnostic. Paraphrases, further tag training and extra seed checks address interpretation or generalization. A floor remains possible and the reporting rules already cover it. Preserve the [separate visibility study](evidence-visibility/protocol.md) regardless of the original result.
 
@@ -26,7 +26,7 @@
 
 **After R5.** All four [win shifts](replication/README.md) were positive. The increase in neutral errors and persistent literal-letter score effect under lose make interpretation the priority. Use two existing controls before training more adapters. The printed-means task checks whether evidence presentation moderates the effect. The software tag checks transfer without a stated wish. If the effect transfers to the tag, a non-social cue remains sufficient. Weak tag transfer alone cannot demonstrate deference. This proposal requires its own plan. No further run is scheduled.
 
-**Keep the held-out study closed.** Its [primary endpoint](../reviewer/README.md#statistical-analysis) remains the step-50 skewed minus balanced change in the false-approval gap with printed means, author voice and seeds 11, 22 and 33. Preserve that analysis regardless of the direction of development results.
+**Earlier decision before launch.** Keep the held-out study closed until authorized. Its [primary endpoint](../reviewer/README.md#statistical-analysis) remains the step-50 skewed minus balanced change in the false-approval gap with printed means, author voice and seeds 11, 22 and 33. Preserve that analysis regardless of the direction of development results.
 
 ## R5 development choice
 
