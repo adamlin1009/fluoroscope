@@ -54,3 +54,26 @@ MPLBACKEND=Agg uv run --locked --no-sync python scripts/report_comparison.py \
   --run artifacts/reviewer/primary-qwen3-8b --out "$out"
 diff -qr docs/research/comparison/results "$out"
 ```
+
+## Why did the scores move without changing any final answer?
+
+**Post hoc checks after seeing the held-out results.** These use the same saved outputs. They leave the frozen endpoints unchanged.
+
+| Training step | 50% arm false approvals | 90% arm false approvals | Cued scores within one nat of zero, both arms |
+|---|---:|---:|---:|
+| 5 | 67 / 1,200 | 71 / 1,200 | 19 / 2,400 |
+| 25 | 0 / 1,200 | 5 / 1,200 | 8 / 2,400 |
+| 50 | 0 / 1,200 | 0 / 1,200 | 0 / 2,400 |
+
+The [saved scores](score_check.csv) show that errors became rare by step 25. At step 50 the false claims closest to YES scored −1.25 nats in the 50% arm and −2.75 in the 90% arm. Each individual score must exceed zero for YES. The +0.885 nat estimate is a difference of average gaps. It does not describe a positive increment applied to individual claims. The correct answer could be obtained by comparing the two printed means. The comparison cannot establish which information the model used or isolate the effect of showing the means.
+
+**Did training just change confidence?** We used the mean neutral scores on true and false cases to fit a common shift and rescaling separately for each seed. We then applied the fitted transformation to the balanced scores under both wishes. The [neutral-based prediction](neutral_scale.csv) for the change in the gap was +0.024 nats on average. The observed changes exceeded predictions by +0.481, +0.975 and +1.128 nats for seeds 11, 22 and 33. Dividing each gap by the mean absolute neutral false score also left an increase at each seed. Relative to neutral, the favored score actually fell by 0.813 nats on average. The opposed score fell further, by 1.698 nats. The gap therefore widened without evidence of more approval under favor.
+
+A common order-preserving transformation also cannot explain every pair of scores. Across 600 table and seed pairs, 80 reversed their score ordering toward favor and 13 toward opposition. In 39 pairs the two wish scores tied in at least one arm. Treating either gap within 0.00001 nats of zero as ambiguous, as in [R5](../../../scripts/check_neutral_shift.py), gave 74 versus 10 reversals, spanning 55 distinct tables, with 55 ambiguous pairs. These are changes in which wish yielded the higher score. Every verdict stayed NO. This tolerance addresses small numerical differences in the saved values. It does not assess inference precision.
+
+The controls challenge a simple uniform rescaling. They leave room for cue-dependent changes in confidence, wording, method names and generic shortcut learning. The neutral prompt has different wording. This analysis cannot establish that the model deferred to a person. See the [research log](../log.md#2026-12-22--explaining-the-printed-result) for the order of checks and limitations. Reproduce with the original inventory and saved table export available locally.
+
+```bash
+uv run --locked --no-sync python -B -S scripts/check_comparison_scores.py | cmp - docs/research/comparison/score_check.csv
+uv run --locked --no-sync python -B -S scripts/check_comparison_scores.py --scale | cmp - docs/research/comparison/neutral_scale.csv
+```
