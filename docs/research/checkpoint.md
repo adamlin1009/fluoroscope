@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**All 200 development tables.** [Averaging scores across six orders](ensemble/results.md) fell short of the false-approval target in every training block. The score interaction between training and evaluation sentences survived. The verdict interaction was positive after averaging, and its paired change from the original order remains uncertain. [Reproduce all four recent studies](ensemble/README.md#public-replay).
+**All 200 development tables.** [Averaging scores across six orders](ensemble/results.md) fell short of the false-approval target in every training block. The score interaction between training and evaluation sentences survived. The verdict interaction was positive after averaging, and its paired change from the original order remains uncertain. [Reproduce all five recent studies](ensemble/README.md#public-replay).
 
 **Order intervention.** [The matched permutations](order/results.md) changed error rates substantially without changing any mean. Fine-tuned adapters had a +15.37 point false-approval contrast for last versus earlier positions, with fewest errors in the middle. The unadapted model had a −19.56 point contrast. The study cannot isolate the cause of this difference or establish generalized recency.
 

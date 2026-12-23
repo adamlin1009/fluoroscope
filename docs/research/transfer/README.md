@@ -30,3 +30,18 @@ transfer_cloud fetch --pin "$PIN"
 ```
 
 Repeat only the fetch until the file inventory verifies. The worker runs with the Hugging Face cache offline and a 35-minute timeout. The archived run uses the original model and adapters. A regenerated parent requires its own digest and should be reported separately.
+
+## Replay public results
+
+Use `bash scripts/replay_panel.sh` from the repository root for all five recent comparisons. To verify only this study, run the following.
+
+```bash
+d=docs/research/transfer/results
+python3 -I -S scripts/audit_transfer.py "$d"
+python3 -S scripts/transfer_report.py "$d"
+MPLBACKEND=Agg uv run --locked python scripts/plot_transfer.py "$d/effects.csv" figures/research/transfer
+```
+
+In [tables.csv](results/tables.csv), each row gives 90% minus 50% changes in YES votes and log margins within a table, wording pair, training block, training cue and evaluation cue. The audit reconstructs all 882 effects and their table and block intervals. The primary [effect row](results/effects.csv) has truth NO, pair novel, difference for both train and evaluation, and block mean. Each aggregate novel vote effect averages already-thresholded decisions across the three pairs.
+
+[Counts](results/counts.csv) report absolute YES totals and sums of log margins over each 100-table cell. They include the base separately. The report helper checks the totals against the table changes and validates all [direct answers](results/comprehension.csv). These commands can verify the public arithmetic. Validating original model calls requires the private archive.

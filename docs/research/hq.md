@@ -20,7 +20,7 @@ The local layout presets are listed by `cmux layout list`. If only a panel is mi
 
 ## Replay recent development comparisons
 
-Run `bash scripts/replay_panel.sh` for the training-sentence crossover, wording, column-order and averaging studies. It checks the public arithmetic and produces fresh plots without model access. [Verification limits](ensemble/README.md#public-replay)
+Run `bash scripts/replay_panel.sh` for the training-sentence crossover, wording, column-order, averaging and wording transfer studies. It checks the public arithmetic and produces fresh plots without model access. [Verification limits](ensemble/README.md#public-replay)
 
 ## Run a job
 

@@ -28,7 +28,7 @@ Yes. We [moved paired observations through all six orders](docs/research/order/r
 
 [Averaging all six orders](docs/research/ensemble/results.md) reduced false approvals by 5.63 points on those 54 tables and increased them by 4.89 points on the remaining 46 false claims. Across the full panel, the reduction was **0.79 points** against the original order and **0.14 points** against one uniformly random order. None of six blocks met the five-point target. True rejections fell by 2.26 points versus the original order.
 
-Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order and averaging comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
+Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging and transfer comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
 
 ## Does the stronger response follow the training sentence?
 
