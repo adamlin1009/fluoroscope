@@ -6,6 +6,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 [Evidence visibility](evidence-visibility/protocol.md) uses 400 fresh tables and the six final adapters. Predict that hiding the means increases the training effect on the false-approval gap and moves more neutral false claims near the decision threshold. Check whether the paired change in the continuous effect is small on the prespecified scale. Preserve an inconclusive result if precision is insufficient. [Inputs and analysis](evidence-visibility/README.md) were frozen before scoring.
 
+**Observed after verification.** Both [directional predictions](evidence-visibility/results.md) were supported. The score interaction interval crossed the +0.5 nat boundary, leaving the prespecified magnitude question unresolved.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

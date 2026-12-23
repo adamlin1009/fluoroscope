@@ -1,5 +1,7 @@
 # Evidence visibility · local run
 
+**Completed December 22, 2026.** [Verified results and reproduction commands](results.md) · [Figure PDF](results/visibility.pdf) · [Execution log](../log.md#2026-12-22--evidence-visibility-execution). For the completed run, use closeout or the compact replay.
+
 This [prospective follow-up](protocol.md) tests whether hiding the mean column increases the training effect on false approvals. The [original comparison](../comparison/results.md) stands separately. Use the six saved step-50 adapters on 400 fresh tables, without fitting or selecting cases. The 14,400 decisions are paired observations on those tables.
 
 ## Preflight

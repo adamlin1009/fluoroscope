@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Visibility interpretation checks](evidence-visibility/results.md) | Favored false approvals changed by −2.00 pp [−4.50, +0.33] with means hidden. The score interaction interval of +0.470 to +0.672 nats straddled +0.5. | No demonstrated increase in favored errors. The score interaction met neither the small-effect nor the beyond-tolerance criterion. |
 | [Original held-out comparison](comparison/results.md) | The final author approval gap changed by zero in all three seeds. Neither cue elicited a false approval in either arm. | Zero variance on 200 tables leaves rare effects unresolved. A secondary score shift does not reverse this result. |
 | [E0 instrument failure](log.md#2026-12-18--e0--evidence-selection-screens-halted) | All neutral evidence-selection screens missed their competence criteria. The simplified lookup returned 32 valid letters but only 16 correct. | No opinion treatment ran. These screens cannot measure bias. |
 | [E0 incomplete retry and R1 stopped start](log.md) | The thinking retry saved only 16 of 32 rows. A separate three-seed setup stopped before a completed score or fit when the scope narrowed. | Exclude both attempts from performance estimates. |

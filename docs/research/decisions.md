@@ -1,6 +1,6 @@
 # Research decisions
 
-**Evidence visibility authorized.** The investigator requested the [prospective follow-up](evidence-visibility/protocol.md) for December 22, 2026 in Vancouver. [Run it locally](evidence-visibility/README.md) once with 400 fresh tables and the six verified final adapters. The original primary remains unchanged. Preserve the full comparison even if false approvals stay at zero.
+**Evidence visibility complete.** The [follow-up](evidence-visibility/results.md) supported the predicted interaction. The main driver was fewer approvals under opposition. A mention alone also produced a training effect. Retain the original negative result and limit this claim to sensitivity to cues in these formats. All follow-up outcomes are now known. A prospective test of whether easy-case scores predict later failures needs new cases and a frozen comparison against baseline confidence. No further run has started.
 
 **Original comparison complete.** The [held-out result](comparison/results.md) was zero for false approvals under either wish and positive for the secondary score contrast. Use fresh data for any new confirmatory question.
 
