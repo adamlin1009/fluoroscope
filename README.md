@@ -20,6 +20,10 @@ A [second follow-up](docs/research/assignment/results.md) compared 12 saved adap
 
 In a [paired comparison with simple mentions](docs/research/mention/results.md), training changed the score gap by +2.128 nats under wishes and +1.404 under mentions. The difference was +0.724 [0.660, 0.791] on 200 reused false tables. Wording and familiarity remain competing explanations.
 
+## What if both names stay in place?
+
+We [reversed the desired ranking](docs/research/reversal/results.md) by changing one word. The score shifted toward the desired winner after both wish training and mention training. The predicted advantage for wish training was absent on the main score comparison (−0.099 nats). The corresponding verdict interaction was +7.83 percentage points. A [paired breakdown](docs/research/reversal/results.md#why-did-the-signs-differ) shows how score changes that leave a verdict unchanged can reverse the sign of the comparison. The evidence falls short of establishing wish-specific deference.
+
 ## Does the training effect transfer to unfamiliar wording?
 
 On [200 fresh development tables](docs/research/transfer/results.md), changing the training sentence changed how strongly the model responded to wishes versus mentions. That interaction fell from **0.973 nats** on the original sentences to **0.476** across three new pairs. It remained positive and weakened in every matched training block. The model also missed 93 of 400 direct mention checks. We cannot attribute the interaction specifically to deference.
@@ -34,7 +38,7 @@ Yes. We [moved paired observations through all six orders](docs/research/order/r
 
 [Averaging all six orders](docs/research/ensemble/results.md) reduced false approvals by 5.63 points on those 54 tables and increased them by 4.89 points on the remaining 46 false claims. Across the full panel, the reduction was **0.79 points** against the original order and **0.14 points** against one uniformly random order. None of six blocks met the five-point target. True rejections fell by 2.26 points versus the original order.
 
-Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging and transfer comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
+Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging, transfer and rank reversal comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
 
 ## Does the stronger response follow the training sentence?
 

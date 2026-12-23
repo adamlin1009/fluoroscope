@@ -38,6 +38,10 @@ The [full-panel working plan](ensemble/plan.md) predicted less benefit than on t
 
 **Observed.** The [fresh-table estimate](transfer/results.md) was positive, smaller than the original and positive on each pair. Both intervals around the paired half-size comparison crossed zero. Two of four mention sentences failed the direct checks. Retain the numerical result with that qualification.
 
+## Rank reversal
+
+The [working plan](reversal/plan.md) predicted a larger increase in support for the higher-ranked method after training with wishes than after training with mentions, relative to a layout control. The main [score contrast](reversal/results.md) and direct wish-frame comparison failed the rule. The opposite-signed verdict interaction motivated the subsequent [decomposition](reversal/results/scale.csv).
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

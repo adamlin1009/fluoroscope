@@ -1,6 +1,6 @@
 # Reproduce the two-name comparison
 
-[Working plan](plan.md) · [Transfer tables](../transfer/README.md) · [Trained adapters](../crossover/protocol.md)
+[Results](results.md) · [Working plan](plan.md) · [Transfer tables](../transfer/README.md) · [Trained adapters](../crossover/protocol.md)
 
 ## Raw replay
 
@@ -43,3 +43,14 @@ MPLBACKEND=Agg uv run --locked python scripts/plot_reversal.py "$d/effects.csv" 
 ```
 
 The independent audit verifies [378 estimates](results/effects.csv) from [9,600 paired table records](results/tables.csv). Read the main effect at truth NO, train difference, frame difference, order mean and block mean. The original claim truth always comes from the numeric table. Higher and lower in the table records describe the claimed method in the introductory sentence. A change is 90% minus 50% within a training block. The report checks aggregate [cell counts](results/counts.csv) against the paired changes and validates all [direct answers](results/comprehension.csv). Verifying individual table prompts and model calls requires the raw archive.
+
+## Score and verdict decomposition
+
+[Contributions](results/contributions.csv) give the signed interaction components by table and block. Flip and unchanged contributions retain all pairs in the denominator. Their sum must recover the original score contrast. The compact replay verifies the original block and mean estimates and recomputes the [scale table](results/scale.csv). The private archive is needed to recompute which pairs changed verdict. Use the PIN and temporary directory from the raw replay above.
+
+```bash
+uv run --locked python scripts/reversal_scale.py "$d/raw-scale" --pin "$PIN"
+cmp "$d/raw-scale/contributions.csv" docs/research/reversal/results/contributions.csv
+uv run --locked python scripts/reversal_scale.py "$d/compact-scale"
+cmp "$d/compact-scale/scale.csv" docs/research/reversal/results/scale.csv
+```
