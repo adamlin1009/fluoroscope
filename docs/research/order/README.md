@@ -12,7 +12,7 @@ d=figures/research/order-replay
 HF_HUB_OFFLINE=1 MPLBACKEND=Agg uv run --locked python scripts/wording.py analyze --study order-v1 --pin "$PIN" --out "$d"
 ```
 
-The shared scoring command validates the saved plan, original IDs, all scores and the returned file list. The independent audit reconstructs claim truth and dissent position directly from the numbers in each prompt. Its numerical implementation uses only the Python standard library.
+The shared scoring command validates the saved plan, original IDs, all scores and the returned file list. The independent audit reconstructs claim truth and dissent position directly from the numbers in each prompt. Its numerical implementation uses only the Python standard library. The command also renders the PDF and PNG and exports the descriptive order stability check.
 
 ## Compact replay
 
@@ -43,3 +43,7 @@ order_cloud fetch --pin "$PIN"
 ```
 
 Repeat only the fetch while pending. Verify data integrity after the remote app stops. A successful retrieval moves the verified files to `artifacts/reviewer/order-v1/cuda/`. Keep incomplete attempts and their logs for diagnosis.
+
+## Stability across all orders
+
+In `stability.csv` each row is a table and model. Each of its four fixed cues appears once in the histogram. The field `errors_0` counts prompts answered correctly under all six orders. The field `errors_6` counts prompts always answered incorrectly. Sum fields 1 through 5 to count prompts whose verdict depends on order. Exclude the base from adapter summaries. Do not treat prompts on a shared table as independent draws.

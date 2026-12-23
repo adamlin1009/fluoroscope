@@ -8,6 +8,8 @@ import crossover_io as io
 import wording
 from audit_order import audit
 from order_analysis import analyze
+from order_stability import export
+from plot_order import plot
 from wording_report import _csv, performance
 
 
@@ -72,5 +74,7 @@ def report(data, checks, info, parent, out: Path):
         audit(data, stage)
         _csv(stage / "repeats.csv", list(repeats(data, parent)))
         _csv(stage / "performance.csv", list(performance(info["fits"])))
+        export(data, stage / "stability.csv")
+        plot(stage / "effects.csv", stage)
         stage.rename(out)
     print("Verified order estimates and original-order repeats.")
