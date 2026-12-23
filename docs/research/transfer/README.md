@@ -33,7 +33,7 @@ Repeat only the fetch until the file inventory verifies. The worker runs with th
 
 ## Replay public results
 
-Use `bash scripts/replay_panel.sh` from the repository root for all five recent comparisons. To verify only this study, run the following.
+Use `bash scripts/replay_panel.sh` from the repository root for all six recent comparisons. To verify only this study, run the following.
 
 ```bash
 d=docs/research/transfer/results

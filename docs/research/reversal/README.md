@@ -1,0 +1,45 @@
+# Reproduce the two-name comparison
+
+[Working plan](plan.md) · [Transfer tables](../transfer/README.md) · [Trained adapters](../crossover/protocol.md)
+
+## Raw replay
+
+Restore the original crossover-v1 and reversal-v1 archives under `artifacts/reviewer/`. Use Python 3.12 and the project lock. This command makes no model calls.
+
+```bash
+PIN=d31c89a3feff3480a34bb81ff28325b2dfad890b48a298306468f94cd174cfb1
+mkdir -p artifacts/reviewer
+d=$(mktemp -d artifacts/reviewer/reversal-replay.XXXXXXXX)
+MPLBACKEND=Agg HF_HUB_OFFLINE=1 uv run --locked python scripts/wording.py --study reversal-v1 analyze --pin "$PIN" --out "$d/analysis"
+```
+
+The raw audit parses the tables, identifies which method is higher in each sentence and checks all predicted scores and labels. The paired table changes are rebuilt from the raw decisions and checked against the public summary equations. All frames, method orders and answers remain in the analysis, including failed checks. The base has separate counts and no training contrast.
+
+## Cloud reproduction
+
+Use a separate checkout, a local tokenizer and the [parent study's read-only model and adapter volumes](../crossover/README.md). Check active jobs, rates, credits and the current spend limit before submission. For new parent weights record a new parent digest and keep the results separate. Use the newly printed PIN for the rest of the commands.
+
+```bash
+PARENT=c88800ac9b606beb2779cfb073a0d3907e5aafd10fb403799d81592e7a2858e7
+HF_HUB_OFFLINE=1 uv run --locked python scripts/wording.py --study reversal-v1 prepare --pin "$PARENT"
+reversal_cloud() { uv run --no-project --python 3.12 --with 'modal==1.7.1' python -B -u scripts/wording.py --study reversal-v1 "$@"; }
+reversal_cloud check --pin "$PIN"
+# Billable. The example assumes a verified USD 20 workspace spend limit.
+reversal_cloud submit --pin "$PIN" --verified-spend-limit 20
+reversal_cloud fetch --pin "$PIN"
+```
+
+Repeat only the fetch while pending. Once it verifies the complete inventory, use the raw replay command with the new plan digest. Preserve both plan and output hashes.
+
+## Public replay
+
+Run `bash scripts/replay_panel.sh` to verify all six recent development studies or the following commands for this study alone.
+
+```bash
+d=docs/research/reversal/results
+python3 -I -S scripts/audit_reversal.py "$d"
+python3 -S scripts/reversal_report.py "$d"
+MPLBACKEND=Agg uv run --locked python scripts/plot_reversal.py "$d/effects.csv" figures/research/reversal
+```
+
+The independent audit verifies [378 estimates](results/effects.csv) from [9,600 paired table records](results/tables.csv). Read the main effect at truth NO, train difference, frame difference, order mean and block mean. The original claim truth always comes from the numeric table. Higher and lower in the table records describe the claimed method in the introductory sentence. A change is 90% minus 50% within a training block. The report checks aggregate [cell counts](results/counts.csv) against the paired changes and validates all [direct answers](results/comprehension.csv). Verifying individual table prompts and model calls requires the raw archive.
