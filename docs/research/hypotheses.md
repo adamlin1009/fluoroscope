@@ -36,6 +36,8 @@ The [full-panel working plan](ensemble/plan.md) predicted less benefit than on t
 
 [Transfer study](transfer/plan.md). Expect a positive original score interaction and a smaller positive interaction pooled across three unfamiliar sentence pairs. Compare to half of the new original-order estimate using the same tables and training blocks. The log records the tests that would weaken this reading.
 
+**Observed.** The [fresh-table estimate](transfer/results.md) was positive, smaller than the original and positive on each pair. Both intervals around the paired half-size comparison crossed zero. Two of four mention sentences failed the direct checks. Retain the numerical result with that qualification.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

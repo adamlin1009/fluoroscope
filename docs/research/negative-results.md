@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Fresh transfer check](transfer/results.md) | All 400 wish checks passed but 93/400 mention checks failed. The interaction relative to half the original was −0.010 nats [−0.310, +0.290] over blocks. | Query interpretation, word matching and sensitivity to the desired outcome remain entangled. |
 | [Six-order averaging](ensemble/results.md) | No block met the five-point false-approval reduction. The improvement on 54 selected tables was offset by more mistakes on the other 46. | Averaging reduced true rejections. The costs and effects may differ on other tasks or models. |
 | [Position gradient](order/results.md) | False errors were least frequent in the middle. For adapters the post hoc last-versus-first difference of +6.30 points has a table interval [−0.04, 12.67]. | The primary difference does not establish that error increases steadily with position. |
 | [Wording and direct checks](wording/results.md) | Neither consistent name tracking nor consistent reversal met the four-interval criterion. All models answered NO when the writer wanted B to lose and the question asked if the writer wanted A to win. | The new lose construction, the inference to the other method and the forced choice remain entangled. |

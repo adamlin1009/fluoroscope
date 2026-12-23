@@ -1,6 +1,6 @@
 # Replay the fresh-table comparison
 
-[Question, predictions and exact sentences](plan.md) · [Training protocol](../crossover/protocol.md) · [Preceding order comparison](../ensemble/results.md)
+[Results](results.md) · [Question, predictions and exact sentences](plan.md) · [Training protocol](../crossover/protocol.md) · [Preceding order comparison](../ensemble/results.md)
 
 ## Raw reproduction
 
