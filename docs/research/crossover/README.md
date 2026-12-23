@@ -1,0 +1,56 @@
+# Detached experiments on Modal
+
+The [pilot](pilot.md) measures backend and batching differences. The [crossed study](protocol.md) has its own inputs and requires a separate launch. Both use the frozen project lockfile in a Linux Python 3.12 image. Modal runs in a separate uv environment. Keep credentials in the local Modal profile. The image includes selected source files and the two uv manifests. The only study payload is the plan and its listed synthetic JSONL files. A CPU job downloads the public pinned model and verifies its files before requesting a GPU. The CUDA worker uses native operators with `HF_HUB_OFFLINE=1` and `USE_HUB_KERNELS=NO` to avoid downloading unpinned GPU extensions.
+
+## Before launch
+
+From the repository root, check the active workspace, current rates, remaining credits and the saved **Spend limit** in Usage & Billing. Recheck these before a retry. The command below records the operator's observed limit in USD. It cannot change or query the dashboard limit. Do not use a value above 50. The examples assume a verified limit of 20. [Modal budgets](https://modal.com/docs/guide/budgets) distinguish total usage from out-of-pocket charges. Storage charges can continue when compute stops. Include data transfer, builder time, CPU staging and possible preemptions in the budget.
+
+```bash
+cloud() { uv run --no-project --python 3.12 --with 'modal==1.7.1' python -B -u scripts/cloud.py "$@"; }
+provider() { uvx --from 'modal==1.7.1' modal "$@"; }
+study() { HF_HUB_OFFLINE=1 uv run --locked --no-sync python -B -u scripts/crossover.py "$@"; }
+provider profile list
+provider billing rates --json
+provider billing summary --json
+```
+
+## Pilot
+
+Use the same cached Qwen3 files as the [original comparison](../comparison/model.json). Prepare each study once. Preserve the printed plan digest independently in the log before dispatch. Use the recorded digest for later checks. The Mac reference needs Apple Silicon on AC power. The cloud submission is billable.
+
+```bash
+study prepare-pilot
+PILOT_PIN='replace-with-recorded-digest'
+study mac --pin "$PILOT_PIN"
+cloud check pilot --pin "$PILOT_PIN"
+cloud submit pilot --pin "$PILOT_PIN" --verified-spend-limit 20
+cloud status pilot --pin "$PILOT_PIN"
+cloud fetch pilot --pin "$PILOT_PIN"
+study compare --pin "$PILOT_PIN"
+```
+
+The pilot never starts the next experiment. Verify the actual numerical differences, training throughput and billing. The planning estimate scales five training steps and one batch-eight pass tenfold per fit. That also scales some fixed loading time. It excludes new container startup, separate scoring model reload, staging and output transfer. It is a rough projection.
+
+## Main study
+
+Record the decision, time window and budget separately. The main controller permits a maximum of eight hours per dispatch including preflight, with a 20-minute execution timeout per fit. Check that the remaining budget covers the whole study before resuming. Use one GPU at a time. Every fit gets a fresh process and a clean base model. The remote coordinator never sees another fit's behavioral outputs.
+
+```bash
+study prepare-main --pin "$PILOT_PIN"
+MAIN_PIN='replace-with-recorded-digest'
+cloud check main --pin "$MAIN_PIN"
+cloud submit main --pin "$MAIN_PIN" --verified-spend-limit 20
+cloud status main --pin "$MAIN_PIN"
+cloud fetch main --pin "$MAIN_PIN"
+study analyze --pin "$MAIN_PIN"
+python3 scripts/audit_crossover.py artifacts/reviewer/crossover-v1
+```
+
+## Observe and recover
+
+Keep the laptop connected until the launcher prints `Detached` and writes the app and call IDs to `artifacts/reviewer/<study>/dispatch-*/submitted.json`. The coordinator then runs on Modal. The launcher can report “App completed” when the local submission exits. Require a completed call and verified fetch for scientific use. `provider app logs "$APP_ID" --tail 20` shows operational progress. `provider app stop "$APP_ID"` stops a specific app. Inspect the actual ID before stopping anything. Never launch a duplicate to check status.
+
+Fetch promptly after completion. A pending status has no results yet. The local fetch verifies the receipt, every named file, token inputs, prediction coverage and checkpoints before publishing each fit. Retry interrupted transfers with the same fetch command. When the SDK reports expired output, the launcher recovers the file index from the published markers on the results volume. The model cache lives in `fluoroscope-qwen3-v1` and fit directories in `fluoroscope-fits-v1` under the plan digest. Keep independent copies of the local inputs, plan, source, IDs and downloaded outputs. The volumes persist beyond app shutdown.
+
+If a fit fails, save the logs and investigate first. Only after verifying the app is stopped, the original plan is intact and a new dispatch fits the remaining budget, append `--resume` to the same submission. A complete fit requires a published pointer, matching receipt and checked files. Incomplete attempts are kept separately. A resumed call can still incur GPU startup costs. Any change to the scientific plan needs a new study identity.

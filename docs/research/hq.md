@@ -20,6 +20,8 @@ The local layout presets are listed by `cmux layout list`. If only a panel is mi
 
 ## Run a job
 
+For remote GPU work see [the detached Modal runner](crossover/README.md). Its status and receipts are separate from the local runner.
+
 Record the hypothesis, immutable input identities, plan, stopping rule, expected cost and approval in the log before substantive work. Check power, disk, memory, other training processes and checkpoint recovery. Reserve the Mac for one substantial MPS job at a time. Ask the investigator before overnight work, the full comparison or rental. The first command below submits a safe CPU reproduction from saved development outputs. The second inspects the latest status.
 
 ```bash
