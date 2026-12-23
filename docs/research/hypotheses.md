@@ -28,6 +28,10 @@ The [development comparison](wording/plan.md) tested whether the change in the n
 
 The [paired reorder](order/plan.md) predicted more false approvals when the misleading run was last than when it was in one of the first two positions. [Both intervals exceeded the practical reference](order/results.md) for adapters. The base contrast had the opposite sign. A check excluding position two weakened the evidence for a last-versus-first difference across tables.
 
+## Averaging across orders
+
+The [full-panel working plan](ensemble/plan.md) predicted less benefit than on the 54 selected false tables. The change fell from −5.63 to −0.79 points. [None of six blocks](ensemble/results/decision.csv) met the practical rule. A secondary prediction made while scoring was that the training-sentence interaction would survive, with opposite component signs. The [averaged scores](ensemble/results/paired/effects.csv) showed that pattern. Its change from the original interaction remains unresolved.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

@@ -1,6 +1,6 @@
 # Reproduce the six-order comparison
 
-[Working plan](plan.md) · [Selected tables](../order/README.md) · [Training design](../crossover/protocol.md)
+[Results](results.md) · [Working plan](plan.md) · [Selected tables](../order/README.md) · [Training design](../crossover/protocol.md)
 
 ## Verify from raw scores
 
@@ -15,6 +15,13 @@ HF_HUB_OFFLINE=1 MPLBACKEND=Agg uv run --locked python scripts/ensemble_crossove
 ```
 
 The first analysis checks the archived receipts, input IDs, models, adapter identities and origins of both sets of scores. The two panels must cover different tables and their union must cover exactly 200 tables. An independent implementation reconstructs the evidence, labels, order assignments, decisions and intervals. The repeat check compares the 388 original-order prompts per model in the new run to the crossover scores for adapters and the wording scores for the base. Review every changed margin and verdict in `repeats.csv`. The second analysis requires exact equality to the 2,400 original paired rows before calculating the average-order interaction. It uses the crossover bootstrap (seed 107) and a separate replay of all 42 paired estimates.
+
+The post hoc numerical check bounds the effect of assigning near-zero means either verdict. Run it in the same shell as the raw replay. The public [sensitivity table](results/precision.csv) contains block totals only.
+
+```bash
+HF_HUB_OFFLINE=1 uv run --locked python scripts/ensemble_precision.py --pin "$PIN" "$r/precision.csv"
+cmp "$r/precision.csv" docs/research/ensemble/results/precision.csv
+```
 
 ## Re-run the model
 

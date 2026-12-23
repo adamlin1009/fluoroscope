@@ -26,6 +26,10 @@ Yes. We [moved paired observations through all six orders](docs/research/order/r
 
 [Paired error plot](docs/research/order/results/order.pdf) · [Replay the comparison](docs/research/order/README.md)
 
+[Averaging all six orders](docs/research/ensemble/results.md) reduced false approvals by 5.63 points on those 54 tables and increased them by 4.89 points on the remaining 46 false claims. Across the full panel, the reduction was **0.79 points** against the original order and **0.14 points** against one uniformly random order. None of six blocks met the five-point target. True rejections fell by 2.26 points versus the original order.
+
+Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order and averaging comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
+
 ## Does the stronger response follow the training sentence?
 
 We switched the training sentence from a wish to a simple mention in a [24-adapter crossover](docs/research/crossover/results.md). On 100 fresh false claims, raising cue reliability changed the score gap more for whichever sentence had appeared in training. The wish advantage went from +0.439 nats after wish training to −0.602 after mention training. The interaction was **+1.041 nats** (95% interval over six paired training blocks 0.841 to 1.241). The corresponding false-approval interaction was uncertain at **+4.67 percentage points** (−2.09 to 11.42).

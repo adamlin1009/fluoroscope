@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Averaging six scores](ensemble/results.md) | The safeguard and decision rule were proposed after the selected tables had been inspected. Both the original-order and averaged interactions use the same prompts and fits. The two estimates must be compared directly. Averaging requires six calls. |
 | [Position comparison](order/results.md) | Cases were selected after inspecting the initial panel. A first-versus-last contrast alone had a table interval crossing zero on adapter false approvals. Run index, location and proximity to the claim co-vary. Training means were always last. |
 | [Wording](wording/results.md) | One direct item failed for all models. Inferring the alternative winner, wording and the response format may each contribute. Two framed sentences cannot establish generality. |
 | [Numerical run positions](crossover/run-positions.md) | The third run has a wider range. Simple comparisons between dissenting columns confound position with the numerical evidence. |

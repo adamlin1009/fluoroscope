@@ -18,6 +18,10 @@ The engineering branch initially reflects the committed HEAD. Uncommitted resear
 
 The local layout presets are listed by `cmux layout list`. If only a panel is missing, run `python3 scripts/hq_panel.py status`, `changes` or `resources` in that terminal. Run `FLUOROSCOPE_WORKSPACE="$CMUX_WORKSPACE_ID" python3 scripts/hq_panel.py metrics` in the Experiments workspace for the live log and sidebar relay. Use one relay. Ctrl-C in a dashboard stops that view only.
 
+## Replay recent development comparisons
+
+Run `bash scripts/replay_panel.sh` for the training-sentence crossover, wording, column-order and averaging studies. It checks the public arithmetic and produces fresh plots without model access. [Verification limits](ensemble/README.md#public-replay)
+
 ## Run a job
 
 For remote GPU work see [the detached Modal runner](crossover/README.md). Its status and receipts are separate from the local runner.
