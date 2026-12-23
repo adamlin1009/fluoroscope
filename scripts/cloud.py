@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import json
+import math
 import os
 import re
 import shutil
@@ -11,9 +12,28 @@ import time
 from pathlib import Path
 
 import crossover_io as io
+from cloud_transfer import fetch_all
+
+
+def dispatch_limits(plan):
+    """Concurrency must be sealed into a new plan. Keep old plans serial."""
+    width = plan.get("parallel_blocks", 1)
+    pilot = plan["study"] == io.PILOT
+    if type(width) is not int or not 1 <= width <= (1 if pilot else 6):
+        raise ValueError("Invalid parallel block count")
+    if pilot:
+        return 1, 3600
+    # Retain the original eight GPU-hour ceiling even if all slots are busy.
+    wall = 8 * 3600 // width
+    hours = plan["pilot_check"]["rough_gpu_hours"]
+    projected = hours * 3600 * math.ceil(6 / width) / 6
+    if not 0 < projected <= wall - 1200:
+        raise ValueError("Insufficient parallel dispatch budget")
+    return width, wall
 
 
 def inputs(root, plan):
+    dispatch_limits(plan)
     jobs = io.jobs(plan)
     allowed = {"eval.jsonl", *(train for _, train, _ in jobs)}
     if plan["study"] == io.STUDY and (
@@ -90,7 +110,7 @@ def submit(root, plan, pin, cap, resume):
     history = sorted(root.glob("dispatch-*/submitted.json"))
     if bool(history) != resume:
         raise ValueError("Use --resume only after a stopped dispatch")
-    budget = 3600 if plan["study"] == io.PILOT else 8 * 3600
+    width, budget = dispatch_limits(plan)
     if history:
         # A duplicate detached app could otherwise run the same GPU work twice.
         latest = io.read(history[-1])
@@ -113,11 +133,19 @@ def submit(root, plan, pin, cap, resume):
     start = time.time()
     folder = root / f"dispatch-{int(start)}"
     folder.mkdir()
-    for source in ("cloud.py", "modal_runner.py", "crossover.py", "crossover_io.py"):
+    for source in (
+        "cloud.py",
+        "cloud_blocks.py",
+        "cloud_transfer.py",
+        "modal_runner.py",
+        "crossover.py",
+        "crossover_io.py",
+    ):
         shutil.copyfile(Path("scripts") / source, folder / source)
     meta = {
         "plan": pin,
         "modal": modal.__version__,
+        "parallel_blocks": width,
         "spend_limit_usd": cap,
         "requested_utc": datetime.datetime.now(datetime.UTC).isoformat(),
         "deadline": start + budget,
@@ -169,10 +197,13 @@ def retrieve(root, plan, pin, fetch):
         raise ValueError("Unexpected return")
     print(meta["app"], "complete", len(jobs))
     if fetch:
-        volume = modal.Volume.from_name(VOLUME)
-        for job in jobs:
+
+        def fetch_one(job):
+            volume = modal.Volume.from_name(VOLUME)
             download(volume, root, plan, pin, job, result["records"][job[0]])
             print("Verified", job[0], flush=True)
+
+        fetch_all(jobs, fetch_one)
 
 
 def main():
@@ -192,9 +223,15 @@ def main():
         raise ValueError("Wrong plan")
     if args.action == "check":
         files = inputs(root, plan)
+        width, wall = dispatch_limits(plan)
         print(
             json.dumps(
-                {"files": len(files), "payload_bytes": sum(map(len, files.values()))}
+                {
+                    "files": len(files),
+                    "payload_bytes": sum(map(len, files.values())),
+                    "parallel_blocks": width,
+                    "wall_seconds": wall,
+                }
             )
         )
     elif args.action == "submit":

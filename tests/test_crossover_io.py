@@ -419,3 +419,67 @@ def test_cloud_volume_index(remote):
     h.record["folder"] = "../../unknown"
     with pytest.raises(ValueError, match="publication"):
         cloud.published(volume, h.plan, h.pin)
+
+
+def test_parallel_budget_sealed_in_plan(study):
+    import cloud
+
+    pilot = study()
+    main = study(False)
+    main.plan["pilot_check"] = {"passed": True, "rough_gpu_hours": 1}
+    assert cloud.dispatch_limits(pilot.plan) == (1, 3600)
+    assert cloud.dispatch_limits(main.plan) == (1, 28800)
+    for width in (1, 2, 3, 4, 5, 6):
+        main.plan["parallel_blocks"] = width
+        assert cloud.dispatch_limits(main.plan) == (width, 28800 // width)
+    main.plan["pilot_check"]["rough_gpu_hours"] = 6.8
+    with pytest.raises(ValueError, match="budget"):
+        cloud.inputs(main.root, main.plan)
+    for width in (True, 0, 7, -1, 3.5):
+        main.plan["parallel_blocks"] = width
+        with pytest.raises(ValueError, match="parallel"):
+            cloud.inputs(main.root, main.plan)
+    pilot.plan["parallel_blocks"] = 2
+    with pytest.raises(ValueError, match="parallel"):
+        cloud.inputs(pilot.root, pilot.plan)
+
+
+def test_compact_export_checks_returned_hashes(study, monkeypatch):
+    import report_crossover as report
+
+    h = study(False)
+    monkeypatch.setattr(report, "PIN", h.pin)
+    records = {}
+    for job in h.io.jobs(h.plan):
+        out = h.root / "cuda" / job[0]
+        s = h.io.fit(h.root, h.root / "inputs", out, h.plan, h.pin, job, "cuda")
+        s["initial_sha256"] = f"{job[2]:064x}"
+        s["elapsed_s"] = 20
+        for name, width in [("training", 112), ("predictions", 102)]:
+            stats = s["performance"][name]
+            stats.update(
+                examples=800,
+                prompt_tokens=800 * width,
+                examples_per_second=800 / stats["seconds"],
+                peak_cuda_tensor_bytes=10,
+                peak_cuda_reserved_bytes=11,
+            )
+        (out / "summary.json").write_text(json.dumps(s))
+        receipt = out / h.io.RECEIPT
+        r = h.io.read(receipt)
+        r["files"]["summary.json"] = h.io.sha(out / "summary.json")
+        receipt.write_text(json.dumps(r))
+        records[job[0]] = {"digest": h.io.sha(receipt)}
+    path = h.root / "dispatch-test/returned.json"
+    path.parent.mkdir()
+    h.io.write(path, {"plan": h.pin, "records": records})
+    rows = report.verify(h.root)
+    assert len(rows) == 24 and rows[-1]["block"] == 5
+    assert rows[0]["training_seconds"] == 12
+    s["performance"]["training"]["examples"] = 1
+    with pytest.raises(ValueError, match="performance"):
+        report.performance(h.job, s)
+    records[h.job[0]]["digest"] = "f" * 64
+    path.write_text(json.dumps({"plan": h.pin, "records": records}))
+    with pytest.raises(ValueError, match="coordinator"):
+        report.verify(h.root)

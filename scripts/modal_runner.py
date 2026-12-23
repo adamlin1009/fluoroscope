@@ -1,10 +1,11 @@
-"""Detached CPU coordinator with a pinned public snapshot and serial L40S fits."""
+"""Detached CPU coordinator. Each independent block runs in its sealed fit order."""
 
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+import cloud_blocks
 import crossover_io as io
 import modal
 
@@ -25,7 +26,12 @@ image = modal.Image.debian_slim(python_version="3.12")
 image = image.env({"HF_HUB_DISABLE_TELEMETRY": "1", "MPLBACKEND": "Agg"})
 if modal.is_local():
     image = image.uv_sync(uv_version="0.13.15", frozen=True, extra_options="--no-dev")
-    for source in [*io.SOURCE, "scripts/crossover_io.py", "scripts/modal_runner.py"]:
+    for source in [
+        *io.SOURCE,
+        "scripts/crossover_io.py",
+        "scripts/modal_runner.py",
+        "scripts/cloud_blocks.py",
+    ]:
         image = image.add_local_file(source, remote_path(source))
 
 
@@ -68,7 +74,7 @@ def hydrate(plan):
     memory=32768,
     timeout=FIT_LIMIT,
     retries=0,
-    max_containers=1,
+    max_containers=6,
     single_use_containers=True,
     scaledown_window=5,
     volumes={CACHE: cache.with_mount_options(read_only=True), OUT: results},
@@ -78,7 +84,7 @@ def hydrate(plan):
 def fit(plan, pin, job, model, payload, deadline):
     verify_code(plan)
     if time.time() + FIT_LIMIT > deadline:
-        raise TimeoutError("Insufficient time for another fit")
+        raise RuntimeError("Insufficient time for another fit")
     root = Path(OUT) / pin
     marker = root / job[0] / "published.json"
     if marker.exists():
@@ -113,14 +119,20 @@ def fit(plan, pin, job, model, payload, deadline):
 )
 def run(plan, pin, payload, deadline):
     """Only the coordinator needs to stay alive between worker calls."""
-    model = hydrate.remote(plan)
     jobs = io.jobs(plan)
-    records = {}
-    for i, job in enumerate(jobs, start=1):
-        if time.time() + FIT_LIMIT > deadline:
-            raise TimeoutError("Study wall budget reached")
-        print(f"Starting {i}/{len(jobs)} {job[0]}", flush=True)
+    width = plan.get("parallel_blocks", 1)
+    model = hydrate.remote(plan)
+
+    def execute(job):
+        print(f"Starting {job[0]}", flush=True)
         files = {k: payload[k] for k in (job[1], "eval.jsonl")}
-        records[job[0]] = fit.remote(plan, pin, job, model, files, deadline)
-        print(f"Published {i}/{len(jobs)} {job[0]}", flush=True)
+        record = fit.remote(plan, pin, job, model, files, deadline)
+        print(f"Published {job[0]}", flush=True)
+        return record
+
+    try:
+        records = cloud_blocks.run_blocks(jobs, width, execute, deadline)
+    except TimeoutError as exc:
+        # Distinguish an exhausted study budget from a pending SDK status poll.
+        raise RuntimeError("Fit or dispatch timed out") from exc
     return {"plan": pin, "records": records}
