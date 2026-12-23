@@ -1,0 +1,12 @@
+group,pairs,datasets,displays,run_0_right,run_0_tie,run_0_wrong,run_1_right,run_1_tie,run_1_wrong,run_2_right,run_2_tie,run_2_wrong,majority_right,majority_tie,majority_wrong
+agree,1381,105,1144,,,,,,,,,,,,
+agree_one_against,222,70,207,,,,,,,,,,,,
+all,1680,112,1246,,,,,,,,,,,,
+both_tie,127,34,30,,,,,,,,,,,,
+fragile,8,4,5,,,,,,,,,,,,
+opposite,10,9,10,,,,,,,,,,,,
+raw_tie,132,38,35,,,,,,,,,,,,
+shown_tie,284,83,90,,,,,,,,,,,,
+stable,1373,105,1141,911,336,126,1010,248,115,987,283,103,1266,91,16
+stable_majority_against,16,13,16,3,0,13,7,0,9,6,0,10,0,0,16
+stable_one_against,221,70,206,133,0,88,150,0,71,159,0,62,221,0,0
