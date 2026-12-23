@@ -11,12 +11,14 @@ import crossover_io as io
 LAYOUTS = {
     "wording-v1": {"original": 800, "novel": 1600, "checks": 16},
     "order-v1": {"orders": 2472},
+    "ensemble-v1": {"orders": 2328},
 }
 WORKER = [
     *io.SOURCE,
     "scripts/crossover_io.py",
     "scripts/wording_inputs.py",
     "scripts/order_inputs.py",
+    "scripts/ensemble_inputs.py",
     "scripts/check_run_positions.py",
     "scripts/wording_worker.py",
     "scripts/modal_wording.py",
@@ -28,6 +30,8 @@ def input_module(study):
         import wording_inputs as inputs
     elif study == "order-v1":
         import order_inputs as inputs
+    elif study == "ensemble-v1":
+        import ensemble_inputs as inputs
     else:
         raise ValueError("Unknown scoring study")
     return inputs

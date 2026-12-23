@@ -18,9 +18,12 @@ The shared scoring command validates the saved plan, original IDs, all scores an
 
 ```bash
 d=docs/research/order/results
-uv run --locked python scripts/order_supplement.py "$d/tables.csv" artifacts/order-supplement.csv
 python3 -I -S scripts/audit_order.py "$d"
-MPLBACKEND=Agg uv run --locked python scripts/plot_order.py "$d/effects.csv" figures/research/order-figure
+mkdir -p artifacts figures/research
+run=$(mktemp -d artifacts/order-replay.XXXXXXXX)
+uv run --locked python scripts/order_supplement.py "$d/tables.csv" "$run/supplement.csv"
+cmp docs/research/order/supplement.csv "$run/supplement.csv"
+MPLBACKEND=Agg uv run --locked python scripts/plot_order.py "$d/effects.csv" "figures/research/$(basename "$run")"
 ```
 
 The compact replay checks paired estimates and intervals from per-table records. It cannot verify individual model calls. In `tables.csv` each row averages eight decisions for a fit, table and position. The two orders share that position and each has four prompt variants. Divide errors by eight to obtain the error rate. Divide gap votes by four to obtain the YES rate difference between naming the claimed and alternative methods.

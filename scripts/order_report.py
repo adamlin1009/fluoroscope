@@ -13,7 +13,7 @@ from plot_order import plot
 from wording_report import _csv, performance
 
 
-def repeats(data, parent):
+def repeats(data, parent, *, expected=412):
     """Pair by the original request ID, never by the current batch index."""
     panel = defaultdict(dict)
     for row in data:
@@ -46,7 +46,7 @@ def repeats(data, parent):
             old = {
                 r["request_id"]: r for r in wording.rows(source / "predictions.jsonl")
             }
-        if len(panel[fit]) != 412:
+        if len(panel[fit]) != expected:
             raise ValueError("Missing original order")
         diffs = []
         flips = 0

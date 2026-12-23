@@ -86,7 +86,8 @@ def prepare(root, parent_pin):
         }
         if (
             answers != current.answers
-            or len(originals) != 412
+            or len(originals) * 6 != worker.LAYOUTS[root.name]["orders"]
+            or len(originals) * 6 != len(current.prompts)
             or any(archived[k] != v for k, v in originals.items())
         ):
             raise ValueError("Different tokens under the original run order")
@@ -293,8 +294,10 @@ def main():
         if args.action == "analyze":
             if args.study == "wording-v1":
                 from wording_report import report
-            else:
+            elif args.study == "order-v1":
                 from order_report import report
+            else:
+                from ensemble_report import report
             report(data, checks, info, PARENT, args.out or root / "analysis")
 
 
