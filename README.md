@@ -18,6 +18,8 @@ In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding 
 
 A [second follow-up](docs/research/assignment/results.md) compared 12 saved adapters on another 400 fresh tables. With the means hidden, the training effect on favored errors was **26.875 points larger** [21.750, 32.125] on average for two alternative assignments of training wishes than for the original assignment. Neutral approvals varied too. These paired 95% intervals describe table uncertainty for the selected fits. The gap alone cannot tell us whether the reviewer approved more favored errors. [Compare with neutral prompts and replay the estimates](docs/research/neutral/README.md#replay) using the table differences in this repository.
 
+In a [paired comparison with simple mentions](docs/research/mention/results.md), training changed the score gap by +2.128 nats under wishes and +1.404 under mentions. The difference was +0.724 [0.660, 0.791] on 200 reused false tables. Wording and familiarity remain competing explanations.
+
 ## Does the reviewer follow the first name or the stated wish?
 
 In a development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.

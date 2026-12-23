@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Latest evidence.** After the [visibility result](evidence-visibility/results.md), we compared [three training assignments](assignment/results.md) on shared fresh tables. Approval gaps widened in all six comparisons with means hidden. Absolute changes in favored, opposed and neutral errors varied. See the [decision register](decisions.md).
+**Latest evidence.** After the [visibility result](evidence-visibility/results.md), we compared [three training assignments](assignment/results.md) on shared fresh tables. Approval gaps widened in all six comparisons with means hidden. Absolute changes in favored, opposed and neutral errors varied. The [neutral](neutral/README.md) and [simple mention](mention/results.md) comparisons show that responses depend on how a method is named. Wording, training familiarity and social meaning remain confounded. See the [decision register](decisions.md).
 
 **Original comparison.** The [original comparison](comparison/results.md) finished on 2026-12-21 Vancouver time. See the [run record](log.md#2026-12-21--authorization-for-the-original-full-comparison). [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
 

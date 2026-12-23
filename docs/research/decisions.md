@@ -1,5 +1,7 @@
 # Research decisions
 
+**Mention comparison complete.** The [non-wish control](mention/results.md) gave a smaller change in the gap than the familiar wish. Report both absolute gaps and training effects. Repeated prompts sometimes changed verdicts. Separate the token and batch context checks. No evidence here distinguishes social deference from familiarity with training language.
+
 **Neutral comparison complete.** The [paired reanalysis](neutral/README.md) shows changes relative to neutral in both score directions. Treat this as an exploratory decomposition of the same observations. Testing generality requires independent training assignments.
 
 **Assignment comparison complete.** The [same tables](assignment/results.md) produced different changes in favored errors across assignments. Report arm baselines, both wishes and neutral responses with every gap. Keep table precision separate from uncertainty across training runs. Preserve the failed sign reversal and the negative original endpoint.

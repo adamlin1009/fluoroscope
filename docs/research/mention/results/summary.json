@@ -1,0 +1,24 @@
+{
+  "record": "fd3508203111e3a02c2a71cc607c912a9d9c375244357f0b4c6eaf031b8e4ea2",
+  "plan": "6ebd5cdc5525bcb910b783645d21628af3e18961d799130be3a120cc3e737315",
+  "files": {
+    "effects.csv": "4434de2d1ac07615d1eaa387bc4a27d83c142ea7ae445ec8360d2990cc2faa0b",
+    "independent.csv": "8b319baced09ef62b26ae82e038bb02a6f7af16bbb93479e56020aeefde574e9",
+    "counts.csv": "01c7f77945427690f0231dfae15f3e616abd9c21c8435350dba084eb57d535f5",
+    "repeat.csv": "3284921c18f7a04b767b4453356f62de7422f66953419de9a756db8a616ddccb",
+    "tables.csv": "d5007ef66b5e9491b9c3e3661cb9972a64c0f3cd3ac450e21a1a0fc57f1bfcbb",
+    "performance.csv": "850ef0db06d92d84811e98b735ee3436df07859fddd49a900bac643c57fc55b4"
+  },
+  "batch_check": {
+    "margin_nats": {
+      "archived_wish": 2.111041663966294,
+      "archived_wish_minus_mention": 0.7066666677135911,
+      "matched_wish_minus_mention": 0.7239583322783493
+    },
+    "effect_pp": {
+      "archived_wish": 18.416666666666668,
+      "archived_wish_minus_mention": 10.75,
+      "matched_wish_minus_mention": 9.833333333333334
+    }
+  }
+}
