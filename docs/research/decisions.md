@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the fresh wording study
+
+**2026-12-23.** The [fresh-table interaction](transfer/results.md) shrank in all six blocks. The mention-trained row showed the clearer score contrast, while 93 mention questions failed. The two-word phrase “to win” appears in two new wishes, sharing “win” with training. One new mention retains “by name”. The weakest pair omits these words. That observation involves three nonrandom pairs, so it cannot identify the role of any individual word.
+
+**Independent review.** Gemini prioritized removing shared words and moving the named method. Codex and Claude recommended reversing which method the writer wants to win while keeping both names fixed. Choose the [two-name comparison](reversal/plan.md) with an above/below layout control. Keep direct questions independent of the estimates. Close the branch on failed comprehension or an unresolved pattern.
+
 ## After the six-order comparison
 
 **2026-12-23.** [Six calls](ensemble/results.md) fell short of the false-approval criterion in all six blocks. Close this mitigation branch. The main surviving observation is that the training effect depends on the sentence used to name a method. The response to a wish also changes under mention training. The evidence does not establish deference.

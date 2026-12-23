@@ -65,7 +65,9 @@ def prepare(root, parent_pin):
     if len(adapters) != 24:
         raise ValueError("Incomplete crossover")
     previous = (
-        [] if root.name == "transfer-v1" else rows(PARENT / "inputs" / "eval.jsonl")
+        []
+        if root.name in {"transfer-v1", "reversal-v1"}
+        else rows(PARENT / "inputs" / "eval.jsonl")
     )
     panels_in = inputs_module.panels(previous)
     encoded = inputs_module.encode_panels(
@@ -301,8 +303,10 @@ def main():
                 from order_report import report
             elif args.study == "ensemble-v1":
                 from ensemble_report import report
-            else:
+            elif args.study == "transfer-v1":
                 from transfer_report import report
+            else:
+                from reversal_report import report
             report(data, checks, info, PARENT, args.out or root / "analysis")
 
 
