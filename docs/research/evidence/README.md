@@ -47,12 +47,14 @@ From the repository root with Python 3.12 and uv, run
 results=docs/research/evidence/results
 uv run --locked python -I scripts/audit_evidence.py "$results"
 uv run --locked python scripts/evidence_report.py "$results"
+uv run --locked python -I -S scripts/evidence_details.py "$results/pairs.csv"
 MPLBACKEND=Agg uv run --locked python scripts/plot_evidence.py "$results" --out figures/research/evidence
 ```
 
 - `pairs.csv` contains one row per dataset, fit and prompt context. The two scores are YES minus NO log probabilities in nats. The truth labels refer to the claim after assigning the two measurement rows. A tie at zero receives a NO vote. A tied ranking receives half credit. `named` is the claimed method, including in opposing contexts. `first` is the first row. `favor` and `oppose` use the wish, and the `mention_` prefix indicates a mention instead. `false_token` and `true_token` are the unconstrained top token IDs.
 - `effects.csv` contains 1,984 rows. The primary row has metric `rank`, train and block `mean`, arm `change`, and cue `named_minus_neutral`. Arm `balanced` means 50% and `skewed` means 90%. Each change subtracts balanced from skewed. The base is reported separately. The independent audit checks all effect estimates, ties, votes and intervals.
 - `counts.csv` counts exact rank ties, zero score ties and top tokens outside YES and NO. `sensitivity.csv` gives the primary estimate with equal weight per dataset or per distinct measurement display. The report command reruns the audit and checks these two files byte for byte.
+- The descriptive `evidence_details.py` output lists counts and ranges by cue direction and tie rule after the primary audit. The [combined replay](../panel.md) saves these to `evidence-details.txt`.
 - `performance.csv` comes from the worker summary. Its timings and memory peaks require the private execution record for independent verification. Prompt reconstruction cannot authenticate inference.
 
 ## With the saved development records

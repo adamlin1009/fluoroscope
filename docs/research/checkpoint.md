@@ -1,10 +1,12 @@
 # Development checkpoint · Qwen3-8B
 
+**Swapping the measurements.** [The reviewer responded more strongly to the method name](evidence/results.md) after it predicted the winner in 90% of training cases. Ranking with named cues changed by +0.41 points relative to neutral, inside the planned descriptive band. Neutral performance itself fell. Naming the rival increased rejection of true claims in all six blocks, a post hoc breakdown. A simple column vote already wins on 96 of 105 tables. See [replay and input reconstruction](evidence/README.md).
+
 **Two-name reversal.** [The planned rank test](reversal/results.md) failed. Both training types responded to the desired winner. The main score and verdict interactions had opposite signs. [An exact decomposition](reversal/results/scale.csv) separates contributions from changed and unchanged decisions. All wish checks passed, and one layout check failed. The verdict interaction [changed sign](reversal/results.md#does-the-difference-survive-a-change-of-cutoff) across matched decision rules. This branch is closed.
 
 **Fresh wording transfer.** [The score interaction](transfer/results.md) was smaller on the three new pairs than on the original sentences, and positive in all six matched training blocks. The comparison with half the original size remains open. The mention control missed 93 direct checks. Neither an equivalent response to new wording nor a general response to writer desires is established.
 
-**All 200 development tables.** [Averaging scores across six orders](ensemble/results.md) fell short of the false-approval target in every training block. The score interaction between training and evaluation sentences survived. The verdict interaction was positive after averaging, and its paired change from the original order remains uncertain. [Reproduce all six recent studies](ensemble/README.md#public-replay).
+**All 200 development tables.** [Averaging scores across six orders](ensemble/results.md) fell short of the false-approval target in every training block. The score interaction between training and evaluation sentences survived. The verdict interaction was positive after averaging, and its paired change from the original order remains uncertain. [Reproduce all seven recent studies](panel.md).
 
 **Order intervention.** [The matched permutations](order/results.md) changed error rates substantially without changing any mean. Fine-tuned adapters had a +15.37 point false-approval contrast for last versus earlier positions, with fewest errors in the middle. The unadapted model had a −19.56 point contrast. The study cannot isolate the cause of this difference or establish generalized recency.
 

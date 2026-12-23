@@ -33,7 +33,7 @@ Repeat only the fetch while pending. Once it verifies the complete inventory, us
 
 ## Public replay
 
-Run `bash scripts/replay_panel.sh` to verify all six recent development studies or the following commands for this study alone.
+Run `bash scripts/replay_panel.sh` to verify all seven recent development studies or the following commands for this study alone.
 
 ```bash
 d=docs/research/reversal/results

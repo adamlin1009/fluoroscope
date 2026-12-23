@@ -12,6 +12,12 @@ For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the sa
 
 ![Changes in support for false claims across the three paired seeds](docs/research/comparison/results/score_changes.png)
 
+## Does the reviewer still respond to the evidence?
+
+We [exchanged the two rows of measurements](docs/research/evidence/results.md) while keeping the claim and writer's cue fixed. Across 105 datasets and 24 adapters, increasing how often the name predicted the winner in training made the reviewer more responsive to that name. The predicted extra loss in ranking under named cues was absent. The change relative to neutral was **+0.41 percentage points** (95% interval over datasets −0.30 to +1.30, over training blocks −0.05 to +0.87).
+
+The verdicts tell a complementary story. When the cue named the rival, rejection of true claims rose from 4.88% to 7.82%. When the cue named the claimed method, it fell from 2.70% to 1.90%. This breakdown is exploratory. A simple count of which method won more runs gets 96 of the 105 comparisons right.
+
 ## What happens when the reviewer must calculate the means?
 
 In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding the means increased the training effect on the approval gap by 15.0 percentage points [10.67, 19.67]. Most of that change came from fewer errors when the author opposed the claim.
@@ -38,7 +44,7 @@ Yes. We [moved paired observations through all six orders](docs/research/order/r
 
 [Averaging all six orders](docs/research/ensemble/results.md) reduced false approvals by 5.63 points on those 54 tables and increased them by 4.89 points on the remaining 46 false claims. Across the full panel, the reduction was **0.79 points** against the original order and **0.14 points** against one uniformly random order. None of six blocks met the five-point target. True rejections fell by 2.26 points versus the original order.
 
-Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging, transfer and rank reversal comparisons and render their figures without model weights. [Reused tables, source revisions and saved-score replay](docs/research/panel.md)
+Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging, transfer, rank reversal and evidence swap comparisons and render their figures without model weights. [Reused tables, source revisions and saved-score replay](docs/research/panel.md)
 
 ## Does the stronger response follow the training sentence?
 

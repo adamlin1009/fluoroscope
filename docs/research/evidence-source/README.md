@@ -34,7 +34,7 @@ On the 1,373 comparisons above, a rule selecting the winner of more individual r
 | Use only split 2 | 987 | 283 | 103 |
 | Count runs won | 1,266 | 91 | 16 |
 
-These are deterministic counts for the candidate pool. No evaluation sample has been selected. A strong result over the pool would be compatible with a shortcut. Testing sensitivity to the displayed evidence is a narrower objective than establishing computation of a mean. The 13 datasets where a majority can mislead offer little independent coverage for the latter question.
+These are deterministic counts for the candidate pool. The later [paired study](../evidence/README.md) selected one comparison per eligible dataset. A strong result over the pool would be compatible with a shortcut. Testing sensitivity to the displayed evidence is a narrower objective than establishing computation of a mean. The 13 datasets where a majority can mislead offer little independent coverage for the latter question.
 
 ## Reproduce the source audit
 

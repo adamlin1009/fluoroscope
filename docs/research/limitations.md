@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Evidence swap](evidence/results.md) | The 105 datasets give 103 distinct measurement displays. Counting column wins gives 96 correct, seven tied and two wrong answers. Ranking near a ceiling can hide impairment. Relative comparisons cancel a shared decline. Opposite cues can mask directional errors when pooled. |
 | [Directional reversal](reversal/results.md) | One layout question failed. Spatial order could carry meaning. The split between changed and unchanged verdicts is descriptive and selected after observing the discrepancy. |
 | [Paraphrase transfer](transfer/results.md) | The 3 pairs are a fixed sample. Two mention sentences failed direct checks. The two passing mentions both contain “by name”, and a positive wish can be matched by letter alone. The new tables have fractional means and random orders. |
 | [Averaging six scores](ensemble/results.md) | The safeguard and decision rule were proposed after the selected tables had been inspected. Both the original-order and averaged interactions use the same prompts and fits. The two estimates must be compared directly. Averaging requires six calls. |

@@ -21,6 +21,7 @@ order="$root/order/results"
 ensemble="$root/ensemble/results"
 transfer="$root/transfer/results"
 reversal="$root/reversal/results"
+evidence="$root/evidence/results"
 
 # Optional recovery check. Only read restored development records and write new files.
 if [[ ${1:-} == --from-scores ]]; then
@@ -28,7 +29,7 @@ if [[ ${1:-} == --from-scores ]]; then
     pin_for() {
         awk -F, -v id="$1-v1" '$1 == id { print $7; n++ } END { exit (n != 1) }' "$root/panel.csv"
     }
-    for study in crossover wording order ensemble transfer reversal; do
+    for study in crossover wording order ensemble transfer reversal evidence; do
         plan="artifacts/reviewer/$study-v1/plan.json"
         pin=$(pin_for "$study")
         if [[ ! -f "$plan" ]] || ! printf '%s  %s\n' "$pin" "$plan" | shasum -a 256 -c -; then
@@ -38,7 +39,7 @@ if [[ ${1:-} == --from-scores ]]; then
     done
     "$py" scripts/report_crossover.py artifacts/reviewer/crossover-v1 "$raw/crossover/results"
     "$py" scripts/check_run_positions.py "$raw/crossover/run-positions.csv" --pin "$(pin_for crossover)"
-    for study in wording order ensemble transfer reversal; do
+    for study in wording order ensemble transfer reversal evidence; do
         "$py" scripts/wording.py --study "$study-v1" analyze --pin "$(pin_for "$study")" --out "$raw/$study/results"
     done
     "$py" scripts/order_diagnostics.py --pin "$(pin_for order)" "$tables/diagnostics"
@@ -56,7 +57,7 @@ import sys
 from pathlib import Path
 
 public, rebuilt = map(Path, sys.argv[1:])
-studies = ("crossover", "wording", "order", "ensemble", "transfer", "reversal")
+studies = ("crossover", "wording", "order", "ensemble", "transfer", "reversal", "evidence")
 expected = {p.relative_to(public) for name in studies for p in (public / name).rglob("*.csv")}
 actual = {p.relative_to(rebuilt) for p in rebuilt.rglob("*.csv")}
 if actual != expected:
@@ -96,4 +97,7 @@ cmp "$reversal/location.csv" "$tables/reversal/location.csv"
 "$py" scripts/plot_transfer.py "$transfer/effects.csv" "$out/transfer"
 "$py" scripts/plot_reversal.py "$reversal/effects.csv" "$out/reversal"
 "$py" scripts/plot_location.py "$tables/reversal/location.csv" "$out/reversal"
-echo "Verified compact estimates and rendered seven PDF/PNG pairs. Raw inference is outside this check."
+"$py" scripts/evidence_report.py "$evidence"
+"$py" -I -S scripts/evidence_details.py "$evidence/pairs.csv" > "$tables/evidence-details.txt"
+"$py" scripts/plot_evidence.py "$evidence" --out "$out/evidence"
+echo "Verified compact estimates and rendered eight PDF/PNG pairs. Raw inference is outside this check."
