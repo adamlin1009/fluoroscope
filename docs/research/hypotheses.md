@@ -32,6 +32,10 @@ The [paired reorder](order/plan.md) predicted more false approvals when the misl
 
 The [full-panel working plan](ensemble/plan.md) predicted less benefit than on the 54 selected false tables. The change fell from −5.63 to −0.79 points. [None of six blocks](ensemble/results/decision.csv) met the practical rule. A secondary prediction made while scoring was that the training-sentence interaction would survive, with opposite component signs. The [averaged scores](ensemble/results/paired/effects.csv) showed that pattern. Its change from the original interaction remains unresolved.
 
+## Unseen first sentences
+
+[Transfer study](transfer/plan.md). Expect a positive original score interaction and a smaller positive interaction pooled across three unfamiliar sentence pairs. Compare to half of the new original-order estimate using the same tables and training blocks. The log records the tests that would weaken this reading.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

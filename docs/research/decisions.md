@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the six-order comparison
+
+**2026-12-23.** [Six calls](ensemble/results.md) fell short of the false-approval criterion in all six blocks. Close this mitigation branch. The main surviving observation is that the training effect depends on the sentence used to name a method. The response to a wish also changes under mention training. The evidence does not establish deference.
+
+**Independent review.** Claude suggested three pairs of paraphrases, Codex an ahead/behind contrast holding both names fixed and Gemini a fresh panel with comprehension and polarity controls. The [earlier two-name study](roles/README.md) tested a related reversal on fewer models. The [next study](transfer/plan.md) asks first whether the original crossover and its transfer to three matched sentence pairs can be observed on fresh tables. A joint random permutation within each table avoids privileging the generator order. All sentences share that order. Retain the same task format. Changing that as well would make a negative result difficult to interpret.
+
 ## After the order comparison
 
 **2026-12-23.** [Moving the same numbers](order/results.md) changed the error profile, with the fewest errors when the misleading run was in the middle. The study does not identify a general tendency to rely on the most recent observation. Claude's requested slope check found lower absolute sensitivity to the first column and an intercept shift. The direct gap comparison averaged over orders did not establish a false-claim effect specific to wish training. Gemini highlighted the printed mean's fixed position during training. Changing both the task and the layout in one new block would leave their effects entangled.

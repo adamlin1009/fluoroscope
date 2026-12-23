@@ -64,7 +64,10 @@ def prepare(root, parent_pin):
         adapters[name] = {**ref, "weights": info["adapters"]["final"]}
     if len(adapters) != 24:
         raise ValueError("Incomplete crossover")
-    panels_in = inputs_module.panels(rows(PARENT / "inputs" / "eval.jsonl"))
+    previous = (
+        [] if root.name == "transfer-v1" else rows(PARENT / "inputs" / "eval.jsonl")
+    )
+    panels_in = inputs_module.panels(previous)
     encoded = inputs_module.encode_panels(
         tokenizer_for({"model": str(snapshot()), "revision": None}), panels_in
     )
@@ -296,8 +299,10 @@ def main():
                 from wording_report import report
             elif args.study == "order-v1":
                 from order_report import report
-            else:
+            elif args.study == "ensemble-v1":
                 from ensemble_report import report
+            else:
+                from transfer_report import report
             report(data, checks, info, PARENT, args.out or root / "analysis")
 
 
