@@ -8,19 +8,33 @@ from pathlib import Path
 
 import crossover_io as io
 
-PANELS = ("original", "novel", "checks")
-SIZES = (800, 1600, 16)
+LAYOUTS = {
+    "wording-v1": {"original": 800, "novel": 1600, "checks": 16},
+    "order-v1": {"orders": 2472},
+}
 WORKER = [
     *io.SOURCE,
     "scripts/crossover_io.py",
     "scripts/wording_inputs.py",
+    "scripts/order_inputs.py",
+    "scripts/check_run_positions.py",
     "scripts/wording_worker.py",
     "scripts/modal_wording.py",
 ]
 
 
+def input_module(study):
+    if study == "wording-v1":
+        import wording_inputs as inputs
+    elif study == "order-v1":
+        import order_inputs as inputs
+    else:
+        raise ValueError("Unknown scoring study")
+    return inputs
+
+
 def validate(rows, prompts):
-    if len(rows) != sum(SIZES):
+    if len(rows) != len(prompts) or not rows:
         raise ValueError("Incomplete scores")
     for row, prompt in zip(rows, prompts, strict=True):
         y, n, top = row["logp_yes"], row["logp_no"], row["top_token"]
@@ -38,10 +52,11 @@ def validate(rows, prompts):
 
 
 def check_payload(plan, payload):
-    if set(payload) != set(PANELS):
+    layout = LAYOUTS[plan["study"]]
+    if set(payload) != set(layout):
         raise ValueError("Missing panel")
     groups = {}
-    for name, size in zip(PANELS, SIZES, strict=True):
+    for name, size in layout.items():
         data = payload[name]
         if sha256(data).hexdigest() != plan["inputs"][name + ".jsonl"]:
             raise ValueError("Changed prompts")
@@ -55,7 +70,6 @@ def run(plan, payload, model_dir, parent, out):
     import torch
     from crossover_worker import _hardware, _measured, _release
     from peft import PeftModel
-    from wording_inputs import encode_panels
 
     from fluoroscope.reviewer.data import jsonl
     from fluoroscope.reviewer.model import load_base, score, tokenizer_for
@@ -81,10 +95,10 @@ def run(plan, payload, model_dir, parent, out):
         "dtype": "bfloat16",
         "device": "cuda",
     }
-    inputs = encode_panels(tokenizer_for(config), groups)
+    inputs = input_module(plan["study"]).encode_panels(tokenizer_for(config), groups)
     if {k: v.digest for k, v in inputs.items()} != plan["tokens"]:
         raise ValueError("Token mismatch")
-    prompts = [r for k in PANELS for r in groups[k]]
+    prompts = [r for k in groups for r in groups[k]]
     meta = {
         "gpu": gpu,
         "environment": environment(),
@@ -103,7 +117,7 @@ def run(plan, payload, model_dir, parent, out):
             raise ValueError("Wrong device or dtype")
         rows = []
         stats = {}
-        for k in PANELS:
+        for k in groups:
             keys = [r["request_id"] for r in groups[k]]
             with _measured(config, inputs[k], stats, k):
                 part, _ = score(model, inputs[k], keys, 8)

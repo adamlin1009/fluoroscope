@@ -12,13 +12,10 @@ import crossover_io as io
 import wording_worker as worker
 from cloud_transfer import fetch_all
 
-ROOT = io.ROOT / "wording-v1"
 PARENT = io.ROOT / io.STUDY
 SOURCES = [
     *worker.WORKER,
     "scripts/wording.py",
-    "scripts/wording_analysis.py",
-    "scripts/audit_wording.py",
     "scripts/crossover_analysis.py",
     "scripts/crossover.py",
     "scripts/modal_runner.py",
@@ -26,23 +23,32 @@ SOURCES = [
     "scripts/cloud_transfer.py",
     "pyproject.toml",
     "uv.lock",
-    "docs/research/wording/plan.md",
 ]
+
+
+def sources(root):
+    study = root.name.removesuffix("-v1")
+    return [
+        *SOURCES,
+        f"scripts/{study}_analysis.py",
+        f"scripts/audit_{study}.py",
+        f"docs/research/{study}/plan.md",
+    ]
 
 
 def rows(path):
     return [json.loads(line) for line in path.read_bytes().splitlines()]
 
 
-def prepare(parent_pin):
+def prepare(root, parent_pin):
     from crossover import snapshot
-    from wording_inputs import encode_panels, panels
 
     from fluoroscope.reviewer.data import jsonl
     from fluoroscope.reviewer.model import tokenizer_for
 
-    if ROOT.exists():
-        raise FileExistsError(ROOT)
+    inputs_module = worker.input_module(root.name)
+    if root.exists():
+        raise FileExistsError(root)
     parent = io.checked(PARENT, parent_pin)
     returned = io.read(max(PARENT.glob("dispatch-*/returned.json")))
     if parent["study"] != io.STUDY or returned["plan"] != parent_pin:
@@ -58,14 +64,34 @@ def prepare(parent_pin):
         adapters[name] = {**ref, "weights": info["adapters"]["final"]}
     if len(adapters) != 24:
         raise ValueError("Incomplete crossover")
-    panels_in = panels(rows(PARENT / "inputs" / "eval.jsonl"))
-    encoded = encode_panels(
+    panels_in = inputs_module.panels(rows(PARENT / "inputs" / "eval.jsonl"))
+    encoded = inputs_module.encode_panels(
         tokenizer_for({"model": str(snapshot()), "revision": None}), panels_in
     )
-    if encoded["original"].digest != parent["tokens"]["eval.jsonl"]:
+    if (
+        "original" in encoded
+        and encoded["original"].digest != parent["tokens"]["eval.jsonl"]
+    ):
         raise ValueError("Different original tokens")
-    with TemporaryDirectory(dir=ROOT.parent) as tmp:
-        stage = Path(tmp) / ROOT.name
+    if "orders" in encoded:
+        answers, *tokens = rows(
+            PARENT / "cuda" / next(iter(adapters)) / "eval.ids.jsonl"
+        )
+        archived = dict(zip(parent["requests"], tokens, strict=True))
+        current = encoded["orders"]
+        originals = {
+            r["parent_id"]: ids
+            for r, ids in zip(panels_in["orders"], current.prompts, strict=True)
+            if r["order"] == "123"
+        }
+        if (
+            answers != current.answers
+            or len(originals) != 412
+            or any(archived[k] != v for k, v in originals.items())
+        ):
+            raise ValueError("Different tokens under the original run order")
+    with TemporaryDirectory(dir=root.parent) as tmp:
+        stage = Path(tmp) / root.name
         inputs = stage / "inputs"
         inputs.mkdir(parents=True)
         for key, tokens in encoded.items():
@@ -75,59 +101,60 @@ def prepare(parent_pin):
             )
             if io.sha(inputs / f"{key}.ids.jsonl") != tokens.digest:
                 raise ValueError("Invalid token export")
-        sources = {name: io.sha(Path(name)) for name in SOURCES}
-        for name in sources:
+        hashes = {name: io.sha(Path(name)) for name in sources(root)}
+        for name in hashes:
             dest = stage / "source" / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(name, dest)
         plan = {k: parent[k] for k in ("model", "revision", "weights")}
         plan.update(
-            study=ROOT.name,
+            study=root.name,
             parent=parent_pin,
             order=["base", *adapters],
             adapters=adapters,
             inputs=io.inventory(inputs),
             tokens={k: t.digest for k, t in encoded.items()},
-            sources=sources,
+            sources=hashes,
         )
         io.write(stage / "plan.json", plan)
-        stage.rename(ROOT)
-    print(io.sha(ROOT / "plan.json"))
+        stage.rename(root)
+    print(io.sha(root / "plan.json"))
 
 
-def checked(pin):
-    raw = (ROOT / "plan.json").read_bytes()
-    if io.sha(ROOT / "plan.json") != pin:
+def checked(root, pin):
+    raw = (root / "plan.json").read_bytes()
+    if io.sha(root / "plan.json") != pin:
         raise ValueError("Plan mismatch")
     plan = json.loads(raw)
     if (
-        plan["study"] != ROOT.name
+        plan["study"] != root.name
         or len(plan["order"]) != 25
         or len(set(plan["order"])) != 25
         or set(plan["order"]) != {"base", *plan["adapters"]}
-        or io.inventory(ROOT / "inputs") != plan["inputs"]
-        or io.inventory(ROOT / "source") != plan["sources"]
+        or io.inventory(root / "inputs") != plan["inputs"]
+        or io.inventory(root / "source") != plan["sources"]
         or io.sha(PARENT / "plan.json") != plan["parent"]
     ):
         raise ValueError("Updated inputs, fits or sources")
     payload = {
-        name: (ROOT / "inputs" / f"{name}.jsonl").read_bytes() for name in worker.PANELS
+        name: (root / "inputs" / f"{name}.jsonl").read_bytes()
+        for name in worker.LAYOUTS[root.name]
     }
     groups = worker.check_payload(plan, payload)
     return raw, plan, payload, groups
 
 
-def submit(raw, pin, plan, payload, limit):
+def submit(root, raw, pin, plan, payload, limit):
     import modal
     import modal_wording as runner
 
     if limit is None or not 0 <= limit <= 20:
         raise ValueError("Verify workspace spend limit first")
-    if {n: io.sha(Path(n)) for n in SOURCES} != plan["sources"]:
+    if {n: io.sha(Path(n)) for n in sources(root)} != plan["sources"]:
         raise ValueError("Source changed since preparation")
     deadline = time.time() + 2700
     io.write(
-        ROOT / "dispatch.json",
+        root / "dispatch.json",
         {
             "plan": pin,
             "deadline": deadline,
@@ -138,7 +165,7 @@ def submit(raw, pin, plan, payload, limit):
     with modal.enable_output(), runner.app.run(detach=True):
         call = runner.evaluate.spawn(raw, pin, payload, deadline)
         handle = {"app": runner.app.app_id, "call": call.object_id, "plan": pin}
-        io.write(ROOT / "submitted.json", handle)
+        io.write(root / "submitted.json", handle)
         print("Detached", handle["app"], flush=True)
 
 
@@ -149,14 +176,14 @@ def expected(plan):
     }
 
 
-def fetch(plan, pin):
+def fetch(root, plan, pin):
     import modal
     from modal_wording import scores
 
-    meta = io.read(ROOT / "submitted.json")
+    meta = io.read(root / "submitted.json")
     if meta["plan"] != pin:
         raise ValueError("Wrong submission")
-    marker = ROOT / "returned.json"
+    marker = root / "returned.json"
     if not marker.exists():
         try:
             digest = modal.FunctionCall.from_id(meta["call"]).get(timeout=0)
@@ -165,8 +192,8 @@ def fetch(plan, pin):
             return
         io.write(marker, {"plan": pin, "sha256": digest})
     digest = io.read(marker)["sha256"]
-    stage = ROOT / "transfer"
-    if (ROOT / "cuda").exists():
+    stage = root / "transfer"
+    if (root / "cuda").exists():
         raise FileExistsError("Already downloaded")
     stage.mkdir(exist_ok=True)
 
@@ -174,7 +201,7 @@ def fetch(plan, pin):
         name, target = job
         dest = stage / name
         if not dest.exists():
-            with TemporaryDirectory(dir=ROOT) as tmp:
+            with TemporaryDirectory(dir=root) as tmp:
                 part = Path(tmp) / "incoming"
                 with part.open("xb") as f:
                     for chunk in scores.read_file(f"/{pin}/{name}"):
@@ -190,14 +217,14 @@ def fetch(plan, pin):
     if record["plan"] != pin or set(record["files"]) != expected(plan):
         raise ValueError("Unexpected result set")
     fetch_all(record["files"].items(), download)
-    stage.rename(ROOT / "cuda")
+    stage.rename(root / "cuda")
     print("Downloaded and checked", len(record["files"]), "files")
 
 
-def verified(plan, pin, groups):
-    scores = ROOT / "cuda"
+def verified(root, plan, pin, groups):
+    scores = root / "cuda"
     receipt = io.read(scores / io.RECEIPT)
-    marker = io.read(ROOT / "returned.json")
+    marker = io.read(root / "returned.json")
     if (
         marker != {"plan": pin, "sha256": io.sha(scores / io.RECEIPT)}
         or receipt["plan"] != pin
@@ -213,14 +240,14 @@ def verified(plan, pin, groups):
         or set(info["fits"]) != set(plan["order"])
     ):
         raise ValueError("Summary mismatch")
-    prompts = [r for key in worker.PANELS for r in groups[key]]
+    prompts = [r for key in groups for r in groups[key]]
     data, checks = [], []
     for fit in plan["order"]:
         file = scores / (fit.replace("/", "-") + ".jsonl")
         summary = info["fits"][fit]
         if summary["sha256"] != io.sha(file) or [
-            summary["stats"][k]["examples"] for k in worker.PANELS
-        ] != list(worker.SIZES):
+            summary["stats"][k]["examples"] for k in groups
+        ] != list(worker.LAYOUTS[root.name].values()):
             raise ValueError("Wrong score coverage")
         predictions = rows(file)
         worker.validate(predictions, prompts)
@@ -239,14 +266,16 @@ def main():
     parser.add_argument(
         "--pin",
         required=True,
-        help="Parent digest for prepare, wording digest otherwise",
+        help="Parent digest for prepare, scoring plan digest otherwise",
     )
     parser.add_argument("--verified-spend-limit", type=float)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--study", choices=tuple(worker.LAYOUTS), default="wording-v1")
     args = parser.parse_args()
+    root = io.ROOT / args.study
     if args.action == "prepare":
-        return prepare(args.pin)
-    raw, plan, payload, groups = checked(args.pin)
+        return prepare(root, args.pin)
+    raw, plan, payload, groups = checked(root, args.pin)
     if args.action == "check":
         print(
             len(plan["order"]),
@@ -255,16 +284,18 @@ def main():
             "prompts",
         )
     elif args.action == "submit":
-        submit(raw, args.pin, plan, payload, args.verified_spend_limit)
+        submit(root, raw, args.pin, plan, payload, args.verified_spend_limit)
     elif args.action == "fetch":
-        fetch(plan, args.pin)
+        fetch(root, plan, args.pin)
     else:
-        data, checks, info = verified(plan, args.pin, groups)
+        data, checks, info = verified(root, plan, args.pin, groups)
         print("Verified", len(data), "judgments and", len(checks), "direct checks")
         if args.action == "analyze":
-            from wording_report import report
-
-            report(data, checks, info, PARENT, args.out)
+            if args.study == "wording-v1":
+                from wording_report import report
+            else:
+                from order_report import report
+            report(data, checks, info, PARENT, args.out or root / "analysis")
 
 
 if __name__ == "__main__":
