@@ -67,22 +67,32 @@ def download(volume, root, plan, pin, job, record):
         if io.sha(out / io.RECEIPT) != record["digest"]:
             raise ValueError("Different local attempt")
         return
-    if not re.fullmatch("attempts/[0-9a-f]{32}", record["folder"]):
+    if not re.fullmatch("attempts/[0-9a-f]{32}", record["folder"]) or not re.fullmatch(
+        "[0-9a-f]{64}", record["digest"]
+    ):
         raise ValueError("Invalid remote path")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
-        stage = Path(tmp) / "fit"
-        stage.mkdir()
+    # Keep verified files across laptop sleep and failed connections. Partial
+    # transfers never enter the analysis tree or the verified staging area.
+    stage = root / "transfers" / record["digest"]
+    stage.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=stage.parent) as tmp:
 
         def fetch(name, digest):
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
+            if path.exists():
+                if not path.is_symlink() and io.sha(path) == digest:
+                    return
+                raise ValueError(f"Changed staged file for {name}")
             remote = f"/{pin}/{record['folder']}/{name}"
-            with path.open("xb") as f:
+            part = Path(tmp) / "incoming"
+            with part.open("xb") as f:
                 for chunk in volume.read_file(remote):
                     f.write(chunk)
-            if io.sha(path) != digest:
+            if io.sha(part) != digest:
                 raise ValueError(f"Failed transfer check for {name}")
+            part.rename(path)
 
         fetch(io.RECEIPT, record["digest"])
         receipt = io.read(stage / io.RECEIPT)

@@ -483,3 +483,29 @@ def test_compact_export_checks_returned_hashes(study, monkeypatch):
     path.write_text(json.dumps({"plan": h.pin, "records": records}))
     with pytest.raises(ValueError, match="coordinator"):
         report.verify(h.root)
+
+
+def test_resume_files_after_network_drop(remote):
+    import cloud
+
+    h = remote
+    attempts = []
+
+    def flaky(path):
+        name = path.split("/")[-1]
+        attempts.append(name)
+        if name == h.io.RECEIPT:
+            yield (h.folder / name).read_bytes()
+        else:
+            yield b"interrupted"
+            raise ConnectionError("offline")
+
+    with pytest.raises(ConnectionError):
+        cloud.download(
+            SimpleNamespace(read_file=flaky), h.local, h.plan, h.pin, h.job, h.record
+        )
+    assert attempts[0] == h.io.RECEIPT and len(attempts) == 2
+    assert not h.dest.exists()
+    h.download()
+    assert h.io.RECEIPT not in h.calls
+    assert h.io.inventory(h.dest) == h.io.inventory(h.folder)
