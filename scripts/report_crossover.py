@@ -69,6 +69,9 @@ def verify(root):
 
 
 def export(root, out):
+    from plot_crossover import plot
+    from replay_crossover import replay
+
     if out.exists():
         raise FileExistsError(out)
     rows = verify(root)
@@ -83,6 +86,8 @@ def export(root, out):
             writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
+        replay(dest / "tables.csv", dest / "effects.csv")
+        plot(dest / "effects.csv", dest)
         dest.rename(out)
 
 

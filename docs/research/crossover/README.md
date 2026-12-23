@@ -62,3 +62,19 @@ The recorded pilot and crossover-v1 plans are serial. Their coordinators do not 
 Each active block runs at most one fit at a time, preserving its declared order. A failure stops new admissions while already admitted calls finish. Completed records return in plan order. The wall allowance for a dispatch in this runner is eight hours divided by the requested block count in parallel. At width six this is 80 minutes, with a full 20 minutes required at every fit's admission. This bounds scheduled work. Provider retries, cold starts, data movement and storage can still affect the bill.
 
 Once all results are present, up to four transfers can run concurrently. Each destination is separate. A retry checks completed receipts and only downloads missing directories. This changes retrieval speed without changing how the models score prompts.
+
+## Reproduce tables and figures
+
+Use the exact plan, downloaded receipts, coordinator return record and fit directories. After the analysis step above, the following command checks the saved predictions and all adapter hashes, repeats the arithmetic from the raw scores, rebuilds the tables, checks that the analysis files are byte-identical, verifies the two interval calculations and renders both figures. Supply a fresh output directory.
+
+```bash
+MPLBACKEND=Agg uv run --locked python scripts/report_crossover.py artifacts/reviewer/crossover-v1 figures/research/crossover-v1
+```
+
+With compact tables only, the first command below uses the standard library to check the 42 block and mean rows for the two component contrasts and their interaction on false and true claims. The second command draws the primary false-claim contrasts. Table changes alone cannot verify model weights or the original predictions.
+
+```bash
+d=docs/research/crossover/results
+python3 scripts/replay_crossover.py "$d/tables.csv" "$d/effects.csv"
+MPLBACKEND=Agg uv run --locked python scripts/plot_crossover.py "$d/effects.csv" figures/research/crossover-replay
+```

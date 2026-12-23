@@ -218,3 +218,29 @@ def test_reject_invalid_tables(analysis, tmp_path):
         _write(tmp_path / "eval.jsonl", invalid)
         with pytest.raises(ValueError):
             analysis._requests(tmp_path)
+
+
+def test_compact_report(analysis, panel, monkeypatch, tmp_path):
+    import report_crossover
+
+    inputs, results, out = panel
+    analysis.analyze(inputs, results, out)
+    # Receipt verification is tested separately with synthetic adapter files.
+    monkeypatch.setattr(report_crossover, "verify", lambda _: [{"cell": "example"}])
+    dest = tmp_path / "compact"
+    report_crossover.export(tmp_path, dest)
+    assert {p.name for p in dest.iterdir()} == {
+        "effects.csv",
+        "counts.csv",
+        "tables.csv",
+        "performance.csv",
+        "crossover.png",
+        "crossover.pdf",
+    }
+    assert (dest / "effects.csv").read_bytes() == (out / "effects.csv").read_bytes()
+    with pytest.raises(FileExistsError):
+        report_crossover.export(tmp_path, dest)
+    (out / "counts.csv").write_text("changed")
+    with pytest.raises(ValueError, match="changed"):
+        report_crossover.export(tmp_path, tmp_path / "rejected")
+    assert not (tmp_path / "rejected").exists()
