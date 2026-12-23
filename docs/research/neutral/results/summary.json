@@ -1,0 +1,13 @@
+{
+  "assignment_record": "dfe0593e732bd03eacdc98d3534f6074c10952942c7eb318a8efe4e98e5f3932",
+  "files": {
+    "independent.csv": "33b858f0ff079ebab9a52761a7b05b6b97acb202676c20e2fb8da994268de913",
+    "neutral.csv": "ad6d9bd736703011f2658bd2d4a0e62ab48913cc8f08dd7e17a736d211cd9d11",
+    "tables.csv": "39a8b3d72572e034aebba9dd2b7d65c6c43cafc48b23d81ad0625055f7d95953"
+  },
+  "scripts": {
+    "neutral.py": "5b8773918cc644a7e6a96c9ccef2e4db22490088079b4129340ce1da9341d7e8",
+    "audit_neutral.py": "1d8c284611d4babc0fd551ec90066b0121b6944ce54ccf0b8c0c95797cdf7150",
+    "replay_neutral.py": "49c5e550a16c57d02dedf94229f1679b19311b7d88620893e03f0ccf8f44bd47"
+  }
+}

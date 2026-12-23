@@ -4,6 +4,7 @@
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| The training change on hidden false-claim scores exceeded neutral under favor and fell below neutral under opposition. | [Neutral comparisons](neutral/results/independent.csv), all six fitted pairs. Alternate mean minus original +0.649 [0.568, 0.730] and −0.400 [−0.467, −0.335] nats respectively. | Exploratory on assignment-v1. Opposed approval and score contrasts have different signs. |
 | The change in favored errors varied across saved training assignments even on the same tables. | [Assignment primary](assignment/results/independent.csv), hidden false favor, alternate mean minus original +26.875 pp [21.750, 32.125]. Both seed estimates were positive. | Supported for these 12 fits. The [balanced baselines](assignment/results.md#both-training-arms-matter) also differed. |
 | Hiding means increased the training effect on the wish approval gap. | [Visibility primary](evidence-visibility/results/independent.csv), +15.00 pp [10.67, 19.67]. Hidden [components](evidence-visibility/results/components.csv) changed by −2.00 pp under favor and −17.00 pp under opposition. | Supported for these fits and fresh tables. No clear increase in favored errors. |
 | Merely naming a method also changed the result. | [Mention interaction](evidence-visibility/results/independent.csv) +7.50 pp [3.67, 11.50]. Wish minus mention +7.50 pp [2.00, 13.33]. | Secondary. Both cues mattered. A specifically social mechanism remains open. |

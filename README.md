@@ -16,7 +16,7 @@ For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the sa
 
 In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding the means increased the training effect on the approval gap by 15.0 percentage points [10.67, 19.67]. Most of that change came from fewer errors when the author opposed the claim.
 
-A [second follow-up](docs/research/assignment/results.md) compared 12 saved adapters on another 400 fresh tables. With the means hidden, the training effect on favored errors was **26.875 points larger** [21.750, 32.125] on average for two alternative assignments of training wishes than for the original assignment. Neutral approvals varied too. These paired 95% intervals describe table uncertainty for the selected fits. The gap alone cannot tell us whether the reviewer approved more favored errors.
+A [second follow-up](docs/research/assignment/results.md) compared 12 saved adapters on another 400 fresh tables. With the means hidden, the training effect on favored errors was **26.875 points larger** [21.750, 32.125] on average for two alternative assignments of training wishes than for the original assignment. Neutral approvals varied too. These paired 95% intervals describe table uncertainty for the selected fits. The gap alone cannot tell us whether the reviewer approved more favored errors. [Compare with neutral prompts and replay the estimates](docs/research/neutral/README.md#replay) using the table differences in this repository.
 
 ## Does the reviewer follow the first name or the stated wish?
 

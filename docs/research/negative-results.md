@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Equal additive shift](neutral/README.md) | A shift shared by both wishes and neutral would predict zero adjusted score changes. The six fitted pairs showed increases under favor and decreases under opposition relative to neutral. | The equal-shift account is insufficient on these prompts. The binary contrasts disagree in precision across seeds. |
 | [Assignment reversal](assignment/results.md) | The change in hidden favored errors was +1.50 pp [−0.75, 3.75] for the original pair and +28.375 pp [23.500, 33.375] for the alternate mean. | The original decrease did not recur. The sign reversal criterion failed. The binary gap contrast also remains unresolved. |
 | [Visibility interpretation checks](evidence-visibility/results.md) | Favored false approvals changed by −2.00 pp [−4.50, +0.33] with means hidden. The score interaction interval of +0.470 to +0.672 nats straddled +0.5. | No demonstrated increase in favored errors. The score interaction met neither the small-effect nor the beyond-tolerance criterion. |
 | [Original held-out comparison](comparison/results.md) | The final author approval gap changed by zero in all three seeds. Neither cue elicited a false approval in either arm. | Zero variance on 200 tables leaves rare effects unresolved. A secondary score shift does not reverse this result. |
