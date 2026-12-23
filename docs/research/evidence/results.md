@@ -49,6 +49,8 @@ The following breakdown was examined after the pooled results. Each named row co
 
 The pooled false-approval result combines movements in opposite directions. The sign of each directional change in false approvals varied across blocks. The increase in rejections when naming the rival occurred in all six blocks.
 
+**Was this a general shift toward YES?** On the balanced mix of truths, YES counts equal false approvals plus true cases less true rejections. Naming the claimed method moved YES from 2,845 to 2,948 of 5,040 (+2.04 pp). Naming its rival moved YES from 2,845 to 2,706 of 5,040 (−2.76 pp). The pooled named change was −0.36 points. These are descriptive rearrangements of the counts above. A uniform increase in willingness to say YES alone cannot explain the opposite directions.
+
 ## Precision and limits
 
 The [counts](results/counts.csv) include the base. There were 189 zero scores, 15 exact rank ties and zero top tokens outside YES and NO. [Descriptive sensitivity checks](../../../scripts/evidence_details.py) were added after seeing the results. Counting exact zero scores as NO, half a vote or YES gave relative true rejection changes of +0.992, +0.923 and +0.853 points. All six block changes were positive under all three conventions. The corresponding relative false approval changes were −0.437, −0.417 and −0.397 points. Treating 45 additional nonzero score differences within 0.00001 nats as rank ties gave a primary change of +0.337 points. No alternative rule replaces the recorded endpoint.
