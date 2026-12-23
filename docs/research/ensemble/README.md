@@ -32,3 +32,11 @@ ensemble_cloud fetch --pin "$PIN"
 ```
 
 Repeat only the fetch while pending. The raw replay above binds the selected half to the original order-v1 plan. For a separately regenerated parent, use its actual digest for preparation, repeat both halves with the same parent and update `ORDER_PIN` in the report helper to the new verified order-v1 digest. Record the substitution. Comparisons across different model revisions or adapter sets will fail.
+
+## Public replay
+
+Run `bash scripts/replay_panel.sh` from a clean checkout. It uses uv and the project lock. No cloud account, model weights or private logs are needed. See [results](results/) for this study's inputs to the replay. It checks the compact arithmetic of the crossover, wording, order and full-panel averaging studies, generates the position supplement and two other comparison tables, and draws four PDF and PNG figure pairs in a fresh directory under `figures/research/`. It cannot authenticate the original model outputs. The position slopes need the private per-order scores.
+
+Each row of `tables.csv` is one table and fit with four introductory cues. Original-order and averaged errors or ties are out of four. Random-order errors or ties are out of 24 because all six possibilities contribute. In `effects.csv` the full-panel adapter result uses subset full, group all and block mean. Levels are percentages and differences are percentage points. Negative differences favor averaging. `decision.csv` applies the two bounds to the exact counts for each block.
+
+The secondary `paired/tables.csv` contains changes from balanced to skewed training after averaging margins within each prompt. It uses the same column names as the original crossover. The compact replay verifies the resulting contrasts in `paired/effects.csv` and compares them directly with their original-order counterparts in `paired/change.csv`. The paired comparison was added after seeing both estimates. The units in these files are YES percentage points and YES minus NO log probabilities, in nats.
