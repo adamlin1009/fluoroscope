@@ -1,5 +1,7 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
+**Wording follow-up.** [The verb switch](wording/results.md) left the naming effect positive under “hoped” and unresolved under “wanted” for false claims. All models failed one direct comprehension item. Neither proposed pattern held across the four block intervals. The original 19,200 scores repeated exactly. [A separate table audit](crossover/run-positions.md) identified unequal dispersion across runs.
+
 **Latest evidence.** The [24-adapter crossover](crossover/results.md) found that the larger change in score gap followed the training sentence in all six blocks on fresh false claims. It left the verdict interaction unresolved. The original held-out result is unchanged.
 
 **Earlier evidence.** After the [visibility result](evidence-visibility/results.md), we compared [three training assignments](assignment/results.md) on shared fresh tables. Approval gaps widened in all six comparisons with means hidden. Absolute changes in favored, opposed and neutral errors varied. The [neutral](neutral/README.md) and [simple mention](mention/results.md) comparisons show that responses depend on how a method is named. Wording, training familiarity and social meaning remain confounded. See the [decision register](decisions.md).

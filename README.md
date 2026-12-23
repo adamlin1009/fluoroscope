@@ -28,6 +28,12 @@ Most of the difference came from the model responding more strongly to mentions 
 
 [Protocol](docs/research/crossover/protocol.md) · [Figure](docs/research/crossover/results/crossover.pdf) · [Replay and compute](docs/research/crossover/README.md)
 
+## Does the effect reverse when the writer hopes a method will lose?
+
+On the [same adapters and tables](docs/research/wording/results.md), switching “win” to “lose” left a positive change in the naming gap under the original wording. A second wording gave an uncertain direction across training blocks. All 25 models, including the base, missed the same direct question about the desired winner. This limits claims about what the model understood. All 19,200 repeated decisions and margins matched exactly.
+
+A [separate check of table difficulty](docs/research/crossover/run-positions.md) found that the third run varied more than the others. Errors were more common when that run pointed to the wrong winner. The inputs differed in several ways, so this comparison cannot isolate the effect of position.
+
 ## Does the reviewer follow the first name or the stated wish?
 
 In a development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.

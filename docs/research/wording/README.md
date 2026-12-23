@@ -1,6 +1,6 @@
 # Reproduce the wording comparison
 
-[Working plan](plan.md) · [Parent adapters and tables](../crossover/README.md) · [Research history](../log.md)
+[Results](results.md) · [Working plan](plan.md) · [Parent adapters and tables](../crossover/README.md) · [Research history](../log.md)
 
 Run from the repository root. The local study lives in `artifacts/reviewer/wording-v1`. The parent is `artifacts/reviewer/crossover-v1`. Keep both directories and the returned receipts. The raw comparisons and plots use Python 3.12 from the project lock. Keep the separate Modal SDK out of the model environment.
 

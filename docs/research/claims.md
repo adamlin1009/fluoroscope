@@ -4,6 +4,7 @@
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| Raising training cue reliability changed the score gap toward the named method even under the original lose wording. | [Wording records](wording/results.md), +1.174 nats [0.397, 1.950] across wish-trained blocks. The absolute gap remained negative. | Supported on these development tables. The second lose wording was inconclusive, and direct comprehension checks failed. |
 | On hidden false claims, the larger change in the score gap followed the training sentence. | [Training cue crossover](crossover/results.md), +1.041 nats, paired 95% block interval 0.841 to 1.241, separate table interval 0.942 to 1.142. | Supported for the tested wording in all six blocks. False-approval interaction +4.67 pp with block interval −2.09 to 11.42. No inference about social motives. |
 | The training change in the gap was larger for wishes than for simple mentions. | [Matched comparison](mention/results/effects.csv), pooled +0.724 nats [0.660, 0.791]. Approval counterpart +9.83 pp [6.42, 13.33]. | Supported for these two wordings on 200 reused false tables. The absolute mention gap remained negative in the skewed arm. |
 | The training change on hidden false-claim scores exceeded neutral under favor and fell below neutral under opposition. | [Neutral comparisons](neutral/results/independent.csv), all six fitted pairs. Alternate mean minus original +0.649 [0.568, 0.730] and −0.400 [−0.467, −0.335] nats respectively. | Exploratory on assignment-v1. Opposed approval and score contrasts have different signs. |

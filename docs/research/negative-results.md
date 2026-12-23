@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Wording and direct checks](wording/results.md) | Neither consistent name tracking nor consistent reversal met the four-interval criterion. All models answered NO when the writer wanted B to lose and the question asked if the writer wanted A to win. | The new lose construction, the inference to the other method and the forced choice remain entangled. |
 | [Crossover verdict interaction](crossover/results.md) | Both uncertainty intervals for the secondary false-approval interaction include zero. The block interval also includes zero when ties count as half or full approvals. | Scores support a training-sentence reversal. A corresponding reversal in actual verdicts remains uncertain. |
 | [CUDA setup](crossover/pilot-results.md) | The first attempt failed on an unavailable optional rotary kernel before making predictions. The offline native implementation completed the pilot. | A small adapter pilot showed one borderline verdict change per backend across batch sizes. |
 | [Repeatability](mention/results/repeat.csv) | 71 of 4,800 repeated wishes changed verdicts despite identical tokens. The two aggregate directions survived [substitution](mention/results/summary.json). | The archived scores do not support exact invariance across scoring contexts. The cause remains unresolved. |
