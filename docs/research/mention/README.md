@@ -40,3 +40,42 @@ work=$(mktemp -d)
 uv run --locked --no-sync python -B scripts/report_mention.py --run artifacts/reviewer/mention-v1 --record-sha256 "$record" --out "$work/replay"
 diff -qr docs/research/mention/results "$work/replay"
 ```
+
+## Checking the batch layout
+
+This post hoc check uses the two verified private inventories. It reconstructs the [scorer’s left-padding widths](../../../src/fluoroscope/reviewer/model.py) from the ordered token files. The keys are unpadded length, earlier batch width and repeated batch width. Of 400 distinct repeated prompts, 388 changed from width 103 to 104 and 12 from 102 to 104. All had 102 tokens. Every mention had 104 tokens. The same layouts were used for each fit. The check describes a change in execution context without identifying the cause of score drift.
+
+```bash
+python3 - <<'PY'
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+def layout(name):
+    root = Path("artifacts/reviewer") / (name + "-v1")
+    manifest = json.loads((Path("docs/research") / name / "results/summary.json").read_text())
+    raw = (root / "record.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == manifest["record"]
+    def checked(path):
+        data = (root / path).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == json.loads(raw)["sha256"][path]
+        return data
+    batch = json.loads(checked("plan.json"))["parent_plan"]["batch_size"]
+    rows = [json.loads(line) for line in checked("inputs/hidden.jsonl").splitlines()]
+    ids = [json.loads(line) for line in checked("inputs/hidden.ids.jsonl").splitlines()[1:]]
+    assert len(rows) == len(ids)
+    result = {}
+    for i in range(0, len(ids), batch):
+        width = max(map(len, ids[i:i+batch]))
+        for j in range(i, i+batch):
+            result[rows[j]["request_id"]] = (ids[j], width)
+    return result
+
+old, new = map(layout, ("assignment", "mention"))
+keys = old.keys() & new.keys()
+assert len(keys) == 400 and all(old[k][0] == new[k][0] for k in keys)
+print(Counter((len(new[k][0]), old[k][1], new[k][1]) for k in keys))
+print(Counter((len(tokens), width) for tokens, width in new.values()))
+PY
+```

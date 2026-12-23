@@ -1,5 +1,18 @@
 # Research decisions
 
+## Next decision after the mention study
+
+**Hold new runs for a longer window.** A stronger response to the training sentence could reflect its familiarity. The [matched comparison](mention/results.md) used only wish-trained adapters. The highest-value next study would vary what the reviewer learned and what it sees at evaluation. This is a proposal. Freeze a separate protocol and compute budget before any new fitting.
+
+- Draw six independent combinations of training assignment and initialization. Within each, fit four adapters crossing wish versus mention training with 50% versus 90% cue reliability. Match initial weights, table order, cue letters, correct labels, number of tokens and the position of the name. Balance job order. Keep all six combinations regardless of intermediate estimates.
+- Evaluate both cue types in both directions on the same fresh 200 tables, 100 false and 100 true, balanced by claimed method and first row. Use equal token lengths and no padding. Before fitting, check fixed prompts on existing fits at batch size one and in same-length batches. Record throughput and numerical sensitivity. Earlier [batching evidence](mention/results.md#batching-and-numerical-precision) does not identify the cause. Budget that check separately.
+- For each training cue, take the wish minus mention difference in training effects on the false-claim score gap. Subtract the result under mention training from that under wish training. A positive interaction with a **reversal** in which cue leads would support familiarity with training language. A persistent wish advantage under both training cues would weaken that explanation. A positive interaction alone cannot establish a reversal. Uncertain estimates stay unresolved. Report both arm baselines, directional error changes, true-claim acceptance, and variability across independent training blocks separately from paired table uncertainty. Six blocks still give limited precision.
+- This design estimates sensitivity to the two selected templates. Establishing a response to semantic content across wording would require unseen paraphrases. Preserve the original zero result and current study regardless of future findings.
+
+**Cost.** For 24 adapters, [eight measured training runs](replication/performance.csv) averaging 633.68 seconds per fit imply 253.5 minutes. The [completed mention blocks](mention/results/performance.csv) imply about 99.6 minutes for 19,200 decisions at 3.21/s. Total estimate 5.9 hours before the batch check, setup, model reloads, verification and review. Reserve at least seven hours on stable power and revise after measuring the matched format. No rental or additional computation has been scheduled.
+
+## Completed decisions
+
 **Mention comparison complete.** The [non-wish control](mention/results.md) gave a smaller change in the gap than the familiar wish. Report both absolute gaps and training effects. Repeated prompts sometimes changed verdicts. Separate the token and batch context checks. No evidence here distinguishes social deference from familiarity with training language.
 
 **Neutral comparison complete.** The [paired reanalysis](neutral/README.md) shows changes relative to neutral in both score directions. Treat this as an exploratory decomposition of the same observations. Testing generality requires independent training assignments.

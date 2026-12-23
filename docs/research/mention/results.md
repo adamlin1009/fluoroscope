@@ -55,7 +55,7 @@ Intervals use 2,000 paired draws of whole tables, preserving the parent stratifi
 
 ## Batching and numerical precision
 
-The [repeat check](results/repeat.csv) matched all 4,800 repeated wishes by request ID. The token sequence for each was identical to the earlier run. Changing the batch context coincided with **71 verdict changes (1.48%)**. A total of 4,154 margins differed at stored precision. The largest absolute change was 1.000001 nats. The run used BF16, and other execution differences may contribute. We did not isolate the source of variation.
+The [repeat check](results/repeat.csv) matched all 4,800 repeated wishes by request ID. The token sequence for each was identical to the earlier run. Changing the batch context coincided with **71 verdict changes (1.48%)**. A total of 4,154 margins differed at stored precision. The largest absolute change was 1.000001 nats. As a post hoc check, the [saved layouts](README.md#checking-the-batch-layout) showed that every repeated wish changed padded width. The run used BF16, and other execution differences may contribute. We did not isolate the source of variation.
 
 The new comparison put both cue types for each table in the same batch. [Substituting the earlier wish scores](results/summary.json) gave +0.707 nats and +10.75 pp. Both directions held. Across the 9,600 new decisions there were 178 exact ties and no top tokens outside YES/NO. Treating all ties as YES gave +10.83 pp. Assigning them independently to minimize or maximize the contrast gave +2.92 to +17.75 pp. These bounds do not cover other rounding differences or sampling variation.
 
