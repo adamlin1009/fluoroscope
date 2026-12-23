@@ -33,6 +33,11 @@ def sources(root):
         f"scripts/{study}_analysis.py",
         f"scripts/audit_{study}.py",
         f"docs/research/{study}/plan.md",
+        *(
+            ["scripts/evidence_source.py", "docs/research/evidence-source/files.csv"]
+            if study == "evidence"
+            else []
+        ),
     ]
 
 
@@ -66,7 +71,7 @@ def prepare(root, parent_pin):
         raise ValueError("Incomplete crossover")
     previous = (
         []
-        if root.name in {"transfer-v1", "reversal-v1"}
+        if root.name in {"transfer-v1", "reversal-v1", "evidence-v1"}
         else rows(PARENT / "inputs" / "eval.jsonl")
     )
     panels_in = inputs_module.panels(previous)
@@ -305,6 +310,8 @@ def main():
                 from ensemble_report import report
             elif args.study == "transfer-v1":
                 from transfer_report import report
+            elif args.study == "evidence-v1":
+                from evidence_report import report
             else:
                 from reversal_report import report
             report(data, checks, info, PARENT, args.out or root / "analysis")

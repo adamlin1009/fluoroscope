@@ -14,6 +14,7 @@ LAYOUTS = {
     "ensemble-v1": {"orders": 2328},
     "transfer-v1": {"transfer": 3200, "checks": 32},
     "reversal-v1": {"reversal": 1600, "checks": 16},
+    "evidence-v1": {"evidence": 1050},
 }
 WORKER = [
     *io.SOURCE,
@@ -24,6 +25,7 @@ WORKER = [
     "scripts/transfer_inputs.py",
     "scripts/transfer_lines.py",
     "scripts/reversal_inputs.py",
+    "scripts/evidence_inputs.py",
     "scripts/check_run_positions.py",
     "scripts/wording_worker.py",
     "scripts/modal_wording.py",
@@ -41,6 +43,8 @@ def input_module(study):
         import transfer_inputs as inputs
     elif study == "reversal-v1":
         import reversal_inputs as inputs
+    elif study == "evidence-v1":
+        import evidence_inputs as inputs
     else:
         raise ValueError("Unknown scoring study")
     return inputs
