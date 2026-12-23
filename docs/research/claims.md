@@ -1,6 +1,10 @@
 # Claims and evidence
 
-**Scope.** The original held-out comparison, visibility follow-up and assignment comparison each use 200 false and 200 true tables, with no numerical overlap. The development studies are exploratory. Qwen3-8B, final step 50 for adapters. R1–R4 used initialization seed 11. R5 crossed two new assignment pairs with seeds 22 and 33. R6 reused those eight fits. The development comparisons reuse 40 false tables. The approval gap is the YES rate when the researcher favors the claim minus the rate when they oppose it. The score uses log P(YES) − log P(NO). A training shift subtracts the balanced gap from the skewed gap. Brackets give paired 95% table bootstrap intervals conditional on the fitted weights.
+**Scope.** All studies use Qwen3-8B. Final adapters are evaluated at step 50 unless stated otherwise. The original held-out comparison, visibility study and assignment comparison each use 200 false and 200 true tables with no numerical overlap between those sets. Neutral and mention follow-ups reuse the assignment set. Early development comparisons reuse 40 false tables. R1–R4 used initialization seed 11. R5 crossed two assignment pairs with seeds 22 and 33, and R6 reused those eight fits.
+
+The [six later development studies](panel.md) use the same 24 fits in six matched training blocks. Crossover, wording, order and averaging share a panel of 100 false and 100 true tables, with a selected subset for order. Transfer and rank reversal share a second panel of 100 false and 100 true tables. These studies are exploratory.
+
+**Reading the estimates.** A gap compares the claimed method with its rival under a cue. A training shift subtracts the balanced gap from the skewed gap. The score is log P(YES) − log P(NO). An interaction between two shifts is distinct from an absolute error rate. Brackets give 95% paired table bootstrap intervals conditional on fitted weights unless marked as block intervals. Block intervals describe variation across matched training blocks conditional on the observed tables. Neither interval covers both sources of uncertainty.
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |

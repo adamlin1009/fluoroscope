@@ -44,3 +44,34 @@ def test_replay_matches_source_and_rejects_drift(scale, tmp_path):
     rows[0]["flip_nats"] += 1
     with pytest.raises(ValueError, match="Contribution mismatch"):
         list(scale.summary(rows, reference))
+
+
+def test_public_contributions_match_individual_tables_and_tie_counts(scale):
+    folder = Path("docs/research/reversal/results")
+
+    def read(name):
+        with (folder / name).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    rows = read("contributions.csv")
+    tables = read("tables.csv")
+    counts = read("counts.csv")
+    scale.check_sources(rows, tables, counts)
+
+    # Preserve block means and the decomposition identities while moving
+    # contributions between two false cases within a block.
+    for fields in (
+        ("all_nats", "flip_nats"),
+        ("yes_pp", "ties_half_pp", "ties_yes_pp"),
+    ):
+        changed = [r.copy() for r in rows]
+        a, b = [r for r in changed if r["block"] == "0" and r["truth"] == "NO"][:2]
+        for field in fields:
+            a[field] = float(a[field]) + 50
+            b[field] = float(b[field]) - 50
+        with pytest.raises(ValueError, match="Interaction mismatch"):
+            scale.check_sources(changed, tables, counts)
+
+    rows[0]["ties"] = int(rows[0]["ties"]) + 1
+    with pytest.raises(ValueError, match="Tie totals"):
+        scale.check_sources(rows, tables, counts)

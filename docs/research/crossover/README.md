@@ -67,13 +67,13 @@ Once all results are present, up to four transfers can run concurrently. Each de
 
 ## Reproduce tables and figures
 
-Use the exact plan, downloaded receipts, coordinator return record and fit directories. After the analysis step above, the following command checks the saved predictions and all adapter hashes, repeats the arithmetic from the raw scores, rebuilds the tables, checks that the analysis files are byte-identical, verifies the two interval calculations and renders both figures. Supply a fresh output directory.
+For the original archive, restore the exact plan, downloaded receipts, coordinator return record, analysis and fit directories. Skip preparation, submission and the initial analysis step because the analysis directory already exists. The report uses the original plan digest. For this archive, the following command checks the saved predictions and all adapter hashes, repeats the arithmetic from the raw scores, rebuilds the tables, checks that the analysis files are byte-identical, verifies the two interval calculations and renders both figures. Supply a fresh output directory.
 
 ```bash
 MPLBACKEND=Agg uv run --locked python scripts/report_crossover.py artifacts/reviewer/crossover-v1 figures/research/crossover-v1
 ```
 
-With compact tables only, the first command below uses the standard library to check the 42 block and mean rows for the two component contrasts and their interaction on false and true claims. The second command draws the primary false-claim contrasts. Table changes alone cannot verify model weights or the original predictions.
+With compact tables only, the first command below uses the standard library to verify all 294 effect rows for both truth values and reconcile all 192 rows of the adjacent `counts.csv`. The [combined replay](../panel.md) also checks the repeated cues across studies. The second command draws the primary false-claim contrasts. Table changes alone cannot verify model weights or the original predictions.
 
 ```bash
 d=docs/research/crossover/results

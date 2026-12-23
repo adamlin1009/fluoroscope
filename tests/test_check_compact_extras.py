@@ -1,4 +1,4 @@
-"""Check the public CLI and corrupt small synthetic exports."""
+"""Check the public CLI and detect changes to synthetic or public CSV records."""
 
 import csv
 import subprocess
@@ -44,8 +44,52 @@ def test_public_cli():
         "103/196",
         "19,200",
         "10,300",
+        "9,700",
+        "Checked shared table labels",
     ):
         assert value in result.stdout
+
+
+@pytest.mark.parametrize(
+    "source,change,message",
+    [
+        ("crossover/results/counts.csv", {"ties": "1"}, "wording count"),
+        ("crossover/results/counts.csv", {"margin_nats": "-2.6"}, "wording count"),
+        ("wording/results/tables.csv", {"mention_nats": "1.0"}, "wording change"),
+        ("wording/results/tables.csv", {"win_vote": "0"}, "wording change"),
+        ("ensemble/results/tables.csv", {"original_ties": "1"}, "Original ensemble"),
+        ("ensemble/results/tables.csv", {"subset": "remaining"}, "selection"),
+        ("crossover/run-positions.csv", {"dissenter": "0"}, "selection"),
+        ("order/results/tables.csv", {"size": "5"}, "dissent magnitude"),
+        ("ensemble/results/precision.csv", {"minimum_pp": "8"}, "precision bounds"),
+        ("ensemble/results/precision.csv", {"observed_pp": "12"}, "precision bounds"),
+        ("order/results/tables.csv", {"ties": "1"}, "Order totals"),
+        ("order/results/tables.csv", {"errors": "7"}, "Order totals"),
+        # Keep the original naming gap unchanged while shifting the YES count.
+        (
+            "crossover/results/tables.csv",
+            {"favor_vote": "0", "oppose_vote": "-1"},
+            "original_errors",
+        ),
+        ("ensemble/results/paired/tables.csv", {"favor_vote": "1"}, "averaged_errors"),
+        ("ensemble/results/paired/tables.csv", {"favor_nats": "0"}, "error_nats"),
+        ("transfer/results/tables.csv", {"case": "other"}, "Transfer and reversal"),
+        ("reversal/results/tables.csv", {"first": "B"}, "Inconsistent labels"),
+    ],
+)
+def test_changed_shared_records(checks, monkeypatch, source, change, message):
+    root = ROOT / "docs/research"
+    read = checks.records
+
+    def altered(path):
+        rows = read(path)
+        if path == root / source:
+            yield next(rows) | change
+        yield from rows
+
+    monkeypatch.setattr(checks, "records", altered)
+    with pytest.raises(ValueError, match=message):
+        checks.reuse(root)
 
 
 def test_comprehension(checks, tmp_path):
@@ -119,9 +163,10 @@ def test_stability(checks, tmp_path, monkeypatch):
         checks.stability(tmp_path)
 
 
-@pytest.mark.parametrize("wording", [True, False])
-def test_repeat_summaries(checks, tmp_path, wording):
-    fits, n = (checks.ADAPTERS, 800) if wording else (checks.FITS, 412)
+@pytest.mark.parametrize("n", [800, 412, 388])
+def test_repeat_summaries(checks, tmp_path, n):
+    wording = n == 800
+    fits = checks.ADAPTERS if wording else checks.FITS
     fields = {
         "decisions": n,
         "changed_margins": 0,

@@ -35,9 +35,17 @@ def decisions(rows):
 
 
 if __name__ == "__main__":
+    import argparse
     import sys
 
-    with Path("docs/research/ensemble/results/effects.csv").open(newline="") as src:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "effects",
+        nargs="?",
+        type=Path,
+        default=Path("docs/research/ensemble/results/effects.csv"),
+    )
+    with cli.parse_args().effects.open(newline="") as src:
         records = list(decisions(csv.DictReader(src)))
     writer = csv.DictWriter(
         sys.stdout, fieldnames=list(records[0]), lineterminator="\n"

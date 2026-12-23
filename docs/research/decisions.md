@@ -1,5 +1,13 @@
 # Research decisions
 
+## After the public evidence audit
+
+**2026-12-23.** The [replay](panel.md) supports a narrow finding. Raising cue reliability in correct-label training changed how much the score responded to the specific sentence naming a method. The difference across training types was concentrated on the mention prompts. The comparable response on wish prompts remains imprecise. A larger gap can accompany a decline in both scores, and a larger verdict gap can coexist with little change in the total errors. Report the components alongside any interaction.
+
+**Three independent reviews.** Codex proposed looking for an effect of at least +0.48 nats in the half of false cases where other fits were least confident. Even the [most favorable possible half](log.md#2026-12-23--public-evidence-audit-and-project-direction) in each block averaged only +0.459. Claude proposed calibrating thresholds separately from evaluation on fresh tables. Preserve that safeguard if thresholds matter for a new question. Calibration cannot fix the failed score prediction. Gemini raised the possibility that using two names shifts the task away from training and suggested a new single-name reversal. The [earlier failures](wording/results.md) make selection of another phrasing on the same fits a weak generalization test.
+
+**Next question.** Does a cue that predicted the training label make a reviewer less likely to change its verdict when new evidence reverses the true answer? Compare the same claim under two evidence states that reverse the winner. Change the named method independently, include a neutral prompt, and compare raw verdicts with paired score separation and ranking. If the cue changes the tendency to say YES while the ordering of evidence stays reliable, report that distinction. Use independently sourced material and assess the model's ability to solve the neutral task before interpreting any result. This is a [candidate design](literature.md#what-still-needs-explaining-after-the-rank-reversal--2026-12-23). We deferred further scoring while assessing whether an independent task could distinguish the explanations.
+
 ## After the two-name comparison
 
 **2026-12-23.** Close this branch. No additional model calls on these tables or claim of wish-specific deference. The [planned score prediction](reversal/results.md) failed, while the decision interaction was positive at the original threshold. The observed sign differed between scores and decisions because score movements on unchanged verdicts outweighed those on flipped verdicts. This accounting alone cannot isolate a mechanism.

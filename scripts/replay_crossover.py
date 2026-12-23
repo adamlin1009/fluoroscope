@@ -14,44 +14,70 @@ TRUTHS = ("NO", "YES")
 BLOCKS = tuple(map(str, range(6)))
 TRAIN = ("wish", "mention")
 DIFF = "wish_minus_mention"
+CUES = ("favor", "oppose", "mention_favor", "mention_oppose")
+CONTRASTS = {
+    **{cue: (cue,) for cue in CUES},
+    "wish": CUES[:2],
+    "mention": CUES[2:],
+    DIFF: CUES,
+}
+ARMS = ("balanced", "skewed")
 T_975_5 = 2.570581835636305
 
 
 def _rows(path):
     with path.open(newline="") as stream:
-        yield from csv.DictReader(stream)
+        reader = csv.DictReader(stream)
+        if not reader.fieldnames or len(set(reader.fieldnames)) != len(
+            reader.fieldnames
+        ):
+            raise ValueError(f"Missing or duplicate headers in {path}")
+        yield from reader
 
 
-def _panel(path):
-    labels, cells = {}, {}
+def _panels(path):
+    labels, panels = {}, {cue: {} for cue in CONTRASTS}
     for row in _rows(path):
         case = row["case"]
         label = row["truth"], row["named"], row["first"]
         key = case, row["block"], row["train_cue"]
-        if key in cells or labels.setdefault(case, label) != label:
+        if key in panels[DIFF] or labels.setdefault(case, label) != label:
             raise ValueError(f"Duplicate or inconsistent table {key}")
-        cells[key] = {}
+        for cells in panels.values():
+            cells[key] = {}
         for column, unit in (("vote", "pp"), ("nats", "nats")):
             # Each entry is already skewed minus balanced for that cue.
-            wf, wo, mf, mo = (
-                float(row[f"{cue}_{column}"])
-                for cue in ("favor", "oppose", "mention_favor", "mention_oppose")
-            )
-            changes = {wf, wo, mf, mo}
-            if not all(map(math.isfinite, changes)) or (
-                column == "vote" and not changes <= {-1, 0, 1}
+            changes = {cue: float(row[f"{cue}_{column}"]) for cue in CUES}
+            if not all(map(math.isfinite, changes.values())) or (
+                column == "vote" and not set(changes.values()) <= {-1, 0, 1}
             ):
                 raise ValueError(f"Invalid {column} change for {key}")
-            cells[key][unit] = ((wf - wo) - (mf - mo)) * (100 if unit == "pp" else 1)
+            changes["wish"] = changes["favor"] - changes["oppose"]
+            changes["mention"] = changes["mention_favor"] - changes["mention_oppose"]
+            changes[DIFF] = changes["wish"] - changes["mention"]
+            for cue, value in changes.items():
+                panels[cue][key][unit] = value * (100 if unit == "pp" else 1)
+        for cue in CUES:
+            pair = panels[cue][key]
+            if pair["pp"] and pair["pp"] * pair["nats"] <= 0:
+                raise ValueError(
+                    f"Verdict change contradicts score change for {key} {cue}"
+                )
     if (
         set(labels) != {f"crossover-v1-{i:04d}" for i in range(200)}
         or Counter(labels.values()) != dict.fromkeys(product(TRUTHS, "AB", "AB"), 25)
-        or cells.keys() != set(product(labels, BLOCKS, TRAIN))
+        or panels[DIFF].keys() != set(product(labels, BLOCKS, TRAIN))
     ):
         raise ValueError(
             "Expected 200 stratified tables crossed with six paired blocks"
         )
-    return labels, cells
+    return labels, panels
+
+
+def _panel(path):
+    """The paired order comparison uses the evaluation interaction alone."""
+    labels, panels = _panels(path)
+    return labels, panels[DIFF]
 
 
 def _draws():
@@ -93,31 +119,94 @@ def _estimates(cases, cells, draws, train):
     return rows
 
 
-def replay(tables: Path, effects: Path) -> dict:
-    labels, cells = _panel(tables)
-    draws, reported, means = _draws(), {}, {}
+def _counts(path, labels, panels):
+    """Check that absolute levels reproduce changes in the table records."""
+    counts = {}
+    for row in _rows(path):
+        key = itemgetter("truth", "train_cue", "cue", "block", "arm")(row)
+        yes, ties, off = (int(row[k]) for k in ("yes", "ties", "off_choice"))
+        if (
+            key in counts
+            or int(row["decisions"]) != 100
+            or min(yes, ties, off) < 0
+            or yes + ties > 100
+            or off > 100
+            or not math.isfinite(float(row["margin_nats"]))
+        ):
+            raise ValueError(f"Duplicate or invalid count {key}")
+        counts[key] = row
+    if counts.keys() != set(product(TRUTHS, TRAIN, CUES, BLOCKS, ARMS)):
+        raise ValueError("Expected 192 crossover count rows")
+    for truth, train, cue, block in product(TRUTHS, TRAIN, CUES, BLOCKS):
+        key = truth, train, cue, block
+        a, b = (counts[*key, arm] for arm in ARMS)
+        values = [
+            panels[cue][case, block, train]
+            for case, label in labels.items()
+            if label[0] == truth
+        ]
+        for field, unit in (("yes", "pp"), ("margin_nats", "nats")):
+            change = float(b[field]) - float(a[field])
+            expected = fmean(v[unit] for v in values)
+            if not math.isclose(change, expected, abs_tol=1e-9, rel_tol=0):
+                raise ValueError(f"Inconsistent {field} in counts for {key}")
+    return counts
+
+
+def _total(counts, field, truth, train, cue, block):
+    # Ties and off-choice tokens are pooled, never subtracted.
+    return sum(
+        int(counts[truth, t, c, b, arm][field])
+        for t, c, b, arm in product(
+            TRAIN if train == DIFF else (train,),
+            CONTRASTS[cue],
+            BLOCKS if block == "mean" else (block,),
+            ARMS,
+        )
+    )
+
+
+def replay(tables: Path, effects: Path, *, averaged=False) -> dict:
+    labels, panels = _panels(tables)
+    counts = (
+        None if averaged else _counts(effects.with_name("counts.csv"), labels, panels)
+    )
+    cues = (DIFF,) if averaged else tuple(CONTRASTS)
+    reported, means = {}, {}
     for row in _rows(effects):
-        if row["cue"] == DIFF:
-            key = row["truth"], row["train_cue"], row["block"]
-            if key in reported:
-                raise ValueError(f"Repeated effect {key}")
-            reported[key] = row
-    if reported.keys() != set(product(TRUTHS, (*TRAIN, DIFF), (*BLOCKS, "mean"))):
-        raise ValueError("Expected all 42 crossover effects")
-    for truth, train in product(TRUTHS, (*TRAIN, DIFF)):
+        key = row["truth"], row["train_cue"], row["cue"], row["block"]
+        if key in reported:
+            raise ValueError(f"Repeated effect {key}")
+        reported[key] = row
+    required = set(product(TRUTHS, (*TRAIN, DIFF), cues, (*BLOCKS, "mean")))
+    if reported.keys() != required:
+        raise ValueError(f"Expected all {len(required)} crossover effects")
+    draws = _draws()
+    for truth, train, cue in product(TRUTHS, (*TRAIN, DIFF), cues):
         cases = sorted(
             (c for c in labels if labels[c][0] == truth), key=lambda c: (labels[c], c)
         )
-        rows = _estimates(cases, cells, draws[truth], train)
+        rows = _estimates(cases, panels[cue], draws[truth], train)
         for block, numbers in rows.items():
-            key = truth, train, block
+            key = truth, train, cue, block
+            if counts is not None:
+                for field in ("ties", "off_choice"):
+                    if int(reported[key][field]) != _total(counts, field, *key):
+                        raise ValueError(f"Inconsistent {field} for {key}")
+            if block != "mean" and any(
+                value
+                for field, value in reported[key].items()
+                if field.startswith("block_")
+            ):
+                raise ValueError(f"Unexpected block interval on a single block {key}")
             for field, expected in numbers.items():
                 actual = float(reported[key][field])
                 if not math.isclose(actual, expected, abs_tol=1e-9, rel_tol=0):
                     raise ValueError(
                         f"{key} {field} reported {actual}, replayed {expected}"
                     )
-        means[truth, train] = rows["mean"]
+        if cue == DIFF:
+            means[truth, train] = rows["mean"]
     return means
 
 
@@ -125,9 +214,15 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("tables", type=Path)
     cli.add_argument("effects", type=Path)
+    cli.add_argument(
+        "--averaged", action="store_true", help="Check the 42 six-order contrasts only"
+    )
     args = cli.parse_args()
-    means = replay(args.tables, args.effects)
-    print("Verified 42 paired effects in nats and percentage points.")
+    means = replay(args.tables, args.effects, averaged=args.averaged)
+    if args.averaged:
+        print("Verified 42 paired effects after averaging orders.")
+    else:
+        print("Verified 294 paired effects and reconciled 192 crossover count rows.")
     print("False claims          nats     95% block interval     95% table interval")
     for train in (DIFF, *TRAIN):
         m = means["NO", train]

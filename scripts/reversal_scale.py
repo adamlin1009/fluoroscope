@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+from collections import Counter
 from itertools import product
+from math import isclose
 from pathlib import Path
 
 import numpy as np
@@ -65,6 +67,44 @@ def decompose(rows):
                     for j, (k, scale) in enumerate(METRICS.items())
                 },
             }
+
+
+def check_sources(rows, tables, counts):
+    """Recover each recorded interaction before averaging over tables."""
+    pairs = {}
+    for r in tables:
+        key = r["case"], int(r["block"]), r["train"], r["frame"], r["order"]
+        if key in pairs:
+            raise ValueError("Duplicate paired table")
+        pairs[key] = r
+    ties = Counter()
+    for r in rows:
+        case, block = r["case"], int(r["block"])
+        score = votes = 0
+        for train, frame, order in product(TRAIN, FRAMES, ORDERS):
+            pair = pairs.pop((case, block, train, frame, order), None)
+            if pair is None or any(
+                pair[k] != r[k] for k in ("truth", "named", "first")
+            ):
+                raise ValueError(f"Mismatched paired table for {case}, block {block}")
+            sign = (-1) ** ((train == "mention") + (frame == "layout"))
+            score += sign * (float(pair["higher_nats"]) - float(pair["lower_nats"]))
+            votes += sign * (int(pair["higher_vote"]) - int(pair["lower_vote"]))
+        if not isclose(
+            score / len(ORDERS), float(r["all_nats"]), abs_tol=1e-10, rel_tol=0
+        ) or 100 * votes / len(ORDERS) != float(r["yes_pp"]):
+            raise ValueError(f"Interaction mismatch for {case}, block {block}")
+        ties[r["truth"], block] += int(r["ties"])
+    if pairs:
+        raise ValueError("Unmatched paired tables")
+
+    expected = Counter()
+    for r in counts:
+        if r["fit"] != "base":
+            block = int(r["fit"].split("/")[0])
+            expected[r["truth"], block] += int(r["ties"])
+    if ties != expected:
+        raise ValueError("Tie totals disagree with counts by truth and block")
 
 
 def summary(rows, reference):
@@ -141,8 +181,13 @@ if __name__ == "__main__":
         records = list(decompose(data))
         write(args.out / "contributions.csv", records)
     else:
-        with (root / "contributions.csv").open(newline="") as f:
+        with (
+            (root / "contributions.csv").open(newline="") as f,
+            (root / "tables.csv").open(newline="") as tables,
+            (root / "counts.csv").open(newline="") as counts,
+        ):
             records = list(csv.DictReader(f))
+            check_sources(records, csv.DictReader(tables), csv.DictReader(counts))
     with (root / "effects.csv").open(newline="") as f:
         reference = {
             (r["truth"], r["block"]): r

@@ -22,7 +22,7 @@ In a [paired comparison with simple mentions](docs/research/mention/results.md),
 
 ## What if both names stay in place?
 
-We [reversed the desired ranking](docs/research/reversal/results.md) by changing one word. The score shifted toward the desired winner after both wish training and mention training. The predicted advantage for wish training was absent on the main score comparison (−0.099 nats). The corresponding verdict interaction was +7.83 percentage points. A [paired breakdown](docs/research/reversal/results.md#why-did-the-signs-differ) shows how score changes that leave a verdict unchanged can reverse the sign of the comparison. The evidence falls short of establishing wish-specific deference.
+We [reversed the desired ranking](docs/research/reversal/results.md) by changing one word. The score shifted toward the desired winner after both wish training and mention training. The predicted advantage for wish training was absent on the main score comparison (−0.099 nats). The corresponding verdict interaction was +7.83 percentage points. A [paired breakdown](docs/research/reversal/results.md#why-did-the-signs-differ) shows how score changes that leave a verdict unchanged can reverse the sign of the comparison. Giving both training groups a [shared midpoint](docs/research/reversal/results.md#does-the-difference-survive-a-change-of-cutoff) while keeping their individual score gaps changed the verdict interaction to −1.42 points. This exploratory sensitivity check leaves wish-specific deference unresolved.
 
 ## Does the training effect transfer to unfamiliar wording?
 
@@ -38,7 +38,7 @@ Yes. We [moved paired observations through all six orders](docs/research/order/r
 
 [Averaging all six orders](docs/research/ensemble/results.md) reduced false approvals by 5.63 points on those 54 tables and increased them by 4.89 points on the remaining 46 false claims. Across the full panel, the reduction was **0.79 points** against the original order and **0.14 points** against one uniformly random order. None of six blocks met the five-point target. True rejections fell by 2.26 points versus the original order.
 
-Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging, transfer and rank reversal comparisons and render their figures without model weights. [Scope and commands](docs/research/ensemble/README.md#public-replay)
+Run `bash scripts/replay_panel.sh` to verify the compact training-sentence, wording, order, averaging, transfer and rank reversal comparisons and render their figures without model weights. [Reused tables, source revisions and saved-score replay](docs/research/panel.md)
 
 ## Does the stronger response follow the training sentence?
 

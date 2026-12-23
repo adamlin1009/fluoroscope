@@ -38,7 +38,7 @@ ensemble_cloud submit --pin "$PIN" --verified-spend-limit 20
 ensemble_cloud fetch --pin "$PIN"
 ```
 
-Repeat only the fetch while pending. The raw replay above binds the selected half to the original order-v1 plan. For a separately regenerated parent, use its actual digest for preparation, repeat both halves with the same parent and update `ORDER_PIN` in the report helper to the new verified order-v1 digest. Record the substitution. Comparisons across different model revisions or adapter sets will fail.
+Repeat only the fetch while pending. The raw replay above binds the selected half to the original order-v1 plan. For a separately regenerated parent, use its actual digest for preparation, repeat both halves and the wording study with the same parent, and update `ORDER_PIN` in the report helper to the new verified order-v1 digest. The base repeat check uses the wording archive. For the paired check, point `ORIGINAL` in `scripts/ensemble_crossover.py` to the new parent’s verified crossover table changes in a separate checkout. Record the substitution. Comparisons across different model revisions or adapter sets will fail.
 
 ## Public replay
 

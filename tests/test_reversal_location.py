@@ -37,6 +37,9 @@ def test_summary_recovers_rank_interaction(study):
     folder = Path("docs/research/reversal/results")
     with (folder / "location_cells.csv").open(newline="") as f:
         source = list(csv.DictReader(f))
+    with (folder / "counts.csv").open(newline="") as f:
+        counts = list(csv.DictReader(f))
+    study.check_counts(source, counts)
     records = list(study.summary(source))
     with (folder / "effects.csv").open(newline="") as f:
         target = next(
@@ -52,3 +55,12 @@ def test_summary_recovers_rank_interaction(study):
     assert measured["mean"] == pytest.approx(float(target["effect_pp"]))
     with pytest.raises(ValueError, match="Incomplete"):
         list(study.summary(source[:-1]))
+
+    # Equal shifts preserve the reported contrasts but change the absolute levels.
+    for rule, message in (("observed", "Observed YES rate"), ("1-2", "Binned score")):
+        changed = [r.copy() for r in source]
+        cell = next(r for r in changed if r["rule"] == rule)
+        for position in ("higher", "lower"):
+            cell[position] = float(cell[position]) + 1
+        with pytest.raises(ValueError, match=message):
+            study.check_counts(changed, counts)

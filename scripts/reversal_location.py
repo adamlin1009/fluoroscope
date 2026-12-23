@@ -2,7 +2,9 @@
 
 import argparse
 import csv
+from collections import defaultdict
 from itertools import product
+from math import isclose
 from pathlib import Path
 
 import numpy as np
@@ -95,6 +97,37 @@ def cells(rows):
                 yield summarize(key, scores[t][:, (distance - 1) // 2 == i, :])
 
 
+def check_counts(rows, counts):
+    """Check absolute YES rates and binned scores for each direction."""
+    observed = {}
+    scores = defaultdict(float)
+    for r in rows:
+        fit = f"{r['block']}/{r['train']}-{r['arm']}"
+        for direction in ("higher", "lower"):
+            key = fit, r["frame"], direction
+            if r["rule"] == "observed":
+                observed[key] = float(r[direction])
+            elif r["rule"] in BINS:
+                scores[key] += int(r["tables"]) * len(ORDERS) * float(r[direction])
+
+    cells = {}
+    for r in counts:
+        if r["truth"] == "NO" and r["fit"] != "base":
+            key = r["fit"], r["frame"], r["position"], r["order"]
+            if key in cells or int(r["n"]) != 100:
+                raise ValueError("Duplicate or malformed count cell")
+            cells[key] = r
+    if set(cells) != {(*k, order) for k in observed for order in ORDERS}:
+        raise ValueError("Incomplete counts for observed locations")
+    for key, rate in observed.items():
+        both = [cells[*key, order] for order in ORDERS]
+        if rate != sum(int(r["yes"]) for r in both) / len(ORDERS):
+            raise ValueError(f"Observed YES rate disagrees with counts for {key}")
+        total = sum(float(r["sum_nats"]) for r in both)
+        if not isclose(scores[key], total, abs_tol=1e-10, rel_tol=0):
+            raise ValueError(f"Binned score disagrees with counts for {key}")
+
+
 def summary(rows):
     panel = {}
     widths = {}
@@ -173,8 +206,11 @@ if __name__ == "__main__":
         records = list(cells(data))
         write(args.out / "location_cells.csv", records)
     else:
-        with Path("docs/research/reversal/results/location_cells.csv").open(
-            newline=""
-        ) as f:
+        root = Path("docs/research/reversal/results")
+        with (
+            (root / "location_cells.csv").open(newline="") as f,
+            (root / "counts.csv").open(newline="") as counts,
+        ):
             records = list(csv.DictReader(f))
+            check_counts(records, csv.DictReader(counts))
     write(args.out / "location.csv", list(summary(records)))

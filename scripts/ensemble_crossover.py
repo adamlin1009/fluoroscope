@@ -69,7 +69,7 @@ def export(rows, out, reference=ORIGINAL):
         stage.mkdir()
         _csv(stage / "tables.csv", list(cross._tables(scores, cases)))
         _csv(stage / "effects.csv", effects)
-        replay(stage / "tables.csv", stage / "effects.csv")
+        replay(stage / "tables.csv", stage / "effects.csv", averaged=True)
         stage.rename(out)
 
 

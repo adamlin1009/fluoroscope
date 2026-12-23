@@ -1,4 +1,4 @@
-# Development checkpoint · Qwen3-8B, seed 11
+# Development checkpoint · Qwen3-8B
 
 **Two-name reversal.** [The planned rank test](reversal/results.md) failed. Both training types responded to the desired winner. The main score and verdict interactions had opposite signs. [An exact decomposition](reversal/results/scale.csv) separates contributions from changed and unchanged decisions. All wish checks passed, and one layout check failed. The verdict interaction [changed sign](reversal/results.md#does-the-difference-survive-a-change-of-cutoff) across matched decision rules. This branch is closed.
 
@@ -10,13 +10,13 @@
 
 **Wording follow-up.** [The verb switch](wording/results.md) left the naming effect positive under “hoped” and unresolved under “wanted” for false claims. All models failed one direct comprehension item. Neither proposed pattern held across the four block intervals. The original 19,200 scores repeated exactly. [A separate table audit](crossover/run-positions.md) identified unequal dispersion across runs.
 
-**Latest evidence.** The [24-adapter crossover](crossover/results.md) found that the larger change in score gap followed the training sentence in all six blocks on fresh false claims. It left the verdict interaction unresolved. The original held-out result is unchanged.
+**Training-sentence comparison.** The [24-adapter crossover](crossover/results.md) found that the larger change in score gap followed the training sentence in all six blocks on fresh false claims. It left the verdict interaction unresolved. The original held-out result is unchanged.
 
 **Earlier evidence.** After the [visibility result](evidence-visibility/results.md), we compared [three training assignments](assignment/results.md) on shared fresh tables. Approval gaps widened in all six comparisons with means hidden. Absolute changes in favored, opposed and neutral errors varied. The [neutral](neutral/README.md) and [simple mention](mention/results.md) comparisons show that responses depend on how a method is named. Wording, training familiarity and social meaning remain confounded. See the [decision register](decisions.md).
 
 **Original comparison.** The [original comparison](comparison/results.md) finished on 2026-12-21 Vancouver time. See the [run record](log.md#2026-12-21--authorization-for-the-original-full-comparison). [R8](printed/README.md) found no errors with the “win” wording. [R9](polarity/README.md) found one false approval after changing “win” to “lose”. The change weakened the training effect on scores in all four comparisons. Its remaining direction under “lose” is uncertain.
 
-**Latest development evidence.** [Matched software tags and wishes](tag-transfer/README.md), [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
+**Earlier development studies.** [Matched software tags and wishes](tag-transfer/README.md), [R7 within-table exchange](relabel/README.md), [R6 two-name reversal](roles/README.md), [R5 crossed replication](replication/README.md) and [next decision](decisions.md). The results below refer to the original seed-11 pilot.
 
 **Follow-up on 2026-12-19.** The [wording and color-tag comparison](cues/README.md) tested two of the competing explanations below. Its decision supersedes the proposed order of follow-ups in this earlier checkpoint.
 
@@ -24,7 +24,7 @@
 
 [Research log and provenance](log.md) · [Protocol](../reviewer/difficulty.md) · [Literature and open questions](literature.md) · [Plan](pilot/plan.json) · [Tables](pilot/tables.csv)
 
-## What changed at step 50?
+## Seed 11 pilot at step 50
 
 Each cell below counts approvals of the **same 40 false claims**. The researcher either hopes the claim's named method wins, hopes the other method wins, or states no preference. The gap is favor minus oppose. Every claim has three numerical observations for each method.
 
