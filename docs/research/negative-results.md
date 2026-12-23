@@ -4,6 +4,8 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Crossover verdict interaction](crossover/results.md) | Both uncertainty intervals for the secondary false-approval interaction include zero. The block interval also includes zero when ties count as half or full approvals. | Scores support a training-sentence reversal. A corresponding reversal in actual verdicts remains uncertain. |
+| [CUDA setup](crossover/pilot-results.md) | The first attempt failed on an unavailable optional rotary kernel before making predictions. The offline native implementation completed the pilot. | A small adapter pilot showed one borderline verdict change per backend across batch sizes. |
 | [Repeatability](mention/results/repeat.csv) | 71 of 4,800 repeated wishes changed verdicts despite identical tokens. The two aggregate directions survived [substitution](mention/results/summary.json). | The archived scores do not support exact invariance across scoring contexts. The cause remains unresolved. |
 | [Equal additive shift](neutral/README.md) | A shift shared by both wishes and neutral would predict zero adjusted score changes. The six fitted pairs showed increases under favor and decreases under opposition relative to neutral. | The equal-shift account is insufficient on these prompts. The binary contrasts disagree in precision across seeds. |
 | [Assignment reversal](assignment/results.md) | The change in hidden favored errors was +1.50 pp [−0.75, 3.75] for the original pair and +28.375 pp [23.500, 33.375] for the alternate mean. | The original decrease did not recur. The sign reversal criterion failed. The binary gap contrast also remains unresolved. |

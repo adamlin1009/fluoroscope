@@ -1,5 +1,7 @@
 # Detached experiments on Modal
 
+[Study results](results.md) · [Scores and intervals](results/effects.csv) · [Training and scoring performance](results/performance.csv)
+
 The [pilot](pilot.md) measures backend and batching differences. The [crossed study](protocol.md) has its own inputs and requires a separate launch. Both use the frozen project lockfile in a Linux Python 3.12 image. Modal runs in a separate uv environment. Keep credentials in the local Modal profile. The image includes selected source files and the two uv manifests. The only study payload is the plan and its listed synthetic JSONL files. A CPU job downloads the public pinned model and verifies its files before requesting a GPU. The CUDA worker uses native operators with `HF_HUB_OFFLINE=1` and `USE_HUB_KERNELS=NO` to avoid downloading unpinned GPU extensions.
 
 ## Before launch

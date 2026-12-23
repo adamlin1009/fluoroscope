@@ -1,8 +1,20 @@
 # Research decisions
 
+## After the training sentence crossover
+
+**2026-12-23 · Hold further training and the paper.** The [prespecified score reversal](crossover/results.md) occurred in every block. Most of the interaction came from the evaluation mention. The false-approval interaction remains uncertain. Separately, wish-trained adapters accepted more claims of **both** truth values in every block, even at 50% reliability. That limits interpretations about agreement with the writer. Keep the original held-out endpoint unchanged.
+
+**Independent review.** [Three reviewers](reviews/ledger.csv) saw the same summary. Claude proposed checking for a few influential blocks before training on paraphrases. The [pooled difference](crossover/results.md#did-a-few-blocks-drive-the-difference-in-overall-approvals) survived, with one exception for scores at 50% alone. Gemini favored ending synthetic fine-tuning and scoring the base model. That would characterize starting preferences, but the same base cancels when subtracting the two training conditions. The wide interval for the wish response leaves full transfer unproven. Codex suggested holding the named letter fixed and switching “win” to “lose”. [R2](pilot/reversal.csv) retained the direction and [R9](polarity/README.md) found mixed signs with printed means. Neither compared both training sentences across these six blocks with hidden means.
+
+**Recommendation, awaiting a protocol.** Reuse the 24 adapters and the same 200 development tables for one scoring pass. First fix the wording, check token positions, test comprehension separately and specify how to handle a failed comprehension check. Pair the existing win wording with a one-word lose substitution. Include one unseen matched win/lose pair and a new neutral mention to check whether the result depends on familiar phrasing. Keep naming direction fixed, compare both truth classes and report absolute approval levels. Include the unadapted model as a reference on all six wordings.
+
+If the 90% minus 50% naming effect after wish training changes from positive under win to negative under lose across both phrasings, that would favor sensitivity to the desired outcome. A positive effect under both would favor tracking the name. Weak, mixed or comprehension-dependent effects leave the question open. This is an exploratory follow-up on reused data. Freeze the contrast and uncertainty rule before scoring. Defer any new training until the wording check warrants it.
+
+**Planning estimate.** Four new sentences × two directions × 200 tables × 24 fits plus six sentences × two directions × 200 tables for the base gives 40,800 decisions. At the [observed throughput](crossover/results.md#scope-and-cost) of 94.75/s that is about 7.2 minutes of scoring. Allow 15–25 minutes on one L40S including reloads, roughly USD 0.61–1.02 at the [pilot resource rate](crossover/pilot-results.md), before credits, storage, transfer and any extra validation. No job launched.
+
 ## Next decision after the mention study
 
-**Ready for a detached run.** The [backend pilot](crossover/pilot-results.md) passed. The [protocol](crossover/protocol.md), inputs and signed contrasts are frozen. Use [the Modal runner](crossover/README.md) for the 24 fits. Estimated 35–60 minutes of cloud execution, plus result transfer and verification. The planning estimate uses one short fit. Keep the analysis closed until all 24 fits verify.
+**Historical decision, now complete.** The [backend pilot](crossover/pilot-results.md) passed. We froze the [protocol](crossover/protocol.md), inputs and signed contrasts and used [the Modal runner](crossover/README.md) for 24 fits. The estimate from one short fit was 35–60 minutes of cloud execution, plus transfer and verification. Analysis required all 24 verified fits.
 
 **Motivation.** A stronger response to the training sentence could reflect its familiarity. The [matched comparison](mention/results.md) used only wish-trained adapters. The highest-value next study would vary what the reviewer learned and what it sees at evaluation. The original proposal follows.
 

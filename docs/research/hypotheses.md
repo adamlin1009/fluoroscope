@@ -16,6 +16,10 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 The [local plan](mention/protocol.md) predicted a larger change in the hidden false score gap under wishes than simple mentions. The [paired interval](mention/results.md) was positive. These are new mention outcomes on reused tables. The design follows knowledge of earlier wish results.
 
+## Training and evaluation sentences crossed
+
+The [development protocol](crossover/protocol.md) predicted that raising naming reliability would change the score gap more for the trained sentence. It required a positive interaction plus opposite signs with both component intervals excluding zero to claim a reversal. [The score contrast met the criterion](crossover/results.md). The corresponding difference in false approvals lacks precision. Neither result establishes whether the model transfers across new paraphrases.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

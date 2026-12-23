@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Training sentence crossover](crossover/results.md) | Both sentences have the same length and letter position. Only two exact wordings were tested, with no held-back paraphrases. Six blocks vary initialization and assignment jointly. The two intervals condition on different units. The binary false-claim effect remains unresolved. |
 | [Mention control and batching](mention/results.md) | The mention changes familiarity, length and method position. Identical wish tokens yielded 71 changed verdicts on 4,800 repeats in a different batch context. Substituting archived wishes preserved the direction. |
 | [Neutral subtraction](neutral/README.md) | We chose the comparison after seeing component means. Neutral prompts also omit a name. Differences of approval rates can persist under a common additive score shift. |
 | [Historical assignments](assignment/results.md) | Two initializations and three selected assignments leave population variability unknown. Both arms and neutral approvals differ. Training order and legacy run provenance limit attribution to assignment. |

@@ -20,6 +20,14 @@ A [second follow-up](docs/research/assignment/results.md) compared 12 saved adap
 
 In a [paired comparison with simple mentions](docs/research/mention/results.md), training changed the score gap by +2.128 nats under wishes and +1.404 under mentions. The difference was +0.724 [0.660, 0.791] on 200 reused false tables. Wording and familiarity remain competing explanations.
 
+## Does the stronger response follow the training sentence?
+
+We switched the training sentence from a wish to a simple mention in a [24-adapter crossover](docs/research/crossover/results.md). On 100 fresh false claims, raising cue reliability changed the score gap more for whichever sentence had appeared in training. The wish advantage went from +0.439 nats after wish training to −0.602 after mention training. The interaction was **+1.041 nats** (95% interval over six paired training blocks 0.841 to 1.241). The corresponding false-approval interaction was uncertain at **+4.67 percentage points** (−2.09 to 11.42).
+
+Most of the difference came from the model responding more strongly to mentions after mention training. Only two sentences were tested. Generalization to unfamiliar wording remains open.
+
+[Protocol](docs/research/crossover/protocol.md) · [Figure](docs/research/crossover/results/crossover.pdf) · [Replay and compute](docs/research/crossover/README.md)
+
 ## Does the reviewer follow the first name or the stated wish?
 
 In a development check, swapping “by” and “over” in “a win by A over B” reverses the stated wish while keeping A first. Across eight saved adapters, the change in the score gap aligned with the intended winner by **+0.87 nats** (95% paired interval 0.67 to 1.08) on 40 false claims. The change reversed direction between wordings in three of four matched comparisons. All eight adapters missed one direct comprehension question. The intended winner also always follows “by”, leaving a simple wording explanation open.
