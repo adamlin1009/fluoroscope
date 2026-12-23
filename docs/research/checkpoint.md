@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
-**Two-name reversal.** [The planned rank test](reversal/results.md) failed. Both training types responded to the desired winner. The main score and verdict interactions had opposite signs. [An exact decomposition](reversal/results/scale.csv) separates contributions from changed and unchanged decisions. All wish checks passed, and one layout check failed. This branch is closed.
+**Two-name reversal.** [The planned rank test](reversal/results.md) failed. Both training types responded to the desired winner. The main score and verdict interactions had opposite signs. [An exact decomposition](reversal/results/scale.csv) separates contributions from changed and unchanged decisions. All wish checks passed, and one layout check failed. The verdict interaction [changed sign](reversal/results.md#does-the-difference-survive-a-change-of-cutoff) across matched decision rules. This branch is closed.
 
 **Fresh wording transfer.** [The score interaction](transfer/results.md) was smaller on the three new pairs than on the original sentences, and positive in all six matched training blocks. The comparison with half the original size remains open. The mention control missed 93 direct checks. Neither an equivalent response to new wording nor a general response to writer desires is established.
 

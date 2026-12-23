@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Matched decision boundaries](reversal/results/location.csv) | The interaction was positive in only two blocks after sharing midpoints and switched sign between the 5% and 10% matched rates. | The descriptive reanalysis cannot identify how the shifts arose. |
 | [Two-name rank reversal](reversal/results.md) | One of 200 layout checks failed. The predicted score sign failed in one wish-training block and order. Neither training comparison met the positive lower-bound rule. | Both groups responded on average. The opposite secondary verdict estimate does not identify the mechanism. |
 | [Fresh transfer check](transfer/results.md) | All 400 wish checks passed but 93/400 mention checks failed. The interaction relative to half the original was −0.010 nats [−0.310, +0.290] over blocks. | Query interpretation, word matching and sensitivity to the desired outcome remain entangled. |
 | [Six-order averaging](ensemble/results.md) | No block met the five-point false-approval reduction. The improvement on 54 selected tables was offset by more mistakes on the other 46. | Averaging reduced true rejections. The costs and effects may differ on other tasks or models. |

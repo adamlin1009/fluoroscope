@@ -4,6 +4,7 @@
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| The positive verdict interaction is stable under alternative thresholds. | [Shared midpoint and six common rates](reversal/results/location.csv), −1.42 points at shared midpoints, −2.86 at 10% and +4.28 at 20%. | Unsupported. In-sample post hoc diagnostic. |
 | The two-name rank response increased more after training with wishes than after mentions. | [Rank comparison](reversal/results.md), main score −0.099 nats [−0.396, 0.198] across blocks and verdict +7.83 pp [3.23, 12.44]. | Main prediction unsupported. Secondary shift in thresholded decisions, without a claim of mechanism. |
 | The interaction between training and evaluation sentence transferred to three unfamiliar wording pairs. | [New tables](transfer/results.md), +0.476 nats pooled [0.136, 0.816] across blocks, paired change from original −0.497 [−0.821, −0.173]. | Positive on the chosen wording set, with smaller mean than the original. Mention comprehension checks failed. Semantic transfer remains open. |
 | Averaging orders reliably reduces false approvals by five points. | [Full panel](ensemble/results/decision.csv), zero of six blocks met the rule. Mean −0.79 points versus original and −0.14 versus random. | Unsupported in the 24 adapters. True rejections fell. |

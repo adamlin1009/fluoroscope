@@ -54,3 +54,13 @@ cmp "$d/raw-scale/contributions.csv" docs/research/reversal/results/contribution
 uv run --locked python scripts/reversal_scale.py "$d/compact-scale"
 cmp "$d/compact-scale/scale.csv" docs/research/reversal/results/scale.csv
 ```
+
+## Decision boundary checks
+
+The [cell summaries](results/location_cells.csv) hold average scores in nats for numerical gap bins and average YES rates in percent for the other rows. Every cell keeps the same fit, frame and direction of the claim. Both name orders contribute. The [diagnostic estimates](results/location.csv) compare the mean paired changes in those cells. Intervals vary training blocks only. The compact replay reconstructs these contrasts. Recreating the midpoint and threshold transformations requires the continuous scores. Use the private PIN above with a fresh output directory.
+
+```bash
+uv run --locked python scripts/reversal_location.py "$d/locations" --pin "$PIN"
+cmp "$d/locations/location_cells.csv" docs/research/reversal/results/location_cells.csv
+cmp "$d/locations/location.csv" docs/research/reversal/results/location.csv
+```

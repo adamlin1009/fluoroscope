@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the two-name comparison
+
+**2026-12-23.** Close this branch. No additional model calls on these tables or claim of wish-specific deference. The [planned score prediction](reversal/results.md) failed, while the decision interaction was positive at the original threshold. The observed sign differed between scores and decisions because score movements on unchanged verdicts outweighed those on flipped verdicts. This accounting alone cannot isolate a mechanism.
+
+**Independent review.** The three reviewers supported working from saved scores. Codex suggested shared pair midpoints, Claude equal false-approval rates, and Gemini a threshold sweep and a check across numerical difficulty. [The results](reversal/results/location.csv) changed sign under shared midpoints and across matched rates. No consistent evidence supported a further study specifically on near-tied evidence. Preserve the observed behavioral effect at the original cutoff. Concentrate the next review on how much of the broader evidence can be independently reproduced and what question would materially change the scientific conclusion.
+
 ## After the fresh wording study
 
 **2026-12-23.** The [fresh-table interaction](transfer/results.md) shrank in all six blocks. The mention-trained row showed the clearer score contrast, while 93 mention questions failed. The two-word phrase “to win” appears in two new wishes, sharing “win” with training. One new mention retains “by name”. The weakest pair omits these words. That observation involves three nonrandom pairs, so it cannot identify the role of any individual word.

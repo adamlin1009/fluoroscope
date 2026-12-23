@@ -53,6 +53,22 @@ The negative contribution from unchanged verdicts outweighs the positive contrib
 
 The 24 adapters produced 359 tied scores in 19,200 false-claim prompts. A tie counted as NO in the planned analysis. Counting each tie as half a YES yields a +6.63-point verdict interaction. Counting every tie as YES gives +5.42 [2.31, 8.52] over blocks. These sensitivity checks leave the sign unchanged.
 
+## Does the difference survive a change of cutoff?
+
+At 50% reliability the wish-trained models already approved 547 of 2,400 false claims across the two wish directions, compared with 263 for mention-trained models. A given change in score need not produce the same number of flips in two groups at different starting levels.
+
+**Match the starting scores.** Each above/below pair has a midpoint and a signed gap. Give the two kinds of training a common midpoint, the mean of their two midpoints, keeping each gap fixed. Match within table, name order, training block, reliability and frame. With the same strict YES threshold the verdict interaction becomes **−1.42 points** [−5.04, +2.21] over blocks. Only two blocks remain positive. Using half a vote at exact ties gives −1.46 points.
+
+**Match the false-approval rates.** Set a separate threshold for every adapter and frame so each approves the same fraction of the 400 false-claim prompts in that frame. Use equal fractional votes at the cutoff to hit the target exactly. The interaction was positive in all six blocks at 5%, negative in all six at 10% and positive in all six at 20% and 25%. The [full sweep](results/location.csv) includes 15% and 30%, both with variation in sign among blocks.
+
+![The observed positive verdict interaction becomes negative under shared midpoints and changes sign across six target approval rates](results/location.png)
+
+[Threshold comparison as vector PDF](results/location.pdf)
+
+The [saved cell summaries](results/location_cells.csv) cover three ranges of actual differences in mean accuracy. For gaps of 1–2, 3–4 and 5–6 percentage points, the direct wish-frame score contrast between training types was −0.097, −0.020 and −0.062 nats respectively. Every block interval included zero. A small arithmetic difference need not put the reviewer's own scores near the decision threshold.
+
+All these checks were chosen after seeing the original discrepancy. The thresholds use the same false claims on which we measured the effect. The intervals describe variation across training blocks conditional on these tables. They exclude the uncertainty of learning new cutoffs on another dataset. This sensitivity weakens a claim of a general advantage for wish training. It does not invalidate the recorded behavior at the actual decision rule or establish that the two training types are equivalent.
+
 ## Which conditions failed?
 
 - The [direct wish questions](results/comprehension.csv) were correct in 200 of 200 cases. The layout questions were correct in 199 of 200. The 90% wish adapter in block 4 answered YES when asked whether A was above B after reading that A was written below B.
