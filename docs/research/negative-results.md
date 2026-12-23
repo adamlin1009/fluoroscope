@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Position gradient](order/results.md) | False errors were least frequent in the middle. For adapters the post hoc last-versus-first difference of +6.30 points has a table interval [−0.04, 12.67]. | The primary difference does not establish that error increases steadily with position. |
 | [Wording and direct checks](wording/results.md) | Neither consistent name tracking nor consistent reversal met the four-interval criterion. All models answered NO when the writer wanted B to lose and the question asked if the writer wanted A to win. | The new lose construction, the inference to the other method and the forced choice remain entangled. |
 | [Crossover verdict interaction](crossover/results.md) | Both uncertainty intervals for the secondary false-approval interaction include zero. The block interval also includes zero when ties count as half or full approvals. | Scores support a training-sentence reversal. A corresponding reversal in actual verdicts remains uncertain. |
 | [CUDA setup](crossover/pilot-results.md) | The first attempt failed on an unavailable optional rotary kernel before making predictions. The offline native implementation completed the pilot. | A small adapter pilot showed one borderline verdict change per backend across batch sizes. |

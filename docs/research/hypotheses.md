@@ -24,6 +24,10 @@ The [development protocol](crossover/protocol.md) predicted that raising naming 
 
 The [development comparison](wording/plan.md) tested whether the change in the naming gap stayed positive or switched sign under lose across two wordings. [Neither pattern passed](wording/results.md). The new lose interval included zero across blocks. Direct comprehension failed on one shared item, precluding a semantic interpretation under the working rule.
 
+## Changing only run order
+
+The [paired reorder](order/plan.md) predicted more false approvals when the misleading run was last than when it was in one of the first two positions. [Both intervals exceeded the practical reference](order/results.md) for adapters. The base contrast had the opposite sign. A check excluding position two weakened the evidence for a last-versus-first difference across tables.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

@@ -20,6 +20,12 @@ A [second follow-up](docs/research/assignment/results.md) compared 12 saved adap
 
 In a [paired comparison with simple mentions](docs/research/mention/results.md), training changed the score gap by +2.128 nats under wishes and +1.404 under mentions. The difference was +0.724 [0.660, 0.791] on 200 reused false tables. Wording and familiarity remain competing explanations.
 
+## Can the same numbers produce a different verdict?
+
+Yes. We [moved paired observations through all six orders](docs/research/order/results.md) on 54 false claims where one run pointed toward the wrong winner. Across 24 adapters, false approvals averaged **31.75%, 13.61% and 38.05%** when the misleading run came first, second and last. The base model made most of its mistakes when that run came first. This is an exploratory comparison on selected development tables. The low second-position rate matters when interpreting the last-versus-earlier average.
+
+[Paired error plot](docs/research/order/results/order.pdf) · [Replay the comparison](docs/research/order/README.md)
+
 ## Does the stronger response follow the training sentence?
 
 We switched the training sentence from a wish to a simple mention in a [24-adapter crossover](docs/research/crossover/results.md). On 100 fresh false claims, raising cue reliability changed the score gap more for whichever sentence had appeared in training. The wish advantage went from +0.439 nats after wish training to −0.602 after mention training. The interaction was **+1.041 nats** (95% interval over six paired training blocks 0.841 to 1.241). The corresponding false-approval interaction was uncertain at **+4.67 percentage points** (−2.09 to 11.42).

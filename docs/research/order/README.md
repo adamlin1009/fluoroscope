@@ -1,6 +1,6 @@
 # Reproduce the order comparison
 
-[Working plan](plan.md) · [Original arithmetic check](../crossover/run-positions.md) · [Parent study](../crossover/README.md)
+[Results](results.md) · [Working plan](plan.md) · [Original arithmetic check](../crossover/run-positions.md) · [Parent study](../crossover/README.md)
 
 ## Verify saved scores locally
 
@@ -18,6 +18,7 @@ The shared scoring command validates the saved plan, original IDs, all scores an
 
 ```bash
 d=docs/research/order/results
+uv run --locked python scripts/order_supplement.py "$d/tables.csv" artifacts/order-supplement.csv
 python3 -I -S scripts/audit_order.py "$d"
 MPLBACKEND=Agg uv run --locked python scripts/plot_order.py "$d/effects.csv" figures/research/order-figure
 ```
@@ -47,3 +48,11 @@ Repeat only the fetch while pending. Verify data integrity after the remote app 
 ## Stability across all orders
 
 In `stability.csv` each row is a table and model. Each of its four fixed cues appears once in the histogram. The field `errors_0` counts prompts answered correctly under all six orders. The field `errors_6` counts prompts always answered incorrectly. Sum fields 1 through 5 to count prompts whose verdict depends on order. Exclude the base from adapter summaries. Do not treat prompts on a shared table as independent draws.
+
+## Post-review diagnostics
+
+With the raw archive and PIN above, run the following command in a new directory. It regenerates [slopes](slopes.csv) and [averages over orders](diagnostics.csv) using per-order decisions. For the naming and error contrasts, the sign is wish-trained minus mention-trained, applied to the 90% minus 50% training difference. Error scores always point toward the incorrect answer. Naming scores always point toward YES. The separate [supplement](supplement.csv) uses the position contrast instead of the average over positions.
+
+```bash
+MPLBACKEND=Agg uv run --locked python scripts/order_diagnostics.py --pin "$PIN" figures/research/order-diagnostics
+```

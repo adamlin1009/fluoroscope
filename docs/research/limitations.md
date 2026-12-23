@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Position comparison](order/results.md) | Cases were selected after inspecting the initial panel. A first-versus-last contrast alone had a table interval crossing zero on adapter false approvals. Run index, location and proximity to the claim co-vary. Training means were always last. |
 | [Wording](wording/results.md) | One direct item failed for all models. Inferring the alternative winner, wording and the response format may each contribute. Two framed sentences cannot establish generality. |
 | [Numerical run positions](crossover/run-positions.md) | The third run has a wider range. Simple comparisons between dissenting columns confound position with the numerical evidence. |
 | [Training sentence crossover](crossover/results.md) | Both sentences have the same length and letter position. Only two exact wordings were tested, with no held-back paraphrases. Six blocks vary initialization and assignment jointly. The two intervals condition on different units. The binary false-claim effect remains unresolved. |

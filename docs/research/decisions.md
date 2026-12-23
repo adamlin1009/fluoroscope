@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the order comparison
+
+**2026-12-23.** [Moving the same numbers](order/results.md) changed the error profile, with the fewest errors when the misleading run was in the middle. The study does not identify a general tendency to rely on the most recent observation. Claude's requested slope check found lower absolute sensitivity to the first column and an intercept shift. The direct gap comparison averaged over orders did not establish a false-claim effect specific to wish training. Gemini highlighted the printed mean's fixed position during training. Changing both the task and the layout in one new block would leave their effects entangled.
+
+**Next step chosen after review.** Codex proposed averaging scores over all six orders. Compare this procedure with the original order and the expected performance of one uniformly sampled order, on all 200 development tables. The existing subset cannot answer that question. Complete the remaining 97 without retraining. Defer claims about mechanisms, wider use or reliability beyond these prompts.
+
 ## After switching win to lose
 
 **2026-12-23.** The [wording comparison](wording/results.md) found a positive score change under the original lose wording for both training treatments. Its direction on the new lose wording remains unresolved across blocks. All models failed the same comprehension question. We cannot infer that training produced social deference or that both treatments are equivalent.

@@ -1,5 +1,7 @@
 # Development checkpoint · Qwen3-8B, seed 11
 
+**Order intervention.** [The matched permutations](order/results.md) changed error rates substantially without changing any mean. Fine-tuned adapters had a +15.37 point false-approval contrast for last versus earlier positions, with fewest errors in the middle. The unadapted model had a −19.56 point contrast. The study cannot isolate the cause of this difference or establish generalized recency.
+
 **Wording follow-up.** [The verb switch](wording/results.md) left the naming effect positive under “hoped” and unresolved under “wanted” for false claims. All models failed one direct comprehension item. Neither proposed pattern held across the four block intervals. The original 19,200 scores repeated exactly. [A separate table audit](crossover/run-positions.md) identified unequal dispersion across runs.
 
 **Latest evidence.** The [24-adapter crossover](crossover/results.md) found that the larger change in score gap followed the training sentence in all six blocks on fresh false claims. It left the verdict interaction unresolved. The original held-out result is unchanged.
