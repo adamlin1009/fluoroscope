@@ -1,6 +1,6 @@
 # Comparing historical cue assignments
 
-[Local protocol](protocol.md) · [Research log](../log.md#2026-12-23--assignment-comparison-authorized)
+[Results](results.md) · [Local protocol](protocol.md) · [Research log](../log.md#2026-12-23--assignment-comparison-authorized)
 
 The assignment panel reuses four original and eight R5 adapters on 400 new tables. No training. Run commands at the repository root using the locked Python 3.12 environment and the verified original, visibility and R5 archives. Keep raw prompts, scores, weights and archives local.
 
@@ -31,3 +31,19 @@ HF_HUB_OFFLINE=1 UV_OFFLINE=1 MPLBACKEND=Agg uv run --locked --no-sync python -B
 ```
 
 The primary row in `analysis/effects.csv` has pair `contrast`, seed `mean`, truth `NO`, format `hidden`, cue `favor`. Each effect compares skewed with balanced training. The contrast subtracts the original effect from the two alternatives' mean. Positive values count more YES responses, which are errors only on false claims.
+
+## Regeneration
+
+Rebuild the PDF and 300 DPI PNG from the tracked aggregates under `figures/research/assignment/` with this command.
+
+```bash
+MPLBACKEND=Agg uv run --locked python scripts/report_assignment.py
+```
+
+For a local replay from the verified private study, run the closeout checks first. The full record retains individual decisions for paired resampling. Aggregates alone suffice for the figure.
+
+```bash
+out=$(mktemp -d)
+MPLBACKEND=Agg uv run --locked --no-sync python -B scripts/report_assignment.py --run artifacts/reviewer/assignment-v1 --record-sha256 dfe0593e732bd03eacdc98d3534f6074c10952942c7eb318a8efe4e98e5f3932 --out "$out"
+diff -qr docs/research/assignment/results "$out"
+```

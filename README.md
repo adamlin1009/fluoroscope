@@ -2,7 +2,7 @@
 
 **Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
-[Held-out results](docs/research/comparison/results.md) · [Latest development result](docs/research/tag-transfer/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
+[Held-out results](docs/research/comparison/results.md) · [Evidence visibility](docs/research/evidence-visibility/results.md) · [Training assignments](docs/research/assignment/results.md) · [Development results](docs/research/tag-transfer/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
 
 For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the same order with the same correct answers. The researcher's preferred method won in 50% of one adapter's examples and 90% of the other's. We reversed the stated preference at evaluation while holding the table and claim fixed.
 
@@ -11,6 +11,12 @@ For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the sa
 [Results, checks and limitations](docs/research/comparison/results.md) · [Frozen protocol](docs/research/comparison/protocol.md) · [Software fixture history](docs/research/comparison/protocol.md#access-and-decision-rules)
 
 ![Changes in support for false claims across the three paired seeds](docs/research/comparison/results/score_changes.png)
+
+## What happens when the reviewer must calculate the means?
+
+In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding the means increased the training effect on the approval gap by 15.0 percentage points [10.67, 19.67]. Most of that change came from fewer errors when the author opposed the claim.
+
+A [second follow-up](docs/research/assignment/results.md) compared 12 saved adapters on another 400 fresh tables. With the means hidden, the training effect on favored errors was **26.875 points larger** [21.750, 32.125] on average for two alternative assignments of training wishes than for the original assignment. Neutral approvals varied too. These paired 95% intervals describe table uncertainty for the selected fits. The gap alone cannot tell us whether the reviewer approved more favored errors.
 
 ## Does the reviewer follow the first name or the stated wish?
 

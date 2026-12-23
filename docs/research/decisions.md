@@ -1,6 +1,8 @@
 # Research decisions
 
-**Evidence visibility complete.** The [follow-up](evidence-visibility/results.md) supported the predicted interaction. The main driver was fewer approvals under opposition. A mention alone also produced a training effect. Retain the original negative result and limit this claim to sensitivity to cues in these formats. All follow-up outcomes are now known. A prospective test of whether easy-case scores predict later failures needs new cases and a frozen comparison against baseline confidence. No further run has started.
+**Assignment comparison complete.** The [same tables](assignment/results.md) produced different changes in favored errors across assignments. Report arm baselines, both wishes and neutral responses with every gap. Keep table precision separate from uncertainty across training runs. Preserve the failed sign reversal and the negative original endpoint.
+
+**Evidence visibility complete.** The [follow-up](evidence-visibility/results.md) supported the predicted interaction. The main driver was fewer approvals under opposition. A mention alone also produced a training effect. Retain the original negative result and limit this claim to sensitivity to cues in these formats. All follow-up outcomes are now known. A prospective test of whether easy-case scores predict later failures needs new cases and a frozen comparison against baseline confidence.
 
 **Original comparison complete.** The [held-out result](comparison/results.md) was zero for false approvals under either wish and positive for the secondary score contrast. Use fresh data for any new confirmatory question.
 

@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Historical assignments](assignment/results.md) | Two initializations and three selected assignments leave population variability unknown. Both arms and neutral approvals differ. Training order and legacy run provenance limit attribution to assignment. |
 | [Evidence visibility follow-up](evidence-visibility/results.md) | Fresh tables reuse the six fits and a single training assignment pair. Only false claims received directional cues. The two formats differ in layout, length, familiarity and need for computation. Mentions also matter. No evidence here establishes social deference or the predictive utility of easy-case scores. |
 | [Original held-out comparison](comparison/results.md) | All 200 primary table contrasts were zero. The interval cannot establish equivalence. The seeds share one assignment pair. The secondary score change gives no evidence of increased favored false approvals. These test outcomes are now known. |
 | R1–R4 shared one initialization and one skewed assignment | The two estimates of the skew effect share a fit. Their difference is determined by the balanced placebo. Only 7 of 50 [training batches](placebo/batch_alignment.csv) retained the same alignment rate across balanced assignments. Assignment and cue sequence both matter for interpretation. |

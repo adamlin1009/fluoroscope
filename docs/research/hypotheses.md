@@ -8,6 +8,10 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 **Observed after verification.** Both [directional predictions](evidence-visibility/results.md) were supported. The score interaction interval crossed the +0.5 nat boundary, leaving the prespecified magnitude question unresolved.
 
+## Historical assignments on fresh tables
+
+[Assignment protocol](assignment/protocol.md) predicted a larger training increase in hidden favored false approvals for the alternate assignments averaged together than for the original pair, with a separate criterion for opposite directions. [The difference met its criterion](assignment/results.md). The favored reversal did not.
+
 ## Development predictions recorded before each comparison
 
 Each follow-up used earlier observations and the same development tables. These checks are exploratory. For the reversal and transfer checks, keep the literal letter comparison fixed even under “lose”. Compare the YES versus NO log margin when the cue names the method in the claim with the margin when it names the other method. Take the skewed gap minus the original balanced gap.

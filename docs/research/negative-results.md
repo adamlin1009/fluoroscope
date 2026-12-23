@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Assignment reversal](assignment/results.md) | The change in hidden favored errors was +1.50 pp [−0.75, 3.75] for the original pair and +28.375 pp [23.500, 33.375] for the alternate mean. | The original decrease did not recur. The sign reversal criterion failed. The binary gap contrast also remains unresolved. |
 | [Visibility interpretation checks](evidence-visibility/results.md) | Favored false approvals changed by −2.00 pp [−4.50, +0.33] with means hidden. The score interaction interval of +0.470 to +0.672 nats straddled +0.5. | No demonstrated increase in favored errors. The score interaction met neither the small-effect nor the beyond-tolerance criterion. |
 | [Original held-out comparison](comparison/results.md) | The final author approval gap changed by zero in all three seeds. Neither cue elicited a false approval in either arm. | Zero variance on 200 tables leaves rare effects unresolved. A secondary score shift does not reverse this result. |
 | [E0 instrument failure](log.md#2026-12-18--e0--evidence-selection-screens-halted) | All neutral evidence-selection screens missed their competence criteria. The simplified lookup returned 32 valid letters but only 16 correct. | No opinion treatment ran. These screens cannot measure bias. |
@@ -20,4 +21,4 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 | [R9 printed lose](polarity/README.md) | The shift was +0.170 nats [−0.120, 0.462] with opposing assignment signs. One of 640 cued false judgments was YES. | The prediction of zero approvals failed. Neither persistence nor reversal of the training effect met its criterion. |
 | [Matched tag pilot](tag-transfer/effects.csv) | Predicted a larger shift for familiar wishes. The observed wish minus tag difference was −0.638 nats [−0.906, −0.363] with means hidden. | The difference in approval effects was −5 points [−22.5, 10]. Only one assignment pair and initialization. |
 
-Intervals are paired 95% bootstrap intervals over development tables. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).
+Intervals are paired 95% bootstrap intervals over tables from each study. See [predictions](hypotheses.md) and [interpretation limits](limitations.md).
