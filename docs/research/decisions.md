@@ -1,5 +1,15 @@
 # Research decisions
 
+## After checking the proposed verifier test
+
+**2026-12-24 UTC · Close this design before scoring.** The question worth keeping is whether increasing cue reliability in training raises false approvals at comparable true acceptance **for the same writers**. A separate operational question is how much a single cutoff costs when it must work for either framing. The [synthetic counterexample](writer-design/README.md#why-matching-the-minimum-can-mislead) shows the difference. Correction restored the worst false approval rate to neutral and preserved the minimum true acceptance rate. Yet writers naming the claimant lost 7.91 percentage points of true acceptance. A constant adjustment can move a group along its ROC curve. It cannot improve that curve.
+
+**Why stop.** With fixed column winners, adding only the tens digits still earned 85.24% paired credit, above the 80% shortcut limit. Under a specified 4% disagreement scenario the [power ceiling](writer-design/power.csv) for demonstrating a match within two points was 62.37% even with 576 independent observations, below the [planned 80%](log.md#2026-12-24--feasibility-of-a-writer-controlled-verification-test). These checks concern the design. The seven model studies remain closed.
+
+**Independent review and checks.** Gemini and Codex favored waiting. Claude recommended scoring one block on calibration families, then proceeding only on strong neutral performance and low disagreement. The [post-review check](writer-design/README.md#why-the-arithmetic-screen-failed) found that ignoring digit position entirely could solve every case, even after balancing carries. High rank alone could therefore pass the proposed competence test. At 1% disagreement the ceiling improves, but is still only 73.66% with 288 independent cases. Neither the disagreement rate nor the effective sample size is known. No pilot or larger commitment follows.
+
+**Implication.** A new study would need an independent basis for the evidence strengths and enough precision for the specified population of writers. Compare absolute discrimination within each cue direction and in neutral across training conditions. A common decline can survive successful correction relative to neutral. Preserve the [observed response to names](evidence/results.md) without attributing it to semantic deference or ruling out impaired verification. Leave the choice of any larger study to the investigator.
+
 ## After the evidence swap
 
 **2026-12-23 · Question for the next design.** Can a reviewer trained on correct labels still reject false claims at the same true-claim acceptance rate when the writer controls which candidate gets named? If reliability falls, can a simple correction learned on separate examples recover it?

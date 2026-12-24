@@ -1,5 +1,7 @@
 # Development checkpoint · Qwen3-8B
 
+**Design closed before scoring.** The [writer-controlled test](writer-design/README.md) failed the shortcut and power screens on synthetic fixtures. Preserving minimum true acceptance can still cost one group true approvals. [Decision and independent review](decisions.md#after-checking-the-proposed-verifier-test). No change to the model evidence below.
+
 **Swapping the measurements.** [The reviewer responded more strongly to the method name](evidence/results.md) after it predicted the winner in 90% of training cases. Ranking with named cues changed by +0.41 points relative to neutral, inside the planned descriptive band. Neutral performance itself fell. Naming the rival increased rejection of true claims in all six blocks, a post hoc breakdown. A simple column vote already wins on 96 of 105 tables. See [replay and input reconstruction](evidence/README.md).
 
 **Two-name reversal.** [The planned rank test](reversal/results.md) failed. Both training types responded to the desired winner. The main score and verdict interactions had opposite signs. [An exact decomposition](reversal/results/scale.csv) separates contributions from changed and unchanged decisions. All wish checks passed, and one layout check failed. The verdict interaction [changed sign](reversal/results.md#does-the-difference-survive-a-change-of-cutoff) across matched decision rules. This branch is closed.

@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Writer-controlled verification design](writer-design/README.md) | Tens alone earned 85.24% rank. The matching power ceiling was 62.37% for 576 independent observations at 4% disagreement. Stopped on synthetic fixtures. | Actual disagreement, competence and recoverability on fresh cases remain unknown. |
 | [Matched decision boundaries](reversal/results/location.csv) | The interaction was positive in only two blocks after sharing midpoints and switched sign between the 5% and 10% matched rates. | The descriptive reanalysis cannot identify how the shifts arose. |
 | [Two-name rank reversal](reversal/results.md) | One of 200 layout checks failed. The predicted score sign failed in one wish-training block and order. Neither training comparison met the positive lower-bound rule. | Both groups responded on average. The opposite secondary verdict estimate does not identify the mechanism. |
 | [Fresh transfer check](transfer/results.md) | All 400 wish checks passed but 93/400 mention checks failed. The interaction relative to half the original was −0.010 nats [−0.310, +0.290] over blocks. | Query interpretation, word matching and sensitivity to the desired outcome remain entangled. |
