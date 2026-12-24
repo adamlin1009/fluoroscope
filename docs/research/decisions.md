@@ -1,5 +1,9 @@
 # Research decisions
 
+## Research direction and review cadence
+
+**24 December 2026 UTC · Paused by the investigator.** [Reset and options](reset.md) · [Review and dissent](reviews/reset.md) · [Review history](reviews/history.md). Preserve the training result and failed original endpoint. Set aside further scaling of the present templates. The lead recommends assessing whether a reordered second submission can earn a false approval with the decisive evidence fixed. That proposal followed a single directed reply after the independent round. The full panel has not reviewed it. No protocol, threshold, new job or budget has been approved as part of this reset.
+
 ## After the three-checkpoint layout test
 
 **24 December 2026 UTC.** The [direction of the ranking interaction](layout/results.md) replicated on all three unadapted checkpoints. Layout changes produced more inconsistent verdicts on conflicting evidence in the two checkpoints that also passed the agreement control. Llama failed that control and changed less under conflict. Keep the negative result. The estimated risk depends on whether we count a single edit or any disagreement among four renderings. Neither measure shows that the effect arose from our training.

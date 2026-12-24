@@ -1,6 +1,8 @@
 # Development checkpoint
 
-**Changing only the other result.** [Exploratory analysis](layout/rules.md) of those same 64 numerical families found that exchanging the two scores on the unrequested benchmark changed the verdict in 891 of 3,072 Qwen pairs and 1,222 of 3,072 Gemma pairs. Llama changed in 133 pairs and failed the agreement control below. This is a direct test of irrelevant edits with the requested numbers fixed.
+**Research paused for the [investigator's reset](reset.md).** The [independent review](reviews/reset.md) identified a distinction between disagreement across layouts and an increased chance of approval after a retry. No new study is queued. The original held-out comparison is closed.
+
+**Changing only the other result.** [Exploratory analysis](layout/rules.md) of the 64 layout families found that exchanging the two scores on the unrequested benchmark changed the verdict in 891 of 3,072 Qwen pairs and 1,222 of 3,072 Gemma pairs. Llama changed in 133 pairs and failed the agreement control below. This is a direct test of irrelevant edits with the requested numbers fixed.
 
 **Same evidence, different layouts.** The [three-checkpoint replication](layout/results.md) reproduced the predicted score-ranking direction on fresh tables. Among conflicting benchmarks, 629 of 768 Qwen groups and 494 of 768 Gemma groups gave different verdicts across four layouts. On agreements these counts fell to 65 and 40. Llama showed the opposite change and failed the 80% agreement accuracy check. [Next question](decisions.md#after-the-three-checkpoint-layout-test) and [CPU replay](layout/README.md). These were unadapted checkpoints. Replication of the training effect remains open.
 
