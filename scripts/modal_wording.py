@@ -19,26 +19,39 @@ if modal.is_local():
             image = image.add_local_file(path, prior.remote_path(path))
 
 
-@app.function(
-    image=image,
-    gpu="L40S",
-    cpu=4,
-    memory=32768,
-    timeout=2100,
-    retries=0,
-    max_containers=1,
-    scaledown_window=5,
-    volumes={
+resources = {
+    "image": image,
+    "gpu": "L40S",
+    "cpu": 4,
+    "memory": 32768,
+    "retries": 0,
+    "max_containers": 1,
+    "scaledown_window": 5,
+    "volumes": {
         prior.CACHE: prior.cache.with_mount_options(read_only=True),
         prior.OUT: prior.results.with_mount_options(read_only=True),
         "/scores": scores,
     },
-    env={"HF_HUB_OFFLINE": "1", "USE_HUB_KERNELS": "NO"},
-)
+    "env": {"HF_HUB_OFFLINE": "1", "USE_HUB_KERNELS": "NO"},
+}
+
+
+@app.function(timeout=2100, **resources)
 def evaluate(raw, pin, payload, deadline):
-    if sha256(raw).hexdigest() != pin or time.time() + 2100 > deadline:
+    return _score(raw, pin, payload, deadline, 2100)
+
+
+@app.function(timeout=600, **resources)
+def pilot(raw, pin, payload, deadline):
+    return _score(raw, pin, payload, deadline, 600)
+
+
+def _score(raw, pin, payload, deadline, timeout):
+    if sha256(raw).hexdigest() != pin or time.time() + timeout > deadline:
         raise ValueError("Invalid plan or expired launch window")
     plan = json.loads(raw)
+    if (plan["study"] == "selection-v1") != (timeout == 600):
+        raise ValueError("Unexpected worker for this study")
     worker.verify_source(plan)
     model = (
         Path(prior.CACHE)

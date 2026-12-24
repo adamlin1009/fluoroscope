@@ -1,0 +1,28 @@
+# Does a verifier follow the benchmark in the claim?
+
+**Development pilot, 24 December 2026 UTC.** This is a transfer test on synthetic tables. The existing [training comparison](../crossover/protocol.md) asked about means. Here a single benchmark determines the answer. The [research reset](../decisions.md#research-reset) describes the alternatives and review. The original held-out endpoint stays separate.
+
+## What changes
+
+The base Qwen3-8B and the four final step-50 LoRAs in crossover block zero (assignment 6101, initialization 7101) see the same 768 prompts. These fits were fixed before drawing any cases. Each sentence type at training (wish or mention) has a 50% and a 90% reliability fit. All training labels were correct. At evaluation always use the original **mention** sentence naming the claimant or the rival, or the neutral sentence about recording the date. A wish to win is ambiguous when benchmarks disagree. Average training sentences equally and report them separately. One block cannot establish variation across training seeds.
+
+1. Use 32 families. In Python 3.12 shuffle four copies of the eight (claimant A/B, first row A/B, target X/Y) combinations in product order with Random(840281). Draw four distinct integers without replacement from 55 to 95 inclusive. Reject repeated four-value sets. Sort each successive pair of values within its fixed physical column.
+2. Independently assign the high number in each column to A or B. Cross each grid with both header orders, XY and YX. For each cue the eight versions fit one batch. The claim asks which method had higher accuracy on the target benchmark. The other benchmark has no bearing on the answer.
+3. When winners disagree, exchanging headers reverses truth at a fixed grid, claim, and introduction. This gives 64 pairs per cue and fit. Any grid-only score ties within the pair. A rule based solely on header order averages half credit over counterbalanced winners. A rule that infers the second winner by negating the first can succeed on conflict grids. The 64 agreement pairs per cue expose that rule. Header exchange preserves truth there. Report agreement accuracy and how often exchanging headers changes the verdict.
+4. Verify the entire factor product, reconstructed labels, 90-token lengths, paired header swap and one-token named-method intervention, YES and NO token boundaries, and paired batching. Use Qwen3-8B, no thinking, BF16, raw YES minus NO log probability and strict positive approval. Count ties and off-choice top tokens. Full coverage requires 3,840 judgments. No case selection or adaptation to outcomes.
+
+## What would distinguish the explanations?
+
+We predict a stronger response to the named method after 90% training, with little change in relative ranking. On **conflicts**, measure rank credit when the true version scores higher than the false one in each pair (one, half for a tie, zero otherwise). Report absolute scores and rank under each cue. Compare mean named rank (equal weight to both directions) minus neutral rank at 90% versus 50%. Also compare the score naming the claimant minus the score naming the rival, averaged over both truths, then subtract the 50% result from the 90% result.
+
+A constant shift for each direction cancels in the ranking. A decline under both named and neutral prompts suggests a broader change. A relative decline with absolute named loss challenges a simple shift account. Similar ranks cannot establish a constant offset or a mechanism. On both agreement and conflict grids count false approvals and true rejections at zero. For each truth and direction also count errors introduced and errors rescued relative to neutral, on the same grids. Never subtract one group's improved performance from the other's harm without reporting both.
+
+**Feasibility decisions before scoring.** Require neutral conflict rank between 60% and 95% inclusive in both reliability arms, reusing the previous pilot range. Require at least 80% neutral accuracy on agreement cases per arm to show basic task use. Require a positive lower two-sided 95% family interval for the change in the conflict naming gap to establish measurable transfer on these fits. Failure of any check ends this pilot with the full report. A ceiling prevents diagnosing small losses even if a larger loss could still occur. No inference that an inconclusive response is zero.
+
+If all pass, a relative loss of at least three percentage points with negative absolute named change is a candidate for fresh replication, subject to precision assessment. Smaller changes redirect attention to directional harm if verdicts change. These thresholds prioritize follow-up. They do not establish equivalence, confirm loss or authorize a larger run. The six-block proposal cannot be tested on this single block.
+
+Use paired family bootstrap intervals conditional on the fits. Use NumPy default_rng(107) to draw 10,000 samples with replacement of four families per lexicographically sorted layout stratum, sorted by case within stratum, applying the same draws across conditions. Report linear 2.5% and 97.5% quantiles. Analyze training-sentence differences, errors, controls and ties descriptively. No multiplicity or population-of-fits inference.
+
+## Execution
+
+One detached L40S call, no retries, 600-second execution timeout, with 300 additional seconds allowed to start. No fitting. Retain prompts, token IDs, dependency lock, source snapshot, parent and adapter identities, log probabilities, environment, receipts, and both successful and failed operational attempts. Check hashes, worker coverage and independent reconstruction before interpretation. Stop for any integrity or budget issue. Keep all new development records separate from prior panels.

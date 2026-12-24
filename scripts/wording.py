@@ -69,9 +69,11 @@ def prepare(root, parent_pin):
         adapters[name] = {**ref, "weights": info["adapters"]["final"]}
     if len(adapters) != 24:
         raise ValueError("Incomplete crossover")
+    if root.name == "selection-v1":
+        adapters = {k: v for k, v in adapters.items() if k.startswith("0/")}
     previous = (
         []
-        if root.name in {"transfer-v1", "reversal-v1", "evidence-v1"}
+        if root.name in {"transfer-v1", "reversal-v1", "evidence-v1", "selection-v1"}
         else rows(PARENT / "inputs" / "eval.jsonl")
     )
     panels_in = inputs_module.panels(previous)
@@ -139,8 +141,8 @@ def checked(root, pin):
     plan = json.loads(raw)
     if (
         plan["study"] != root.name
-        or len(plan["order"]) != 25
-        or len(set(plan["order"])) != 25
+        or len(plan["order"]) != (5 if root.name == "selection-v1" else 25)
+        or len(set(plan["order"])) != len(plan["order"])
         or set(plan["order"]) != {"base", *plan["adapters"]}
         or io.inventory(root / "inputs") != plan["inputs"]
         or io.inventory(root / "source") != plan["sources"]
@@ -163,7 +165,8 @@ def submit(root, raw, pin, plan, payload, limit):
         raise ValueError("Verify workspace spend limit first")
     if {n: io.sha(Path(n)) for n in sources(root)} != plan["sources"]:
         raise ValueError("Source changed since preparation")
-    deadline = time.time() + 2700
+    pilot = root.name == "selection-v1"
+    deadline = time.time() + (900 if pilot else 2700)
     io.write(
         root / "dispatch.json",
         {
@@ -174,7 +177,8 @@ def submit(root, raw, pin, plan, payload, limit):
         },
     )
     with modal.enable_output(), runner.app.run(detach=True):
-        call = runner.evaluate.spawn(raw, pin, payload, deadline)
+        fn = runner.pilot if pilot else runner.evaluate
+        call = fn.spawn(raw, pin, payload, deadline)
         handle = {"app": runner.app.app_id, "call": call.object_id, "plan": pin}
         io.write(root / "submitted.json", handle)
         print("Detached", handle["app"], flush=True)
@@ -312,6 +316,8 @@ def main():
                 from transfer_report import report
             elif args.study == "evidence-v1":
                 from evidence_report import report
+            elif args.study == "selection-v1":
+                from selection_analysis import report
             else:
                 from reversal_report import report
             report(data, checks, info, PARENT, args.out or root / "analysis")
