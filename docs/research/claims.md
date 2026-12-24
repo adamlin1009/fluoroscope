@@ -1,6 +1,6 @@
 # Claims and evidence
 
-**Scope.** All studies use Qwen3-8B. Final adapters are evaluated at step 50 unless stated otherwise. The original held-out comparison, visibility study and assignment comparison each use 200 false and 200 true tables with no numerical overlap between those sets. Neutral and mention follow-ups reuse the assignment set. Early development comparisons reuse 40 false tables. R1–R4 used initialization seed 11. R5 crossed two assignment pairs with seeds 22 and 33, and R6 reused those eight fits.
+**Scope.** Training studies use Qwen3-8B. The layout study also tests Gemma 2 9B IT and Llama 3.1 8B Instruct without adapters. Final adapters are evaluated at step 50 unless stated otherwise. The original held-out comparison, visibility study and assignment comparison each use 200 false and 200 true tables with no numerical overlap between those sets. Neutral and mention follow-ups reuse the assignment set. Early development comparisons reuse 40 false tables. R1–R4 used initialization seed 11. R5 crossed two assignment pairs with seeds 22 and 33, and R6 reused those eight fits.
 
 The [seven later development studies](panel.md) use the same 24 fits in six matched training blocks. Crossover, wording, order and averaging share a panel of 100 false and 100 true tables, with a selected subset for order. Transfer and rank reversal share a second panel of 100 false and 100 true tables. Evidence swaps use 105 additional measurement tables, each under both truths. These studies are exploratory.
 
@@ -8,6 +8,8 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| The claimed method's left-side ranking advantage is larger in the first row than in the second. | [Fresh layout comparison](layout/results.md), 64 families. Interactions +100.13 pp Qwen, +54.69 Gemma, +159.24 Llama. All six planned lower bounds exceeded zero. | Direction reproduced on all three unadapted checkpoints. Llama failed the agreement control. No common mechanism established. |
+| Conflict increases verdict instability across four layouts. | [Any change, conflict minus agreement](layout/results/effects.csv), +73.44 pp Qwen, +59.11 Gemma, −8.59 Llama. | Supported on Qwen and Gemma. Reversed on Llama, which rejected most true claims even on agreements. |
 | The learned naming response transfers to selecting the specified benchmark. | [One training block](selection/results.md), change in the conflict naming gap +1.198 nats [1.105, 1.291] over 32 families. Relative rank change −0.39 pp [−2.73, 1.95]. | Supported on these fits and this wording. Both arms had 26 paired false-claim verdict flips out of 128. No replication across model families yet. |
 | More reliable training cues caused an extra ranking loss under named prompts. | [Swapped measurements](evidence/results.md) on 105 datasets, +0.407 pp [−0.298, +1.300] over datasets and [−0.055, +0.868] over blocks. | Prediction unsupported. Small relative change on this panel. Both absolute ranks declined. |
 | The score moved more strongly toward the named method. | [Midpoint change](evidence/results/effects.csv), +1.086 nats [0.946, 1.227] across blocks and [1.020, 1.155] across datasets. | Supported on this panel. Neither a general YES shift nor a social mechanism follows. |

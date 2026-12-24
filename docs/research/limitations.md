@@ -2,6 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Four layouts](layout/plan.md) | One unadapted checkpoint per family and one table template. Within-table swaps preserve truth, but position, adjacent tokens and input order change together. On conflicts, a rule that favors claims when the target column is on a particular side can change paired ranks without comparing numbers. The agreement control checks competence on easier items. It cannot identify how a model solves conflicts. Variants share 64 underlying draws, and intervals exclude numerical variation from batching and hardware. |
 | [Selection pilot](selection/results.md) | One block and four numerical families per layout stratum. Row placement differed across families. The winning side determines which header is correct at fixed target. The neutral introduction changes more than the method letter. Tokenizer compatibility alone gives no evidence of behavioral replication. |
 | [Evidence swap](evidence/results.md) | The 105 datasets give 103 distinct measurement displays. Counting column wins gives 96 correct, seven tied and two wrong answers. Ranking near a ceiling can hide impairment. Relative comparisons cancel a shared decline. Opposite cues can mask directional errors when pooled. |
 | [Directional reversal](reversal/results.md) | One layout question failed. Spatial order could carry meaning. The split between changed and unchanged verdicts is descriptive and selected after observing the discrepancy. |

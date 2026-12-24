@@ -6,6 +6,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 The [selection pilot](selection/plan.md) predicted measurable transfer of the name response with little relative rank loss. All three [feasibility checks](selection/results.md) passed in one matched block. The −0.39 point relative ranking change missed the three-point follow-up criterion. Layout and paired name-switch counts were exploratory.
 
+The subsequent [layout plan](layout/plan.md) predicted a positive first-row left advantage and a smaller left advantage in the second row. Both planned rank contrasts passed on all three unadapted checkpoints. The [verdict-change prediction](layout/results.md) held on Qwen and Gemma and reversed on Llama. Llama failed the agreement control.
+
 ## Separate prospective follow-up
 
 [Evidence visibility](evidence-visibility/protocol.md) uses 400 fresh tables and the six final adapters. Predict that hiding the means increases the training effect on the false-approval gap and moves more neutral false claims near the decision threshold. Check whether the paired change in the continuous effect is small on the prespecified scale. Preserve an inconclusive result if precision is insufficient. [Inputs and analysis](evidence-visibility/README.md) were frozen before scoring.

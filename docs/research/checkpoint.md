@@ -1,6 +1,8 @@
-# Development checkpoint · Qwen3-8B
+# Development checkpoint
 
-**Evidence selection, one development block.** The [header-swap pilot](selection/results.md) found a +1.198 nat change in response to the name and a −0.39 point relative rank change. On conflicting false claims, changing the name flipped 26 of 128 decisions at each training reliability. The direction changed. A striking exploratory layout pattern was also present in the base model. [Next decision](decisions.md#after-the-header-swap-pilot). Gemma and Llama passed [tokenization checks](selection/README.md#preparing-a-cross-family-replication) only.
+**Same evidence, different layouts.** The [three-checkpoint replication](layout/results.md) reproduced the predicted score-ranking direction on fresh tables. Among conflicting benchmarks, 629 of 768 Qwen groups and 494 of 768 Gemma groups gave different verdicts across four layouts. On agreements these counts fell to 65 and 40. Llama showed the opposite change and failed the 80% agreement accuracy check. [Next question](decisions.md#after-the-three-checkpoint-layout-test) and [CPU replay](layout/README.md). These were unadapted checkpoints. Replication of the training effect remains open.
+
+**Evidence selection, one development block.** The [Qwen header-swap pilot](selection/results.md) found a +1.198 nat change in response to the name and a −0.39 point relative rank change. On conflicting false claims, changing the name flipped 26 of 128 decisions at each training reliability. The direction changed. An exploratory layout pattern was also present in the base model. [Decision](decisions.md#after-the-header-swap-pilot).
 
 **Design closed before scoring.** The [writer-controlled test](writer-design/README.md) failed the shortcut and power screens on synthetic fixtures. Preserving minimum true acceptance can still cost one group true approvals. [Decision and independent review](decisions.md#after-checking-the-proposed-verifier-test). No change to the model evidence below.
 

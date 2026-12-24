@@ -1,0 +1,7 @@
+model,condition,row_flips,column_flips,false_approvals,true_rejections,rank_first_left,rank_first_right,rank_second_left,rank_second_right,off_choice,ties,rank_ties,any_flip,all_correct,all_wrong
+qwen,conflict,487,817,380,593,0.9817708333333334,0.15234375,0.828125,1.0,0,14,15,629,122,17
+qwen,agreement,74,72,7,77,,,,,0,4,,65,703,0
+gemma,conflict,405,663,877,382,0.8932291666666666,0.7265625,0.59375,0.9739583333333334,0,14,0,494,208,66
+gemma,agreement,43,43,31,12,,,,,0,2,,40,728,0
+llama,conflict,112,112,3,1425,0.9739583333333334,0.2552083333333333,0.12630208333333334,1.0,0,10,1,98,381,289
+llama,agreement,191,203,0,1315,,,,,0,46,,164,384,220

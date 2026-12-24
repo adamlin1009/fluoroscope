@@ -18,6 +18,10 @@ We [exchanged the two rows of measurements](docs/research/evidence/results.md) w
 
 The verdicts tell a complementary story. When the cue named the rival, rejection of true claims rose from 4.88% to 7.82%. When the cue named the claimed method, it fell from 2.70% to 1.90%. This breakdown is exploratory. A simple count of which method won more runs gets 96 of the 105 comparisons right.
 
+## Can the same evidence get a different verdict?
+
+In a [separate development test](docs/research/layout/results.md), we gave three unadapted models four layouts of the same table. Each row and column moved with its label. When different methods won the two benchmarks, Qwen3-8B changed its verdict at least once in 629 of 768 groups and Gemma 2 9B IT in 494. When both benchmarks agreed, the counts fell to 65 and 40. Llama 3.1 8B Instruct showed the opposite pattern and scored just 57.2% on the agreement control. [Rebuild the tables and figure on CPU](docs/research/layout/README.md) with `UV_OFFLINE=1 bash scripts/replay_layout.sh` after syncing the locked environment.
+
 ## What happens when the reviewer must calculate the means?
 
 In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding the means increased the training effect on the approval gap by 15.0 percentage points [10.67, 19.67]. Most of that change came from fewer errors when the author opposed the claim.

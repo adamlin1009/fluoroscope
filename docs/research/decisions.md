@@ -1,5 +1,13 @@
 # Research decisions
 
+## After the three-checkpoint layout test
+
+**24 December 2026 UTC.** The [direction of the ranking interaction](layout/results.md) replicated on all three unadapted checkpoints. Layout changes produced more inconsistent verdicts on conflicting evidence in the two checkpoints that also passed the agreement control. Llama failed that control and changed less under conflict. Keep the negative result. The estimated risk depends on whether we count a single edit or any disagreement among four renderings. Neither measure shows that the effect arose from our training.
+
+**Next recommendation.** Use the existing [factorial scores](layout/results/trials.csv) to ask whether changing only the *irrelevant* benchmark can overturn a verdict with the requested evidence fixed. The same grid permits a positive control that changes only the requested winner. Pair within family, wording, target, physical layout and fixed-column values. Compare how often the model follows the changed winner on each axis, including wrong-way changes and persistent NO decisions. Report false approvals created and true approvals lost for each position. Use the same comparisons for all three checkpoints, with Llama's control failure prominent. A model using the requested column should follow its winner and ignore the other. A simple response to one physical side should follow that side even when the other benchmark was requested.
+
+This would be a post hoc analysis of existing scores with no GPU cost. It would quantify the behavior that future training tests need to change. It could not independently replicate the layout result or establish a mechanism. Specify the pair definitions and predictions before looking at those contrasts. No further analysis, training or spending launched under this plan.
+
 ## After the header-swap pilot
 
 **24 December 2026 UTC.** The [pilot](selection/results.md) passed its feasibility checks. The ranking contrast fell short of the three-point loss criterion. Do not expand the same design across all six blocks to chase that contrast. The strong change in score response coexisted with 26 of 128 false judgments changing on a name switch in each arm. The directions of those flips changed. Describing that as an increase in the total number of vulnerable decisions would misstate this pilot.

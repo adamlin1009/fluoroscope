@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Layout replication](layout/results.md) | Llama's verdict changed less often under conflict than agreement, 98 versus 164 of 768 groups. Agreement accuracy was 57.19%, below the planned 80% minimum. | A low rate of changes can reflect persistent rejection. The design cannot distinguish the role of this template, the fixed cutoff and checkpoint-specific competence. |
 | [Header-swap pilot](selection/results.md) | Relative paired rank change −0.39 points in one block. The planned three-point loss signal for expansion was absent. | This does not establish an equivalent ranking, a fixed shift or a causal effect of row placement. |
 | [Writer-controlled verification design](writer-design/README.md) | Tens alone earned 85.24% rank. The matching power ceiling was 62.37% for 576 independent observations at 4% disagreement. Stopped on synthetic fixtures. | Actual disagreement, competence and recoverability on fresh cases remain unknown. |
 | [Matched decision boundaries](reversal/results/location.csv) | The interaction was positive in only two blocks after sharing midpoints and switched sign between the 5% and 10% matched rates. | The descriptive reanalysis cannot identify how the shifts arose. |
