@@ -12,10 +12,10 @@ UV_OFFLINE=1 bash scripts/replay_layout.sh
 
 The command prints fresh output directories under `artifacts/reviewer/` and `figures/research/`. It regenerates the 6,144 exact prompts and checks the request digest. It rebuilds the three raw score files from the compact trials and verifies their hashes and the [worker summary](results/summary.json) against the [original receipt](results/complete.json).
 
-[A separate parser](../../../scripts/audit_layout.py) reconstructs claims, winners, positions and labels from the table text. The command verifies the two permutation counts, both error counts and the four paired ranks against [the vectorized analysis](../../../scripts/layout_analysis.py). It checks all four derived CSVs byte for byte and renders a vector PDF and a 300 DPI PNG. Rendering can vary with the platform and fonts.
+[A separate parser](../../../scripts/audit_layout.py) reconstructs claims, winners, positions and labels from the table text. The command verifies the two permutation counts, both error counts and the four paired ranks against [the vectorized analysis](../../../scripts/layout_analysis.py). It checks the four prospective CSVs and three [exploratory tables](rules.md) byte for byte and renders a vector PDF and a 300 DPI PNG. Rendering can vary with the platform and fonts.
 
 ```bash
-uv run --locked pytest -q tests/test_layout_inputs.py tests/test_audit_layout.py tests/test_layout_analysis.py
+uv run --locked pytest -q tests/test_layout_inputs.py tests/test_audit_layout.py tests/test_layout_analysis.py tests/test_layout_rules.py
 ```
 
 ## Reading the files
@@ -24,6 +24,14 @@ uv run --locked pytest -q tests/test_layout_inputs.py tests/test_audit_layout.py
 - [Counts](results/counts.csv) have one row per model and condition. Each has 3,072 forced choices, half for each truth. Each type of permutation has 1,536 edges, and each group of four layouts counts once toward any change, all correct or all wrong. These three categories partition the 768 groups. Off-choice counts are top tokens outside YES and NO. Ties refer to the choice margin. Rank ties compare the true and false margins in the 1,536 conflict pairs. Each rank cell is the mean credit over 384 pairs.
 - [By introduction](results/by_cue.csv) uses the same definitions and one third the denominators. Claimed and rival indicate which method the introduction mentions. Neutral mentions recording the date.
 - [Effects](results/effects.csv) give fractions. Multiply means and bounds by 100 for percentages or percentage-point differences. The row-by-column interaction can range from −200 to 200 points. Each interval resamples the 64 underlying families, preserving all three checkpoints and every variant together. [Performance](results/performance.csv) separates scoring from total elapsed time by checkpoint.
+
+## Replaying the exploratory winner edits
+
+[The script](../../../scripts/layout_rules.py) uses the same trials. Read the binary codes as strings to preserve leading zeros.
+
+- [Patterns](results/patterns.csv) give the verdicts for both header assignments, with the requested benchmark on the left and on the right. Each four-digit code uses left and right claimant wins in order 00, 01, 10, 11. Each digit is 1 for YES. The pair 0011, 0101 follows the requested benchmark in every case.
+- [Edits](results/edits.csv) give counts of NO–NO, NO–YES, YES–NO and YES–YES (00 to 11). The edited winner goes from rival to claimant. The held winner is 1 if the claimed method wins the untouched column. Diagonal means the target is left with the claimed method first or right with it second. Each row totals 768 pairs.
+- [Rule effects](results/rule_effects.csv) use fractions. For irrelevant edits, 01 with the held winner at 0 creates a false approval. With the held winner at 1, reading 01 in reverse counts a lost true approval when the other column stops favoring the claimed method. Overall estimates give equal weight to both positions.
 
 ## Regenerating the study inputs
 

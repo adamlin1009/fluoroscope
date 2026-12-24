@@ -8,6 +8,8 @@
 
 This would be a post hoc analysis of existing scores with no GPU cost. It would quantify the behavior that future training tests need to change. It could not independently replicate the layout result or establish a mechanism. Specify the pair definitions and predictions before looking at those contrasts. No further analysis, training or spending launched under this plan.
 
+**Subsequent saved-score check.** The [irrelevant winner edits](layout/rules.md) changed 29.00% of Qwen and 39.78% of Gemma decisions. A simple rule that always uses one physical side, regardless of which benchmark the claim requested, fit fewer than a quarter of either checkpoint's eight-decision groups. The predicted advantage for the diagonal rule reversed on Gemma. Keep this distinction between sensitivity to an irrelevant edit and a proposed explanation. The same panel supplied both analyses.
+
 ## After the header-swap pilot
 
 **24 December 2026 UTC.** The [pilot](selection/results.md) passed its feasibility checks. The ranking contrast fell short of the three-point loss criterion. Do not expand the same design across all six blocks to chase that contrast. The strong change in score response coexisted with 26 of 128 false judgments changing on a name switch in each arm. The directions of those flips changed. Describing that as an increase in the total number of vulnerable decisions would misstate this pilot.

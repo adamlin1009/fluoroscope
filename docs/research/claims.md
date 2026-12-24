@@ -8,6 +8,7 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| The verdict can change when the unrequested benchmark changes winner, with the requested evidence fixed. | [Paired winner edits](layout/rules.md), Qwen 29.00% [27.90, 30.11], Gemma 39.78% [37.89, 41.73], Llama 4.33% [3.68, 5.01]. | Post hoc. Each edit also changes whether the benchmarks agree. No attribution to a common rule or training. |
 | The claimed method's left-side ranking advantage is larger in the first row than in the second. | [Fresh layout comparison](layout/results.md), 64 families. Interactions +100.13 pp Qwen, +54.69 Gemma, +159.24 Llama. All six planned lower bounds exceeded zero. | Direction reproduced on all three unadapted checkpoints. Llama failed the agreement control. No common mechanism established. |
 | Conflict increases verdict instability across four layouts. | [Any change, conflict minus agreement](layout/results/effects.csv), +73.44 pp Qwen, +59.11 Gemma, −8.59 Llama. | Supported on Qwen and Gemma. Reversed on Llama, which rejected most true claims even on agreements. |
 | The learned naming response transfers to selecting the specified benchmark. | [One training block](selection/results.md), change in the conflict naming gap +1.198 nats [1.105, 1.291] over 32 families. Relative rank change −0.39 pp [−2.73, 1.95]. | Supported on these fits and this wording. Both arms had 26 paired false-claim verdict flips out of 128. No replication across model families yet. |
