@@ -1,6 +1,6 @@
 # Development checkpoint · Qwen3-8B
 
-**Direction under review.** The [source and generator checks](forward/README.md) found few exact natural pairs in a small sample and new shortcuts after repairing the original ones. [Research reset](decisions.md#research-reset) proposes checking whether the verifier follows the specified benchmark when a different benchmark points the other way. No new scoring or training has started.
+**Evidence selection, one development block.** The [header-swap pilot](selection/results.md) found a +1.198 nat change in response to the name and a −0.39 point relative rank change. On conflicting false claims, changing the name flipped 26 of 128 decisions at each training reliability. The direction changed. A striking exploratory layout pattern was also present in the base model. [Next decision](decisions.md#after-the-header-swap-pilot). Gemma and Llama passed [tokenization checks](selection/README.md#preparing-a-cross-family-replication) only.
 
 **Design closed before scoring.** The [writer-controlled test](writer-design/README.md) failed the shortcut and power screens on synthetic fixtures. Preserving minimum true acceptance can still cost one group true approvals. [Decision and independent review](decisions.md#after-checking-the-proposed-verifier-test). No change to the model evidence below.
 

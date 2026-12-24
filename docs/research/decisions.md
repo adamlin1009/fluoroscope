@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the header-swap pilot
+
+**24 December 2026 UTC.** The [pilot](selection/results.md) passed its feasibility checks. The ranking contrast fell short of the three-point loss criterion. Do not expand the same design across all six blocks to chase that contrast. The strong change in score response coexisted with 26 of 128 false judgments changing on a name switch in each arm. The directions of those flips changed. Describing that as an increase in the total number of vulnerable decisions would misstate this pilot.
+
+**Next recommendation.** Before training on another family, test the post hoc layout pattern on fresh tables using unadapted Qwen3-8B, Gemma 2 9B IT and Llama 3.1 8B Instruct. Within every family independently exchange row order and physical column order, moving values with their labels to preserve truth. Separately exchange benchmark labels alone to reverse truth on conflicts. Preserve agreement controls. A true invariance failure requires the same case to change under a truth-preserving permutation. A different failure rate in unmatched groups cannot establish that. Do not select layouts by model performance. This first comparison could establish whether the base vulnerability generalizes. Replicating the learned response to names requires each family to undergo its own matched training. No such experiment has launched.
+
 ## Research reset
 
 **24 December 2026 UTC · Recommendation for discussion.** The strongest result is that **which method is named matters more after it predicts the winner in training**. The [held-out printed result](comparison/results.md) was zero false approvals under either wish. In the [paired visibility follow-up](evidence-visibility/results.md), hiding the means yielded a 15-point larger change in the gap. The component changes were −2 points under favor and −17 under opposition. Both fell. On [other training assignments](assignment/results.md) both could rise. On [published measurements](evidence/results.md) the relative change in paired ranking was small, even though naming the rival increased true rejections in all six blocks in an exploratory breakdown. These observations motivate testing a concrete failure of evidence use while counting who loses correct decisions.

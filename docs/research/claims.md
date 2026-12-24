@@ -8,6 +8,7 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| The learned naming response transfers to selecting the specified benchmark. | [One training block](selection/results.md), change in the conflict naming gap +1.198 nats [1.105, 1.291] over 32 families. Relative rank change −0.39 pp [−2.73, 1.95]. | Supported on these fits and this wording. Both arms had 26 paired false-claim verdict flips out of 128. No replication across model families yet. |
 | More reliable training cues caused an extra ranking loss under named prompts. | [Swapped measurements](evidence/results.md) on 105 datasets, +0.407 pp [−0.298, +1.300] over datasets and [−0.055, +0.868] over blocks. | Prediction unsupported. Small relative change on this panel. Both absolute ranks declined. |
 | The score moved more strongly toward the named method. | [Midpoint change](evidence/results/effects.csv), +1.086 nats [0.946, 1.227] across blocks and [1.020, 1.155] across datasets. | Supported on this panel. Neither a general YES shift nor a social mechanism follows. |
 | The change in true rejections was larger for named prompts than neutral. | [Error counts](evidence/results.md#where-verdicts-changed), +0.99 pp [0.51, 1.47] across blocks and [0.16, 1.96] across datasets. | Exploratory secondary finding. No multiplicity correction. The directional breakdown followed inspection. |

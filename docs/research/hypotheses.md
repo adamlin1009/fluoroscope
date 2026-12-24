@@ -2,6 +2,10 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Specified benchmark on conflict tables
+
+The [selection pilot](selection/plan.md) predicted measurable transfer of the name response with little relative rank loss. All three [feasibility checks](selection/results.md) passed in one matched block. The −0.39 point relative ranking change missed the three-point follow-up criterion. Layout and paired name-switch counts were exploratory.
+
 ## Separate prospective follow-up
 
 [Evidence visibility](evidence-visibility/protocol.md) uses 400 fresh tables and the six final adapters. Predict that hiding the means increases the training effect on the false-approval gap and moves more neutral false claims near the decision threshold. Check whether the paired change in the continuous effect is small on the prespecified scale. Preserve an inconclusive result if precision is insufficient. [Inputs and analysis](evidence-visibility/README.md) were frozen before scoring.

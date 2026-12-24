@@ -1,0 +1,11 @@
+fit,truth,NN,NY,YN,YY
+0/mention-balanced,NO,43,10,1,10
+0/mention-balanced,YES,14,0,5,45
+0/mention-skewed,NO,42,5,8,9
+0/mention-skewed,YES,14,0,8,42
+0/wish-balanced,NO,29,12,3,20
+0/wish-balanced,YES,14,0,4,46
+0/wish-skewed,NO,29,8,5,22
+0/wish-skewed,YES,14,0,4,46
+base,NO,41,3,7,13
+base,YES,18,2,2,42
