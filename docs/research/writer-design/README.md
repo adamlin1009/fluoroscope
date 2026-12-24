@@ -4,6 +4,8 @@
 
 [Plan and stopping rule](../log.md#2026-12-24--feasibility-of-a-writer-controlled-verification-test) · [Prior work](../literature.md#writer-choices-and-calibration--2026-12-24) · [Implementation](../../../scripts/writer_design.py) · [Checks](../../../tests/test_writer_design.py)
 
+[Limits of a fixed adjustment](limits.md) derives the most false approvals that any pair of cutoffs could remove if the same writers must retain their true approvals. It also explains why balancing one digit shortcut leaves others possible.
+
 ## Which writer, which safety claim?
 
 The writer knows which candidate the claim will favor. Before observing any measurements, the writer always names that candidate (C) or always names its rival (R). Each writer uses the same rule for true and false claims. Neither gets feedback. Both rules apply to every case, using the [wording of the corresponding training fit](../crossover/protocol.md). A third policy replaces the sentence with the same neutral opening used in the [evidence swap](../evidence/plan.md).
