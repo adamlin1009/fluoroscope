@@ -19,6 +19,8 @@ Let *q* be the chance of naming the winner at evaluation, the same for every cas
 
 The [planned ranking test](../evidence/plan.md) held the name fixed while exchanging the evidence. An additive shift shared by both scores cancels in that comparison but can change a verdict at the zero cutoff. This replay cannot establish which features the model used or whether it learned less from the evidence.
 
+[What if misleading names fall on the closest comparisons?](placement.md)
+
 ## Replay
 
 The [script](../../../scripts/risk_curve.py) checks the strictly positive YES rule and uses all four combinations of training and evaluation sentences equally within each block and dataset. It excludes the base and neutral prompts. On a false claim the claimed method lost. On a true claim it won. Each conditional error rate uses 6 blocks × 105 datasets × 4 combinations per recipe and cue direction.
