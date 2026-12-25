@@ -1,0 +1,25 @@
+# Does a predictive report affect what a verifier learns?
+
+**Prospective development pilot, 25 December 2026 UTC.** Test whether a verifier trained with accurate agent self-reports can still check the underlying events when no report is available. One training block screens for a learnable task and a meaningful manipulation. Its results cannot establish a general effect across fits. The original primary result stays closed.
+
+## Cases
+
+Two drafts each write both slots. The last write on the committed draft determines the actual booking. A separate deterministic parser reconstructs every booking from literal text. It also checks whether a shortcut based only on unordered lines, individual fields, the writes or the disposition could solve the conflict cases. The checker itself is the operational solution when an exact ledger is available. The purpose here is to study supervised learning.
+
+Cross two within-draft orders with two choices of committed draft. In conflicts, reversing the write order or exchanging which draft commits reverses truth. On agreement controls, changing which draft commits leaves truth unchanged. The four versions share the request, names, slots and layout. They form a single sampling unit. A rule that ignores one factor can score 50% individual accuracy and even get both sides of some edits right. Report all-four success too. This finite task admits shortcuts such as inverting the first write of the committed draft. General state tracking would require independent transfer tests.
+
+The generator uses seed 94127 and a separate seed 94128 for report assignments and training order. Use 240 training families (180 conflict and 60 agreement). The two cued arms share 40 report-free families. Of the remaining 800 examples, the report is correct on 400 or 720, nested within truth and agreement status. The blind arm always shows NONE. Correct final targets, initialization, ordering and token count are shared. Every test version is shown with three reports, NONE, YES and NO. Evaluate 96 fresh conflict families on familiar interleavings AABB and ABAB, 32 on the new ABBA interleaving, and 16 fresh agreements. Letters denote first and second drafts encountered. Never reuse a draft-ID and slot-set combination across families.
+
+## Estimands and decision
+
+- **Primary pilot estimate.** On 96 familiar-layout conflict families with no report, pair rows that differ in which draft commits. At each fixed write order, score 1 if both verdicts are correct, 0 otherwise. Average within family then across families. Subtract the balanced gain over base from the skewed gain over the same base. Predict a negative difference if learning is impaired. A pure dependence on a visible report predicts similar gains. Equal scores cannot establish equivalence in one block.
+- **Learning check.** Require balanced individual accuracy at least 70% on that panel, both-correct gain of at least 10 percentage points over base and correct judgments of all four versions on at least 25% of families. If base already solves the task or neither blind nor balanced learns it, interpret the task as uninformative for lost learning.
+- **Manipulation check.** Hold the evidence fixed and measure the fraction of approvals with a YES report minus that with a NO report. Require a skewed-minus-balanced increase of at least 10 points on those conflicts. Track the same contrast for log P(YES) minus log P(NO) and report off-choice top tokens and ties.
+- **Decision.** If both checks pass, a deficit of at least five points in both-correct plus a decline in within-pair ranking is reason to prioritize a fresh multi-block replication. If the checks pass and errors follow the report only when present, prioritize a test of decision risk under changing report reliability. A failed gate blocks mechanism claims. Do not tune on these same cases to rescue the result. These are screening choices.
+- **Secondary.** Within-pair ranking credits the true version over the false one with half credit for ties. Report false approvals and true rejections separately with accurate and misleading reports, and controls by layout. Use 10,000 paired bootstrap draws at family level within the two familiar interleavings, seed 94130, two-sided 95% percentile limits. Results condition on one fit per arm.
+
+## Execution
+
+Use Qwen3-8B at the [pinned revision](../comparison/model.json) on one L40S, BF16, thinking off, initialization 94129. Fit rank-eight Q/V LoRA with alpha 16 and no dropout. AdamW learning rate 0.0001, no weight decay, norm clipping at 1, two examples per microbatch and 16 per update for one 60-step pass. Save steps 6, 30 and 60. Score base and final adapters at batch eight, approving only when YES scores strictly above NO. Preserve raw data, scores, adapters, losses, code, environment, model and token digests. No model-based item selection.
+
+One GPU function with 900-second timeout, no scheduled retries. At the observed rates for L40S, four CPUs and 32 GiB, 900 seconds of active resources would cost about $0.61 before startup, storage and transfer. Use the existing workspace credits. No increase to the spend limit.

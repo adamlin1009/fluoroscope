@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Adapter selection](strategy.md#what-the-stored-scores-rule-out) | A perfect selector tied the balanced training recipe in all 12 choices on loser-named cases. No room for improvement on that decision. | Post hoc. The average effect reverses when the name predicts the winner. |
 | [Claim-based copying](isolation/results.md) | Predicted at least 80% joint success. Qwen achieved 25/58 and Gemma 37/58 on the main row assignment, with both below threshold again after row reversal. | Returning two unlabeled values assumes the model uses the specified order. The role of name order was discovered after observing errors. |
 | [Centered pilot](centered/results.md) | The positive directional screen failed on Qwen, Llama and the hosted verifier. Direct edit success was below 80% on all three open models. The hosted client rejected 12 completed streams. | Llama also failed the agreement control. Zero hosted switches on 29 complete repeat pairs leave a 9.8% upper bound. |
 | [Fixed-column rules](layout/rules.md) | More exact diagonal than opposite rule matches on Qwen, fewer on Gemma. Together the two fixed-column rules covered 176/768 Qwen groups and 182/768 Gemma groups. | A common deterministic account fits poorly. Occasional reliance on a position is possible. |

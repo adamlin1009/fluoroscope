@@ -1,6 +1,8 @@
 # Development checkpoint
 
-**25 December UTC · Both development jobs complete.** [Fixed target](centered/results.md) · [Procedure comparison](isolation/results.md) · [One-command replay](isolation/README.md) · [Next decision](decisions.md#after-the-fixed-target-and-procedure-pilots). The original held-out comparison remains closed. No GPU job queued.
+**25 December UTC · Research reset.** [Portfolio assessment and proposed experiment](strategy.md) · [Independent review and replay](reviews/procedure/README.md). Pause expansion of the extraction study. On the existing measurement panel, a model selector with perfect knowledge cannot beat always choosing the balanced adapter on loser-named cases. The error difference reverses on winner-named cases. The proposed question is whether correct-label training with a shortcut impairs evidence verification even after removing the cue. No new experiment is queued.
+
+**Earlier on 25 December UTC · Both development jobs complete.** [Fixed target](centered/results.md) · [Procedure comparison](isolation/results.md) · [One-command replay](isolation/README.md) · [Earlier decision](decisions.md#after-the-fixed-target-and-procedure-pilots). The original held-out comparison remains closed. No GPU job queued.
 
 On 29 selected papers, putting an irrelevant win first raised Gemma's false approvals by 31.0 points and edited-true approvals by 27.6. Showing only the requested column helped Gemma and Qwen. Simply repeating the target did much less. A post hoc check found all 201 exact reversals of the two requested values with the first-mentioned method in row two. The same claims with that method in row one had none. Counts are repeated observations on the same papers. [Source validation](centered/sources.md#human-review-packet) awaits human review.
 

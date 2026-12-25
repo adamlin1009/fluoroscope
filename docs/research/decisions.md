@@ -1,5 +1,11 @@
 # Research decisions
 
+## Reassessing what the training studies can tell us
+
+**25 December 2026 UTC · Proposal following the investigator’s reset.** The [independent review](reviews/procedure/README.md) identified a missing neutral two-name control. The checks on saved replies give little support for preferential reversal of false claims. Set aside further table-order experiments. An independent Codex suggestion to select models using hidden cue sensitivity fails an [optimistic bound](strategy.md#what-the-stored-scores-rule-out) on the specific choices we can evaluate now.
+
+Prioritize the training question in the [portfolio assessment](strategy.md). Trials in which the cue is absent during evaluation must require the same skill as training. Start with a shortcut audit of the task and explicit rival forecasts. New training and an intervention are proposals. Preserve the existing primary result and all raw records.
+
 ## After the fixed-target and procedure pilots
 
 **25 December 2026 UTC.** Only Gemma met the [directional screen](centered/results/primary.csv). Direct performance on edited truths changed in the same direction. The [procedure comparison](isolation/results.md) challenges the conclusion that copying values generally fixes the problem. Qwen and Gemma often reversed the numbers when method names appeared in a different order from the rows. Llama was largely spared this failure despite its poor direct controls.
