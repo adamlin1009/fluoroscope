@@ -16,6 +16,7 @@ LAYOUTS = {
     "reversal-v1": {"reversal": 1600, "checks": 16},
     "evidence-v1": {"evidence": 1050},
     "selection-v1": {"selection": 768},
+    "placement-v1": {"placement": 2880},
 }
 WORKER = [
     *io.SOURCE,
@@ -47,6 +48,8 @@ def input_module(study):
         import reversal_inputs as inputs
     elif study == "evidence-v1":
         import evidence_inputs as inputs
+    elif study == "placement-v1":
+        import placement_inputs as inputs
     elif study == "selection-v1":
         import selection_inputs as inputs
     else:

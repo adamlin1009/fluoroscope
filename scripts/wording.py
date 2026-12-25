@@ -30,6 +30,11 @@ def sources(root):
     study = root.name.removesuffix("-v1")
     return [
         *SOURCES,
+        *(
+            ["scripts/placement_inputs.py", "scripts/modal_placement.py"]
+            if study == "placement"
+            else []
+        ),
         f"scripts/{study}_analysis.py",
         f"scripts/audit_{study}.py",
         f"docs/research/{study}/plan.md",
@@ -73,7 +78,8 @@ def prepare(root, parent_pin):
         adapters = {k: v for k, v in adapters.items() if k.startswith("0/")}
     previous = (
         []
-        if root.name in {"transfer-v1", "reversal-v1", "evidence-v1", "selection-v1"}
+        if root.name
+        in {"transfer-v1", "reversal-v1", "evidence-v1", "selection-v1", "placement-v1"}
         else rows(PARENT / "inputs" / "eval.jsonl")
     )
     panels_in = inputs_module.panels(previous)
@@ -159,7 +165,11 @@ def checked(root, pin):
 
 def submit(root, raw, pin, plan, payload, limit):
     import modal
-    import modal_wording as runner
+
+    if root.name == "placement-v1":
+        import modal_placement as runner
+    else:
+        import modal_wording as runner
 
     if limit is None or not 0 <= limit <= 20:
         raise ValueError("Verify workspace spend limit first")
@@ -306,6 +316,16 @@ def main():
         data, checks, info = verified(root, plan, args.pin, groups)
         print("Verified", len(data), "judgments and", len(checks), "direct checks")
         if args.action == "analyze":
+            if args.study == "placement-v1":
+                from placement_analysis import analyze
+
+                scores = {
+                    k: rows(root / "cuda" / (k.replace("/", "-") + ".jsonl"))
+                    for k in plan["order"]
+                }
+                return analyze(
+                    groups["placement"], scores, args.out or root / "analysis"
+                )
             if args.study == "wording-v1":
                 from wording_report import report
             elif args.study == "order-v1":

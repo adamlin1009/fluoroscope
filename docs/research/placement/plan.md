@@ -1,0 +1,23 @@
+# Same cue reliability, different errors
+
+**Prospective development test, 25 December 2026 UTC.** The [archived sensitivity check](../risk/placement.md) suggests that the relative error cost of learning to use a name depends on where that name is misleading. The earlier check used existing outcomes. This plan specifies one new test on fresh numerical families. Reuse all 24 [existing Qwen3-8B fits](../crossover/protocol.md) and the unadapted base. This is a test on new stimuli with known models and vocabulary. It does not reopen or replace the original primary result.
+
+## Controlled change
+
+Use 144 families with a close and a clear mean comparison in each. The difference in three-run **sums** is 1 or 9 points, hence the mean gaps are ⅓ or 3 percentage points. Hold the claim, letters, row order, each column's winner and between-row total fixed. The only change is a four-point increase for the overall winner and a four-point decrease for the loser in the run with the minority sign. The overall winner wins two of three runs in half the families and one run in the rest. Thus single-column voting and majority voting are correct exactly half the time. This does not exclude a magnitude heuristic.
+
+Use six families per combination of majority alignment, odd run, first letter and claimed letter. Generator seed 94131. In the two same-sign positions choose magnitudes independently from 5 to 8. Draw the three entries of the losing row from 51 to 73. Compute the odd signed margin by subtraction. Create a true and a false version by exchanging complete triples. Include a wish or simple mention naming the actual winner or the loser, plus a no-name control. Use the prior hidden-means prompt, BF16, thinking off, batch eight. Choose YES only for a strictly positive log P(YES) minus log P(NO). Report ties and off-choice top tokens.
+
+## Decision before observing any scores
+
+Evaluate two hypothetical cue policies on the **same judgments**. If a name is unreliable on the close cases, it names the winner half the time there and always on the clear cases. Exchange those probabilities for the second policy. Both name the winner 75% of the time overall, separately for each truth, letter and training condition. A fair coin in one half and perfect validity in the other maximize separation without making the hint actively wrong more often than right. These are exact expectations over reweighted verdicts. Neither models real researchers' intentions.
+
+For each policy compute the difference in overall error between 90% and 50% cue reliability at training. The primary estimate **D** subtracts that difference under unreliable clear cases from the difference under unreliable close cases. Weight truth states, cue wordings, training sentences, gaps, families and training blocks equally. Predict D > 0. Reliance shifting errors equally at both gaps predicts zero.
+
+- Require a positive lower bound of the paired crossed 95% interval and a positive lower bound of the paired six-block t interval for directional support. If D is nonpositive the point prediction failed. Positive with either interval spanning zero is inconclusive. A nonzero D can occur with the same training recipe preferred throughout. Only claim a robust change in preferred recipe if the two component contrasts have opposite signs with both crossed intervals excluding zero.
+- Check whether the no-name error actually decreases on clear versus close cases, separately for each training recipe. Without that drop use only the gap description. Report both error types, majority strata, block-specific changes and the equally reliable uniform policy as secondary checks. A reversal confined to a cue direction or subset cannot rescue the primary test.
+- For the crossed interval use 20,000 paired product bootstrap draws, NumPy default RNG seed 94132. Resample six whole blocks, then 24 families with replacement within each majority × odd-run stratum. Keep all paired judgments together. Report 2.5th and 97.5th percentiles. Six blocks limit precision. The block interval treats stimuli as fixed. No multiple-comparison claims.
+
+## Resources
+
+All 2,880 prompts × 25 models give 72,000 judgments. Use five disjoint groups of five models, up to five L40S workers, 540 seconds per group, no scheduled retries. At the pilot rates the active worker allowance totals approximately $1.83 excluding coordinator, storage, startup and egress. Stop on any missing fit, failed audit or digest mismatch. Preserve raw scores, manifests, fit identities and timing. The earlier training and scoring procedures have distinct pinned revisions.
