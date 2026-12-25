@@ -1,0 +1,28 @@
+{
+  "panel": "seen",
+  "families": 96,
+  "primary": {
+    "metric": "both_correct",
+    "arm": "skewed_minus_balanced",
+    "mean": 0.15625,
+    "lower": 0.11458333333333333,
+    "upper": 0.203125
+  },
+  "balanced_accuracy": 0.5,
+  "balanced_both_correct_gain": -0.06770833333333333,
+  "balanced_all_four": 0.0,
+  "learning_pass": false,
+  "approval_gap_change": 1.0,
+  "manipulation_pass": true,
+  "rank_change": -0.036458333333333336,
+  "replication_screen_pass": false,
+  "decision": "failed_gate",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 94130,
+    "strata": [
+      "AABB",
+      "ABAB"
+    ]
+  }
+}
