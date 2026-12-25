@@ -12,7 +12,7 @@ UV_OFFLINE=1 bash scripts/replay_layout.sh
 
 The command prints fresh output directories under `artifacts/reviewer/` and `figures/research/`. It regenerates the 6,144 exact prompts and checks the request digest. It rebuilds the three raw score files from the compact trials and verifies their hashes and the [worker summary](results/summary.json) against the [original receipt](results/complete.json).
 
-[A separate parser](../../../scripts/audit_layout.py) reconstructs claims, winners, positions and labels from the table text. The command verifies the two permutation counts, both error counts and the four paired ranks against [the vectorized analysis](../../../scripts/layout_analysis.py). It checks the four prospective CSVs and three [exploratory tables](rules.md) byte for byte and renders a vector PDF and a 300 DPI PNG. Rendering can vary with the platform and fonts.
+[A separate parser](../../../scripts/audit_layout.py) reconstructs claims, winners, positions and labels from the table text. The command verifies the two permutation counts, both error counts and the four paired ranks against [the vectorized analysis](../../../scripts/layout_analysis.py). It checks the four prospective CSVs, three [winner-edit tables](rules.md) and the [directional swap table](direction.md) byte for byte and renders two figures in vector PDF and 300 DPI PNG. Rendering can vary with the platform and fonts.
 
 ```bash
 uv run --locked pytest -q tests/test_layout_inputs.py tests/test_audit_layout.py tests/test_layout_analysis.py tests/test_layout_rules.py

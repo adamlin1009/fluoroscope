@@ -1,5 +1,11 @@
 # Research decisions
 
+## Choosing a contribution before the next experiment
+
+**24 December 2026 UTC.** After [four independent answers](reviews/paper-choice.md) and a [check of the existing trials](layout/direction.md), the lead recommends [a fixed-target test of directional influence](paper-choice.md). Ask whether putting a favorable irrelevant benchmark earlier increases false approvals at equal column distance from the target. Test whether extracting the requested evidence preserves useful decisions. The resubmission framing below is superseded. Further model work remains paused. The immediate feasibility question concerns human-authored scientific tables and independent sources.
+
+**25 December 2026 UTC.** The [lead's source audit](sources/README.md) found nine plausible comparisons and two unresolved cases from 60 randomly chosen paper IDs. The filtered December 2025 archive alone looks too small for a hypothetical 620 independent papers. Keep the eligibility rules, reserve all 60 from future outcomes and obtain an independent check. Define what change in verifier behavior matters before choosing a sample size. Estimating a signed shift in false approvals, bounding it and validating a remedy have different precision requirements.
+
 ## Research direction and review cadence
 
 **24 December 2026 UTC · Paused by the investigator.** [Reset and options](reset.md) · [Review and dissent](reviews/reset.md) · [Review history](reviews/history.md). Preserve the training result and failed original endpoint. Set aside further scaling of the present templates. The lead recommends assessing whether a reordered second submission can earn a false approval with the decisive evidence fixed. That proposal followed a single directed reply after the independent round. The full panel has not reviewed it. No protocol, threshold, new job or budget has been approved as part of this reset.

@@ -8,6 +8,7 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| Putting the claimed method's win on the left increased false approvals in Qwen and Gemma on the two-column conflicts. | [Order and direction](layout/direction.md), +42.19 and +47.53 pp. Llama −0.13 pp with failed controls. | Post hoc after the row breakdown. The decisive evidence moved too. A predictable effect at a fixed target is untested. |
 | The verdict can change when the unrequested benchmark changes winner, with the requested evidence fixed. | [Paired winner edits](layout/rules.md), Qwen 29.00% [27.90, 30.11], Gemma 39.78% [37.89, 41.73], Llama 4.33% [3.68, 5.01]. | Post hoc. Each edit also changes whether the benchmarks agree. No attribution to a common rule or training. |
 | The claimed method's left-side ranking advantage is larger in the first row than in the second. | [Fresh layout comparison](layout/results.md), 64 families. Interactions +100.13 pp Qwen, +54.69 Gemma, +159.24 Llama. All six planned lower bounds exceeded zero. | Direction reproduced on all three unadapted checkpoints. Llama failed the agreement control. No common mechanism established. |
 | Conflict increases verdict instability across four layouts. | [Any change, conflict minus agreement](layout/results/effects.csv), +73.44 pp Qwen, +59.11 Gemma, −8.59 Llama. | Supported on Qwen and Gemma. Reversed on Llama, which rejected most true claims even on agreements. |

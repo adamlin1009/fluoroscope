@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fluoroscope · Scientific table eligibility</title>
+<style>
+body{margin:0;background:#f3f5f4;color:#162f3d;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 4%}
+h1{font:600 clamp(30px,4vw,46px)/1.14 Georgia,serif;letter-spacing:-.02em;margin:14px 0}
+p{max-width:82ch}small,h2 span,h3{color:#456271;font:600 13px/1.5 ui-monospace,monospace}
+small{letter-spacing:2px}a{color:#075f57;text-underline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:6px;margin:22px 0}
+nav a{display:block;text-align:center;text-decoration:none;background:white;border:1px solid #cddbd9;border-radius:4px;padding:6px 0;font:14px/1.4 ui-monospace,monospace}
+nav a:hover,nav a:focus{background:#075f57;color:white}
+article{background:white;border:1px solid #d8e1e0;border-radius:10px;padding:22px 3%;margin:24px 0;scroll-margin:18px}
+article:target{outline:2px solid #138076}h2{margin:0 0 22px;font-size:21px}h3{margin:22px 0 6px}
+.grid{overflow:auto;max-height:70vh;margin-bottom:16px}table{width:100%;border-spacing:0;font:14px/1.45 ui-monospace,monospace}
+th,td{padding:9px 12px;min-width:78px;text-align:right;border-bottom:1px solid #dce3e5;white-space:pre}
+th{background:#204552;color:white;position:sticky;top:0}tr:nth-child(even){background:#f1f6f6}
+td:first-child,th:first-child{text-align:left}li{margin:.3em 0}
+@media print{nav,article>a{display:none}.grid{overflow:visible;max-height:none}article{break-before:page}td,th{min-width:0;white-space:normal;font-size:9pt;padding:2px}}
+</style>
+<main id="start">
+<small>FLUOROSCOPE &nbsp; / &nbsp; SOURCE AUDIT</small>
+<h1>Which tables support a fair comparison?</h1>
+<p>Check the original paper linked on each card. The table previews are simplified extractions. Symbols, footnotes and section breaks may be missing. Each paper gets one decision in a private copy of <code>worksheet.csv</code>.</p>
+<ol>
+<li>Find two distinct, comparable methods with clear values on three independently reorderable benchmarks.</li>
+<li>Verify units, direction and scope. Each method must win at least once. Choose a target that leaves opposite winners on the other two benchmarks.</li>
+<li>Record the first qualifying table, row labels, benchmark names and decision. Use <b>eligible</b>, <b>ineligible</b> or <b>unresolved</b>. Give a reason for exclusions and uncertainty. Check all candidates before excluding a paper.</li>
+</ol>
+<nav aria-label="Sample index"><!-- INDEX --></nav>
+<p>Private research copy · December 2025 <a href="https://huggingface.co/datasets/piushorn/arxiv-latex-tables-43k">arXiv LaTeX Tables</a> · Source papers retain their individual licenses. No model judgments are shown.</p>
+<!-- TABLES -->
+</main>
+</html>

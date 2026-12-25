@@ -1,0 +1,61 @@
+index,arxiv_id,candidates,status,source,reason
+1,arXiv:2512.09350,2 5 9,exclude,https://arxiv.org/abs/2512.09350,"Mixed text and image metrics, no three tasks with a common measure."
+2,arXiv:2512.18310,14,exclude,https://arxiv.org/abs/2512.18310,"Social engagement counts by outlet, no method comparison."
+3,arXiv:2512.01975,1 2,exclude,https://arxiv.org/abs/2512.01975,Captioning and segmentation metrics with different definitions.
+4,arXiv:2512.06123,2,candidate,https://arxiv.org/html/2512.06123v1,Clean accuracy on three image classification datasets.
+5,arXiv:2512.18607,4,exclude,https://arxiv.org/abs/2512.18607,"Columns vary the order of interactions used to train networks, not evaluation tasks."
+6,arXiv:2512.03763,6,exclude,https://arxiv.org/abs/2512.03763,Model hyperparameters rather than task performance.
+7,arXiv:2512.07212,2,candidate,https://arxiv.org/html/2512.07212v1,Success fractions for three distinct physical manipulation tasks.
+8,arXiv:2512.03724,1 5 7,candidate,https://arxiv.org/html/2512.03724v1,LIBERO success rates for the two starred variants under modified training.
+9,arXiv:2512.15653,11,exclude,https://arxiv.org/abs/2512.15653,Chunk sizes and summary statistics within datasets.
+10,arXiv:2512.01687,2 5,exclude,https://arxiv.org/abs/2512.01687,Two classification accuracies plus a detection mAP.
+11,arXiv:2512.08198,1 2,exclude,https://arxiv.org/abs/2512.08198,Retrieval metrics and nested top-k cutoffs.
+12,arXiv:2512.14323,2 3 4,exclude,https://arxiv.org/abs/2512.14323,"Two conditions with a derived gap, or different error and size metrics."
+13,arXiv:2512.06058,51,exclude,https://arxiv.org/abs/2512.06058,Two tasks plus channel count.
+14,arXiv:2512.15261,4,exclude,https://arxiv.org/abs/2512.15261,Different measures of image quality.
+15,arXiv:2512.00046,4,exclude,https://arxiv.org/abs/2512.00046,An ordered sweep of demonstration counts on the same task.
+16,arXiv:2512.10117,5,exclude,https://arxiv.org/abs/2512.10117,"Methods occupy the columns, which would require transposition."
+17,arXiv:2512.10794,1 12 13 2 3 4 5 9,exclude,https://arxiv.org/abs/2512.10794,"Mixed generator quality metrics, sometimes with a size or step count."
+18,arXiv:2512.19309,1,exclude,https://arxiv.org/abs/2512.19309,Different classification metrics on the same task.
+19,arXiv:2512.09675,4,exclude,https://arxiv.org/abs/2512.09675,Runtime measures and classification accuracy.
+20,arXiv:2512.02004,3,exclude,https://arxiv.org/abs/2512.02004,"Two slot conditions, tied accuracy columns and a separate swap success measure."
+21,arXiv:2512.05745,2,exclude,https://arxiv.org/abs/2512.05745,Configuration settings for steering and training.
+22,arXiv:2512.14413,2,exclude,https://arxiv.org/abs/2512.14413,Methods occupy the columns and rows describe different statistics.
+23,arXiv:2512.18575,1,exclude,https://arxiv.org/abs/2512.18575,Two modalities and two derived quantities.
+24,arXiv:2512.18623,2 4,candidate,https://arxiv.org/html/2512.18623v1,Multiple-choice accuracy for the two baseline checkpoints on three tasks.
+25,arXiv:2512.17154,7 8,exclude,https://arxiv.org/abs/2512.17154,Heterogeneous speech quality and recognition measures.
+26,arXiv:2512.04524,5,exclude,https://arxiv.org/abs/2512.04524,"Methods occupy the columns, which would require transposition."
+27,arXiv:2512.14756,4,exclude,https://arxiv.org/abs/2512.14756,Item selection counts and statistical tests.
+28,arXiv:2512.04662,2,exclude,https://arxiv.org/abs/2512.04662,"Physical measurements by subject or group, no competing methods."
+29,arXiv:2512.06603,4 5,exclude,https://arxiv.org/abs/2512.06603,Distinct integrated error metrics.
+30,arXiv:2512.09363,3,exclude,https://arxiv.org/abs/2512.09363,Incompatible image restoration and disparity metrics.
+31,arXiv:2512.17109,13 16,exclude,https://arxiv.org/html/2512.17109v1,Of four GLUE tasks only RTE and QNLI use accuracy. MRPC uses F1 and CoLA uses Matthews correlation.
+32,arXiv:2512.08075,3 9,exclude,https://arxiv.org/abs/2512.08075,Properties of segmentation models and different classification metrics.
+33,arXiv:2512.10498,1 2 3 4,exclude,https://arxiv.org/abs/2512.10498,Multiple depth error measures or thresholds.
+34,arXiv:2512.04395,1,exclude,https://arxiv.org/abs/2512.04395,"Datasets are in rows, methods in columns."
+35,arXiv:2512.10888,3 4 9,exclude,https://arxiv.org/abs/2512.10888,"Table structure, content and accuracy metrics or detection thresholds."
+36,arXiv:2512.18684,19,exclude,https://arxiv.org/abs/2512.18684,Nested error thresholds on the same task.
+37,arXiv:2512.00312,4,exclude,https://arxiv.org/abs/2512.00312,Regression coefficient summaries.
+38,arXiv:2512.14450,5 7,exclude,https://arxiv.org/abs/2512.14450,"Description of trajectories or computational cost, no three task outcomes."
+39,arXiv:2512.04216,1,exclude,https://arxiv.org/abs/2512.04216,"Performance measures by class, no pair of methods in rows."
+40,arXiv:2512.19240,7 8 9,unresolved,https://arxiv.org/html/2512.19240v1,RMSE across different target properties. Compatibility of scales is unclear.
+41,arXiv:2512.10840,1,candidate,https://arxiv.org/html/2512.10840v1,Average recall on three BOP datasets without refinement.
+42,arXiv:2512.14083,3,candidate,https://arxiv.org/html/2512.14083v1,WER by language task in MuAViC with audio input and 0 dB babble noise.
+43,arXiv:2512.06841,3,exclude,https://arxiv.org/abs/2512.06841,Observation conditions and exposure metadata.
+44,arXiv:2512.16969,10 11 12 13 14 15 16 17 8 9,candidate,https://arxiv.org/html/2512.16969v1,Completion scores for three distinct dry experiment function categories.
+45,arXiv:2512.21422,5,exclude,https://arxiv.org/abs/2512.21422,Two teaching conditions plus a derived difference.
+46,arXiv:2512.20798,10 4,exclude,https://arxiv.org/abs/2512.20798,Counts and rates of misalignment or different agreement statistics.
+47,arXiv:2512.11964,2,exclude,https://arxiv.org/abs/2512.11964,Sky coordinates and flux measurements.
+48,arXiv:2512.13283,1 2 3 4 5,exclude,https://arxiv.org/abs/2512.13283,Coefficient summaries or fitted parameters and AIC.
+49,arXiv:2512.12503,12 13 14 15 16 17 18 19 2 20 21 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41,unresolved,https://arxiv.org/html/2512.12503v1,The same correlation over rubric dimensions for one image set. Unclear whether dimensions count as distinct tasks.
+50,arXiv:2512.07060,8 9,exclude,https://arxiv.org/abs/2512.07060,Fitted cosmological parameters for different data combinations.
+51,arXiv:2512.04034,3,candidate,https://arxiv.org/pdf/2512.04034v1#page=8,FPR at 95% TPR on three OOD datasets for the Colon CE ResNet setting.
+52,arXiv:2512.00082,7,exclude,https://arxiv.org/abs/2512.00082,Heterogeneous classification and agreement metrics.
+53,arXiv:2512.11526,10 11 22 4,exclude,https://arxiv.org/abs/2512.11526,Anomaly settings with method and error metric varied across columns.
+54,arXiv:2512.01439,4 5,exclude,https://arxiv.org/abs/2512.01439,Two systems or language settings plus a derived improvement.
+55,arXiv:2512.01037,1,exclude,https://arxiv.org/abs/2512.01037,Different decision metrics and counts.
+56,arXiv:2512.17301,2,exclude,https://arxiv.org/abs/2512.17301,"Estimates, standard errors, interval endpoints and fit metrics."
+57,arXiv:2512.07730,4,exclude,https://arxiv.org/abs/2512.07730,"Compute, time and token counts."
+58,arXiv:2512.13962,7,exclude,https://arxiv.org/abs/2512.13962,Fitted parameter values.
+59,arXiv:2512.07287,5,candidate,https://arxiv.org/html/2512.07287v2,Three tool-use benchmarks. Authors specify test-set accuracy despite different scoring criteria. Values verified in v2 and v3.
+60,arXiv:2512.05469,2,exclude,https://arxiv.org/abs/2512.05469,"Properties of datasets, no pair of competing methods."

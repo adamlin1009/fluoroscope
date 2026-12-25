@@ -1,5 +1,7 @@
 # Fluoroscope research reset
 
+**Update.** The [subsequent decision review](reviews/paper-choice.md) supersedes this initial proposal. See the [recommended direction](paper-choice.md).
+
 **24 December 2026 UTC · Decision for the investigator.** Research is paused. The direction below is a proposal. The protocol and novelty assessment remain open.
 
 ## What would a verifier user need to know?

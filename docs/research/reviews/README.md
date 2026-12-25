@@ -1,6 +1,6 @@
 # Reviewing a scientific decision
 
-The [research reset](../reset.md#how-to-use-roundtable) proposes when to use a panel and when ordinary verification suffices. See the [historical accounting](history.md) and [last review](reset.md).
+The [research reset](../reset.md#how-to-use-roundtable) proposes when to use a panel and when ordinary verification suffices. See the [historical accounting](history.md) and [paper choice review](paper-choice.md).
 
 The investigator owns the research question and consequential decisions. Lead Codex maintains continuity, records the plan, checks evidence and integrates changes. Reviewers advise independently. Start a reviewer only when requested. No scheduled panel runs.
 

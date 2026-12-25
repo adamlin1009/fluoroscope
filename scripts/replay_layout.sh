@@ -56,7 +56,8 @@ PY
 "$py" -I -S scripts/audit_layout.py "$tables/requests.jsonl" "$results/trials.csv" > "$tables/audit.csv"
 "$py" scripts/layout_analysis.py "$results/trials.csv" --out "$tables"
 "$py" scripts/layout_rules.py "$results/trials.csv" --out "$tables"
-for file in counts.csv effects.csv by_cue.csv performance.csv patterns.csv edits.csv rule_effects.csv; do
+"$py" scripts/layout_direction.py "$results/trials.csv" --out "$tables"
+for file in direction.csv counts.csv effects.csv by_cue.csv performance.csv patterns.csv edits.csv rule_effects.csv; do
     cmp "$tables/$file" "$results/$file"
 done
 "$py" -I -S - "$tables/audit.csv" "$tables/counts.csv" <<'PY'
@@ -76,6 +77,7 @@ for key, fields in audit.items():
     for field, value in fields.items():
         if totals[key][field] != value:
             raise SystemExit(f"Independent replay disagrees at {key} on {field}")
-print("All seven tables and the independent edge and rank counts agree.")
+print("All eight tables and the independent edge and rank counts agree.")
 PY
 "$py" scripts/plot_layout.py "$tables/effects.csv" --out "$figures"
+"$py" scripts/plot_layout_direction.py "$tables/direction.csv" --out "$figures"

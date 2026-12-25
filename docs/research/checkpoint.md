@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Research paused for the [investigator's reset](reset.md).** The [independent review](reviews/reset.md) identified a distinction between disagreement across layouts and an increased chance of approval after a retry. No new study is queued. The original held-out comparison is closed.
+**[Research direction](paper-choice.md) · no new job queued.** The [independent panel](reviews/paper-choice.md) recommended testing whether a writer can predictably increase false approvals by reordering only irrelevant results. [Exploratory replay](layout/direction.md) found that Qwen and Gemma approved more false claims when the claimed method won on the left, in the same 59 of 64 numerical families. The requested evidence also moved. An [initial source audit](sources/README.md) found nine candidates and two unresolved in 60 sampled papers. Select an operational tolerance and check source eligibility independently before sizing a study. The original held-out comparison stays closed.
 
 **Changing only the other result.** [Exploratory analysis](layout/rules.md) of the 64 layout families found that exchanging the two scores on the unrequested benchmark changed the verdict in 891 of 3,072 Qwen pairs and 1,222 of 3,072 Gemma pairs. Llama changed in 133 pairs and failed the agreement control below. This is a direct test of irrelevant edits with the requested numbers fixed.
 
