@@ -1,6 +1,6 @@
 # Reproduce the fixed-reliability comparison
 
-[Exploratory decision rules](decisions.md) · [Unadjusted comparison](value.csv) · [Six-fold calibration](calibration.csv) · [Transfer](transfer.csv)
+[Exploratory decision rules](decisions.md) · [Unadjusted comparison](value.csv) · [Six-fold calibration](calibration.csv) · [Transfer](transfer.csv) · [Joint uncertainty](uncertainty.csv)
 
 [Plan](plan.md) · [Result](results.md) · [Manifest](observations/plan.json) · [Execution summary](observations/summary.json) · [File digests](observations/complete.json)
 

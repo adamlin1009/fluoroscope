@@ -2,7 +2,7 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
-| [Scoring corrections](placement/decisions.md) | A known, case-independent 75% reliable name and labeled calibration data may be unavailable. Cross-panel transfer changes the calibration and evaluation populations together. The intervals condition on both. |
+| [Scoring corrections](placement/decisions.md) | A known, case-independent 75% reliable name and labeled calibration data may be unavailable. Transfer changes both populations together. The joint resampling audit cannot account for new models, templates or selection of the analysis. |
 | [Fresh gap manipulation](placement/plan.md) | Twenty-four adapters share one base and corpus. Equal per-run winners constrain majority shortcuts but leave magnitude cues. The prior measurement panel motivated the choice of gaps. |
 | [Draft learning check](drafts/results.md) | Passing the report sensitivity check can reflect two different trivial strategies. A single training block failed to demonstrate task acquisition. |
 | [Row reversals](isolation/results.md) | A model can output the right numbers in the wrong order while retaining correct associations internally. The claim, target label and response instructions also vary between extraction procedures. No internal representation or causal mechanism has been identified. |

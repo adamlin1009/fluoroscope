@@ -10,11 +10,7 @@ from matplotlib.figure import Figure
 
 def plot(source, out):
     with source.open() as f:
-        rows = {
-            (r["target"], r["metric"], r["arm"]): r
-            for r in csv.DictReader(f)
-            if r["rule"] == "paired"
-        }
+        rows = {(r["target"], r["metric"], r["arm"]): r for r in csv.DictReader(f)}
     ink, blue, muted, orange = "#183047", "#006990", "#45637D", "#A6441A"
     fig = Figure(figsize=(10.4, 4.95), facecolor="white")
     fig.text(
@@ -47,10 +43,10 @@ def plot(source, out):
         x = 0.265 + col * 0.377
         ax = fig.add_axes([x, 0.285, 0.327, 0.407])
         ax.set_title(label, size=11, weight="bold", color=ink, pad=12)
-        ax.set_xlim(-5, 5)
+        ax.set_xlim(-7, 7)
         ax.set_ylim(-0.5, 2.5)
         ax.set_yticks([])
-        ax.set_xticks([-4, -2, 0, 2, 4])
+        ax.set_xticks([-6, -4, -2, 0, 2, 4, 6])
         ax.spines[:].set_visible(False)
         ax.tick_params(axis="x", length=0, labelsize=9, colors=muted)
         ax.grid(axis="x", color="#e4ebf0", linewidth=0.7)
@@ -72,6 +68,8 @@ def plot(source, out):
             ):
                 r = rows[panel, stat, arm]
                 avg, lo, hi = (float(r[k]) for k in ("mean", "lower", "upper"))
+                if not -7 < lo <= avg <= hi < 7:
+                    raise ValueError("Confidence interval outside figure limits")
                 ax.errorbar(
                     avg,
                     2 - j + 0.13 - 0.26 * i,
@@ -105,7 +103,7 @@ def plot(source, out):
     fig.text(
         0.034,
         0.043,
-        "Exploratory   •   Qwen3-8B   •   95% intervals over six training blocks with both sets of cases fixed",
+        "Exploratory   •   Qwen3-8B   •   95% bootstrap intervals resampling training blocks and cases, refitting decision rules",
         size=9,
         color=muted,
     )

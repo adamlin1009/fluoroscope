@@ -124,3 +124,41 @@ def test_logistic_solution(replay):
         )
         assert slope[0, k] == pytest.approx(model.coef_[0, 0], abs=1e-6)
         assert intercept[0, k] == pytest.approx(model.intercept_[0], abs=1e-6)
+
+
+def test_transfer_resampling(replay):
+    import csv
+
+    import numpy as np
+    import transfer_uncertainty as audit
+
+    p, m = audit.inputs()
+    check = audit.paired(p, m, np.arange(6))
+    with (replay.DOC / "transfer.csv").open() as f:
+        saved = [
+            float(r["mean"])
+            for r in csv.DictReader(f)
+            if r["metric"] == "external_minus_adjusted_pp" and r["arm"] != "base"
+        ]
+    np.testing.assert_allclose(check.ravel(), saved)
+    with (replay.DOC / "transfer.csv").open() as f:
+        original = {
+            (r["target"], r["arm"], r["metric"]): float(r["mean"])
+            for r in csv.DictReader(f)
+            if r["rule"] == "paired"
+        }
+    for r in audit.summarize(p, m, 2):
+        assert r["mean"] == pytest.approx(original[r["target"], r["arm"], r["metric"]])
+    rng = np.random.default_rng(2)
+    for _ in range(10):
+        block, measurement, placement = audit.resample(rng)
+        assert len(block) == 6
+        count = np.bincount(measurement, minlength=105)
+        assert count[35] == count[46] == count[93]
+        assert len(measurement) == 103 + 2 * count[35]
+        np.testing.assert_array_equal(np.bincount(placement // 24), [24] * 6)
+    # Repeated blocks have proportional weight, including the single-block limit.
+    repeated = audit.paired(p, m, np.array([0] * 6))
+    expected = audit.contrast(m[:4], p[:4]).reshape(2, 2).mean(axis=0)
+    np.testing.assert_allclose(repeated[1], expected)
+    np.testing.assert_allclose(audit.draws(p, m, 2), audit.draws(p, m, 2))

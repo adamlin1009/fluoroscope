@@ -4,7 +4,7 @@
 
 The 90% training recipe increased sensitivity to unreliable names. Moving where names failed at the same reliability had an inconclusive effect on the training comparison. In a separate failed pilot, even the control did not learn to check state edits. Do not infer impaired learning.
 
-The most actionable observation is exploratory. Showing the name to the model improved within-pair ranking, yet an adjusted model using that prompt lost to a rule combining the name separately on synthetic comparisons. The decision advantage did not carry over to the 105 measurement datasets. Test both procedures with the calibration source controlled before recommending either.
+The most actionable observation is exploratory. On synthetic comparisons the model did better when its score was combined separately with a name than when it saw the name. Estimates for within-pair ranking pointed the other way but remained uncertain. The [joint audit](placement/uncertainty.csv) found no clear decision advantage on the 105 measurement datasets. Test both procedures with the calibration source controlled before recommending either.
 
 **25 December UTC · Research reset.** [Portfolio assessment and proposed experiment](strategy.md) · [Independent review and replay](reviews/procedure/README.md). Pause expansion of the extraction study. On the existing measurement panel, a model selector with perfect knowledge cannot beat always choosing the balanced adapter on loser-named cases. The error difference reverses on winner-named cases. The proposed question is whether correct-label training with a shortcut impairs evidence verification even after removing the cue. No new experiment is queued.
 

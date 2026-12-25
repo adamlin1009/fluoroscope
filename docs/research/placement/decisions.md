@@ -23,7 +23,7 @@ The gain is linear on either side of 1 − *n*. Check that point if in range and
 | Published measurements | 50% | 50.00–90.75% | −0.99 | −1.12 to −0.87 |
 | Published measurements | 90% | 90.32% | +0.67 | +0.39 to +0.88 |
 
-The CSV stores the first maximizing value. The measurement 50% arm had identical error rates for correct and misleading names. A leave-one-block-out range is a sensitivity check, with the optimum recomputed, rather than a confidence interval. The sign for synthetic 90% changes if block 5 is omitted. The base has a worse neutral error rate, so it can gain more over its own baseline while still making more errors. The [placement bound](../risk/placement.md) explains why uniform reliability matters.
+The CSV stores the first maximizing value. The measurement 50% arm had identical error rates for correct and misleading names. Each leave-one-block-out range shows sensitivity to recomputing the optimum after dropping a block. The sign for synthetic 90% changes if block 5 is omitted. The base has a worse neutral error rate, so it can gain more over its own baseline while still making more errors. The [placement bound](../risk/placement.md) explains why uniform reliability matters.
 
 ## Use the evidence and the hint separately
 
@@ -46,12 +46,12 @@ The separate rule beat the adjusted shown rule in every block of both training c
 
 Fit the rule on one entire panel, then apply it without refitting to the other. A new target panel changes the difficulty distribution. The weights, claim format, names, decision cutoff and assumed reliability stay fixed. The two directions do change both the calibration and evaluation sets.
 
-| Target of transfer | Training | Separate error | Shown error | Shown accuracy minus separate, points [95% block interval] |
+| Target of transfer | Training | Separate error | Shown error | Shown accuracy minus separate, points [95% joint interval] |
 | --- | --- | ---: | ---: | ---: |
-| Synthetic | 50% | 20.33% | 23.55% | −3.22 [−3.74, −2.71] |
-| Synthetic | 90% | 20.41% | 24.32% | −3.92 [−4.48, −3.35] |
-| Published measurements | 50% | 7.38% | 6.71% | +0.67 [+0.20, +1.15] |
-| Published measurements | 90% | 7.55% | 7.28% | +0.27 [−0.22, +0.76] |
+| Synthetic | 50% | 20.33% | 23.55% | −3.22 [−5.70, −0.71] |
+| Synthetic | 90% | 20.41% | 24.32% | −3.92 [−6.17, −1.43] |
+| Published measurements | 50% | 7.38% | 6.71% | +0.67 [−0.86, +2.25] |
+| Published measurements | 90% | 7.55% | 7.28% | +0.27 [−1.36, +1.79] |
 
 ![The named prompt improves within-pair ranking on both panels but hurts cross-case ranking and transferred decision accuracy on synthetic comparisons.](figures/decisions.png)
 
@@ -59,6 +59,12 @@ A true claim can outrank its matched false version and still score below a false
 
 The first figure row compares the true and false versions at a fixed opening. The second pairs each true claim with false claims from **other** families at the same opening. Ties earn half credit. Both rows use raw scores. On synthetic comparisons, naming the method increased paired ranking by 2.30 and 1.58 points, but **reduced** cross-family ranking by 1.58 and 2.65 points. On published measurements, the paired gains shrank to 0.25 and 0.03 points across cases. These diagnostics are consistent with changes in how well scores compare across cases. They do not establish a mechanism.
 
-The last row measures a distinct outcome, the accuracy of the two transferred decision rules. The preferred rule changes with the target on average. This prevents a blanket recommendation to hide or display the name. Both panels use constructed claims. The 105 published datasets include 103 distinct displays. The 144 synthetic families deliberately balance majority correctness. Other explanations include changes in the score distribution, calibration error, wording and heuristic difficulty. Exact numerical comparison beats both rules when available.
+The last row measures a distinct outcome, the accuracy of the two transferred decision rules. The evidence for a benefit from separate processing on the synthetic panel survives resampling cases. **Neither interval on the published measurements rules out zero.** Both within-pair gains on synthetic examples are also uncertain. A general reversal in the preferred procedure or a reliable increase in paired ranking remains unestablished.
 
-**Uncertainty and provenance.** All intervals here use paired t differences over six training blocks conditional on the cases, fold assignment and scoring choices. They omit uncertainty from sampling new cases and choosing the analyses. An independent Codex analyst checked the maximum-gain arithmetic and separately reproduced the synthetic cross-fitted comparisons with 750 scikit-learn fits. The [implementation](../../../scripts/placement_calibration.py) uses an independent Newton solver. The transfer and cross-family diagnostics were added after those checks. See the [log](../log.md) and [related work](../literature.md).
+## Uncertainty and scope
+
+The [cross-fitted analysis](calibration.csv) and [first transfer estimates](transfer.csv) use 95% t intervals over six paired training blocks at fixed cases. The figure and transfer table above use a later [joint uncertainty audit](uncertainty.csv). In each of 4,000 paired draws resample the six training blocks, 144 synthetic families within majority × odd-run strata and 103 distinct measurement displays. One display occurs in three datasets. All three move together, retaining equal weight per dataset. Refit both decision rules on each sampled source and score the other sampled panel. In cross-family ranks exclude pairs from the same original family even when sampled twice. Use percentile limits and NumPy seed 94134. [Bootstrap implementation](../../../scripts/transfer_uncertainty.py).
+
+Both panels use constructed claims. The synthetic families deliberately balance majority correctness. The intervals assume exchangeable clusters within the design. They omit uncertainty about new models, prompt templates and the choice of analyses. Changes in the score distribution, wording, calibration error and heuristic difficulty remain possible explanations. Exact numerical comparison beats both rules when available.
+
+An independent Codex analyst checked the maximum-gain arithmetic and separately reproduced the synthetic cross-fitted comparisons with 750 scikit-learn fits. The [implementation](../../../scripts/placement_calibration.py) uses an independent Newton solver. Transfer, cross-family ranks and joint resampling followed those checks. See the [log](../log.md) and [related work](../literature.md).

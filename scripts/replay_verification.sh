@@ -24,6 +24,8 @@ cmp "$root/placement/value.csv" "$out/sensitivity/value.csv"
 for table in calibration transfer; do
     cmp "$root/placement/$table.csv" "$out/sensitivity/$table.csv"
 done
+"$py" scripts/transfer_uncertainty.py "$out/sensitivity/uncertainty.csv"
+cmp "$root/placement/uncertainty.csv" "$out/sensitivity/uncertainty.csv"
 "$py" scripts/plot_placement.py "$out/placement/effects.csv" "$out/figures"
-"$py" scripts/plot_reviewer_decisions.py "$out/sensitivity/transfer.csv" "$out/figures"
+"$py" scripts/plot_reviewer_decisions.py "$out/sensitivity/uncertainty.csv" "$out/figures"
 printf 'Published tables match. Figures are in %s/risk and %s/figures\n' "$out" "$out"
