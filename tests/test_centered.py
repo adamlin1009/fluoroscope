@@ -187,3 +187,33 @@ def test_diagnose_copy(study):
     ):
         assert study.identify(tuple(map(Decimal, pair)), r) == name
     assert study.identify(None, r) == "unparseable"
+
+
+def test_centered_worksheet(study, tmp_path):
+    import csv
+
+    import centered_review
+
+    dest = tmp_path / "packet"
+    centered_review.prepare(dest)
+    cards = (dest / "cards.md").read_text()
+    assert cards.count("## Card ") == cards.count("**Claim**") == 29
+    assert "early" not in cards and "request_id" not in cards
+    with (dest / "worksheet.csv").open() as stream:
+        sheet = list(csv.DictReader(stream))
+    assert len(sheet) == 29 and all(not r["claim_supported"] for r in sheet)
+    with pytest.raises(FileExistsError):
+        centered_review.prepare(dest)
+
+
+def test_offline_scores(study, tmp_path):
+    import centered_edges
+
+    study.analyse(study.DOC / "observations", tmp_path)
+    centered_edges.replay(tmp_path / "edges.csv")
+    expected = study.DOC / "results"
+    assert sorted(f.name for f in tmp_path.glob("*.csv")) == sorted(
+        f.name for f in expected.glob("*.csv")
+    )
+    for file in tmp_path.glob("*.csv"):
+        assert file.read_bytes() == (expected / file.name).read_bytes(), file.name

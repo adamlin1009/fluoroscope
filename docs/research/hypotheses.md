@@ -2,6 +2,12 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Requested evidence held in place
+
+The [development prediction](centered/plan.md) was that ordering an irrelevant win earlier would increase false approvals with the requested result held in the middle. Gemma alone met the [directional screen](centered/results/primary.csv). Its true approvals also increased. [Follow-up predictions](isolation/plan.md) ask whether the observed improvement requires an external numerical comparison.
+
+[Observed](isolation/results.md) gains from removing distractors exceeded the 20-point prediction on Gemma and Qwen. Both also showed the predicted deficit for an instruction alone. Claim-based extraction fell below the predicted 80% joint success rate in both seatings. The concentration of reversed values when mention and row order conflict was post hoc.
+
 ## Specified benchmark on conflict tables
 
 The [selection pilot](selection/plan.md) predicted measurable transfer of the name response with little relative rank loss. All three [feasibility checks](selection/results.md) passed in one matched block. The −0.39 point relative ranking change missed the three-point follow-up criterion. Layout and paired name-switch counts were exploratory.

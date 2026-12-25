@@ -1,0 +1,53 @@
+{
+  "app": {
+    "description": "fluoroscope-centered",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-24 17:40:58-07:00",
+    "stopped_at": "2026-12-24 17:46:33-07:00"
+  },
+  "workspace_delta_usd": {
+    "metered_cost": "0.28426707",
+    "billed_cost": "0E-8"
+  },
+  "workspace_meter_delta_usd": {
+    "volumes": "0E-8",
+    "ephemeral_apps": "0.23421335",
+    "llm_tokens": "0E-8",
+    "network_egress": "0.05426707"
+  },
+  "both_runs_workspace_delta_usd": {
+    "metered_cost": "0.61803861",
+    "billed_cost": "0E-8"
+  },
+  "both_runs_workspace_meter_delta_usd": {
+    "ephemeral_apps": "0.48238281",
+    "network_egress": "0.13803861",
+    "llm_tokens": "0E-8",
+    "volumes": "0E-8"
+  },
+  "price_usd": {
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "gpu_hour_cost_l40s": "1.99000",
+    "egress_gib_cost": "0.04000"
+  },
+  "private_receipt_sha256": {
+    "billing summary-before.json": "9e36651528124c07b3ed6e55c8bc9ea084925c4508c6a677f8325b2d21f03d5a",
+    "summary-after.json": "713164523860b53e90a9d70a42145f664f0b1299e6bd07d76e5796e7e1316780",
+    "billing rates-before.json": "ab9b0b2970db4c3396e1d17872b850d16eb1b9d437bde0a480852b3368d50870",
+    "apps-after.json": "f8ab76d033889fa1ebd1784628a5dd136fb8c063f35fe5c8d7befabfa027ef6f",
+    "summary-final.json": "e5558f100ed6509979d90cb12c153aa9f032f7499cba59d4ae05cafe1c16debb"
+  },
+  "later_check_utc": "2026-12-25T00:49:42.991261+00:00",
+  "later_both_runs_workspace_delta_usd": {
+    "metered_cost": "0.59440832",
+    "billed_cost": "0E-8"
+  },
+  "later_both_runs_breakdown_usd": {
+    "network_egress": "0.12440832",
+    "ephemeral_apps": "0.47359874",
+    "llm_tokens": "0E-8",
+    "volumes": "0E-8"
+  }
+}

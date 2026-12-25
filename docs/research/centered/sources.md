@@ -61,3 +61,13 @@ The expected SHA-256 digests cover the draw and request files in that order.
 ```
 
 Keep the [training data](https://huggingface.co/datasets/piushorn/arxiv-latex-tables-43k) and review packets private pending release review. The private `artifacts/reviewer/centered-v1/` folder preserves `part1.json` through `part3.json`, `source-qa.md` and the lead's decisions in `select.py`.
+
+## Human review packet
+
+To check the 29 retained comparisons independently, generate the two files below and give the reviewer only `cards.md` and `worksheet.csv`. The cards link to the source versions and show the reported values in source order. Reviewers decide claim truth and eligibility separately. This checks inclusion quality and cannot establish that the screen caught all eligible papers. It cannot turn the pilot into a confirmation.
+
+```bash
+uv run --locked python scripts/centered_review.py artifacts/hq/centered-source-check
+```
+
+The output directory must be new to protect existing reviews. The first packet was prepared without model responses on 25 December UTC. No human judgments have been entered.

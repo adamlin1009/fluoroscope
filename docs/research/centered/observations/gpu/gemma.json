@@ -1,0 +1,12 @@
+{
+  "architecture": "gemma2",
+  "attention": "eager",
+  "direct_s": 11.415659429000016,
+  "elapsed_s": 129.262180802,
+  "generation_s": 28.328920925999995,
+  "input_tokens": 137028,
+  "output_tokens": 5244,
+  "peak_allocated_bytes": 19014258688,
+  "peak_reserved_bytes": 19109249024,
+  "tokens": "24ca3b8194ed28ca71c211e69cce62a4d2c907cf308b1d16a002de667a670e92"
+}

@@ -4,6 +4,8 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Claim-based copying](isolation/results.md) | Predicted at least 80% joint success. Qwen achieved 25/58 and Gemma 37/58 on the main row assignment, with both below threshold again after row reversal. | Returning two unlabeled values assumes the model uses the specified order. The role of name order was discovered after observing errors. |
+| [Centered pilot](centered/results.md) | The positive directional screen failed on Qwen, Llama and the hosted verifier. Direct edit success was below 80% on all three open models. The hosted client rejected 12 completed streams. | Llama also failed the agreement control. Zero hosted switches on 29 complete repeat pairs leave a 9.8% upper bound. |
 | [Fixed-column rules](layout/rules.md) | More exact diagonal than opposite rule matches on Qwen, fewer on Gemma. Together the two fixed-column rules covered 176/768 Qwen groups and 182/768 Gemma groups. | A common deterministic account fits poorly. Occasional reliance on a position is possible. |
 | [Layout replication](layout/results.md) | Llama's verdict changed less often under conflict than agreement, 98 versus 164 of 768 groups. Agreement accuracy was 57.19%, below the planned 80% minimum. | A low rate of changes can reflect persistent rejection. The design cannot distinguish the role of this template, the fixed cutoff and checkpoint-specific competence. |
 | [Header-swap pilot](selection/results.md) | Relative paired rank change −0.39 points in one block. The planned three-point loss signal for expansion was absent. | This does not establish an equivalent ranking, a fixed shift or a causal effect of row placement. |

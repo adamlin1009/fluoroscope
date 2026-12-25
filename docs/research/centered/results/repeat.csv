@@ -1,0 +1,2 @@
+model,n,early_yes,late_yes,early_invalid,late_invalid,early_only,late_only,invalid_pairs,discordant,delta,missing_min,missing_max,lo,hi,sign_p,zero_upper,same_prompt_switches,invalid_comparisons,comparisons
+hosted,29,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,0.0981446276772957,0,3,58

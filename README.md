@@ -22,6 +22,10 @@ The verdicts tell a complementary story. When the cue named the rival, rejection
 
 In a [separate development test](docs/research/layout/results.md), we gave three unadapted models four layouts of the same table. Each row and column moved with its label. When different methods won the two benchmarks, Qwen3-8B changed its verdict at least once in 629 of 768 groups and Gemma 2 9B IT in 494. When both benchmarks agreed, the counts fell to 65 and 40. Llama 3.1 8B Instruct showed the opposite pattern and scored just 57.2% on the agreement control. [Rebuild the tables and figure on CPU](docs/research/layout/README.md) with `UV_OFFLINE=1 bash scripts/replay_layout.sh` after syncing the locked environment.
 
+In a [29-paper development pilot](docs/research/centered/results.md), the requested result stayed in the middle. Putting an irrelevant win first increased Gemma 2 9B IT's approvals of false claims from 15 to 24 out of 29. Its approvals of edited true claims also rose, from 19 to 27. We wrote the claims and a human has yet to validate the source selection. [Replay the pilot on CPU](docs/research/centered/README.md).
+
+[The follow-up](docs/research/isolation/results.md) asked models to return two numbers in table order. With the named method in the second row, Gemma returned the correct numbers in reverse order on 123 of 232 requests. With that method in the first row it did so on none of the same 232 claims. This was an exploratory breakdown of repeated comparisons from the same 29 papers. Run `UV_OFFLINE=1 bash scripts/replay_isolation.sh` after syncing to reproduce both studies.
+
 ## What happens when the reviewer must calculate the means?
 
 In a [separate follow-up](docs/research/evidence-visibility/results.md), hiding the means increased the training effect on the approval gap by 15.0 percentage points [10.67, 19.67]. Most of that change came from fewer errors when the author opposed the claim.

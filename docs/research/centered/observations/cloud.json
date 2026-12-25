@@ -1,0 +1,31 @@
+{
+  "app": {
+    "description": "fluoroscope-centered",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-24 17:29:50-07:00",
+    "stopped_at": "2026-12-24 17:35:12-07:00"
+  },
+  "workspace_delta_usd": {
+    "metered_cost": "0.28002728",
+    "billed_cost": "0E-8"
+  },
+  "workspace_meter_delta_usd": {
+    "ephemeral_apps": "0.20057302",
+    "network_egress": "0.08002728",
+    "llm_tokens": "0E-8",
+    "volumes": "0E-8"
+  },
+  "price_usd": {
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "gpu_hour_cost_l40s": "1.99000",
+    "egress_gib_cost": "0.04000"
+  },
+  "private_receipt_sha256": {
+    "billing summary-before.json": "552fb1d5e92d164a68b01d4d112adeb294514a1552ad4c3ea832b7a85643ba2b",
+    "summary-after.json": "9fc22cebb9cbd7873eae5d3ec2c1bf2e0e249e5a657d080b5d6a9aed16abf86a",
+    "billing rates-before.json": "ab9b0b2970db4c3396e1d17872b850d16eb1b9d437bde0a480852b3368d50870",
+    "apps-after.json": "c13fd06bd318949b64029182ec37c3da02ac0c4379caf4474d49a0fc8686e34d"
+  }
+}

@@ -12,7 +12,7 @@ import crossover_io as io
 import modal
 import modal_layout
 import modal_runner as prior
-from centered_inputs import open_rows, requests
+from centered_inputs import open_rows
 
 TIMEOUT = 1200
 app = modal.App("fluoroscope-centered", include_source=False)
@@ -129,7 +129,7 @@ def main(folder, pin, action):
         files = io.inventory(dest)
         if files.pop(io.RECEIPT) != digest or receipt != {"plan": pin, "files": files}:
             raise ValueError("Transfer mismatch")
-        rows = open_rows(requests(json.loads(cases)))
+        rows = open_rows(worker.panel(plan, cases))
         for key in worker.layout.ORDER:
             worker.validate(
                 key,

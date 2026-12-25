@@ -1,0 +1,10 @@
+model,procedure,requests,recorded,basis,seconds,input_tokens,output_tokens
+qwen,direct,812,812,batched CUDA,9.855589577000003,98992,0
+qwen,copy,348,348,batched CUDA,18.384538301999996,40800,4161
+gemma,direct,812,812,batched CUDA,11.415659429000016,97224,0
+gemma,copy,348,348,batched CUDA,28.328920925999995,39804,5244
+llama,direct,812,812,batched CUDA,9.888909979000005,109004,0
+llama,copy,348,348,batched CUDA,13.171021736,45120,3084
+hosted,direct,232,226,sum of retained CLI calls,765.4369325099979,1982316,1130
+hosted,copy,174,168,sum of retained CLI calls,627.5017232927494,1473175,1824
+hosted,repeat,58,58,sum of retained CLI calls,208.59892575070262,508716,290

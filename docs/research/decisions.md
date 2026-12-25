@@ -1,5 +1,15 @@
 # Research decisions
 
+## After the fixed-target and procedure pilots
+
+**25 December 2026 UTC.** Only Gemma met the [directional screen](centered/results/primary.csv). Direct performance on edited truths changed in the same direction. The [procedure comparison](isolation/results.md) challenges the conclusion that copying values generally fixes the problem. Qwen and Gemma often reversed the numbers when method names appeared in a different order from the rows. Llama was largely spared this failure despite its poor direct controls.
+
+**Highest-value next test.** Separate the order in which a claim names methods from its truth. Cross both row orders with the same relationship written as “A scored better than B” and “B scored worse than A”. Include the converse claim and counterbalance the comparison verb so a single wording effect cannot explain a name-order effect. Independently vary the output requirement. Compare table-order pairs with method-labeled pairs and with one value requested per named method. Require both correct assignment and a correct resulting verdict, counting every invalid or missing value. If the reversal follows mention order and disappears under separate named requests, prioritize an output-order explanation. If errors persist on single-method requests, investigate evidence selection before interpreting any internal state.
+
+For a bounded design check, take one table order and two claim truths per paper, two equivalent phrasings per truth and both row orders. At 29 papers that gives 232 prompts per output instruction. Two paired-output instructions plus two single-method queries per prompt give 928 generations per checkpoint. Based on the [Qwen](isolation/observations/gpu/qwen.json) and [Gemma](isolation/observations/gpu/gemma.json) timings for 464 generations each, linear extrapolation gives about 126 seconds for generation across those two models before loading and other overhead. Budget 5–10 minutes on an L40S. This is an estimate. Labeled outputs would likely be longer and need an adequate generation limit. No launch yet.
+
+Use outcome-blind human source checks, explicitly reserve fresh papers and set a new decision rule before confirmation. No decision to run a larger comparison or open the original endpoint. The [existing literature](literature.md#linking-a-value-to-the-right-entity) already addresses entity binding. Replication with a practical test of the alternative procedures would add more than another exploratory model sweep.
+
 ## Choosing a contribution before the next experiment
 
 **24 December 2026 UTC.** After [four independent answers](reviews/paper-choice.md) and a [check of the existing trials](layout/direction.md), the lead recommends [a fixed-target test of directional influence](paper-choice.md). Ask whether putting a favorable irrelevant benchmark earlier increases false approvals at equal column distance from the target. Test whether extracting the requested evidence preserves useful decisions. The resubmission framing below is superseded. Further model work remains paused. The immediate feasibility question concerns human-authored scientific tables and independent sources.

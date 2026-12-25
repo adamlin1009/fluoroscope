@@ -15,6 +15,7 @@ WORKER = [
     "scripts/centered_inputs.py",
     "scripts/centered_worker.py",
     "scripts/modal_centered.py",
+    "scripts/isolation_inputs.py",
 ]
 BATCH = 8
 
@@ -24,12 +25,37 @@ def checked(raw, pin, cases):
         raise ValueError("Wrong plan")
     plan = json.loads(raw)
     if (
-        plan["study"] != "centered-v1"
+        plan["study"] not in ("centered-v1", "isolation-v1")
         or set(plan["models"]) != set(layout.ORDER)
         or sha256(cases).hexdigest() != plan["inputs"]["cases.json"]
     ):
         raise ValueError("Wrong cases or model panel")
     return plan
+
+
+def panel(plan, cases):
+    if plan["study"] == "isolation-v1":
+        from isolation_inputs import requests as ablations
+
+        return ablations(json.loads(cases))
+    return requests(json.loads(cases))
+
+
+def tokenize(plan, tokenizer, rows, key):
+    if plan["study"] == "isolation-v1":
+        from layout_inputs import LAYOUTS
+
+        from fluoroscope.reviewer.model import encode
+
+        tokens = encode(tokenizer, rows)
+        yes, no = LAYOUTS[key].answers
+        if tokens.answers != {"YES": [yes], "NO": [no]}:
+            raise ValueError("Wrong boundary")
+        return tokens, [
+            {"request_id": row["request_id"], "length": len(p)}
+            for row, p in zip(rows, tokens.prompts, strict=True)
+        ]
+    return token_audit(tokenizer, rows, key)
 
 
 def generate(model, tokenizer, pairs):
@@ -110,7 +136,7 @@ def run(plan, cases, cache, temp, out):
     from fluoroscope.reviewer.run import environment
 
     start = perf_counter()
-    full = requests(json.loads(cases))
+    full = panel(plan, cases)
     if sha256(jsonl(full)).hexdigest() != plan["inputs"]["requests.jsonl"]:
         raise ValueError("Prompt mismatch")
     rows = open_rows(full)
@@ -145,14 +171,14 @@ def run(plan, cases, cache, temp, out):
             )
         io.model_check(path, spec["weights"])
         tokenizer = tokenizer_for({"model": str(path), "revision": None})
-        inputs, positions = token_audit(tokenizer, rows, key)
+        inputs, positions = tokenize(plan, tokenizer, rows, key)
         if (
             inputs.digest != plan["inputs"][f"{key}.ids.jsonl"]
             or sha256(jsonl(positions)).hexdigest()
             != plan["inputs"][f"{key}.positions.jsonl"]
         ):
             raise ValueError("Changed tokens or offsets")
-        print("Verified files, tokens and offsets", key, flush=True)
+        print("Verified files, tokens and metadata", key, flush=True)
         torch.cuda.reset_peak_memory_stats()
         model = AutoModelForCausalLM.from_pretrained(
             path,

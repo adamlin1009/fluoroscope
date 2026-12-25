@@ -21,6 +21,8 @@ from fluoroscope.reviewer.data import jsonl
 
 DOC = Path("docs/research/centered")
 PIN = "c0605bb8c43e24325b461e9b789c47daed56bdced73c657aad1608f4d5ee5cc0"
+GPU_RECEIPT = "cdd6240facbea3b79790b6d5d7314aac38c8a4a38b2cd27c2b4a895b619ca8ee"
+DISPATCH = "bce9c1f69d7d8e728931b337ef3ba5b93d1cacae3e48eea31609ccb95dea843e"
 
 
 def interval(values, draws):
@@ -415,10 +417,11 @@ def analyse(folder, dest):
     gpu = folder / "gpu"
     receipt = io.read(gpu / "complete.json")
     files = io.inventory(gpu)
-    files.pop("complete.json")
     host = io.read(folder / "hosted/summary.json")
     if (
-        receipt != {"files": files, "plan": PIN}
+        files.pop("complete.json") != GPU_RECEIPT
+        or io.sha(folder / "dispatch.json") != DISPATCH
+        or receipt != {"files": files, "plan": PIN}
         or host["pin"] != PIN
         or host["sha256"] != io.sha(folder / "hosted.jsonl")
         or sha256(jsonl(full)).hexdigest() != plan["inputs"]["requests.jsonl"]
@@ -441,6 +444,24 @@ def analyse(folder, dest):
                 r["request_id"] for r in hosted_rows(full)
             ]:
                 raise ValueError("Wrong hosted order")
+            rejected = {rid for rid, _ in read_rows(folder / "hosted-errors.jsonl")}
+            if rejected != {
+                r["request_id"]
+                for r in results
+                if r.get("status") == "rejected_event_no_answer_retained"
+            }:
+                raise ValueError("Rejection ledger differs from hosted records")
+            if any(
+                (r["text"] or r["seconds"] is not None or r["usage"])
+                for r in results
+                if r["request_id"] in rejected
+            ):
+                raise ValueError("Quarantined reply used")
+            if any(
+                sum(r["usage"].get(key, 0) for r in results) != total
+                for key, total in host["usage"].items()
+            ):
+                raise ValueError("Hosted usage mismatch")
         else:
             centered_worker.validate(model, open_rows(full), results)
             file = folder / f"inputs/{model}.positions.jsonl"

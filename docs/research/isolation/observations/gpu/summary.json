@@ -1,0 +1,62 @@
+{
+  "batch": 8,
+  "cuda": "13.2",
+  "environment": {
+    "peft": "0.22.0",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "source_sha256": {
+      "__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+      "data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85",
+      "model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+      "performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+      "run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+      "stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a"
+    },
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  },
+  "fits": {
+    "gemma": {
+      "architecture": "gemma2",
+      "attention": "eager",
+      "direct_s": 16.92034290800001,
+      "elapsed_s": 137.89321048699998,
+      "generation_s": 38.04740610799999,
+      "input_tokens": 194084,
+      "output_tokens": 6992,
+      "peak_allocated_bytes": 19122748928,
+      "peak_reserved_bytes": 19212009472,
+      "tokens": "0e6af7a47bd17f21498db2dd8ecd120d4bbad10d649b1db5a07ad70b2ce0d971"
+    },
+    "llama": {
+      "architecture": "llama",
+      "attention": "sdpa",
+      "direct_s": 14.500703657999964,
+      "elapsed_s": 103.44841731200003,
+      "generation_s": 18.22783021400005,
+      "input_tokens": 217538,
+      "output_tokens": 4121,
+      "peak_allocated_bytes": 16430889984,
+      "peak_reserved_bytes": 16527654912,
+      "tokens": "b940c2cda64c2e2dc8d31df23e731add0866aae1ab468e46f85a27581cbf70e6"
+    },
+    "qwen": {
+      "architecture": "qwen3",
+      "attention": "sdpa",
+      "direct_s": 14.319604678000005,
+      "elapsed_s": 60.603328416,
+      "generation_s": 24.773966461999997,
+      "input_tokens": 197130,
+      "output_tokens": 5543,
+      "peak_allocated_bytes": 16734565376,
+      "peak_reserved_bytes": 16831741952,
+      "tokens": "94375998517c7cd4fc566940c6432b189b469f95bb63edae1b2027f3644150b0"
+    }
+  },
+  "gpu": "NVIDIA L40S",
+  "plan": "94676c56ebb1cc29a457a85f7567d8778b389bafc13fe78347c40fd6e941e848",
+  "seconds": 303.066896843
+}

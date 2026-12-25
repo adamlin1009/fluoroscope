@@ -46,6 +46,31 @@ def main(folder, pin):
             for line in stdout.splitlines():
                 event = json.loads(line)
                 if event["type"] == "item.completed":
+                    if event["item"]["type"] == "error":
+                        message = str(event["item"].get("message", "")).lower()
+                        kind = next(
+                            (
+                                k
+                                for k in (
+                                    "usage limit",
+                                    "quota",
+                                    "rate limit",
+                                    "429",
+                                    "login",
+                                    "503",
+                                    "timeout",
+                                    "stream",
+                                    "reconnect",
+                                    "connection",
+                                    "retry",
+                                    "websocket",
+                                    "fallback",
+                                )
+                                if k in message
+                            ),
+                            "unspecified",
+                        )
+                        print("Rejected event category", kind, flush=True)
                     print(
                         "Rejected response includes item class",
                         event["item"]["type"],

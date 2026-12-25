@@ -1,0 +1,12 @@
+{
+  "architecture": "llama",
+  "attention": "sdpa",
+  "direct_s": 9.888909979000005,
+  "elapsed_s": 101.41485403800002,
+  "generation_s": 13.171021736,
+  "input_tokens": 154124,
+  "output_tokens": 3084,
+  "peak_allocated_bytes": 16371688448,
+  "peak_reserved_bytes": 16762535936,
+  "tokens": "e043c773fb18031a06a3e3d68c6bfb469872a82d30aab75f5b8178df67efe440"
+}

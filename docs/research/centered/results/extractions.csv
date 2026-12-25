@@ -1,0 +1,8 @@
+model,mode,n,exact,invalid,ties,reversed,distractor,other,unique_coverage
+qwen,main,174,149,0,4,0,17,4,0.9770114942528736
+qwen,mirror,174,146,0,2,0,23,3,0.9885057471264368
+gemma,main,174,170,0,1,0,1,2,0.9942528735632183
+gemma,mirror,174,174,0,0,0,0,0,1.0
+llama,main,174,174,0,0,0,0,0,1.0
+llama,mirror,174,173,0,0,0,1,0,1.0
+hosted,main,174,168,6,0,0,0,0,0.9655172413793104

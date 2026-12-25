@@ -1,0 +1,12 @@
+{
+  "architecture": "qwen3",
+  "attention": "sdpa",
+  "direct_s": 14.319604678000005,
+  "elapsed_s": 60.603328416,
+  "generation_s": 24.773966461999997,
+  "input_tokens": 197130,
+  "output_tokens": 5543,
+  "peak_allocated_bytes": 16734565376,
+  "peak_reserved_bytes": 16831741952,
+  "tokens": "94375998517c7cd4fc566940c6432b189b469f95bb63edae1b2027f3644150b0"
+}

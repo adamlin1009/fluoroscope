@@ -1,0 +1,10 @@
+model,arm,n,ties,outside
+qwen,full,464,1,0
+qwen,focus,464,1,0
+qwen,only,174,0,0
+gemma,full,464,0,0
+gemma,focus,464,2,0
+gemma,only,174,0,0
+llama,full,464,9,0
+llama,focus,464,11,0
+llama,only,174,7,0

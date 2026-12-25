@@ -1,0 +1,12 @@
+{
+  "files": {
+    "gemma.json": "3a29ef25fe5a3748fe1235ea316eef2fd846c40c92accc937e24372cbfba0394",
+    "gemma.jsonl": "2aa1a9b825fe8bdc9e34c13f2268bb390061957825c6c9174eeaaff5cdce7880",
+    "llama.json": "5378b484b2ec1c0ab9c2b6cca6efefd77f9c32430ab1e5bd1191c8ec6ec9f211",
+    "llama.jsonl": "9c8e37bcd4b3461a45d791b6b2126adaab976390f9d2d1f9de4024c78510f3e4",
+    "qwen.json": "a6c7d3cf6f8ebf4a74cbf710fbf78d0dc879c10a699ebb607e20e117c66cd87c",
+    "qwen.jsonl": "dcf614931332b78d923bdf5f5c03ac1ae6155d4f30b947f7a6afd4091ad8fd2d",
+    "summary.json": "7d845f4e508e7ea70777526735e3bf03d9dff71b8cbdb8632d3f3e7206718190"
+  },
+  "plan": "94676c56ebb1cc29a457a85f7567d8778b389bafc13fe78347c40fd6e941e848"
+}
