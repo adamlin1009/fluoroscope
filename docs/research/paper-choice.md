@@ -2,7 +2,7 @@
 
 **Recommended direction, 24 December 2026 UTC.** Study a decision that a team screening scientific claims actually has to make. Can it trust a verifier to judge a specific numerical comparison in the author's table, or should it first isolate the evidence? The predicted failure is that placing a favorable but irrelevant result earlier increases false approvals even when the requested evidence stays put.
 
-The [independent reviewers](reviews/paper-choice.md) agreed on a fixed-target study. The following choice of direction and controls is the lead's assessment after the review. It is a research proposal. No model run, protocol, spending limit or new held-out evaluation has been authorized.
+The [independent reviewers](reviews/paper-choice.md) agreed on a fixed-target study. The following choice of direction and controls is the lead's assessment after the review. This records the original proposal. The investigator subsequently approved a [29-paper development pilot](centered/plan.md). The original held-out evaluation remains closed.
 
 ## Why this question
 

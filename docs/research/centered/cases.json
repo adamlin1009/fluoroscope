@@ -1,0 +1,1133 @@
+[
+  {
+    "paper": "2512.10713",
+    "index": 7,
+    "table": 1,
+    "rows": [
+      2,
+      3
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "gpt-oss-120b",
+      "claude-4-sonnet"
+    ],
+    "tasks": [
+      "PACIFIC",
+      "Instruction Following",
+      "Coding"
+    ],
+    "values": [
+      [
+        "1",
+        "4",
+        "4"
+      ],
+      [
+        "2",
+        "2",
+        "2"
+      ]
+    ],
+    "metric": "relative rank (1 to 6)",
+    "better": "lower",
+    "source": "https://arxiv.org/html/2512.10713v1",
+    "locator": "Table 1, PACIFIC and two LMArena tasks"
+  },
+  {
+    "paper": "2512.01707",
+    "index": 32,
+    "table": 6,
+    "rows": [
+      1,
+      3
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Qwen2.5-VL (w/o gaze)",
+      "Qwen2.5-VL (+ visual prompt)"
+    ],
+    "tasks": [
+      "Past",
+      "Present",
+      "Proactive"
+    ],
+    "values": [
+      [
+        "0.423",
+        "0.500",
+        "0.384"
+      ],
+      [
+        "0.398",
+        "0.503",
+        "0.342"
+      ]
+    ],
+    "metric": "accuracy (fraction)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.01707v4",
+    "locator": "Table 3, StreamGaze prompt ablation on Qwen2.5-VL (7B)"
+  },
+  {
+    "paper": "2512.02622",
+    "index": 47,
+    "table": 5,
+    "rows": [
+      2,
+      5
+    ],
+    "cols": [
+      1,
+      2,
+      4
+    ],
+    "methods": [
+      "Veo3.1+PE",
+      "Sora2+PE"
+    ],
+    "tasks": [
+      "Science",
+      "Vision",
+      "Hypothesis"
+    ],
+    "values": [
+      [
+        "62.62",
+        "52.61",
+        "58.12"
+      ],
+      [
+        "55.45",
+        "36.06",
+        "63.35"
+      ]
+    ],
+    "metric": "Rule Coherence (points out of 100)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.02622v1",
+    "locator": "Table 4, RULER-Bench with prompt enhancement for both systems"
+  },
+  {
+    "paper": "2512.05259",
+    "index": 54,
+    "table": 4,
+    "rows": [
+      1,
+      3
+    ],
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "TokenHMR",
+      "BEV"
+    ],
+    "tasks": [
+      "SyRIP",
+      "ChildPlay",
+      "BabyRobot"
+    ],
+    "values": [
+      [
+        "126.66",
+        "489.20",
+        "280.09"
+      ],
+      [
+        "452.73",
+        "424.41",
+        "380.00"
+      ]
+    ],
+    "metric": "mean per joint position error (mm)",
+    "better": "lower",
+    "source": "https://arxiv.org/html/2512.05259v1",
+    "locator": "Table 3, 3D pose estimation"
+  },
+  {
+    "paper": "2512.03284",
+    "index": 62,
+    "table": 2,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      1,
+      2,
+      4
+    ],
+    "methods": [
+      "SpatialReasoner",
+      "SpatialReasoner-SFT"
+    ],
+    "tasks": [
+      "Material",
+      "Color",
+      "State"
+    ],
+    "values": [
+      [
+        "0.767",
+        "0.695",
+        "0.613"
+      ],
+      [
+        "0.730",
+        "0.611",
+        "0.621"
+      ]
+    ],
+    "metric": "accuracy (fraction)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.03284v1",
+    "locator": "Table 2, H²U3D ablation after cold start and after RL"
+  },
+  {
+    "paper": "2512.00888",
+    "index": 67,
+    "table": 2,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "XGB (tuned)",
+      "LGBM (tuned)"
+    ],
+    "tasks": [
+      "Higgs",
+      "Housing",
+      "Wine"
+    ],
+    "values": [
+      [
+        "72.64",
+        "91.18",
+        "89.18"
+      ],
+      [
+        "72.47",
+        "91.35",
+        "88.47"
+      ]
+    ],
+    "metric": "test accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.00888v1",
+    "locator": "Table 2, tuned tree models"
+  },
+  {
+    "paper": "2512.18099",
+    "index": 84,
+    "table": 19,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "SAJ",
+      "CLAP w/ SAJ"
+    ],
+    "tasks": [
+      "Speech",
+      "Speaker",
+      "Music"
+    ],
+    "values": [
+      [
+        "0.17",
+        "0.19",
+        "0.09"
+      ],
+      [
+        "0.18",
+        "0.18",
+        "0.14"
+      ]
+    ],
+    "metric": "net win rate against CLAP (fraction)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.18099v1",
+    "locator": "Table 17, SAM Audio reranker A with CLAP fixed as reranker B"
+  },
+  {
+    "paper": "2512.14067",
+    "index": 88,
+    "table": 5,
+    "rows": [
+      2,
+      3
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Block-wise w/ clean context",
+      "Remove token shift"
+    ],
+    "tasks": [
+      "HumanEval",
+      "HumanEval Plus",
+      "MBPP"
+    ],
+    "values": [
+      [
+        "53.66",
+        "50.36",
+        "55.60"
+      ],
+      [
+        "56.10",
+        "51.22",
+        "54.60"
+      ]
+    ],
+    "metric": "accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.14067v1",
+    "locator": "Table 5, cumulative Qwen3 4B ablation with 25B training tokens"
+  },
+  {
+    "paper": "2512.18910",
+    "index": 105,
+    "table": 1,
+    "rows": [
+      9,
+      11
+    ],
+    "cols": [
+      2,
+      3,
+      6
+    ],
+    "methods": [
+      "TokenPacker",
+      "Matryoshka Query"
+    ],
+    "tasks": [
+      "GQA",
+      "MMB",
+      "SQA"
+    ],
+    "values": [
+      [
+        "59.6",
+        "62.8",
+        "71.0"
+      ],
+      [
+        "58.8",
+        "63.4",
+        "66.8"
+      ]
+    ],
+    "metric": "question answering accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.18910v1",
+    "locator": "Table 1, Vicuna-1.5 7B at 36 visual tokens"
+  },
+  {
+    "paper": "2512.04535",
+    "index": 117,
+    "table": 8,
+    "rows": [
+      1,
+      3
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Llama-3.2-1B-Instruct",
+      "InternLM2.5-1.8B"
+    ],
+    "tasks": [
+      "Single-turn",
+      "Multi-turn",
+      "Error Detection"
+    ],
+    "values": [
+      [
+        "45.6",
+        "13.4",
+        "20.6"
+      ],
+      [
+        "3.0",
+        "5.2",
+        "24.2"
+      ]
+    ],
+    "metric": "outputs passing all criteria (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.04535v1",
+    "locator": "Table 5, base models before CARG training"
+  },
+  {
+    "paper": "2512.15800",
+    "index": 118,
+    "table": 6,
+    "rows": [
+      1,
+      5
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "DIFUSCO",
+      "SoftDist"
+    ],
+    "tasks": [
+      "TSP-500",
+      "TSP-1000",
+      "TSP-10000"
+    ],
+    "values": [
+      [
+        "18.51",
+        "29.12",
+        "113.74"
+      ],
+      [
+        "19.48",
+        "26.97",
+        "84.20"
+      ]
+    ],
+    "metric": "mean initial tour length (distance units)",
+    "better": "lower",
+    "source": "https://arxiv.org/html/2512.15800v1",
+    "locator": "Table 6, heatmap greedy decoding before optimization"
+  },
+  {
+    "paper": "2512.03508",
+    "index": 121,
+    "table": 1,
+    "rows": [
+      1,
+      3
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "DPMFormer without contrastive loss",
+      "CoCoOp+"
+    ],
+    "tasks": [
+      "Cityscapes",
+      "BDD",
+      "Mapillary"
+    ],
+    "metric": "mean intersection over union (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.03508v1",
+    "locator": "Table 5, GTAV synthetic-to-real prompt learning comparison",
+    "values": [
+      [
+        "57.65",
+        "49.63",
+        "61.10"
+      ],
+      [
+        "57.60",
+        "50.04",
+        "60.96"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.07454",
+    "index": 147,
+    "table": 2,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      2,
+      3,
+      5
+    ],
+    "methods": [
+      "PartAI Dorna2-8B",
+      "Meta-LLaMA3.1-8B"
+    ],
+    "tasks": [
+      "Part MC",
+      "ARC Easy",
+      "MMLU Pro"
+    ],
+    "metric": "accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.07454v1",
+    "locator": "Table 2, Open Persian LLM Leaderboard",
+    "values": [
+      [
+        "35.52",
+        "75.28",
+        "24.1"
+      ],
+      [
+        "36.68",
+        "78.4",
+        "21"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.08344",
+    "index": 189,
+    "table": 4,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "GCN-MLP",
+      "GAT"
+    ],
+    "tasks": [
+      "BA-C",
+      "Tree-C",
+      "Tree-G"
+    ],
+    "metric": "execution time (seconds)",
+    "better": "lower",
+    "source": "https://arxiv.org/html/2512.08344v1",
+    "locator": "Table 3.4, graph explanation runtimes on node datasets",
+    "values": [
+      [
+        "0.22",
+        "0.20",
+        "0.89"
+      ],
+      [
+        "0.20",
+        "0.18",
+        "1.11"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.02722",
+    "index": 198,
+    "table": 1,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Energy",
+      "KNN"
+    ],
+    "tasks": [
+      "Chameleon",
+      "Squirrel",
+      "ArXiv"
+    ],
+    "metric": "AUROC (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.02722v1",
+    "locator": "Table 1, out-of-distribution detection on graph datasets",
+    "values": [
+      [
+        "58.25",
+        "44.47",
+        "50.16"
+      ],
+      [
+        "56.81",
+        "52.79",
+        "56.86"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.06096",
+    "index": 202,
+    "table": 1,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "CenterPoint + BUTD",
+      "CenterPoint + MCAN"
+    ],
+    "tasks": [
+      "Exist",
+      "Count",
+      "Object"
+    ],
+    "metric": "accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.06096v1",
+    "locator": "Table 1, NuScenes-QA with LiDAR-only CenterPoint inputs",
+    "values": [
+      [
+        "84.1",
+        "21.3",
+        "49.2"
+      ],
+      [
+        "84.8",
+        "20.8",
+        "52.3"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.20908",
+    "index": 207,
+    "table": 2,
+    "rows": [
+      1,
+      4
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Maximize Absolute Count",
+      "Vanilla"
+    ],
+    "tasks": [
+      "AIME24",
+      "AIME25",
+      "MATH500"
+    ],
+    "metric": "accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.20908v1",
+    "locator": "Table 2, Deepseek-R1 teacher, Qwen3-4B-Base student, AceReason-1.1-SFT",
+    "values": [
+      [
+        "49.3",
+        "37.9",
+        "90.8"
+      ],
+      [
+        "44.4",
+        "33.3",
+        "91.2"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.16023",
+    "index": 208,
+    "table": 2,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "UVA",
+      "UWM"
+    ],
+    "tasks": [
+      "Drawer",
+      "Cabinet",
+      "Light"
+    ],
+    "metric": "success rate (proportion)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.16023v1",
+    "locator": "Table II, CALVIN manipulation using training setting ABCD",
+    "values": [
+      [
+        "0.875",
+        "0.667",
+        "0.711"
+      ],
+      [
+        "0.813",
+        "0.733",
+        "0.644"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.16814",
+    "index": 219,
+    "table": 7,
+    "rows": [
+      2,
+      4
+    ],
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "GPT-4o-mini",
+      "GPT-4"
+    ],
+    "tasks": [
+      "CW",
+      "GLTL",
+      "Navi"
+    ],
+    "metric": "top-1 accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.16814v1",
+    "locator": "Table 3, AP masking with causal models",
+    "values": [
+      [
+        "97.76",
+        "95.84",
+        "83.97"
+      ],
+      [
+        "96.24",
+        "94.68",
+        "87.28"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.04540",
+    "index": 231,
+    "table": 5,
+    "rows": [
+      1,
+      2
+    ],
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "methods": [
+      "Qwen3-VL",
+      "SFT"
+    ],
+    "tasks": [
+      "VideoMME",
+      "LVBench",
+      "LVB"
+    ],
+    "metric": "accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.04540v1",
+    "locator": "Table 5, cold-start comparison on VideoMME long, LVBench and LongVideoBench",
+    "values": [
+      [
+        "58.6",
+        "50.6",
+        "59.1"
+      ],
+      [
+        "58.1",
+        "51.7",
+        "58.5"
+      ]
+    ]
+  },
+  {
+    "paper": "2512.04474",
+    "index": 251,
+    "table": 3,
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "rows": [
+      2,
+      3
+    ],
+    "methods": [
+      "Qwen3-32B",
+      "Qwen3-Max"
+    ],
+    "tasks": [
+      "Hadoop",
+      "Zookeeper",
+      "Sunfire-Compute"
+    ],
+    "values": [
+      [
+        "40.6",
+        "30.4",
+        "21.3"
+      ],
+      [
+        "41.9",
+        "27.7",
+        "24.8"
+      ]
+    ],
+    "metric": "offline extraction time (minutes)",
+    "better": "lower",
+    "source": "https://arxiv.org/html/2512.04474v1",
+    "locator": "Table 3, LLM-SrcLog"
+  },
+  {
+    "paper": "2512.20833",
+    "index": 269,
+    "table": 9,
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "rows": [
+      2,
+      3
+    ],
+    "methods": [
+      "OpenPhenom (ViT Small)",
+      "DINOv2 (ViT Small)"
+    ],
+    "tasks": [
+      "HPA Task 1",
+      "HPA Task 2",
+      "HPA Task 3"
+    ],
+    "values": [
+      [
+        "78.84",
+        "50.91",
+        "35.40"
+      ],
+      [
+        "70.07",
+        "53.00",
+        "26.33"
+      ]
+    ],
+    "metric": "macro-F1 (0 to 100)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.20833v1",
+    "locator": "Table D11, CHAMMI HPA tasks"
+  },
+  {
+    "paper": "2512.10858",
+    "index": 270,
+    "table": 2,
+    "cols": [
+      2,
+      4,
+      5
+    ],
+    "rows": [
+      2,
+      3
+    ],
+    "methods": [
+      "Masking 3B",
+      "Uniform 3B"
+    ],
+    "tasks": [
+      "ARC-E",
+      "WinoG",
+      "PIQA"
+    ],
+    "values": [
+      [
+        "49.9",
+        "51.6",
+        "64.8"
+      ],
+      [
+        "50.6",
+        "51.1",
+        "63.5"
+      ]
+    ],
+    "metric": "multiple-choice accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.10858v1",
+    "locator": "Table 2, same model size and training FLOPs"
+  },
+  {
+    "paper": "2512.01881",
+    "index": 277,
+    "table": 1,
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "rows": [
+      1,
+      2
+    ],
+    "methods": [
+      "Adam (Baseline)",
+      "AdamW"
+    ],
+    "tasks": [
+      "GTSRB",
+      "CIFAR-10",
+      "CIFAR-100"
+    ],
+    "values": [
+      [
+        "67.38",
+        "54.60",
+        "29.54"
+      ],
+      [
+        "67.12",
+        "54.78",
+        "28.52"
+      ]
+    ],
+    "metric": "top-1 accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.01881v1",
+    "locator": "Table 1, high entropy vision datasets"
+  },
+  {
+    "paper": "2512.08798",
+    "index": 281,
+    "table": 6,
+    "cols": [
+      1,
+      2,
+      3
+    ],
+    "rows": [
+      1,
+      3
+    ],
+    "methods": [
+      "InstructGLM",
+      "LLaGA"
+    ],
+    "tasks": [
+      "Cora",
+      "Citeseer",
+      "Pubmed"
+    ],
+    "values": [
+      [
+        "69.10",
+        "51.87",
+        "71.26"
+      ],
+      [
+        "74.42",
+        "55.73",
+        "68.82"
+      ]
+    ],
+    "metric": "node classification accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.08798v1",
+    "locator": "Table 6, supervised GLBench"
+  },
+  {
+    "paper": "2512.12762",
+    "index": 287,
+    "table": 5,
+    "cols": [
+      1,
+      2,
+      5
+    ],
+    "rows": [
+      1,
+      3
+    ],
+    "methods": [
+      "FedAvg",
+      "FedProx"
+    ],
+    "tasks": [
+      "OrganCMNIST",
+      "OrganSMNIST",
+      "CIFAR-10"
+    ],
+    "values": [
+      [
+        "36.66",
+        "30.89",
+        "50.88"
+      ],
+      [
+        "41.29",
+        "34.93",
+        "49.18"
+      ]
+    ],
+    "metric": "test accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.12762v1",
+    "locator": "Table 5, extreme heterogeneity, beta 0.1"
+  },
+  {
+    "paper": "2512.16649",
+    "index": 299,
+    "table": 3,
+    "cols": [
+      1,
+      2,
+      4
+    ],
+    "rows": [
+      3,
+      5
+    ],
+    "methods": [
+      "ProRL-V2",
+      "JustRL-DeepSeek"
+    ],
+    "tasks": [
+      "AIME24",
+      "AIME25",
+      "MATH"
+    ],
+    "values": [
+      [
+        "51.87",
+        "35.73",
+        "92.00"
+      ],
+      [
+        "52.60",
+        "38.75",
+        "91.65"
+      ]
+    ],
+    "metric": "Pass@1 accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.16649v1",
+    "locator": "Table 3, DeepSeek backbone. Same evaluation protocol per task, excluding imported results."
+  },
+  {
+    "paper": "2512.19990",
+    "index": 332,
+    "table": 1,
+    "cols": [
+      2,
+      3,
+      4
+    ],
+    "rows": [
+      1,
+      2
+    ],
+    "methods": [
+      "SkipFCN",
+      "DC-Swin"
+    ],
+    "tasks": [
+      "Delaware",
+      "New York",
+      "Maryland"
+    ],
+    "values": [
+      [
+        "60.97",
+        "64.83",
+        "59.44"
+      ],
+      [
+        "59.65",
+        "65.99",
+        "58.60"
+      ]
+    ],
+    "metric": "mIoU (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.19990v1",
+    "locator": "Table I, Chesapeake Bay land cover mapping by state"
+  },
+  {
+    "paper": "2512.12880",
+    "index": 344,
+    "table": 8,
+    "cols": [
+      1,
+      3,
+      4
+    ],
+    "rows": [
+      1,
+      3
+    ],
+    "methods": [
+      "No Merging",
+      "EMA"
+    ],
+    "tasks": [
+      "MNLI",
+      "RTE",
+      "SST-2"
+    ],
+    "values": [
+      [
+        "88.2",
+        "85.6",
+        "95.2"
+      ],
+      [
+        "88.0",
+        "86.28",
+        "95.1"
+      ]
+    ],
+    "metric": "classification accuracy (%)",
+    "better": "higher",
+    "source": "https://arxiv.org/html/2512.12880v2",
+    "locator": "Table 8, GLUE classification tasks only. Table values differ in v1."
+  }
+]

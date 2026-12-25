@@ -77,3 +77,5 @@ For the separate metadata inventory the first command fetches pinned public byte
 uv run --locked python scripts/source_archive.py "$d/metadata"
 cmp "$d/metadata/population.csv" docs/research/sources/population.csv
 ```
+
+**Second review, 25 December 2026 UTC.** A separate Codex context used the blank packet for the same 60 papers and 137 flagged tables. It agreed on all 58 definite paper labels (nine eligible and 49 ineligible) and counted both unresolved papers as eligible. For [#40, Table 6](https://arxiv.org/html/2512.19240v1#A7.T6) it chose ChemATP and MoleculeSTM on Aqsl, ESOL and Lipophilicity, treating their log-scale errors as comparable across properties. For [#49, Table 2](https://arxiv.org/html/2512.12503v1#S5.T2) it used accuracy on three separately prompted rating tasks with distinct rubrics. Both examples use different cells from the lead's. The second count of 11 gives the 162–528 interval above. Both screens are AI-assisted. The [original labels](screen.csv) and private `artifacts/hq/sem-tab-inventory-20261224/second-screen.csv` remain separate. All 60 stayed outside the [development pilot](../centered/sources.md).
