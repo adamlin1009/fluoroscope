@@ -1,4 +1,4 @@
-"""Single-review requests use no real provider, history or datasets in CI."""
+"""Review requests use no real provider, history or datasets in CI."""
 
 import hashlib
 import json
@@ -87,3 +87,65 @@ def test_incomplete_or_sensitive_packet_is_blocked(station, body):
     with pytest.raises(SystemExit) as err:
         review.main(["audit", str(packet), "--send"])
     assert err.value.code == 2 and not calls and not review.ARCHIVE.exists()
+
+
+def test_named_reviewer_uses_one_explicit_seat(station, capsys):
+    review, packet, calls = station
+    args = ["design", str(packet), "--reviewer", "Local_v2"]
+    assert review.main(args) == 0 and not calls
+    shown = capsys.readouterr()
+    assert not shown.out.startswith("@") and "Local_v2" in shown.err
+    assert review.main([*args, "--send"]) == 0
+    assert calls == [
+        (
+            [str(review.ROUNDTABLE), "--reviewers", "Local_v2", "new", "--review", "-"],
+            shown.out.removesuffix("\n"),
+        )
+    ]
+
+
+def test_named_reviewers_and_fresh_panel(station, capsys):
+    review, packet, calls = station
+    args = ["audit", str(packet), "--reviewers", "Claude, Neon, Local_v2,Scout-1"]
+    assert review.main(args) == 0 and not calls
+    shown = capsys.readouterr()
+    assert not shown.out.startswith("@") and "Claude,Neon,Local_v2,Scout-1" in shown.err
+    assert review.main([*args, "--send"]) == 0
+    assert calls == [
+        (
+            [
+                str(review.ROUNDTABLE),
+                "--reviewers",
+                "Claude,Neon,Local_v2,Scout-1",
+                "new",
+                "--review",
+                "-",
+            ],
+            shown.out.removesuffix("\n"),
+        )
+    ]
+    record = json.loads(next(review.ARCHIVE.glob("*/record.json")).read_text())
+    assert record["mode"] == "review" and record["reviewers"] == [
+        "Claude",
+        "Neon",
+        "Local_v2",
+        "Scout-1",
+    ]
+
+
+@pytest.mark.parametrize(
+    "flag,value",
+    [
+        ("--reviewer", ""),
+        ("--reviewer", "Codex,Gemini"),
+        ("--reviewers", "Claude,cLaUdE"),
+        ("--reviewers", "A,,B"),
+        ("--reviewers", "Codex, --id"),
+        ("--reviewers", "all"),
+    ],
+)
+def test_ambiguous_reviewer_lists_are_never_sent(station, flag, value):
+    review, packet, calls = station
+    with pytest.raises(SystemExit):
+        review.main(["audit", str(packet), flag, value, "--send"])
+    assert not calls and not review.ARCHIVE.exists()

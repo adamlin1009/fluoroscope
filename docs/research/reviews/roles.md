@@ -18,9 +18,13 @@ cp -n docs/research/reviews/template.md artifacts/hq/packet.md
 python3 scripts/hq_review.py design artifacts/hq/packet.md
 python3 scripts/hq_review.py literature artifacts/hq/packet.md
 python3 scripts/hq_review.py audit artifacts/hq/packet.md
+python3 scripts/hq_review.py literature artifacts/hq/packet.md --reviewer Neon
+python3 scripts/hq_review.py design artifacts/hq/packet.md --reviewers Codex,Claude,Gemini,Neon
 ```
 
-Replace every placeholder. Inspect the exact outgoing message. Credential detection is partial. For an explicitly requested **single reviewer**, append `--send` to the chosen command. It starts a fresh directed Roundtable conversation using the installed provider and effort settings. The reviewer sees the assigned question and packet without session history, shell, file access or browsing. Only excerpts supplied in the packet can be checked. The provider receives that material and uses its allowance. Each attempt saves the packet, its hash, the prompt, reply, CLI status, discussion ID if available, elapsed time and exit code under `artifacts/hq/reviews/`. The app also retains the discussion. For a requested three-person review, use the lead’s group procedure once.
+Replace every placeholder. Inspect the outgoing message and check the recipients with `roundtable reviewers`. The last two examples require Roundtable 1.6 and a configured Neon profile. The first three direct a question to one built-in speaker. Custom names and explicit lists use a fresh review-only round. Each selected profile receives a separate request. The saved panel stays unchanged.
+
+Credential detection is partial. Append `--send` only for an explicitly requested review. Reviewers receive the question and packet without session history or access to the project files. Only excerpts supplied in the packet can be checked. Each provider receives that material and uses its allowance. Each attempt saves the packet, its hash, the prompt, recipients, reply, CLI status, discussion ID if available, elapsed time and exit code under `artifacts/hq/reviews/`. The app also retains the discussion. Use one of these commands or the [lead’s procedure](README.md) once per review.
 
 ## Verify before acting
 

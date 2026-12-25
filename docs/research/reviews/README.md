@@ -15,7 +15,7 @@ The investigator owns the research question and consequential decisions. Lead Co
 ## Keep the first answers independent
 
 1. Write the proposed decision, predictions, alternative and what could change it privately. Choose a first critic in advance. Rotate over decisions. Freeze the [development packet](template.md) with a hash. Keep the first recommendation out. Include denominators, uncertainty, code excerpts or original sources and a compute limit. Mask condition identities when practical.
-2. For one specialist, use the [review stations](roles.md). For a panel, give all three the same packet. The lead can preview locally from the project terminal with the command below. Replace the example, then remove `--preview` only for an authorized review. The local Roundtable 1.5 command shares the question and summary only, even on a reused discussion ID.
+2. For one specialist, use the [review stations](roles.md). Give each panelist the same packet. In Roundtable 1.6, run `~/.local/bin/roundtable reviewers` to check the saved panel. Add `--reviewers Codex,Claude,Gemini,Neon` for an explicit one-round selection if those names are configured. Preview the recipients, models and reply count below. Replace the example, then remove `--preview` only for an authorized review. This command shares the question and summary only, even on a reused discussion ID.
 
 ```bash
 ~/.local/bin/roundtable ask codex --review --summary --preview <<'QUESTION'
@@ -24,8 +24,8 @@ Supply the frozen protocol, development evidence and constraints here.
 QUESTION
 ```
 
-3. Record the three answers before discussing them. Compare the first critic with the other openings. Verify consequential objections against raw outputs, independent calculations or primary sources. A majority vote supplies no statistical evidence.
-4. Stop when no disagreement could change a decision. For one unresolved issue, address a single speaker after the reveal, for example `roundtable say --id ID "@Claude Which assumption makes this comparison valid?"`. Regular continuations can see the thread. For an explicitly requested full discussion use `--independent` in place of `--review` at the outset. That yields three concurrent answers and three responses. Keep dissent and corrections in the record.
+3. Record all independent answers before discussion. Compare the first critic with the other openings. Verify consequential objections against raw outputs, independent calculations or primary sources. Several reviewers can share the same model or training data. A majority vote supplies no statistical evidence.
+4. Stop when no disagreement could change a decision. For one unresolved issue, address a single speaker after the reveal, for example `roundtable say --id ID "@Claude Which assumption makes this comparison valid?"`. Regular continuations can see the thread. For an explicitly requested full discussion use `--independent` in place of `--review` at the outset. With two or more reviewers that adds one response per reviewer. Keep dissent and corrections in the record.
 
 ## Does this help?
 
