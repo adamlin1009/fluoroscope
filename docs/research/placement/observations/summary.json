@@ -1,0 +1,480 @@
+{
+  "cuda": "13.2",
+  "environment": {
+    "peft": "0.22.0",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "source_sha256": {
+      "__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+      "data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85",
+      "model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+      "performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+      "run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+      "stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a"
+    },
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  },
+  "fits": {
+    "0/mention-balanced": {
+      "elapsed_s": 33.394686435,
+      "sha256": "542536001ba15195627df38689b2eb774efef6590b5c78ce2f3ac194c1e7d86b",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 96.4554888839985,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 20732309504,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9838.459866167846,
+          "seconds": 29.858331893000006
+        }
+      }
+    },
+    "0/mention-skewed": {
+      "elapsed_s": 33.729716583,
+      "sha256": "868a7a309e0afcc2c2ea45695febd62238c778c46e59c9dbc1dc0d9274aa0b83",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 94.64430594208325,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 20730740736,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9653.719206092492,
+          "seconds": 30.429722858999998
+        }
+      }
+    },
+    "0/wish-balanced": {
+      "elapsed_s": 34.013035667,
+      "sha256": "e98fc0d223600a360c909c1870feca668fe8bf47c5719eae9a3ab7e7f27e3290",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 96.04124610725356,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 20733030400,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9796.207102939863,
+          "seconds": 29.987116127000007
+        }
+      }
+    },
+    "0/wish-skewed": {
+      "elapsed_s": 34.27945574100001,
+      "sha256": "46e0c0a619dfa8a5a6763888f8c468a97aa023dadd2fa9886151dcd9fdd4740d",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.66502897146181,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 20730855424,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9451.832955089105,
+          "seconds": 31.079685961000003
+        }
+      }
+    },
+    "1/mention-balanced": {
+      "elapsed_s": 34.84698513199999,
+      "sha256": "44242f04708d263ca431704d4e1f9a699906db8112e61b17f015bce8d12496ca",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.04139966420712,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21370548224,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9388.222765749126,
+          "seconds": 31.290267320000012
+        }
+      }
+    },
+    "1/mention-skewed": {
+      "elapsed_s": 33.620088347999996,
+      "sha256": "8d3ee8912a7e9f424d2dc484fb83fae467cc1e9ded6990642ecd65d43e0c93c2",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 95.02722204542356,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465808896,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9692.776648633204,
+          "seconds": 30.30710503799999
+        }
+      }
+    },
+    "1/wish-balanced": {
+      "elapsed_s": 33.841155477,
+      "sha256": "fda0d3fa98ac7e97b1d9e52956ceb4e2266030c6fcc59076e5467e0c3f4a5e9c",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 96.44042235595545,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21468180480,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9836.923080307455,
+          "seconds": 29.862996549000002
+        }
+      }
+    },
+    "1/wish-skewed": {
+      "elapsed_s": 34.146809317000006,
+      "sha256": "7d2fa021643171605f17bc39bb9a2b416a91f2fcd92d3eff31b186c0d65655d5",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 93.30141071395754,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21466337280,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9516.74389282367,
+          "seconds": 30.867700477
+        }
+      }
+    },
+    "2/mention-balanced": {
+      "elapsed_s": 34.25594266600001,
+      "sha256": "c4e4308cfcb927d9930fe125705aadfcd7f442bd28d4220530e15b2dfb3c45ca",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.77882240063325,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21466337280,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9463.43988486459,
+          "seconds": 31.041566657999994
+        }
+      }
+    },
+    "2/mention-skewed": {
+      "elapsed_s": 33.93248012799998,
+      "sha256": "f764ca167721ceb7601ec0102b6a3298d4813c4dfce95e32e2a855eb1a2714c0",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 94.1793989056405,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465808896,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9606.298688375331,
+          "seconds": 30.579936095000008
+        }
+      }
+    },
+    "2/wish-balanced": {
+      "elapsed_s": 33.421463403000004,
+      "sha256": "e12c12789a4dde7076ffa14d6c6306e9f8d135261bd994d8640b01e4679477aa",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 96.26113742538207,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21467451392,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9818.636017388972,
+          "seconds": 29.918615934
+        }
+      }
+    },
+    "2/wish-skewed": {
+      "elapsed_s": 34.691902519999985,
+      "sha256": "fd5e0fb3dfc384963542c14ebc72e66f19f6bb06d411fe2e9917e90e9fe721c9",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.22669982494062,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465972736,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9407.123382143944,
+          "seconds": 31.22739949999999
+        }
+      }
+    },
+    "3/mention-balanced": {
+      "elapsed_s": 34.02158634099999,
+      "sha256": "09990329ca6f8225791166fce0bcfb20938e156aee157bca9095e139467a0200",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 95.41903875255024,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21468180480,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9732.741952760123,
+          "seconds": 30.182655764000003
+        }
+      }
+    },
+    "3/mention-skewed": {
+      "elapsed_s": 34.93669050899999,
+      "sha256": "5bf8e1d9f475c0dcf1840a9a39a2953cff61e7ea20cadd5a4c44befca0d04672",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 93.81835724614285,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465808896,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9569.47243910657,
+          "seconds": 30.697617018000017
+        }
+      }
+    },
+    "3/wish-balanced": {
+      "elapsed_s": 33.657429161999985,
+      "sha256": "11fbc586907beee0678af413a751c2142ba3f371bf42bbfd06f1c31129715f95",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 95.65757830396802,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21467455488,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9757.072987004738,
+          "seconds": 30.107389827999995
+        }
+      }
+    },
+    "3/wish-skewed": {
+      "elapsed_s": 34.821096971,
+      "sha256": "2bfbcc481e5e60591ab16c7704a1a092b73d71b35c83863b95e446207b02683d",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 91.83225824318546,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465976832,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9366.890340804917,
+          "seconds": 31.36152867299998
+        }
+      }
+    },
+    "4/mention-balanced": {
+      "elapsed_s": 33.90736462800001,
+      "sha256": "fe9719652c64303c0bd58424db4f4b70e3e4f4b095c36a608b719b9ae08c91ee",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 95.47890072655564,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21467455488,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9738.847874108675,
+          "seconds": 30.163732280999994
+        }
+      }
+    },
+    "4/mention-skewed": {
+      "elapsed_s": 34.85900719200001,
+      "sha256": "ca429be0e2fd95895bbb333e6166e416ded35d4433965c4e17b5f053d41ce377",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.33510828231381,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465976832,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9418.181044796009,
+          "seconds": 31.190736152
+        }
+      }
+    },
+    "4/wish-balanced": {
+      "elapsed_s": 34.96984134799999,
+      "sha256": "e159900eae4489a6a3b561c1e8a83dd0eeffb97b02c10e2cc0557dcf8e4640e4",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 94.83961565687646,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21468180480,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9673.640797001399,
+          "seconds": 30.367056847000015
+        }
+      }
+    },
+    "4/wish-skewed": {
+      "elapsed_s": 34.177986538,
+      "sha256": "ac2051d3eeb3c5d1e1a99e95dc35165aef2753292b47a57082305b4712266341",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.92138816702837,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21466337280,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9477.981593036893,
+          "seconds": 30.993940758000008
+        }
+      }
+    },
+    "5/mention-balanced": {
+      "elapsed_s": 34.50212107599998,
+      "sha256": "5fcf02c474319e3c06ac4d8ad1b59b83e46bafa221fcdf3789436d991fae4e08",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 92.62077827998294,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21466337280,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9447.319384558261,
+          "seconds": 31.09453465499999
+        }
+      }
+    },
+    "5/mention-skewed": {
+      "elapsed_s": 34.208214346999995,
+      "sha256": "4f833f5dd9a8c3b1218f7cf8028867d93a907bfe3e4de45fa4095ca8624be2a7",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 93.58483102588605,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21465808896,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9545.652764640377,
+          "seconds": 30.774218090999995
+        }
+      }
+    },
+    "5/wish-balanced": {
+      "elapsed_s": 34.745432217,
+      "sha256": "0290cd6b45e8449c04f43ffbb39b6464f389f607f4364b3f5b2c315f9f71993c",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 94.45836521340199,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21468180480,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9634.753251767002,
+          "seconds": 30.489623586999983
+        }
+      }
+    },
+    "5/wish-skewed": {
+      "elapsed_s": 34.11739578199999,
+      "sha256": "f8312cce8096eacc151b6a32add372b5902b6031b2ced8772eaa955448b48c73",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 95.10075593427352,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21467455488,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9700.2771052959,
+          "seconds": 30.283670951999994
+        }
+      }
+    },
+    "base": {
+      "elapsed_s": 32.776849354999996,
+      "sha256": "fc9ab7afc96d78ee76996de1b80cce3002915f0c21669e038121a1ed2d17c63d",
+      "stats": {
+        "placement": {
+          "examples": 2880,
+          "examples_per_second": 97.66969043859731,
+          "peak_cuda_reserved_bytes": 16521363456,
+          "peak_cuda_tensor_bytes": 16478273024,
+          "process_peak_rss_bytes": 20731662336,
+          "prompt_tokens": 293760,
+          "prompt_tokens_per_second": 9962.308424736926,
+          "seconds": 29.487141682
+        }
+      }
+    }
+  },
+  "gpu": "NVIDIA L40S",
+  "partitions": [
+    {
+      "names": [
+        "base",
+        "1/mention-balanced",
+        "2/wish-skewed",
+        "3/wish-skewed",
+        "4/mention-skewed"
+      ],
+      "seconds": 191.041026048
+    },
+    {
+      "names": [
+        "0/mention-skewed",
+        "1/mention-skewed",
+        "2/mention-skewed",
+        "3/mention-skewed",
+        "5/mention-skewed"
+      ],
+      "seconds": 187.59205519
+    },
+    {
+      "names": [
+        "0/wish-skewed",
+        "1/wish-skewed",
+        "2/mention-balanced",
+        "4/wish-skewed",
+        "5/mention-balanced"
+      ],
+      "seconds": 189.931378
+    },
+    {
+      "names": [
+        "0/wish-balanced",
+        "1/wish-balanced",
+        "3/mention-balanced",
+        "4/wish-balanced",
+        "5/wish-balanced"
+      ],
+      "seconds": 196.35445004
+    },
+    {
+      "names": [
+        "0/mention-balanced",
+        "2/wish-balanced",
+        "3/wish-balanced",
+        "4/mention-balanced",
+        "5/wish-skewed"
+      ],
+      "seconds": 190.628452478
+    }
+  ],
+  "plan": "f9c69d864bcd66605aeb5161dd7756dab7dd64a3acfa0c9d33b3921408dfc799",
+  "seconds": 213.597937894,
+  "tokens": {
+    "placement": "c4f740f02dedb2a79aea0b6eead65b040ec2585e0e46f3a92d1c800459614113"
+  }
+}

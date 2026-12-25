@@ -1,5 +1,7 @@
 # What should Fluoroscope investigate next?
 
+**Update after the pilots.** The [draft study](drafts/results.md) failed its learning check. Defer the proposed gradient intervention. The [placement test](placement/results.md) was inconclusive. See the [current decision](decisions.md#after-the-draft-and-placement-studies) for the next discriminating test. The proposal below records the earlier reasoning.
+
 **25 December 2026 UTC · Research direction proposed by lead Codex.** No new model experiment is queued. The [independent panel](reviews/procedure/README.md) reviewed only the two latest pilots. This assessment draws on a separate review of the portfolio, including independent Codex checks. The original [held-out result](comparison/results.md) stands.
 
 **Can a shortcut in correctly labeled training examples leave a verifier worse at checking evidence even after the shortcut is removed?** The practical decision is whether a team can fix the deployed prompt or needs to change the training data. A stronger version asks which part of the training update causes any persistent loss.

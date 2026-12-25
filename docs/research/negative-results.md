@@ -4,6 +4,9 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Decision transfer](placement/decisions.md) | No uniform benefit from withholding the name during model scoring across two panels. | The calibration source, difficulty and evaluation cases changed together. |
+| [Placement](placement/results.md) | The crossed interval included zero. Neither policy reversed the point preference at 75% cue validity. | Small changes remain possible. No conclusion on real-world errors. |
+| [Draft verifier](drafts/results.md) | The balanced model said YES on all 384 familiar conflicts without a report. Neither control solved a full quartet. | The task failed to measure a skill lost through reliance on the report. |
 | [Adapter selection](strategy.md#what-the-stored-scores-rule-out) | A perfect selector tied the balanced training recipe in all 12 choices on loser-named cases. No room for improvement on that decision. | Post hoc. The average effect reverses when the name predicts the winner. |
 | [Claim-based copying](isolation/results.md) | Predicted at least 80% joint success. Qwen achieved 25/58 and Gemma 37/58 on the main row assignment, with both below threshold again after row reversal. | Returning two unlabeled values assumes the model uses the specified order. The role of name order was discovered after observing errors. |
 | [Centered pilot](centered/results.md) | The positive directional screen failed on Qwen, Llama and the hosted verifier. Direct edit success was below 80% on all three open models. The hosted client rejected 12 completed streams. | Llama also failed the agreement control. Zero hosted switches on 29 complete repeat pairs leave a 9.8% upper bound. |

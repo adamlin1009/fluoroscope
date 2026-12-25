@@ -2,6 +2,10 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Learning and cue placement
+
+The [draft pilot](drafts/plan.md) predicted weaker report-free verification after predictive training. The [learning gate failed](drafts/results.md). The [placement test](placement/plan.md) predicted a larger error penalty for the 90% recipe when cue failures coincide with harder cases. The [positive estimate](placement/results.md) missed one of the two required interval criteria. The [scoring-rule comparisons](placement/decisions.md) are post hoc, including the cross-family ranking and transfer checks.
+
 ## Requested evidence held in place
 
 The [development prediction](centered/plan.md) was that ordering an irrelevant win earlier would increase false approvals with the requested result held in the middle. Gemma alone met the [directional screen](centered/results/primary.csv). Its true approvals also increased. [Follow-up predictions](isolation/plan.md) ask whether the observed improvement requires an external numerical comparison.

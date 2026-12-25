@@ -1,5 +1,11 @@
 # Development checkpoint
 
+**25 December, 18:00 UTC · Two jobs complete.** [Planned placement result](placement/results.md) · [Scoring and transfer](placement/decisions.md) · [Draft verifier](drafts/results.md) · [Next decision](decisions.md#after-the-draft-and-placement-studies). Both Modal apps stopped. Run `bash scripts/replay_verification.sh` for the offline audit. No new GPU job queued. The original held-out comparison stays closed.
+
+The 90% training recipe increased sensitivity to unreliable names. Moving where names failed at the same reliability had an inconclusive effect on the training comparison. In a separate failed pilot, even the control did not learn to check state edits. Do not infer impaired learning.
+
+The most actionable observation is exploratory. Showing the name to the model improved within-pair ranking, yet an adjusted model using that prompt lost to a rule combining the name separately on synthetic comparisons. The decision advantage did not carry over to the 105 measurement datasets. Test both procedures with the calibration source controlled before recommending either.
+
 **25 December UTC · Research reset.** [Portfolio assessment and proposed experiment](strategy.md) · [Independent review and replay](reviews/procedure/README.md). Pause expansion of the extraction study. On the existing measurement panel, a model selector with perfect knowledge cannot beat always choosing the balanced adapter on loser-named cases. The error difference reverses on winner-named cases. The proposed question is whether correct-label training with a shortcut impairs evidence verification even after removing the cue. No new experiment is queued.
 
 **Earlier on 25 December UTC · Both development jobs complete.** [Fixed target](centered/results.md) · [Procedure comparison](isolation/results.md) · [One-command replay](isolation/README.md) · [Earlier decision](decisions.md#after-the-fixed-target-and-procedure-pilots). The original held-out comparison remains closed. No GPU job queued.

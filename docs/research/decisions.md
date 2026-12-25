@@ -1,5 +1,19 @@
 # Research decisions
 
+## After the draft and placement studies
+
+**25 December 2026 UTC.** Close the [draft pilot](drafts/results.md) with an uninformative learning control. Skip additional seeds and the gradient intervention on this task. The [prospective placement estimate](placement/results.md) missed its crossed-interval condition. Preserve it as inconclusive. Do not expand the sample to get a narrower interval after seeing the result.
+
+**Next question.** When should a reviewer see a fallible hint while reading the evidence, and when should a separate decision rule combine the two? The [observed reversal](placement/decisions.md) changes calibration and target panels together. Ranking within paired examples alone would have selected the wrong procedure on the synthetic target.
+
+**Highest-value prospective comparison, proposed.** Learn the two score conversions separately on each existing panel. Apply all four fixed rules to the *same* new cases. Hold cue reliability at 75% independently of truth and difficulty. Cross majority alignment with gap, and change the wording. Include a second model family as a transfer check if a neutral competence screen is met. Retain the raw verdict, following the hint, calibrated neutral alone and exact computation. Compare both error types and log loss alongside the main paired difference in overall accuracy. Use one score per procedure per case. The calibration choice must be fixed without looking at new labels.
+
+- If the preferred procedure follows the calibration source on the same items, a correction that fails to transfer is a sufficient alternative explanation. If it follows the target stratum under both sources, test whether cross-case ranking predicted that difference better than ranking matched edits.
+- If the procedures are indistinguishable at a decision-relevant tolerance, report that. Define the tolerance and simulate precision with whole-family and training-block resampling before collecting labels. Include uncertainty from both calibration populations. A new independent protocol review should test for label leakage and inappropriate conditioning before a substantial launch.
+- Compute planning only. The [measured run](placement/observations/summary.json) took 956 summed worker seconds for 72,000 scores on five L40S workers. The same score count should take roughly 16 aggregate GPU minutes at those rates. Evaluating both calibration sources is CPU work. A second model family requires its own throughput and calibration checks. Do not treat 72,000 as the number of independent cases or a power calculation.
+
+The scientific claim worth testing concerns which evaluation predicts better decisions under a specified distribution shift. The data support neither a general deployment rule nor a loss of reasoning ability. Continue research before drafting a paper.
+
 ## Reassessing what the training studies can tell us
 
 **25 December 2026 UTC · Proposal following the investigator’s reset.** The [independent review](reviews/procedure/README.md) identified a missing neutral two-name control. The checks on saved replies give little support for preferential reversal of false claims. Set aside further table-order experiments. An independent Codex suggestion to select models using hidden cue sensitivity fails an [optimistic bound](strategy.md#what-the-stored-scores-rule-out) on the specific choices we can evaluate now.

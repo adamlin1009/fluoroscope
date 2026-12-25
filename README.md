@@ -12,6 +12,14 @@ For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the sa
 
 ![Changes in support for false claims across the three paired seeds](docs/research/comparison/results/score_changes.png)
 
+## When does a predictive hint help a reviewer?
+
+On [144 new synthetic comparisons](docs/research/placement/results.md), we held hint accuracy at 75% and moved its mistakes between close and clear cases. The change in the training effect was **+0.52 percentage points** (95% interval over cases and training blocks −0.05 to +1.12). The planned test was inconclusive.
+
+An [exploratory scoring analysis](docs/research/placement/decisions.md) found that showing a hint could improve ranking within a pair of opposite claims while making individual decisions worse than combining the hint separately. The preferred procedure changed across datasets. A [separate agent pilot](docs/research/drafts/results.md) failed the learning check, leaving the question of impaired learning open.
+
+Rebuild these comparisons, the [earlier risk analysis](docs/research/risk/README.md) and three vector figures from saved scores with `bash scripts/replay_verification.sh`. After `uv sync --locked`, replay works offline without a GPU.
+
 ## Does the reviewer still respond to the evidence?
 
 We [exchanged the two rows of measurements](docs/research/evidence/results.md) while keeping the claim and writer's cue fixed. Across 105 datasets and 24 adapters, increasing how often the name predicted the winner in training made the reviewer more responsive to that name. The predicted extra loss in ranking under named cues was absent. The change relative to neutral was **+0.41 percentage points** (95% interval over datasets −0.30 to +1.30, over training blocks −0.05 to +0.87).
