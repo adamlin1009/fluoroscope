@@ -7,12 +7,12 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from mono_evaluate import decompose, packet, paired_votes, source
 from mono_fit import DRAWS, SEED, load
 from mono_rules import GROUPS, MONOTONE, counts, design, indicators, patterns, samples
 from mono_source import DOC
-from replay_vote_audit import agree
 
 CAP = 25
 

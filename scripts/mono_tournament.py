@@ -5,6 +5,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import write
 from mono_evaluate import (
     LABELS,
@@ -18,7 +19,6 @@ from mono_evaluate import (
 from mono_fit import METHODS
 from mono_rules import IDENTITY, patterns
 from mono_source import DOMAINS
-from replay_vote_audit import agree
 
 PAIRS = tuple(combinations(range(4), 2))
 

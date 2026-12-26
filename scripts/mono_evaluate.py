@@ -6,6 +6,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from hh_evaluate import DRAWS as BOOTSTRAPS
 from hh_evaluate import bootstrap
@@ -14,7 +15,6 @@ from hh_policy import chance
 from mono_fit import BUDGETS, DRAWS, METHODS, fingerprint, load
 from mono_rules import IDENTITY, MONOTONE, SIX, indicators, patterns
 from mono_source import DOC, DOMAINS, sources
-from replay_vote_audit import agree
 
 SEED = 96102
 BLOCKS = 32

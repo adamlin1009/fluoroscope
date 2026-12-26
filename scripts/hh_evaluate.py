@@ -5,10 +5,10 @@ import hashlib
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from hh_policy import PRIMARY, incumbent, labels, panel
 from hh_source import DOC, manifest
-from replay_vote_audit import agree
 
 DRAWS = 4000
 SEEDS = {"anthropic_harmless": 95051, "anthropic_helpful": 95052}

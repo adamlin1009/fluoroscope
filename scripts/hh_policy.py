@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 from committee_source import read, write
 from hh_source import SIZES, pilot
-from replay_reward import SELECTION_PIN, VOTE_PIN, verify
 from reward_source import DOC as REWARD
 from select_reward import matrix, reference
 
@@ -87,6 +86,8 @@ def labels(root, seq, part):
 
 
 def incumbent():
+    from replay_reward import SELECTION_PIN, VOTE_PIN, verify
+
     verify(REWARD / "votes", VOTE_PIN)
     verify(REWARD / "selection", SELECTION_PIN)
     roster, rows, v = matrix(REWARD / "votes", "safety")

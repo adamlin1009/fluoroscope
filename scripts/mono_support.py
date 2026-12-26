@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from hh_evaluate import DRAWS as BOOTS
 from hh_evaluate import bootstrap
@@ -12,7 +13,6 @@ from mono_fit import DRAWS, load
 from mono_fit import SEED as FIT_SEED
 from mono_rules import MONOTONE, counts, design, indicators, patterns, samples
 from mono_source import DOC
-from replay_vote_audit import agree
 
 BITS = indicators(MONOTONE).astype(float)
 SIZES = BITS.sum(axis=1)

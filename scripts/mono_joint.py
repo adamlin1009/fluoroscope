@@ -4,12 +4,12 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from mono_evaluate import decompose, paired_votes, source
 from mono_fit import METHODS, load
 from mono_rules import indicators, patterns, placebos, train
 from mono_source import DOC
-from replay_vote_audit import agree
 
 SEED = 96103
 DRAWS = 500

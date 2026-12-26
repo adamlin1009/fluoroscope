@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import vote_audit as audit
+from audit_numerics import agree
 from committee_math import peer_votes
 from committee_source import TASKS, read, write
 from replay_committee import VOTES, eligible, verify
@@ -13,11 +14,6 @@ from replay_override_audit import power
 BUDGETS = (10, 25, 50, 100, 200)
 SEEDS = {"boolq": 95031, "imdb": 95032}
 N_DEMO = 25
-
-
-def agree(a, b):
-    if not np.allclose(a, b, atol=1e-8, rtol=0):
-        raise ValueError("Audit results disagree")
 
 
 def identification(a, accuracies):

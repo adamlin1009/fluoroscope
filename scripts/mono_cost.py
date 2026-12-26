@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+from audit_numerics import agree
 from committee_source import read, write
 from hh_evaluate import DRAWS as BOOTS
 from hh_evaluate import bootstrap
@@ -14,7 +15,6 @@ from mono_query import BIT, orders
 from mono_query import counts as frequencies
 from mono_rules import IDENTITY, MONOTONE, counts, design, indicators, placebos, samples
 from mono_source import DOC
-from replay_vote_audit import agree
 
 POLICIES = ("monotone", "cheap", "delegate", "six", "single", "majority", "ranked")
 EXCEPTIONS = indicators(MONOTONE)
