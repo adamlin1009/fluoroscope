@@ -217,3 +217,33 @@ def test_call_cost_and_resolution_on_tied_ballots(lib):
     np.testing.assert_allclose(harm[:, 0], 100 * votes[:, 1] * (1 - votes[:, 0]))
     with pytest.raises(ValueError):
         costs([dict(row, weighted_calls=encode(np.zeros(32)))], keys)
+
+
+def test_refit_uses_only_eligible_copies_and_same_audit(lib):
+    from info_fit import trained
+    from info_joint import joint, refit
+
+    rng = np.random.default_rng(9)
+    code = rng.integers(1, 16, size=(4, 25))
+    sign = 2 * rng.integers(2, size=(4, 25)) - 1
+    padded = np.pad(code, ((0, 0), (8, 1)))
+    sg = np.pad(sign, ((0, 0), (8, 1)), constant_values=1)
+    fit = refit(padded, sg, rng, draws=3)
+    # With exactly 25 eligible slots every distinct copy must be present.
+    n, w = lib.totals(code, sign)
+    means, _, _ = trained(2 * w - n, n)
+    for i, name in enumerate(("weighted", "single")):
+        np.testing.assert_allclose(fit[name].mean(axis=0), means[i], atol=1e-12)
+    with pytest.raises(ValueError, match="too few"):
+        refit(code[:, 1:], sign[:, 1:], rng)
+    result = joint(
+        code,
+        sign,
+        np.zeros((11, len(code), 15)),
+        (np.zeros((15, 351)), np.zeros((2, 351))),
+        rng,
+        replicates=7,
+        draws=10,
+    )
+    assert len(result) == 7
+    assert all(all(v == 0 for k, v in r.items() if k.startswith("vs_")) for r in result)
