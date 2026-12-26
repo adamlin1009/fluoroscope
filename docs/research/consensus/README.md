@@ -2,7 +2,7 @@
 
 **Development result · 26 December 2026. Stop before external transfer.** We can change a panel's decisions while giving each judge the original and reversed presentation equally often. On the three API judges in DIAL's PandaLM archive, a policy trained for majority agreement scored **84.90%**, versus **84.97%** for one trained to minimize unanimous mistakes. The latter's small lead is uncertain. The reason to stop is stronger than an inconclusive fit. Even with the answers in hand, the best possible spread at the independent rule's unanimity rate is **0.71 percentage points** on these 385 comparisons.
 
-[Plan before inspecting votes](plan.md) · [Calibration before assessment](fit.json) · [All seven criteria](decision.json) · [Raw-text recount](certificate.csv) · [Log](../log.md)
+[Plan before inspecting votes](plan.md) · [Calibration before assessment](fit.json) · [All seven criteria](decision.json) · [Raw-text recount](certificate.csv) · [Limit at any coverage](bounds.md) · [Log](../log.md)
 
 ## What changed
 
@@ -41,6 +41,8 @@ Take only the assessment cases with six decisive recorded votes and a decisive h
 For the API panel, moving between the actual worst and best mixtures at equal coverage adds 4.154 points of expected agreement on comparisons it helps and loses 3.447 on those it hurts. That leaves exactly $7/990$ of all cases. The first column of spreads allows arbitrary binary reference labels and a different optimizing pair. It measures opportunity, with no prediction about where real answers fall.
 
 These are **finite-sample limits** for global mixtures on a fixed table. They are not confidence limits on a new dataset. They do not cover order choices made separately for each problem or a caller who can observe all six answers before choosing three.
+
+**Does the target matter?** A [post-result calculation](bounds.md) lets both rules choose any common rate. The largest spread rises to 0.779 points on the API trio and 0.817 on the open trio. Even eliminating the constraint on coverage cannot produce both target effects at once in these tables. Eight rows of counts suffice to check that conclusion.
 
 ## Data and safeguards
 

@@ -1,0 +1,9 @@
+panel,schedule,orientations,majority_correct,unanimous,unanimous_wrong
+api,000,770,651,420,25
+api,001,770,662,411,26
+api,010,770,642,447,34
+api,011,770,661,412,26
+open,000,868,747,332,19
+open,001,868,662,483,52
+open,010,868,664,483,53
+open,011,868,743,326,14
