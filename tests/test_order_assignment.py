@@ -97,3 +97,41 @@ def test_paired_bound_is_attained_and_can_cancel():
         paired_bound(p, q[:3])
     with pytest.raises(ValueError):
         paired_bound(p * np.nan, q)
+
+
+def test_member_envelope_exhaustive_deterministic_and_mixture():
+    from fluoroscope.order_assignment import best_member_bound
+
+    rng = np.random.default_rng(261226)
+    for n in (1, 3, 7):
+        for _ in range(6):
+            p = rng.integers(0, 5, (n, 2)) / 4
+            s = rng.integers(0, 3, (n, 2, 3)) / 2
+            r = best_member_bound(p, s)
+            scores = []
+            for hidden in product((0, 1), repeat=n):
+                target = np.array([[x, 1 - x] for x in hidden])
+                a = np.where(target, p, 1 - p).mean()
+                b = np.where(target[:, :, None], s, 1 - s).mean(axis=(0, 1))
+                scores.append(a - max(b))
+            assert r["exact"] == pytest.approx(max(scores))
+            assert r["exact"] <= r["relaxed"] + 1e-9
+            assert r["relaxed"] <= r["nearest"] + 1e-9
+            assert (r["mixture"] >= 0).all()
+            assert r["mixture"].sum() == pytest.approx(1)
+            assert np.isin(r["witness"], [-1, 1]).all()
+
+
+def test_a_joint_upper_limit_can_be_stronger_than_any_single_comparison():
+    from fluoroscope.order_assignment import best_member_bound
+
+    # The coin matches a mixture of two opposed judges, one of which
+    # necessarily scores 100% on this single pair of opposite targets.
+    p = np.array([[0.5, 0.5]])
+    members = np.array([[[0.0, 1.0, 1.0], [1.0, 0.0, 0.0]]])
+    r = best_member_bound(p, members)
+    assert r["nearest"] == 0.5
+    assert r["relaxed"] == 0
+    assert r["exact"] == -0.5
+    with pytest.raises(ValueError, match="grid"):
+        best_member_bound(np.array([[0.2, 0.5]]), members)

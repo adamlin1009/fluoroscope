@@ -108,3 +108,74 @@ def paired_bound(p, q):
     d = a.astype(float) - b.astype(float)
     coefficient = (d[:, 0] - d[:, 1]) / 2
     return coefficient, float(np.abs(coefficient).mean()), float(np.abs(d).mean())
+
+
+def best_member_bound(panel, members):
+    """Sharp paired-label upper limits against all individual members at once.
+
+    panel[g, t] and members[g, t, j] are probabilities of selecting the same
+    candidate on the two complementary queries t. The denominator 48 covers
+    the four possible uniform tie sizes, both coin orientations and targets.
+    Returns both the continuous relaxation and an exact +/- label witness.
+    """
+    from scipy.optimize import Bounds, LinearConstraint, linprog, milp
+
+    p, s = np.asarray(panel), np.asarray(members)
+    if s.ndim != 3 or s.shape[:2] != p.shape or not s.shape[2]:
+        raise ValueError("Expected one array of paired probabilities per member")
+    coefficients = np.column_stack(
+        [paired_bound(p, q)[0] for q in s.transpose(2, 0, 1)]
+    )
+    unit = 48
+    lattice = np.rint(coefficients * unit).astype(np.int64)
+    if not np.allclose(lattice / unit, coefficients, atol=1e-12, rtol=0):
+        raise ValueError("Off the assignment probability grid")
+    # Group identical coefficient rows. Only the count of positive signs matters.
+    rows, indices, counts = np.unique(
+        lattice, axis=0, return_inverse=True, return_counts=True
+    )
+    groups, k = rows.shape
+    denom = len(p) * unit
+    # Minimize sum_g count[g] * |rows[g] @ w| over constant mixtures.
+    c = np.r_[np.zeros(k), counts]
+    lp = linprog(
+        c,
+        A_ub=np.block([[rows, -np.eye(groups)], [-rows, -np.eye(groups)]]),
+        b_ub=np.zeros(2 * groups),
+        A_eq=np.r_[np.ones(k), np.zeros(groups)][None],
+        b_eq=[1],
+        method="highs",
+    )
+    if not lp.success:
+        raise ArithmeticError(lp.message)
+    mixture = lp.x[:k].clip(0)
+    mixture /= mixture.sum()
+    cap = np.abs(coefficients @ mixture).mean()
+    if not np.isclose(cap, lp.fun / denom, atol=1e-10, rtol=0):
+        raise ArithmeticError("Mixture objective mismatch")
+    # For every member j, t <= sum_g (2 u_g - count_g)*rows[g, j].
+    opt = milp(
+        c=np.r_[np.zeros(groups), -1],
+        integrality=np.ones(groups + 1),
+        bounds=Bounds(np.r_[np.zeros(groups), -denom], np.r_[counts, denom]),
+        constraints=LinearConstraint(
+            np.c_[-2 * rows.T, np.ones(k)], -np.inf, -rows.T @ counts
+        ),
+        options={"mip_rel_gap": 0.0},
+    )
+    if not opt.success or opt.mip_gap > 1e-8:
+        raise ArithmeticError(opt.message)
+    nplus = np.rint(opt.x[:-1]).astype(int)
+    witness = np.full(len(p), -1, dtype=np.int8)
+    for i, m in enumerate(nplus):
+        witness[np.flatnonzero(indices == i)[:m]] = 1
+    value = int((lattice.T @ witness).min())
+    if abs(value + opt.fun) > 1e-6 or value / denom > cap + 1e-10:
+        raise ArithmeticError("Discrete optimum mismatch")
+    return {
+        "exact": value / denom,
+        "relaxed": float(cap),
+        "nearest": float(np.abs(coefficients).mean(axis=0).min()),
+        "mixture": mixture,
+        "witness": witness,
+    }
