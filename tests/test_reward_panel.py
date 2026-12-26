@@ -140,3 +140,41 @@ def test_no_dependence_on_display_orientation(api):
     for bad in (v[:, :2], [[0, 1, 0.25]], [[1, 0, np.nan]]):
         with pytest.raises(ValueError):
             calc.committee(bad)
+
+
+def test_replay_estimands(api):
+    import replay_reward as replay
+
+    rng = np.random.default_rng(5)
+    v = rng.choice((0.5, 0, 1), size=(25, 12))
+    y = rng.integers(2, size=25)
+    replay.enumerate_votes(v)
+    result = replay.statistics(v, y)
+    for tag, answers in result.items():
+        baseline = brute(v)[:, 1 if tag == "selected" else 3]
+        a = (1 - abs(baseline - y)).mean()
+        assert answers["baseline_pct"] == pytest.approx(100 * a)
+        assert answers["corrected_pct"] - answers["lost_pct"] == pytest.approx(
+            answers["gain_pp"]
+        )
+
+
+def test_cluster_ranking(api):
+    import replay_reward as replay
+
+    _, src, _ = api
+    index = [{"subset": k, "prompt_sha256": str(i)} for i, k in enumerate(src.SAFETY)]
+    index = index * 2
+    v = np.array([[1, 0, 1, 0, 0, 0]] * len(index))
+    y = np.ones(len(index))
+    rank = np.tile([0, 0, 1, 1, 0, 0], (8, 1))
+    ref = [{"prompt_sha256": str(i)} for i in range(8)]
+    draws = replay.draws(index, v, y, ref, rank, np.ones(8), n=21)
+    out = replay.statistics(v[:, [2, 3, 0, 1, 4, 5]], y)
+    assert np.allclose(draws["pooled"][:, 0], out["random"]["gain_pp"])
+    assert np.allclose(draws["pooled"][:, 1], out["selected"]["gain_pp"])
+    assert np.allclose(draws["pooled"][:, 1:3], draws["pooled"][:, 3:])
+    assert np.allclose(draws["respond_minus_refuse"], 0)
+    # Duplicated prompts move together.
+    w = replay.weights(np.random.default_rng(11), np.array([0, 1, 1, 2]), 100)
+    assert np.all(w[:, 1] == w[:, 2]) and np.allclose(w.sum(axis=1), 1)
