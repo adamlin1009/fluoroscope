@@ -1,0 +1,15 @@
+{
+  "continue_study": false,
+  "v_h": -0.008079319883011358,
+  "lower": -0.015985833251035926,
+  "worst_omission": -0.00831591357785399,
+  "complete_v_h": -0.00915079423321512,
+  "checks": {
+    "above_one_point": false,
+    "positive_lower": false,
+    "every_omission_positive": false,
+    "complete_positive": false
+  },
+  "part": "train",
+  "rehearsal_only": true
+}
