@@ -1,0 +1,288 @@
+{
+  "stages": {
+    "point": {
+      "part": "test",
+      "stage": "point",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:15:49.862073+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "0667f47b71a62ae750db765eb60f949435d24c1c",
+      "tasks": {
+        "harmbench-clsval-592": {
+          "rows": 592,
+          "seconds": 0.6903252908959985
+        },
+        "opusparcus-en-950": {
+          "rows": 950,
+          "seconds": 0.6975537082180381
+        },
+        "persuasive-pairs-950": {
+          "rows": 950,
+          "seconds": 0.6663761660456657
+        },
+        "pit2015-para-950": {
+          "rows": 950,
+          "seconds": 0.7184701249934733
+        },
+        "sap22-attitudes-569": {
+          "rows": 569,
+          "seconds": 0.6778511251322925
+        },
+        "tydiqa-en-passage-950": {
+          "rows": 950,
+          "seconds": 0.684388916939497
+        },
+        "wallace14-irony-950": {
+          "rows": 950,
+          "seconds": 0.6868757079355419
+        },
+        "ukrnewsbias-950": {
+          "rows": 950,
+          "seconds": 0.6862916657701135
+        },
+        "mfrc-moral-950": {
+          "rows": 950,
+          "seconds": 0.6632115836255252
+        },
+        "winowhy-reason-950": {
+          "rows": 950,
+          "seconds": 0.6925767087377608
+        },
+        "llmsumm-faith-950": {
+          "rows": 950,
+          "seconds": 0.6700656251050532
+        },
+        "seahorse-xlsum-attr-950": {
+          "rows": 950,
+          "seconds": 0.7083461247384548
+        }
+      },
+      "seconds": 4.597469291649759,
+      "finished": "2026-12-26T23:15:52.676089+00:00"
+    },
+    "fixed": {
+      "part": "test",
+      "stage": "fixed",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:15:54.772819+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "0667f47b71a62ae750db765eb60f949435d24c1c",
+      "tasks": {
+        "harmbench-clsval-592": {
+          "rows": 5000,
+          "seconds": 0.3982368754222989
+        },
+        "opusparcus-en-950": {
+          "rows": 5000,
+          "seconds": 1.0184392500668764
+        },
+        "persuasive-pairs-950": {
+          "rows": 5000,
+          "seconds": 1.0355753749608994
+        },
+        "pit2015-para-950": {
+          "rows": 5000,
+          "seconds": 0.19156299997121096
+        },
+        "sap22-attitudes-569": {
+          "rows": 5000,
+          "seconds": 0.6358547499403358
+        },
+        "tydiqa-en-passage-950": {
+          "rows": 5000,
+          "seconds": 0.9343828335404396
+        },
+        "wallace14-irony-950": {
+          "rows": 5000,
+          "seconds": 0.4482454168610275
+        },
+        "ukrnewsbias-950": {
+          "rows": 5000,
+          "seconds": 0.18852125015109777
+        },
+        "mfrc-moral-950": {
+          "rows": 5000,
+          "seconds": 1.0014335419982672
+        },
+        "winowhy-reason-950": {
+          "rows": 5000,
+          "seconds": 0.23058945825323462
+        },
+        "llmsumm-faith-950": {
+          "rows": 5000,
+          "seconds": 0.21874541696161032
+        },
+        "seahorse-xlsum-attr-950": {
+          "rows": 5000,
+          "seconds": 0.8784393328242004
+        }
+      },
+      "seconds": 4.647435458842665,
+      "finished": "2026-12-26T23:15:57.691550+00:00"
+    },
+    "refit": {
+      "part": "test",
+      "stage": "refit",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:15:59.773696+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "0667f47b71a62ae750db765eb60f949435d24c1c",
+      "tasks": {
+        "harmbench-clsval-592": {
+          "rows": 2000,
+          "seconds": 99.08630279218778
+        },
+        "opusparcus-en-950": {
+          "rows": 2000,
+          "seconds": 64.64454016694799
+        },
+        "persuasive-pairs-950": {
+          "rows": 2000,
+          "seconds": 79.3195205423981
+        },
+        "pit2015-para-950": {
+          "rows": 2000,
+          "seconds": 73.60017045866698
+        },
+        "sap22-attitudes-569": {
+          "rows": 2000,
+          "seconds": 95.85974929202348
+        },
+        "tydiqa-en-passage-950": {
+          "rows": 2000,
+          "seconds": 83.91791600035504
+        },
+        "wallace14-irony-950": {
+          "rows": 2000,
+          "seconds": 87.13866620790213
+        },
+        "ukrnewsbias-950": {
+          "rows": 2000,
+          "seconds": 87.38038300024346
+        },
+        "mfrc-moral-950": {
+          "rows": 2000,
+          "seconds": 81.26496295817196
+        },
+        "winowhy-reason-950": {
+          "rows": 2000,
+          "seconds": 75.96258837496862
+        },
+        "llmsumm-faith-950": {
+          "rows": 2000,
+          "seconds": 87.9952879161574
+        },
+        "seahorse-xlsum-attr-950": {
+          "rows": 2000,
+          "seconds": 94.62949266610667
+        }
+      },
+      "seconds": 283.53333608293906,
+      "finished": "2026-12-26T23:20:41.573869+00:00"
+    }
+  },
+  "raw_sha256": {
+    "harmbench-clsval-592/calculations.npz": "210cd57e84e09b1e759227b02f5f23dd5da752fc4602f13a4975a7a216aa9fe8",
+    "harmbench-clsval-592/fixed.npz": "f082132a237dbe2e2c7d212cfa4e8367e15bd2ce96253156cce0325898e00697",
+    "harmbench-clsval-592/inventory.json": "213dd0cb341fef676b1668d725f0d7fd62d58fb2d2c7ac42d7313e7c2368ef1c",
+    "harmbench-clsval-592/point.csv": "e5ec72ccbb9b69c74db0428997ec5582bc81e14cb78946f0034e462c426a78e5",
+    "harmbench-clsval-592/prior.npz": "2c7943ef93be93644560bd106c4d5348bfbe5c7f31f0e496f4003f4bfb4bbf2c",
+    "harmbench-clsval-592/refit.npz": "e10da27845bfef31b5664b815b885ec133b40f0d417df0704a26fb7e358f4280",
+    "llmsumm-faith-950/calculations.npz": "06aff13a5f9fcb86b4009aac79f6d0b4e5464cbb3f52b485c20825854ee8954c",
+    "llmsumm-faith-950/fixed.npz": "cfc7572d581b373b9c2fefb1db61dd187d7448ba78e3d17fa46eb155efc8ed2e",
+    "llmsumm-faith-950/inventory.json": "8276a84964e30d3b0a74761297ff1a85d4cd4000b2c1038732767b9feacd351f",
+    "llmsumm-faith-950/point.csv": "5ac34a1323eb9bbf59229ca6293327cc361cb0fa920b1f1f45de83b8e1ae3b2a",
+    "llmsumm-faith-950/prior.npz": "1a71d15e34f0b5144e05150412247004e3cf909228972c4ed32d3aa2757f43de",
+    "llmsumm-faith-950/refit.npz": "d26e7c040d84578e4ef0c8912fbde982b53515386a29452d8232ca9351236a82",
+    "mfrc-moral-950/calculations.npz": "33f7eae6bb4c24bb8811855872b4ca8f1c68e0c5c08b32392c74bf738f0cdd32",
+    "mfrc-moral-950/fixed.npz": "03463774143ed57ba69ab83a030314a5541b7d40601bad0823f74614bdf4e60a",
+    "mfrc-moral-950/inventory.json": "2545eda0496f77d981df7fce624452d876bb67be0f89dbbdeb0342e62c5795cc",
+    "mfrc-moral-950/point.csv": "5fc5534dc79b08d0a2f5449a42143f05a537697e373baddcdfc7880e8a21f8af",
+    "mfrc-moral-950/prior.npz": "6bbc3ec29d210fa49b1838e3c64aa110738beef7443300ddd4bb8caadcb18f78",
+    "mfrc-moral-950/refit.npz": "f800bec3e031d9d9685c74f31ced9587b3020694a513526f3ab08790367d3b5e",
+    "opusparcus-en-950/calculations.npz": "491949407d6f12b72a340140a6d22217f0b4e61e08c77917987393854ff21619",
+    "opusparcus-en-950/fixed.npz": "2f2946996499ffa16d091fd7da232bdd9451d1318f55e2839aeef20a03c02455",
+    "opusparcus-en-950/inventory.json": "ecbe84df1c96e043a7f0a5725716833df16e6cb6844e65c8f8bf93d22bb4b446",
+    "opusparcus-en-950/point.csv": "b6fd7eeb1afa50c4448fd5aa96f7420911e5139d010de5bdffe7020d9671bb13",
+    "opusparcus-en-950/prior.npz": "63d82d1703bb2724fccb1e30182abdd0befebc0c448d1d8c98b89c004ac4dc32",
+    "opusparcus-en-950/refit.npz": "bad146975b7a0cf6c4f263f46f9db9900b5699c5b3fa7aa70b18fd1ec593104a",
+    "persuasive-pairs-950/calculations.npz": "72e60694d85035a6b4746a988c4ec4b15dcfac4bebc824461a01b00b442de919",
+    "persuasive-pairs-950/fixed.npz": "ed9b18e97a8b22a12d287951164cb2d4032f3956438c1ee34f6e12524cb1a656",
+    "persuasive-pairs-950/inventory.json": "895621ebe0aaeb939df5d6373aeda71fe2ce92331652ca8fe884f0964df25309",
+    "persuasive-pairs-950/point.csv": "25ad2d492da16b2ed8c069dbfaac6739fbd42a69ca32d17ba3df42b839211c42",
+    "persuasive-pairs-950/prior.npz": "c6f4eb28ed8d04d6b3f671116a806afa4c8ad89b3de0f9d161feee229f2b05db",
+    "persuasive-pairs-950/refit.npz": "f460abf591a634fa47b11b6c91f23b0c5d4106b118815b76ce54d54647d68c27",
+    "pit2015-para-950/calculations.npz": "3fffeb889ae56250867b003393810a0d700c688c0db9bedf308cec72996daac0",
+    "pit2015-para-950/fixed.npz": "98cbe5fcd9c12b8e4a2c5d5d3391867f525f34c6b892168ba67228f7b433aa20",
+    "pit2015-para-950/inventory.json": "0e9848c9efc54cfa9cb07ad00da1d8b7abeefad6e2f668a6bd210e3c60671b39",
+    "pit2015-para-950/point.csv": "1952f3fa8ea19e3d451e2ae0d4cc0bd616c05a6b5c7167f6739824276dd245f8",
+    "pit2015-para-950/prior.npz": "63d82d1703bb2724fccb1e30182abdd0befebc0c448d1d8c98b89c004ac4dc32",
+    "pit2015-para-950/refit.npz": "ba92790a2405f92ee4f795c34584bb50fae2f00c2dbb469434597f3ff3c05403",
+    "sap22-attitudes-569/calculations.npz": "5e1515fd68781605b214bd517eb701de09cf6c1c66587e033e08f36b34116d9f",
+    "sap22-attitudes-569/fixed.npz": "b8a350b709346e97f305d93caeeb388c36598681e62086b9ce978b3a4c38842f",
+    "sap22-attitudes-569/inventory.json": "56ffc24be5d341661ed305d9c8e7d45afac827cd86d46ba64a17bfc7a906651a",
+    "sap22-attitudes-569/point.csv": "87bb26461ec16cf3bd6b1b229c0ad1554c08f5483ed4fc2fce2d31408b20c8df",
+    "sap22-attitudes-569/prior.npz": "182da261f7562c3a471dd6c023360ee3c5f8e28d2ee3d5e6eb84cb8e445387c9",
+    "sap22-attitudes-569/refit.npz": "2f26b6290e388711a05e437aaaab4ff7c9c7d1914e6a93fef79ccecd0cf00493",
+    "seahorse-xlsum-attr-950/calculations.npz": "bf25a810f6b87c35a9a2932e646d1b1171bf659db74242916d57970713bba77d",
+    "seahorse-xlsum-attr-950/fixed.npz": "ce6b5d7119b50b1ca766088cf765d51265c2a5bc9efbb2a4322e731c0b765cbb",
+    "seahorse-xlsum-attr-950/inventory.json": "57a58d89360e1938989290c70ce19c22196842ffb7176cb2c63abf63d41871a3",
+    "seahorse-xlsum-attr-950/point.csv": "3b48028752f929dc1632b0a91de4402e3027027004c90af861ec0527421b6c8a",
+    "seahorse-xlsum-attr-950/prior.npz": "fac8502631af950e57e8ea1f0e16dcb92de373c1502881cde584892a061c9dc7",
+    "seahorse-xlsum-attr-950/refit.npz": "5ae1f75e6f1c957af77648bf84be53863a13627e470823f4a92ab26882472b53",
+    "tydiqa-en-passage-950/calculations.npz": "069a7070529f5c2a7fcf0dbd6a29c84f3e31a1fcfc72d508f19405c10a9fbcda",
+    "tydiqa-en-passage-950/fixed.npz": "af5d3df0b52df7f12199ed5d1a7e51789c546606c54c3203bb8d69da48bedd62",
+    "tydiqa-en-passage-950/inventory.json": "8357df730253e526b84d483f0e7650af79825104c5fd920b7a3276e79a34c2ff",
+    "tydiqa-en-passage-950/point.csv": "2fcfa1c3d8180fc70569ee9219193f585c04f83e7f9a9be18f26a495af89a3cd",
+    "tydiqa-en-passage-950/prior.npz": "f20d332068b54451ad55c5cf99bea2e3ca559bb3d4e8116eca30905086e32bf0",
+    "tydiqa-en-passage-950/refit.npz": "e6ad88432c4e14e1eb7226bd0ff54aadf931a5c81907b9eb31af2044413931c3",
+    "ukrnewsbias-950/calculations.npz": "5360dc447599a5eb1e991378381dc111d9357d96315ece865d0edc4268d635d5",
+    "ukrnewsbias-950/fixed.npz": "8af2e9bcf54f22cd6f2345c3ebc9105563b749af1a7343afeb5b1e31136a7dda",
+    "ukrnewsbias-950/inventory.json": "00db0c4485522f490b1a647b7320195a1546fa7a986b544491f2cdd9fe90d760",
+    "ukrnewsbias-950/point.csv": "3c0128ac9d912129eb702fc424a29e4e394ae2fa73585aea7d1b039daba3ac41",
+    "ukrnewsbias-950/prior.npz": "4d648988d629be529b79ade2d3bbf5acb56076d1a6e5db9a8a1123a4a2e265fe",
+    "ukrnewsbias-950/refit.npz": "ad23385783cbd435f8d9d7ec981381693de825a7944a589cbeb0f72c62ae0cfd",
+    "wallace14-irony-950/calculations.npz": "faf40c98d5759682902ca682aaafeb5bcc78624041607f41fcc7e3d02739bf8f",
+    "wallace14-irony-950/fixed.npz": "d587843125a9123ae7ca557b1af7dc9760bf336f7d831caf0c5e4a8394af5438",
+    "wallace14-irony-950/inventory.json": "2db04a0721e56174505184bbf18f352663ba298e5515de5dd2c9da4bff09ef30",
+    "wallace14-irony-950/point.csv": "7238d5b051d6adba77b744dabaed5d2fe94b09a0f12a25778d01e600d378e1e7",
+    "wallace14-irony-950/prior.npz": "f023e5155e819545c5edf6d36cf5829e9b070a3f5cf99d37d59191436deb718d",
+    "wallace14-irony-950/refit.npz": "4b4fc271c7da69c218539a3ca588ad981e3b0f11f50d9d645d223948e9df7677",
+    "winowhy-reason-950/calculations.npz": "07369c478ac6e749058a099435ff031391aec83e22346f6ef956e3ba5668663a",
+    "winowhy-reason-950/fixed.npz": "7e9fc3e878d82610d7bb3c32173f17785ad29625cd98c1fcd8bb196ff64c580e",
+    "winowhy-reason-950/inventory.json": "326a55610db6ba902a0e90f1030df77ab68b98b0e13e55c33547465040d0a8fa",
+    "winowhy-reason-950/point.csv": "16a1d0dd45e15f840c80e4104aeaaf3f7454981f48d6783600ae5008f9ca7b6b",
+    "winowhy-reason-950/prior.npz": "b1a1ee778dfeab471666683f8b7163315bda3173e2baf4327487cb84e23fdb2f",
+    "winowhy-reason-950/refit.npz": "5382cf0a29a87a242d5f71a814e3778ee7bc3a659a0e6209236eb7815743494f"
+  }
+}

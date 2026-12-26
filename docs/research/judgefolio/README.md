@@ -1,6 +1,10 @@
 # When is voting worth the additional judgments?
 
-**Status before test access.** The comparison is specified in [the protocol](protocol.md). We have reproduced the earlier pilot and rehearsed on training sources. JudgeFolio test ballots remain closed until the verification and Git freeze are complete.
+**Closed on the external comparison.** [Frozen before access](https://github.com/adamlin1009/fluoroscope/commit/0667f47b71a62ae750db765eb60f949435d24c1c). At 100 labels the vote gained **0.728 percentage points** over a single chosen using the same information, but fell **0.994 points** short of the best fixed member in hindsight. The [continuation rule](results/screen.json) failed.
+
+[Quantitative results](results/tables.md) · [Source estimates](results/figures/sources.pdf) · [Numerical checks](results/recount.csv) · [Reproduction and data dictionary](files.md)
+
+![Differences from hindsight and the history-matched single across the twelve studies.](results/figures/sources.png)
 
 The same labeled audit can improve a vote and improve a method for selecting a single judge. The practical question is whether the vote improves enough to justify another 29 judgments per decision. The stricter scientific test asks whether the vote even beats an individual chosen after seeing the evaluation answers.
 

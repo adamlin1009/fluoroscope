@@ -1,0 +1,14 @@
+{
+  "continue_study": false,
+  "v_h": -0.009938562910748528,
+  "lower": -0.02088484763972109,
+  "worst_omission": -0.01122227323753784,
+  "complete_v_h": -0.009113270667100696,
+  "checks": {
+    "above_one_point": false,
+    "positive_lower": false,
+    "every_omission_positive": false,
+    "complete_positive": false
+  },
+  "part": "test"
+}
