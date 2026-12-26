@@ -234,3 +234,42 @@ def test_analytic_unrestricted_sample_against_subsets(source):
             for draw in combinations(range(7), min(b, 7))
         ]
         np.testing.assert_allclose(probabilities(plan, b), np.mean(samples, axis=0))
+
+
+def test_four_way_matches_independent_tournament(source):
+    from mono_rules import GROUPS
+    from mono_tournament import PAIRS, PROB, TIE, edge_patterns, outcomes
+
+    rng = np.random.default_rng(102)
+    v = rng.random((100, 5, 4)).argsort(axis=2)
+    masks = np.array([0, 3, 8191, 12345, 32567, 32767], dtype=np.uint16)
+    code = outcomes(masks, *edge_patterns(v))
+    for i, ballots in enumerate(v):
+        for k, m in enumerate(masks):
+            wins = [0] * 4
+            for a, b in PAIRS:
+                side = tuple(np.flatnonzero(ballots[:, a] > ballots[:, b]))
+                direct = len(side) >= 3
+                minority = tuple(sorted(set(range(5)) - set(side))) if direct else side
+                reverse = bool(minority and int(m) & (1 << GROUPS.index(minority)))
+                wins[a if direct != reverse else b] += 1
+            top = wins.count(max(wins))
+            np.testing.assert_allclose(
+                PROB[code[k, i]], [100 / top if w == max(wins) else 0 for w in wins]
+            )
+            assert TIE[code[k, i]] == 100 * (top > 1)
+    assert np.allclose(PROB.sum(axis=1), 100)
+
+
+def test_same_learned_rule_across_all_edges(source):
+    from mono_rules import IDENTITY
+    from mono_tournament import score_team
+
+    rng = np.random.default_rng(103)
+    z = rng.normal(size=(8, 5, 4))
+    v = z.argsort(axis=2).argsort(axis=2)
+    y = rng.integers(4, size=8)
+    # The average over all five dictators is exactly a random single, including on cycles.
+    hit, tie = score_team(v, y, z, np.tile(IDENTITY, (6, 1)))
+    np.testing.assert_allclose(hit[:, 0], hit[:, 8])
+    assert not tie[:, :6].any()
