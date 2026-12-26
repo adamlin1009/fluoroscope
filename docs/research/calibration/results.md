@@ -2,7 +2,7 @@
 
 **Development study, 26 December 2026 UTC.** We asked whether a reviewer should see a predictive name while checking a table. That comparison depends partly on how its scores are converted to decisions. The planned estimate was imprecise. A second question proved more useful on these cases. **Does either use of the reviewer improve on the hint alone?** All four transferred rules made more mistakes. Calibrating on a balanced sample of similar tables recovered most of that loss. It improved probability forecasts, with little evidence for a gain in binary accuracy. This last comparison is exploratory.
 
-[Design committed before scoring](plan.md) · [CPU replay](README.md) · [Saved responses](observations) · [All estimates](results) · [Timing and decisions](../log.md#2026-12-26--calibration-source-and-target-evidence)
+[Design committed before scoring](plan.md) · [CPU replay](README.md) · [Saved responses](observations) · [All estimates](results) · [Later review of the calibration assumptions](../reviews/calibration/README.md) · [Timing and decisions](../log.md#2026-12-26--calibration-source-and-target-evidence)
 
 ## What is a hint?
 
