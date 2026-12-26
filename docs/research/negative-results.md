@@ -4,6 +4,11 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Five-judge practicality](monotone/README.md) | The constrained panel failed to beat the pilot-selected single. Even the cheaper exploratory tie policy used 0.481 extra judgments for an uncertain difference. | Is a learned vote preferable on other panels or at a different cost? |
+| [Initial archive import](monotone/initial-import/roster.csv) | All 18 files failed the first key-uniqueness check. Before estimating effects, excluded ten ambiguous and ten missing keys from every file. | The 20 lost rows may differ from the retained set. |
+| [Rank-aware ceiling](monotone/limits/limits.csv) | An upper bound with within-team ranks exceeds the trained rule. Count-only results cannot show that using the other labels is essential when rank information is available. | How well does a prior transfer? |
+| [Target labels](audit-transfer/README.md) | The guarded switch trained on local examples had no clear advantage on harmlessness. Agreement near chance limits interpretation. | The labels and policies may reward different behavior. |
+| [Vote-only bounds](committee/README.md) | Contrary to expectation, knowing exact mean accuracy and votes sufficed to identify a positive average gain on both panels. | True mean accuracy is usually unavailable. |
 | [Reversing advice](override-audit/README.md) | Homogeneous hint errors produced impossible implied accuracies for base-model advice. A subtler miss preserved the sign in every largest-column condition. | Agreement of related models may invalidate this audit beyond synthetic data. |
 | [Calibration transfer](calibration/results.md) | No clear difference between the two relative gains. The matched majority control's point estimate ran against prediction. | The cost of using these particular scores does not identify a general cause. |
 | [Gemma neutral check](calibration/results/screen_counts.csv) | 198/384 correct, below the 55% requirement, despite 124/192 correctly ranked pairs. Stopped before comparative scoring. | No independent model-family check on this intervention. |

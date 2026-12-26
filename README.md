@@ -1,6 +1,22 @@
 # Fluoroscope
 
-**Can correct labels train a biased AI reviewer?** Fluoroscope tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
+**When should an AI reviewer overrule a recommendation?** Fluoroscope studies this decision through controlled model training and reanalysis of public judge predictions. The two lines of evidence address different questions.
+
+## Can 25 labels tell us which judges to trust?
+
+[Research overview](docs/research/audits.md) · [Five judges](docs/research/monotone/README.md) · [Three judges](docs/research/dissent/README.md) · [Explore the votes offline](docs/research/monotone/figures/explorer.html)
+
+On [RewardBench 2](docs/research/monotone/README.md#planned-comparison), we tested every five-member team from 11 archived reward models. Training a vote that never penalizes an answer for gaining a supporter improved agreement by **0.766 percentage points** over fitting separate exceptions for every minority [95% interval +0.686, +0.844]. The improvement over an equally large scrambled class was only **0.099 points**. Both comparisons used the same 25 labeled disagreements per team.
+
+**The practical test failed.** Selecting a single judge using those labels reached 88.07% agreement versus 87.74% for the constrained vote. A sensitivity check varying both input pools left the difference unresolved. The measured advantage over ordinary majority alone would have given an incomplete picture.
+
+![Paired differences in pairwise and four-way agreement against eight alternatives. Selecting one judge remains competitive.](docs/research/monotone/figures/comparison.png)
+
+After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce the five archived studies, nine figure pairs and the interactive explorer on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
+
+## Can correct labels train a biased reviewer?
+
+The original experiment tests whether a reviewer is more likely to approve a false claim when the researcher wants that claim to be true.
 
 [Held-out results](docs/research/comparison/results.md) · [Evidence visibility](docs/research/evidence-visibility/results.md) · [Training assignments](docs/research/assignment/results.md) · [Development results](docs/research/tag-transfer/README.md) · [Research HQ](docs/research/hq.md) · [Claims](docs/research/claims.md) · [Living research log](docs/research/log.md) · [Evidence and open questions](docs/research/literature.md) · [Development checkpoint](docs/research/checkpoint.md)
 

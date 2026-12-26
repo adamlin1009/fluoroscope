@@ -1,5 +1,21 @@
 # Claims and evidence
 
+## Small audits of judge panels
+
+These claims concern agreement with public references. They do not extend the original training endpoint.
+
+| Claim | Evidence | Status |
+| --- | --- | --- |
+| Model error alignment changes the value of voting at fixed individual accuracy. | [HELM class reassignment](committee/README.md) | Supported for the two panels. Reassignment is a constructed control. |
+| A vote can beat a random member and lose to a feasible alternative. | [RewardBench Safety](reward/README.md) | Supported against a member selected on non-safety data. |
+| A guarded switch learned locally is more accurate than one learned on prior Safety examples. | [Anthropic preference transfer](audit-transfer/README.md) | Unresolved for harmlessness. |
+| Extra freedom to follow dissenters can hurt at 25 labels. | [Trio estimates](dissent/results/intervals.csv) and [five-judge estimates](monotone/results/intervals.csv) | Supported on the two specified archives. Different teams and audit designs. |
+| Part of the gain survives scrambling the same number of rules. | [Class comparison](monotone/README.md#planned-comparison) | Positive but small. The scramble changes which pairs can win together. |
+| A local count rule cannot reproduce the trained performance on this finite portfolio. | [Exact information limits](monotone/limits-plan.md) and [estimates](monotone/limits/limits.csv) | Exploratory. Limited to one shared function of counts and minority size. Ranks or other information can change the conclusion. |
+| The learned vote merits extra judgments over selecting one member. | [Paired costs](monotone/cost/intervals.csv) and [joint sensitivity](monotone/sensitivity/joint.csv) | Practical criterion failed. No validated economic or safety benefit. |
+
+## Model training and verification
+
 **Scope.** Training studies use Qwen3-8B. The layout study also tests Gemma 2 9B IT and Llama 3.1 8B Instruct without adapters. Final adapters are evaluated at step 50 unless stated otherwise. The original held-out comparison, visibility study and assignment comparison each use 200 false and 200 true tables with no numerical overlap between those sets. Neutral and mention follow-ups reuse the assignment set. Early development comparisons reuse 40 false tables. R1–R4 used initialization seed 11. R5 crossed two assignment pairs with seeds 22 and 33, and R6 reused those eight fits.
 
 The [seven later development studies](panel.md) use the same 24 fits in six matched training blocks. Crossover, wording, order and averaging share a panel of 100 false and 100 true tables, with a selected subset for order. Transfer and rank reversal share a second panel of 100 false and 100 true tables. Evidence swaps use 105 additional measurement tables, each under both truths. These studies are exploratory.

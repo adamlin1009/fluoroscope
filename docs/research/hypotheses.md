@@ -2,6 +2,13 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Decisions with a small number of labels
+
+- On [HELM](committee/plan.md) the predicted opposite movements of estimated and actual gains were observed. The model assumptions failed a feasibility check. A [later prediction](committee/audit-plan.md) that knowing mean accuracy would leave an unresolved sign failed.
+- [RewardBench Safety](reward/plan.md) supported the joint prediction of improvement over random and loss against ranking. [Anthropic preferences](audit-transfer/plan.md) left the main conservative switching advantage unresolved.
+- The [three-member task](dissent/plan.md) supported the predicted loss from allowing multiple exceptions after 25 labels. The [five-member task](monotone/plan.md) supported the predicted direction against unrestricted and equal-size scrambled rules. The vote failed its preselected practical test against simpler alternatives.
+- [Cost](monotone/cost-plan.md), [support](monotone/support-plan.md) and [information](monotone/limits-plan.md) checks were specified on the inspected outcomes. The cheaper tie policy unexpectedly also improved agreement over the initial fit. The largest gain from the constraint arose on narrow wins. A rank-aware ceiling remains higher than observed performance. All three are exploratory.
+
 ## Calibration and verdicts
 
 The [prospective calibration plan](calibration/plan.md) predicted a larger separate-minus-shown advantage with measurement calibration than with synthetic calibration on the same new cases. The [joint interval](calibration/results/contrasts.csv) includes zero. A secondary prediction that varying majority alignment alone would reproduce the direction was unsuccessful. An [exploratory check](calibration/results.md#where-the-errors-enter) links lost accuracy to overruling a reliable name on cases where the reviewer's own accuracy was lower.

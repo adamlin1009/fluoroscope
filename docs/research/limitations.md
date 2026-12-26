@@ -2,6 +2,11 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Reference judgments](audits.md) | A benchmark, a recorded preference and a real safety outcome are different targets. Models may have encountered the same tasks. Score files can share training and implementation errors. |
+| [Sampling pilots and teams](monotone/plan.md) | The 462 teams overlap. Repeated draws integrate over label choices. Only independent prompt groups enter the conditional bootstrap. The joint sensitivity also varies pilot groups, still fixing the roster. |
+| [Interpreting structural gains](monotone/limits-plan.md) | Shared local-count rules exclude ranks, per-team priors, task features and unlabeled pattern frequencies. The reported ceiling is conditional on that information and the fixed problem distribution. |
+| [Judgment cost](monotone/cost-plan.md) | Screening all five votes for disagreements can dominate a small deployment. Per-pair calls hide heterogeneous model costs. The study used archived scores and simulated access to already known references. |
+| [Analysis sequence](log.md#2026-12-26--natural-task-feasibility) | Local commits and program-level separation protect against accidental use of labels. They cannot provide external registration, human adjudication or independence of the investigator. |
 | [Calibration sources](calibration/plan.md) | Sample size, evidence and familiarity change together across historical panels. The matched control changes individual margins along with majority agreement. Local fits see paraphrase examples. |
 | [Decision utility](calibration/results.md) | Uniform 75% reliability is constructed. The fitted reviewer has one base model, repeated variants and six training blocks. The Gemma screen failed. Benefits in log loss need not improve a binary choice. |
 | [Scoring corrections](placement/decisions.md) | A known, case-independent 75% reliable name and labeled calibration data may be unavailable. Transfer changes both populations together. The joint resampling audit cannot account for new models, templates or selection of the analysis. |

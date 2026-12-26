@@ -1,5 +1,9 @@
 # Development checkpoint
 
+**26 December 2026 UTC · Small audits of judge panels.** [Overview and replay](audits.md) · [Five judges](monotone/README.md) · [Interactive examples](monotone/figures/explorer.html) · [Decision](decisions.md#after-the-five-judge-study). One team with 25 trusted labels can vote or select a member. A monotone vote beat unrestricted fitting by 0.766 points on RewardBench 2. It fell short of the planned practical comparison against selecting one member. Both studies with three and five judges suggest a cost to learning separate exceptions on few labels.
+
+The strongest exploratory finding is a [ceiling for local rules](monotone/limits/limits.csv). Even the best hindsight rule using only the audit count for the current pattern, its minority wins and minority size falls short of the learned vote. Adding the relative ranks of dissenters makes the bound inconclusive. The value of transferring an obtainable ranking to another label source is unresolved. The prior calibration result and original held-out endpoint stand.
+
 **26 December 2026 UTC · Calibration study complete.** [Findings](calibration/results.md) · [Plan](calibration/plan.md) · [Replay](calibration/README.md). All 25 Qwen configurations and the Gemma neutral screen finished. The calibrated accuracy advantage of separating a hint changed by +2.31 points [−0.02, +4.51] between two sources on identical fresh cases. The primary prediction remains unresolved. Gemma missed the individual accuracy gate.
 
 All transferred rules scored below following the hint. With locally balanced calibration, the reviewer's probabilities improved log loss over the hint alone but its binary verdicts had little clear added value. This was an exploratory follow-up. Which decisions the reviewer takes away from the hint is more informative than aggregate ranking alone. The [current decision](decisions.md#after-the-calibration-study) preserves the original endpoint.

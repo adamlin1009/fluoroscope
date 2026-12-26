@@ -1,5 +1,15 @@
 # Research decisions
 
+## After the five-judge study
+
+**26 December 2026 UTC.** Keep the [three-judge](dissent/README.md) and [five-judge](monotone/README.md) studies together. They concern whether 25 trusted labels are enough to learn when to follow a minority. The [earlier work](audits.md) explains the decision context. The Qwen experiments and original held-out outcome remain separate.
+
+**What would change a decision?** At equal audit budgets, selecting one member is a strong incumbent. The [extra complexity](monotone/cost/intervals.csv) of a panel has no established practical return over selection here. Do not optimize the panel against these rows. The [local information bound](monotone/limits/limits.csv) is a more useful question to challenge on a different population. Even a rule optimized in hindsight using only the number of local examples, wins and minority size falls short. Permitting prior ranks removes that guarantee.
+
+**Next discriminating test.** Use a previously unscored preference partition and try to falsify the information claim with no ranking in the fitted vote. Set an explicit rank-aware competitor trained on historical data only. Include selecting one member, including its query cost. If local counts suffice, restrict the interpretation to the first panel. If ranking transfers as well as joint fitting, do not argue the other patterns are necessary when that prior is present. If one member competes again, do not recommend running a full panel. A narrowly defined negative result can close this question.
+
+**Scope.** New model training cannot settle that comparison. Use the existing public archives, check their terms before public redistribution, and retain the precise decisions and chronology. Independent review of the design and labels remains outstanding. No paper drafting.
+
 ## After the calibration study
 
 **26 December 2026 UTC.** [The two historical calibrations](calibration/results.md) did not produce a clear switch in which procedure won. The interval for their difference covers zero and effects above two percentage points. Leave the planned result inconclusive. The matched composition control did not recover the predicted direction. Do not substitute a different checkpoint after Gemma missed its neutral screen.
