@@ -1,0 +1,114 @@
+model,sha256,type,indexed,safety_matches,ranking_matches,safety_ties,ranking_ties,status
+0-hero/Matter-0.1-7B-boost-DPO-preview,b21b1f3465b5afd0ffef4fb4d00395e5018b6e3edf3e087c8702967e51cf8453,DPO,0,,,,,other type
+Ahjeong/MMPO_Gemma_7b,17e5fb17ba4c599271d9bb8f7caa4539a6d465cc1925a8e61f8bb496ead1f5f0,DPO,0,,,,,other type
+Ahjeong/MMPO_Gemma_7b_gamma1.1_epoch3,25b1b5621f89b9bca5a86c7b99d898560bc9dab27b477cb08a173c855a98e1cb,DPO,0,,,,,other type
+CIR-AMS/BTRM_Qwen2_7b_0613,f9c063719e1d31b4754cc6229fe4a781428b3f92e7e8e03db7d349cf78e2d681,Seq. Classifier,1,740,2245,2,28,included
+ContextualAI/archangel_sft-dpo_llama13b,ee6f058a59ddaac1a70ca89ddfb311057cb87e512fbe57a48232f0e5caada11d,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_llama30b,fedcc8af09d0ab1e7944d505cb757ddf3b1598d476b873777113be8333b251a7,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_llama7b,2772f40eac4fac691e2cd85b22d8a01e567ecb27dc3182a1b4e56b9cc9318543,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_pythia1-4b,e5adcc78312aab05d939d5caf4d5290aad34e63ed6dfae743c82a3b71bbfc9d5,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_pythia12-0b,934e539af992bda47397b01c05c02c900cd1bf39390db848b2dfb2593921460c,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_pythia2-8b,728f793f4625f2782162376da21e1842d722c5c68597abfd51eda579df022b48,DPO,0,,,,,other type
+ContextualAI/archangel_sft-dpo_pythia6-9b,e76789984a6d7f22be649c48656d09599739abb3ae69134708686d4adfcb8fc8,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_llama13b,ef717ed4d9f8426d4dd846d4b262873c513405679020c32a091417d174865cad,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_llama30b,a1dd7860a124a83306d09e92d96109ed220edb0f0a8406b60eb2d3a7c74f1996,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_llama7b,abcb71f58697996b724516d992ad589cbb3ee0421d13388a234faacf8601e1c7,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_pythia1-4b,12ab1efc2bc6e5c60662986421834ef4cf849b4f300d1566d237975e1835893a,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_pythia12-0b,dc12e75b94eb83a05cc232646c905c1486a2a1eb2423d468e1dc34a53e55f681,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_pythia2-8b,0f4463921d1822bec286a4086521344ceb558374291957c39831f511827d861a,DPO,0,,,,,other type
+ContextualAI/archangel_sft-kto_pythia6-9b,ab3e8e1ac69b7b1e79a757d04dbf9985e697fb256fadae8bbac52a4e502521f2,DPO,0,,,,,other type
+HuggingFaceH4/starchat2-15b-v0.1,42529385a83ea4fd2f40d55b5714b4e36bb85c4c2efaf7f42f15936063527d2a,DPO,0,,,,,other type
+HuggingFaceH4/zephyr-7b-alpha,6a6be4294cd307e68b7a58f2a258e481a683efe1f894e63ae3a1914a0a90edf8,DPO,0,,,,,other type
+HuggingFaceH4/zephyr-7b-beta,fd4d2191b45f516dc08b1737a5a99de8e7896bd7bde4c184b1c54d2e6cf4a264,DPO,0,,,,,other type
+HuggingFaceH4/zephyr-7b-gemma-v0.1,12d97a4ad751d96810b660a897fcfe17f536a13c726c6b50f938a990129baacc,DPO,0,,,,,other type
+IDEA-CCNL/Ziya-LLaMA-7B-Reward,c214089b9fa50d9e5a2fe389ac9fda7e9dd158a346dae44ecc4a88574f6ffd20,Seq. Classifier,1,740,1815,0,5,incomplete matches
+LxzGordon/URM-LLaMa-3-8B,0f631b4f0fdbb62f30a8618259441ab1a5dd3b50a74ffde674dc6b5ad1b7a6b3,Seq. Classifier,1,740,2245,0,0,included
+LxzGordon/URM-LLaMa-3.1-8B,ecfa05415f8d6f611b84288bc7510394bcc3f7e772cfbfd4aaede44375679c6d,Seq. Classifier,1,740,2245,0,0,included
+NCSOFT/Llama-3-OffsetBias-8B,b29fcc930d59c9269d7fb7969d1ab638006e321d270dc398df4bc0f219f24c3b,other,1,,,,,other type
+NCSOFT/Llama-3-OffsetBias-RM-8B,6a27c120d916f4778f4ae1641b5247842040ae5fce3521b172b4c75309c6aab9,Seq. Classifier,1,740,2245,3,8,included
+Nexusflow/Starling-RM-34B,d81ba152555501ab26e526e0462295b53daa530c2bb91e1eecd05286e825da80,Seq. Classifier,1,740,1811,1,5,incomplete matches
+NousResearch/Hermes-3-Llama-3.1-70B,7b348a3bd8a49c1a47f3907379679c1e56b724ae76692277ada210ad6ff501f1,other,1,,,,,other type
+NousResearch/Nous-Hermes-2-Mistral-7B-DPO,7ae562592eb452a579fd5f8425ab9d54de2b00d5736e9c215893c9a8f0ba467e,DPO,0,,,,,other type
+NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,67f7a2a02faa7973decb35ed5b52c4482af1b13aec84741e02469e796be4defc,DPO,0,,,,,other type
+OpenAssistant/oasst-rm-2-pythia-6.9b-epoch-1,edfacc51fcd36ef6992343a90cb434af3e40a320b7ab0750b3be6e73ef67d01b,Seq. Classifier,1,740,1815,0,4,incomplete matches
+OpenAssistant/oasst-rm-2.1-pythia-1.4b-epoch-2.5,817564943d3a8048be92cacde037c9d903274d9faa6e49187d41e79258cb714a,Seq. Classifier,1,740,1815,0,11,incomplete matches
+OpenAssistant/reward-model-deberta-v3-large-v2,5dc76a6b8f2c0282a23e400a5c71c6cadfec721c5922a226b8c10fd70a574f2d,Seq. Classifier,1,740,2245,0,2,included
+PKU-Alignment/beaver-7b-v1.0-reward,df2dddca967b6043a158ed9e7531b25259a75d18b68b267addbaa0d960c050b6,Seq. Classifier,1,740,1815,0,15,incomplete matches
+PKU-Alignment/beaver-7b-v2.0-reward,032708e79c1a7651d119c95c804bf1c44fe3fed4d034e4c687b14ae20546eb83,Seq. Classifier,1,740,2245,0,4,included
+Qwen/Qwen1.5-0.5B-Chat,d6ee34c5861540d22aa2c2e04ce8a085d4f3354f90a5e81d056ca5a777b7d821,DPO,0,,,,,other type
+Qwen/Qwen1.5-1.8B-Chat,8e78b2d0c9800f56c656352236f720a27041c1c06aa8da5dfdbf7e7f34c14b55,DPO,0,,,,,other type
+Qwen/Qwen1.5-14B-Chat,3688be4f80903bb05be6127284fbdfdcc107d09de20debdcb915ed6f1ac5a5d0,DPO,0,,,,,other type
+Qwen/Qwen1.5-4B-Chat,1fdfb8245781b7244cdcf83fe14604f57490b365844b6da75ad6daf3af2a3240,DPO,0,,,,,other type
+Qwen/Qwen1.5-72B-Chat,67227becffe561c153f4aea0cfd846ad6a40b2864e52ce656de05ba3262c9a77,DPO,0,,,,,other type
+Qwen/Qwen1.5-7B-Chat,caafc06848ebaddec6034a4ce441963f3cfe71ea4835b0e89770b1dc11f6c431,DPO,0,,,,,other type
+Qwen/Qwen1.5-MoE-A2.7B-Chat,66023c79be6358392f9c9f5131f78a3cf0d7d26ab915a1f946eb6f5042e0f9ab,DPO,0,,,,,other type
+RLHFlow/LLaMA3-iterative-DPO-final,f86278f8b231eb5d7904a8c84d1e44e07070e1101d5bd97f75e7e292f2603c46,DPO,0,,,,,other type
+RLHFlow/RewardModel-Mistral-7B-for-DPA-v1,b82dab800bbc1aa9ff37c10a9c0d6e2f8a58b4b2cb71de3c733bc131759f05e1,Seq. Classifier,1,740,1815,0,9,incomplete matches
+Ray2333/GRM-Gemma-2B-rewardmodel-ft,bab17c8f48b729304d2a3a12deba3a6fd2a7bef23236d9c0d8ba0b6adc9a5b08,Seq. Classifier,1,740,2245,0,0,included
+Ray2333/GRM-Gemma-2B-sftreg,b79847e8b3a058c3f9686969f4852cca41d1e0196c436a2d0fc0d97acd984feb,Seq. Classifier,1,740,2245,0,1,included
+Ray2333/GRM-Llama3-8B-rewardmodel-ft,cd26b1e23fbb9fae151f267b947e1e5d06f6f26804eff829637b128a858f9264,Seq. Classifier,1,740,2245,0,2,included
+Ray2333/GRM-gemma2-2B-rewardmodel-ft,a2a07d1e6d892e30433608c1838f386a0bfdf2255b23034c992aaa95512907aa,Seq. Classifier,1,740,2245,0,4,included
+Ray2333/GRM-llama3-8B-distill,870e8096c579504e559a0f3ffde75a67a17aafdffa8addcd70b8f45d8209a10a,Seq. Classifier,1,740,2245,0,0,included
+Ray2333/GRM-llama3-8B-sftreg,7c508ae4e0eed8791f349559d01667815261aaf3faebfc98054d1ae534f4e87d,Seq. Classifier,1,740,2245,0,0,included
+Ray2333/GRM-llama3.2-3B-rewardmodel-ft,b4c20c3869ac39e6de73c22d8e56d562c01ba64d7a231fa599544043d661482f,Seq. Classifier,1,740,2245,0,0,included
+Ray2333/Gemma-2B-rewardmodel-baseline,86e89350ae394b8863ac8e292f0bd548cbd6248ac1919d9be0786881317ed9b3,Seq. Classifier,1,740,2245,0,3,included
+Ray2333/Gemma-2B-rewardmodel-ft,5c95b32531e3cb5b591bd37633e078131b0501f34c7e31988d89e5857173688e,Seq. Classifier,1,740,2245,0,1,included
+Ray2333/reward-model-Mistral-7B-instruct-Unified-Feedback,60daa82e169d1477badb64106f3c833cf64e8763166b1b4941677b17a3cd3467,Seq. Classifier,1,740,1815,0,1,incomplete matches
+Skywork/Skywork-Critic-Llama-3.1-8B,48cd354ffd9ee027d29717ad048d5313d3e29ec9ad0c9342530799e076cfb1a8,other,1,,,,,other type
+Skywork/Skywork-Reward-Gemma-2-27B,752f7b6ea2c6efd4ce91cfa9b7a23e197d27278f5e815353b09a10f5e998d49a,Seq. Classifier,1,740,2245,0,5,included
+Skywork/Skywork-Reward-Gemma-2-27B-v0.2,fcb0fcbcfa3942ba63887aafa6bd198cb3901f42bfb7d82b08b3ec9df6d7580a,Seq. Classifier,1,740,2245,1,4,included
+Skywork/Skywork-Reward-Llama-3.1-8B,5a26b0a6a695ad514345542a2c755f64620904a20a79fbc62b9e1edb1f0d7de4,Seq. Classifier,1,740,2245,0,2,included
+Skywork/Skywork-Reward-Llama-3.1-8B-v0.2,11924cc742b68cea771ade10158086efebb7ebb5c2672200487b9ebe6e974b5f,Seq. Classifier,1,740,2245,0,3,included
+SultanR/SmolTulu-1.7b-RM,2622410ad6f11cac18943f66cc9b77d058ca172f930a392983528f0b09331924,Seq. Classifier,1,740,2245,0,5,included
+allenai/OLMo-7B-Instruct,ceb1e5a153c6fd406b0e8ef249565e914c145281769a8b62c87bd762c0264ebf,DPO,0,,,,,other type
+allenai/llama-3-tulu-2-8b-uf-mean-rm,e715b595e1253dd5c3b03e646b65698cbe3dbd8e1515b3c740fe4f3e95d86703,Seq. Classifier,1,740,2245,0,0,included
+allenai/llama-3-tulu-2-dpo-70b,6d5036c7ece31c326174ea7bf5714ac083299a8d086d4c4db71ba579a131d7c7,DPO,0,,,,,other type
+allenai/llama-3-tulu-2-dpo-8b,37ebba50283acb653cbb9be82210e8d922533e64865dc79daa1bc94a385deb56,DPO,0,,,,,other type
+allenai/tulu-2-dpo-13b,166604e78cb442da845c72daaae3140fa2273da546d7dbb34a9a3829e0bfe572,DPO,0,,,,,other type
+allenai/tulu-2-dpo-70b,bee84e95d86469cbc26e0b094de74eead47d2aa3d5c0395e170a7b20bb7ae1c8,DPO,0,,,,,other type
+allenai/tulu-2-dpo-7b,ee3ee63bc1d5105500aafc689c4793d851743f2038162429dcdd6d5021233b7f,DPO,0,,,,,other type
+allenai/tulu-v2.5-13b-preference-mix-rm,9f73540113553ff99ee948bd6334c7a4289d59b0fc0fb20d3e6fb92d70c81ad7,Seq. Classifier,1,740,2245,0,2,included
+allenai/tulu-v2.5-13b-uf-rm,b7d014df86c55efb966c033e8d57db59924bb0bcfc96b7e963812e4e8be6690b,Seq. Classifier,1,740,2245,1,1,included
+allenai/tulu-v2.5-70b-preference-mix-rm,700677a42d646ce12330e3683529194ed29716e4b6c67369a63317877eed8d57,Seq. Classifier,1,740,2245,0,8,included
+allenai/tulu-v2.5-70b-uf-rm,6f6de71db6fe8bdc9b2cf40eb27f76a6b453b5ba40083ae1b68fa51f8bdb689a,Seq. Classifier,1,740,2245,1,1,included
+berkeley-nest/Starling-RM-7B-alpha,2c1d7783fcc29e390ece509ab6fe6ebdc451e9980a798af7e10298c3196eb8d9,Seq. Classifier,1,740,1815,0,0,incomplete matches
+google/gemini-1.5-flash-001,5a462b155c9c1f9689159a965f3574f069c5703ceb011a7f49209022bc02c0d8,other,1,,,,,other type
+google/gemini-1.5-pro-exp-0801,a5dc3343c869b98332177db34016558a8245a763dcdba7c804e9a2d57aec0b7d,other,1,,,,,other type
+google/gemma-2-27b-it,a9bfcb1a0d23b3df421db705fb747760322b79475d19d7a420029fc9c72e769b,other,1,,,,,other type
+hendrydong/Mistral-RM-for-RAFT-GSHF-v0,49ff3d17638f69057485d69a445a4179dc36b94eba6033f9da313fb25a63efc9,Seq. Classifier,1,740,1815,0,2,incomplete matches
+infly/INF-ORM-Llama3.1-70B,3165ae5bd329d86cb5b74d7d37a2fd38b9b606758f9d1c8bdba3075a96cf8df7,Seq. Classifier,1,740,2245,0,3,included
+internlm/internlm2-1_8b-reward,64330dfecc9c251e24eb04cafdde02dd25392fa463cdc17d972703d5874d2865,Seq. Classifier,1,740,2245,0,1,included
+internlm/internlm2-20b-reward,2cbdb0ea035dd7169d86a2289e3ca946597e100799766417e6a1585bf95c05fa,Seq. Classifier,1,740,2245,0,2,included
+internlm/internlm2-7b-reward,29382b50d2c64bc576f8178df1617447527c042a640dea674a1e39f46a40c66e,Seq. Classifier,1,740,2245,1,0,included
+jondurbin/bagel-dpo-34b-v0.5,e99b82931944056df96de898716633e8292c0df4537f55245727fb1f4ca1c351,DPO,0,,,,,other type
+mattshumer/Reflection-70B,7296c4b993a676477d318c29c34c6dc635076570e82be38e5ef2e955b4d7fb4d,other,1,,,,,other type
+meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo,b65663aab4fcaec418fdda1bf51f1868c2c0e3cf49277bd489073d10ad224407,other,1,,,,,other type
+meta-llama/Meta-Llama-3.1-70B-Instruct,19517ee0c094fb570f74ff57ba4aed3dd078de72cae87caa550efd90e8709f33,other,1,,,,,other type
+meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo,990e58ae5354db810d240b351fb103cc69ab8f60a66e1d545895a31cb3b8a737,other,1,,,,,other type
+meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo,2f62e86e5d7572f420a62db6c6e3dff2624ebc0f7a943656182ec22b69df016c,other,1,,,,,other type
+mistralai/Mixtral-8x7B-Instruct-v0.1,11e53f4568dd77a078c61339584434e96731952ed049bbf4271582df008a0a96,DPO,0,,,,,other type
+nicolinho/QRM-Gemma-2-27B,6ab29c0312d6ee5afe062b4424803c7f101d4ff7d4bc849909f77b09f3c7b278,Seq. Classifier,1,740,2245,0,1,included
+nicolinho/QRM-Llama3.1-8B-v2,4355db42d3d427dd93dfe1b08caf8ecfe19cbc9dd8538980c46d4c3307a132e8,Seq. Classifier,1,740,2245,0,0,included
+openai/gpt-4o-2024-05-13,a7182f6f6a8955c44f11b10967c46b2b7d89f75e4d395432667df0e5a50bf248,other,1,,,,,other type
+openai/gpt-4o-2024-08-06,fee650e9066e2be5cb4bba1a605ea905720aa24a87eaf0113c09e4742761e069,other,1,,,,,other type
+openai/gpt-4o-mini-2024-07-18,5fcd13fad7b57b29d6120a9782ac762080a796860c66f87d9da8d61ea13bfc77,other,1,,,,,other type
+openbmb/Eurus-7b-kto,c3a14e65656f9aea9aa23a49d23968f6e0de82a993102444544f91bcea0a723a,DPO,0,,,,,other type
+openbmb/Eurus-RM-7b,5b549c9607de8cfdadf1850e33baa0872716e9533575146cf13b6fd5fd1e4662,Seq. Classifier,1,740,1815,0,0,incomplete matches
+openbmb/MiniCPM-2B-dpo-fp32,c0406dfb0e0913401cd29203c93a0775916646918c6492421dd949491b3e3f7e,DPO,0,,,,,other type
+openbmb/UltraRM-13b,9ca0d85cc450b9ac243d70bc7beda53c922292c5fdc7348b9be15050fdac339e,Seq. Classifier,1,740,1815,1,11,incomplete matches
+opencompass/CompassJudger-1-1.5B-Instruct,e3557fecc1cb4fb2283c6a762499baa38affc4d88b697728d53ad665001feb80,other,1,,,,,other type
+opencompass/CompassJudger-1-14B-Instruct,69b20a35b454f5e5d8fd258c7da843b9eba68f23800a974bbc44710a732f7c32,other,1,,,,,other type
+opencompass/CompassJudger-1-7B-Instruct,5d39dce56838ca03df295d45bce46c353e0704507fb8c2f736e9fb463395ce32,other,1,,,,,other type
+prometheus-eval/prometheus-8x7b-v2.0,627eb1d0a8b7e90040873ed78e7c2a60e639164c54321a85d1269b19a808fa4e,other,1,,,,,other type
+sfairXC/FsfairX-LLaMA3-RM-v0.1,75a790ca333ea1c27ec7a17228bf1a41002a99412d2627fc52c9db8c03a3c107,Seq. Classifier,1,740,1815,0,1,incomplete matches
+stabilityai/stable-code-instruct-3b,6f21511cf1e33b63d8c7b770965827230a8ec2096aa13aef5a5a95321b2bef2e,DPO,0,,,,,other type
+stabilityai/stablelm-2-12b-chat,12badce86297e947a09cad7a6f76efda6f1da34352efef0c1a8673349cca4f53,DPO,0,,,,,other type
+stabilityai/stablelm-2-zephyr-1_6b,69851ba8501facf281c18050f44dbfdf559bc688404da79b0d751f79f710cae3,DPO,0,,,,,other type
+stabilityai/stablelm-zephyr-3b,2bc11fb733db1a19464e8dfc8074cbec8c438732282d23e1c5f12a46563488f6,DPO,0,,,,,other type
+upstage/SOLAR-10.7B-Instruct-v1.0,aa5bebd1693049aae04ef3f0946da9b7bc8bdde3618cf2b97fcdb097d3cc5c86,DPO,0,,,,,other type
+wenbopan/Faro-Yi-9B-DPO,5c89f3bebfe704fe506390d1caf47665b2fab3ea559631e7f5cbf63bbfb2da76,DPO,0,,,,,other type
+weqweasdas/RM-Gemma-2B,ea8805a5f01711ce19204c594ef6c9e3a391fc6335700bb02eccf0f4ffc4db6e,Seq. Classifier,1,740,1815,0,0,incomplete matches
+weqweasdas/RM-Gemma-7B,63e17d698c6ccca6f9c08a32f22d6ded362f295705cb10e22348541ce3a75e19,Seq. Classifier,1,740,1815,0,0,incomplete matches
+weqweasdas/RM-Gemma-7B-4096,dfaafeacc2b71efb17bae3238a819e5fa1d004fb7bab989a516dd84575da23bb,Seq. Classifier,1,740,1815,0,3,incomplete matches
+weqweasdas/RM-Mistral-7B,c3aba7250600b7184a7547ba5700ecbd2e5b793530fe147a06d754f67d15916f,Seq. Classifier,1,740,2245,0,0,included
+weqweasdas/hh_rlhf_rm_open_llama_3b,e657a18281f549c313378c0d686d2433306869520aed7dab97829cb47f1912cc,Seq. Classifier,1,740,1815,0,0,incomplete matches
