@@ -114,3 +114,128 @@ def test_original_pilot_decisions(jt):
     np.testing.assert_array_equal(raw[4], jt.SEATS[p.single[0].argmax(axis=1)])
     np.testing.assert_array_equal(p.eligible[0].sum(axis=1), number)
     np.testing.assert_array_equal(p.ridge[0], masks[5])
+
+
+def test_refit_tracks_positions_and_their_multiplicity(jt):
+    from tie_joint import audit
+
+    rng = np.random.default_rng(2095)
+    code = rng.integers(1, 16, size=(3, 25))
+    signs = rng.choice([-1, 1], code.shape)
+    code[:, 5:10], signs[:, 5:10] = code[:, :5], signs[:, :5]
+    full = jt.totals(code, signs)
+    m, d = audit(code, signs, rng, 8)
+    for r in range(8):
+        np.testing.assert_array_equal(m[:, r], full[:, 0])
+        np.testing.assert_array_equal(d[:, r], full[:, 1])
+    code[0, 0] = 0
+    with pytest.raises(ValueError, match="Fewer than 25"):
+        audit(code, signs, rng, 8)
+
+
+def test_secondary_implementation_solver(jt):
+    from check_judge_ties import VOTERS, ballot_table, cost_by_splits, functions
+    from mono_query import policy, truth
+    from mono_rules import MONOTONE
+
+    direct, _ = functions()
+    np.testing.assert_array_equal(direct.T, truth(MONOTONE))
+    x = np.array([[0, 2, 1, 2, 0], [0, 2, 1, 0, 1]])
+    freq = ballot_table(x)
+    np.testing.assert_allclose(freq @ VOTERS, [0, 0.5, 1, 0.25, 0.5])
+    rng = np.random.default_rng(329)
+    hist = rng.integers(0, 15, size=(4, 32))
+    freq = np.stack([ballot_table(rng.integers(0, 3, size=(30, 5))) for _ in hist])
+    a, b = cost_by_splits(direct, hist, freq)
+    c, counts, _ = policy(hist + hist[:, ::-1])
+    np.testing.assert_array_equal(a, c)
+    np.testing.assert_allclose(
+        b, np.einsum("tmb,tb->tm", counts, (freq + freq[:, ::-1]) / 2)
+    )
+
+
+def test_unequal_strata_and_empty_groups(jt):
+    import tie_evaluate as ev
+
+    # Three close draws out of four on the first team, one on the second.
+    # Majority is correct on the first team's evaluation, wrong on the second.
+    m = np.zeros((2, 4, 15), int)
+    m[:, :, 0] = 25
+    diff = np.array([[1, 1, 1, 25], [1, 25, 25, 25]])
+    d = m.copy()
+    d[:, :, 0] = diff
+    full = np.zeros((2, 2, 15), int)
+    full[:, :, 0] = [50, 0]
+    price, counts = jt.costs(full[:, 0], 50)
+    p = jt.fit(m, d, price, full, 50, False)
+    means = np.zeros((2, 32))
+    means[:, 0] = [100, 0]
+    means[:, 16] = 1  # Unanimous evaluation.
+    sums = ev.reduce_draws(p, means, counts, 25, np.array([50, 50]))
+    pooled = ev.aggregate(sums)
+    assert pooled["all"]["majority"] == 50
+    assert pooled["close"]["majority"] == 75
+    assert pooled["wide"]["majority"] == 25
+    assert pooled["close"]["effective"] == 1.6
+    assert pooled["tied"]["fraction"] == 0
+    assert np.isnan(pooled["tied"]["single"])
+    assert ev.tidy(pooled["tied"])["single"] == ""
+    # A pilot with no labels left has no estimates for either reserve group.
+    p = jt.fit(
+        m[:, :1], d[:, :1], price, np.stack([m[:, 0], d[:, 0]], axis=1), 25, False
+    )
+    sums = ev.reduce_draws(p, means, counts, 25, np.array([25, 25]))
+    assert not sums[:, 6:, :].any()
+
+
+def test_recover_refit_intervals_and_ceilings(jt):
+    from committee_source import read
+    from tie_joint import COUNT
+
+    for src in jt.SOURCES:
+        folder = jt.ROOT / "sensitivity" / src
+        joint = {
+            (r["budget"], r["group"], r["metric"]): r
+            for r in read(folder / "joint.csv")
+        }
+        samples = read(folder / "draws.csv")
+        gaps = {}
+        for b in ["25", "all"]:
+            v = [r for r in samples if r["budget"] == b and r["group"] == "all"]
+            assert [int(r["rep"]) for r in v] == list(range(COUNT))
+            assert min(int(r["min_eligible"]) for r in v) >= 25
+
+            def vec(k, v=v):
+                return np.array([float(r[k]) for r in v])
+
+            gaps[b] = vec("cheap") - vec("single")
+            rows = [
+                ("cheap_vs_single", gaps[b]),
+                ("cheap_vs_weighted_calls", vec("cheap_calls") - vec("weighted_calls")),
+            ]
+            if b == "25":
+                rows.extend(
+                    [
+                        ("single_vs_" + k, vec("single") - vec(k))
+                        for k in ("counts_size", "counts_ranks")
+                    ]
+                )
+            for k, values in rows:
+                row = joint[b, "all", k]
+                np.testing.assert_allclose(
+                    np.quantile(values, [0.025, 0.5, 0.975]),
+                    [float(row[s]) for s in ("low", "median", "high")],
+                    atol=1e-11,
+                    rtol=0,
+                )
+        delta = gaps["all"] - gaps["25"]
+        row = joint["all_minus_25", "all", "cheap_vs_single"]
+        np.testing.assert_allclose(
+            np.quantile(delta, [0.025, 0.5, 0.975]),
+            [float(row[s]) for s in ("low", "median", "high")],
+            atol=1e-11,
+            rtol=0,
+        )
+        if src == "shp":
+            empty = joint["all", "close", "cheap_vs_single"]
+            assert empty["valid"] == "0" and not empty["low"] and not empty["point"]
