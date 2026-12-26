@@ -1,0 +1,35 @@
+{
+  "weights": {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct",
+    "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+    "sha256": {
+      "config.json": "0d15ebb6cb8d998513b46ef337214176a6fd59fe5f16b30387c70d5f87795a9c",
+      "generation_config.json": "437b97826bb4430c205083a0986fbe31f4959cffbe445e47fb7c5192fdcb8d58",
+      "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+      "model.safetensors": "36d044c73655bb904f822915e6294ba3dae8e6e1af5e703e9d452f2d6a3a294f",
+      "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "tokenizer_config.json": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49",
+      "vocab.json": "9e14712c91b37c7aab74b1306baa46ac342d620637a4b44523cdc3aec7d24195"
+    }
+  },
+  "environment": {
+    "python": "3.12.2",
+    "platform": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "device": "mps",
+    "dtype": "bfloat16",
+    "batch": 16
+  },
+  "attention": "sdpa",
+  "letters": [
+    32,
+    33
+  ],
+  "script": "34e7a9f2dbfd3e78b35d6cec375f757a19f3859e5b033bb84490a8d04985528d",
+  "prompts": "9c63a995ca36de5df732838722bf54fdfbea366914a8aeaa6a5a1f46574f52af",
+  "tokens": "dbca510f66a2c4526c93c3d05e1b5e9e775735d418ba788e62816f5bd5427ce2"
+}

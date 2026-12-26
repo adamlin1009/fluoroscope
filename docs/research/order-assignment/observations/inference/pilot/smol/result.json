@@ -1,0 +1,26 @@
+{
+  "seconds": 114.69708775309846,
+  "main_seconds": 109.78249946143478,
+  "requests": 1620,
+  "repeats": 64,
+  "tokens": 161752,
+  "repeat_tokens": 6417,
+  "max_driver_bytes_after_batch": 4650254336,
+  "max_allocated_bytes_after_batch": 512,
+  "swapouts_start": 9587733,
+  "swapouts_end": 9587733,
+  "scores_sha256": "74ea6fcd0fd94b30801d57755751927dd845a641b6e0e7344c5530aa5f087c25",
+  "repeat_sha256": "f7ae872373b932843848ba819f9b5c385b6eeac11f374e455237564b24271ad5",
+  "load_check_seconds": 2.8518641251139343,
+  "wall_seconds": 123.85789350001141,
+  "demo": {
+    "letters": [
+      49,
+      50
+    ],
+    "dummy_tokens": 84,
+    "check_seconds": 2.671655625104904,
+    "dummy_tokens_per_second": 1509.1765428568965,
+    "driver_bytes": 4641865728
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "pass": false,
+  "gates": {
+    "lookup": false,
+    "target_responsive": false,
+    "support": false,
+    "distributed": false,
+    "audit": true,
+    "stable_signal": false,
+    "paired_opportunity": true
+  },
+  "members": [
+    "qwen",
+    "smol",
+    "olmo"
+  ],
+  "task_counties": 309,
+  "lookup_counties": 96,
+  "lookup_accuracy": [
+    0.78125,
+    0.5,
+    0.5286458333333334
+  ],
+  "change_with_target": [
+    0.8689320388349514,
+    0.0048543689320388345,
+    0.012944983818770227
+  ],
+  "informative_questions": 48,
+  "informative_correct": 24,
+  "member_counts": [
+    47,
+    1,
+    0
+  ],
+  "stable_accuracy": 0.5,
+  "opposed_accuracy": 0.5106382978723404,
+  "aligned_accuracy": 0.0,
+  "opposition_by_scheme": [
+    2,
+    46,
+    47,
+    1
+  ],
+  "paired_opportunity": 0.014563106796116505,
+  "schemes": [
+    "000",
+    "001",
+    "010",
+    "011"
+  ],
+  "assignment": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+  ],
+  "stable_choice": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "eligible": 309,
+  "selection": [
+    0.449951171875,
+    0.2557373046875,
+    0.2943115234375
+  ],
+  "slot_shift": [
+    -0.3304836109618153,
+    -1.6560060630724267,
+    -0.9586679001842116
+  ],
+  "pilot": {
+    "qwen": "7ba6cd27c3249142c857dc51026248815106e3e019eb9663e29b73e8ef7da7aa",
+    "smol": "74ea6fcd0fd94b30801d57755751927dd845a641b6e0e7344c5530aa5f087c25",
+    "olmo": "3f075f694a1aa7a5188c50e7448484832db8ef174b960a78721d60d6676c9a6f"
+  }
+}
