@@ -115,3 +115,42 @@ def test_matched_budget_and_strict_votes(hh):
     with pytest.raises(ValueError):
         policy.events(votes.astype(float))
     assert policy.chance(0, 0, 0, "guarded") == 0
+
+
+def test_cross_policies_and_truth_swap(hh):
+    import hh_evaluate as evaluate
+
+    votes = np.array([[0, 1, 1, 1], [1, 1, 0, 0.5], [0.5, 0, 1, 0], [0, 0.5, 0.5, 1]])
+    y = np.array([1, 0, 1, 0])
+    trio = np.array(list(combinations(range(4), 3)))
+    scores = evaluate.effects(votes, y, trio)
+    for left, right in zip(
+        scores, evaluate.effects(1 - votes, 1 - y, trio), strict=True
+    ):
+        assert np.allclose(left, right)
+    assert scores[0][0, 0] == 100
+    assert scores[0][1, 0] == 0
+    assert scores[0][1, 2] == 50
+    assert scores[0][2, 0] == 0
+    assert scores[0][3, 0] == -25
+    row = evaluate.risk(
+        np.array([1.0, -2.0, -3.0, 0.0]), np.array([1.0, 0.25, 0.5, 0.1])
+    )
+    assert row["expected_gain_pp"] == pytest.approx(-0.25)
+    assert row["regret_pp"] == pytest.approx(0.5)
+    assert row["switch_loses_1pp_pct"] == pytest.approx(18.75)
+
+
+def test_group_bootstrap_and_weighting(hh):
+    import hh_evaluate as evaluate
+
+    v = np.array([[1.0, 2.0], [0.0, 2.0], [1.0, 0.0]])
+    lo, hi = evaluate.bootstrap(v, ["a", "a", "b"], 1, n=400)
+    assert np.allclose(lo, [0.5, 0])
+    assert np.allclose(hi, [1, 2])
+    groups = ["ab", "ab", "xy"]
+    a, b = evaluate.bootstrap(v, groups, 25, n=202)
+    c, d = evaluate.bootstrap(v[[2, 0, 1]], ["xy", "ab", "ab"], 25, n=202)
+    assert np.allclose([a, b], [c, d])
+    with pytest.raises(ValueError):
+        evaluate.bootstrap(v, ["a", "a", "a"], 1, n=400)
