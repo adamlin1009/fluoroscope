@@ -245,3 +245,21 @@ def test_direct_grouping_of_repeated_summaries(design):
         )
     ]
     assert matches(rows) == {"2": (2, 1), "8": (2, 0), "1": (1, 0)}
+
+
+def test_joint_policy_choices_and_regrets(design):
+    from dissent_checks import paired
+
+    gain = np.array([3.0, -2.0, 1.0])
+    rec = paired((3, 3, 3), (3, 3, 3), (1, 1, 1), gain)
+    assert rec["identical_pct"] == 0
+    assert rec["eight_worse_pct"] == 100
+    assert rec["extra_help_pp"] == 1
+    assert rec["extra_harm_pp"] == -2
+    assert rec["difference_pp"] == -1
+    rec = paired((4, 4, 4), (2, 2, 2), (1, 1, 1), gain)
+    assert rec["identical_pct"] == 50
+    assert rec["eight_better_pct"] == 25
+    assert rec["eight_worse_pct"] == 25
+    with pytest.raises(ValueError):
+        paired((4, 4, 4), (2, 2, 2), (2, 1, 1), gain)
