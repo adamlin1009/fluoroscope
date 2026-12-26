@@ -4,6 +4,9 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 ## Decisions with a small number of labels
 
+- [After the direction review](judge-selection/README.md), separate improvement with audit size from the actual value of querying more judges. The [two source estimates](judge-selection/evidence.md) motivated the distinction after the fact. No prospective result or independent replication has yet established it.
+- The [order pilot](order-assignment/README.md) failed the competence and concentration checks. Its prediction on a fresh assessment remains untested. Stop that branch.
+
 - The [post-review predictions](judge-ties/plan.md) fixed the comparisons on two already observed archives. [Results](judge-ties/README.md) support lower Stanford call cost and a narrower deficit against selection. The close-team point direction held, but failed the resampling and omission tests. A larger pilot did not consistently improve the cheaper vote over selection. This does not reopen the transfer criterion.
 
 - The [Stanford prediction](local-information/plan.md) distinguished a finite advantage over local counts from stability under resampling and a practical advantage over competing procedures. [Finite direction supported](local-information/results/finite.csv). [Stability](local-information/sensitivity/joint.csv) and [practical criteria](local-information/results/comparisons.csv) failed. The [mathematical examples](local-information/bound.md) were derived after the results.

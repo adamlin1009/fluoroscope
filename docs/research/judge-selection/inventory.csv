@@ -1,0 +1,13 @@
+task,family,items,clusters,eligible_same_family_training_tasks
+harmbench-clsval-592,safety,592,298,2
+opusparcus-en-950,paraphrase,950,950,1
+persuasive-pairs-950,pairwise,950,950,14
+pit2015-para-950,paraphrase,950,35,1
+sap22-attitudes-569,toxic,569,569,16
+tydiqa-en-passage-950,qa,950,859,0
+wallace14-irony-950,irony,950,330,11
+ukrnewsbias-950,bias,950,43,3
+mfrc-moral-950,moral,950,950,12
+winowhy-reason-950,plausibility,950,67,1
+llmsumm-faith-950,summ-faith,950,56,1
+seahorse-xlsum-attr-950,summ-faith,950,850,4

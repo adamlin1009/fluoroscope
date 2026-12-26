@@ -4,6 +4,7 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Coordinated orders](order-assignment/README.md) | Only one member passed direct lookup, and the sole stable vote was correct on 24 of 48 relevant subtraction questions. Five progression criteria failed. | No assessment scoring. The pilot cannot settle whether better judges benefit from coordinated orders. |
 | [Cheaper maximizers](judge-ties/README.md) | Mean differences against selection were close to zero at 25, with 45–48% more calls. More labels gave opposite point directions across the two archives. | No established benefit or equivalence on new judges. |
 | [Similarly skilled judges](judge-ties/results/leave_out.csv) | Both close groups lost to majority at 25. Their advantage over selection reversed under some omissions. No Stanford draw qualified using remaining labels. | The proposed exception lacks stable support. |
 | [Gap control](reviews/calibration/README.md) | Calibration on larger gaps changed the contrast by −0.255 points. The interval crossed zero. | This control does not reproduce the anticipated difficulty effect or exclude other confounding. |

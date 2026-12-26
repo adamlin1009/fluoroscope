@@ -6,6 +6,7 @@ These claims concern agreement with public references. They do not extend the or
 
 | Claim | Evidence | Status |
 | --- | --- | --- |
+| The regularized vote gained more than single selection as the audit expanded from 25 to all pilot disagreements. | [Paired aggregate refits](judge-selection/evidence.md) on RewardBench 2 and Stanford. | Exploratory after inspecting both archives. The change is positive on both. The final Stanford advantage still spans zero. The cheapest monotone fit behaved differently. |
 | Changing the choice among tied pilot winners changes cost and agreement. | [25-label differences](judge-ties/README.md#where-the-difference-comes-from) and [direct recount](../../scripts/check_judge_ties.py) | Exploratory. Lower estimated cost improved agreement over the original choice on both archives, with no clear gain over selection. |
 | One judge selected across all patterns exceeds the best shared function of local counts and size. | [Fixed limits](judge-ties/results/limits.csv) and [paired refits](judge-ties/figures/evidence.pdf) | Supported on the two fixed archives. Positive lower refit percentiles. Rank-aware ceilings reverse the comparison. |
 | Exact evaluation of a pilot maximizer costs at least one plus the panel-only win probability. | [Argument and scope](judge-ties/README.md#a-lower-bound-on-calls) and [table](judge-ties/bounds/constraints.csv) | Logical for these rule constraints, with one fixed function per fit. No equivalent guarantee for approximate or unrestricted policies. |

@@ -2,6 +2,8 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Choice of estimator](judge-selection/evidence.md) | The budget contrast was noticed after results were available. Ridge allows negative weights and a fixed penalty weakens relative to the sample. A post hoc contrast cannot identify the reason for the gain. |
+| [JudgeFolio coverage](judge-selection/source.md) | Ten task families, one pairwise preference task, withheld model mapping and no metered costs. Task transfer, named model replication and real cost savings are different claims. |
 | [Cost and ties](judge-ties/plan.md) | Choosing the cheapest pilot maximizer is a post-result sensitivity. Costs assume equally priced calls and exact tree evaluation. Separate models differ in latency, tokenization and monetary price. |
 | [Spread and dependence](judge-ties/results/leave_out.csv) | Conditioning on the same small pilot as selection creates noisy groups. Some omissions leave no eligible observations. No general claim about teams of comparable skill follows. |
 | [Local ceilings](judge-ties/results/limits.csv) | Hindsight can exploit noise. The ceiling requires shared actions for a deliberately narrow set of inputs. More side information or a different objective changes the comparison. |

@@ -4,7 +4,7 @@
 
 ## Should five judges vote or use 25 labels to pick one member?
 
-[Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
+[Current decision](docs/research/judge-selection/README.md) · [Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
 
 Give each team 25 labeled disagreements. A weighted vote improved agreement with the reference over ordinary majority by **1.94 percentage points** on RewardBench 2 and **2.54 points** on Stanford preferences. Spend those same labels selecting one member and the comparison changes. The weighted vote trailed the selected judge by **0.32 and 0.61 points**, respectively, and used more than two judgments per new pair. The first deficit was uncertain when both pilot and evaluation prompts varied.
 

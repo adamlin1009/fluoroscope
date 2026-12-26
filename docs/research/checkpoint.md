@@ -1,5 +1,9 @@
 # Development checkpoint
 
+**26 December 2026 UTC · One question for the next decision.** [Direction](judge-selection/README.md) · [Review](judge-selection/review.md) · [Paired estimates](judge-selection/evidence.md) · [External source](judge-selection/source.md). Can multiple judges correct errors that even the best fixed judge would make? Selection quality could otherwise explain a win. Proposed next step is a two-day feasibility check before deciding on one month. JudgeFolio metadata only so far. No test votes or reference outcomes used. No queued jobs.
+
+The [county pilot](order-assignment/README.md) stopped at failed controls. WikiQA stopped before inference. The experimental training endpoint stays closed. Resume from the direction decision before extending any of these branches.
+
 **26 December 2026 UTC · Tie comparison verified.** [Assessment](assessment.md) · [Review](reviews/selection/README.md) · [Analysis](judge-ties/README.md) · [Call bounds](judge-ties/bounds/constraints.csv). On both archives, preferring a cheaper vote among the best pilot fits closed most of the gap against selecting one member. It still needed 45–48% more judgments. The joint ranges versus selection crossed zero. Larger pilot budgets and closely matched teams failed the criteria for a new multi-judge test. Keep the model-training endpoint closed. Prioritize external reproduction and verifiable decisions on a fresh population. No new archive search, rental or paper draft.
 
 The [calibration critique](reviews/calibration/README.md) found four separated regressions among 319,640 measurement refits and none in the original fits. Calibration gap size alone failed the predicted direction. Retain the original joint interval and the failed Gemma eligibility check.

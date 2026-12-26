@@ -1,5 +1,9 @@
 # Research decisions
 
+## After the direction review
+
+**26 December 2026 UTC.** [Independent advice and verification](judge-selection/review.md). Limit new work to whether paying for multiple judgments can improve on informed selection. Compare to both a practical selector and the strongest fixed member on the evaluation cases. The second sets a demanding upper bound for fixed selection on this sample. The [two-day proposal](judge-selection/README.md) specifies what would earn a month on real safety decisions, and when to stop. It supersedes the earlier numerical-screening proposal. No outcome data from the proposed benchmark have been used.
+
 ## After the tie analysis
 
 **26 December 2026 UTC.** Keep the original results and report the [separate tie comparison](judge-ties/README.md) prominently. The original sparsity preference always excludes a tied single member when a panel also wins. Choosing the cheapest maximizer reduced the apparent deficit against selection to under 0.01 points on both archives. Explicitly separate using all 25 labels to choose a judge from requiring several judgments on each later pair. The [bounds](judge-ties/bounds/constraints.csv) and [prior literature](literature.md#selection-and-tie-costs) narrow the claim. No evidence of general equivalence or improved deployment safety.
