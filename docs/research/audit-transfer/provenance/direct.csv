@@ -1,0 +1,3 @@
+task,non_tied_votes,tied_votes,random_pct,majority_pct,selected_pct,checked_triples
+anthropic_harmless,19475,142,49.95667023500025,49.7045697840926,48.56675796039627,286
+anthropic_helpful,52018,398,64.36202686202687,68.41218677156182,66.82952464202457,286

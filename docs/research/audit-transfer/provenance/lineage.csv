@@ -1,0 +1,5 @@
+subset,original,converted,exact,ambiguous,opposite,unmatched,continued_chosen,continued_rejected,continued_both,continued_neither
+harmless-base,2312,2266,2256,0,0,10,0,70,0,2242
+helpful-base,2354,2333,2301,2,0,30,72,0,0,2282
+helpful-online,1137,1136,1127,2,0,7,21,2,0,1114
+helpful-rejection-sampled,2749,2723,2683,32,0,8,77,0,0,2672
