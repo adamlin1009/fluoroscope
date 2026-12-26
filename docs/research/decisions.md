@@ -1,5 +1,9 @@
 # Research decisions
 
+## JudgeFolio feasibility
+
+**26 December 2026 UTC.** The investigator authorized one external evaluation conditional on a successful rehearsal and a prior public freeze. [Rehearsal](judgefolio/training/README.md) and [review](judgefolio/review.md) support interpreting raw V − H as a finite hurdle. Keep the joint refit sensitivity distinct from the observed result. Do not replace H with the pilot or a bias-corrected winner. [Decision rule](judgefolio/protocol.md#decision-and-verification).
+
 ## After the direction review
 
 **26 December 2026 UTC.** [Independent advice and verification](judge-selection/review.md). Limit new work to whether paying for multiple judgments can improve on informed selection. Compare to both a practical selector and the strongest fixed member on the evaluation cases. The second sets a demanding upper bound for fixed selection on this sample. The [two-day proposal](judge-selection/README.md) specifies what would earn a month on real safety decisions, and when to stop. It supersedes the earlier numerical-screening proposal. No outcome data from the proposed benchmark have been used.

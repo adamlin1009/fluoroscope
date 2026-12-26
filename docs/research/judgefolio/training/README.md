@@ -25,3 +25,13 @@
 The [planning calculation](resolution.csv) gave within-layout SDs of 0.151 pp with fits fixed and 0.167 pp after joint refitting. A 2.5th percentile 1.084 pp below the observed score would make the lower-quantile gate slightly harder than the one-point gate. If this spread and shift were fixed and the observed estimate varied normally, a contrast around 1.22 pp would clear those two gates about 80% of the time. This is a local approximation ignoring vetoes, uncertainty in the shift and changes in winner identities. It is **not** a power guarantee for other sources or a population effect. Between-source SD of observed 100-label differences was 0.847 pp across all 56 sources. The operational comparison is feasible. Estimating the minimum supervision needed to beat a latent best model is out of reach here.
 
 The [independent calculation](recount.csv) rebuilt all source exclusions, posterior means and split orders, then solved a nonnegative least-squares problem in place of the upstream constrained optimizer. The fitted weights differed by less than 0.000002 each. No primary decisions changed across 7,500 point fits and 180,000 joint refits. The [source-level sensitivities](sensitivity.csv.gz) preserve a cluster's identity across splits within a task. Training tasks of a shared source have separate local cluster IDs. The external design has one task per source.
+
+## Reproduction check
+
+A fresh run from [addab3a](https://github.com/adamlin1009/fluoroscope/commit/addab3ab416798fbb6af5d86067554f5b26e03fc) finished in 160.91 seconds on the local CPU. The incremental rehearsal and this clean replay produced byte-identical content for all 450 raw analysis files, 18 data and table files and ten PDF/PNG files. The [clean provenance record](provenance.json) lists stage times, environment and raw checksums. The operating system reported a maximum resident set size of 838,336,512 bytes. A peak per process is not the combined footprint of the entire process tree.
+
+```sh
+bash scripts/judgefolio.sh train
+```
+
+See the [generated tables](tables.md). Training duplicates of the five figures can be regenerated into a private output directory with `bash scripts/judgefolio.sh figures docs/research/judgefolio/training artifacts/training-figures`.

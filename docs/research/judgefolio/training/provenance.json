@@ -1,0 +1,1422 @@
+{
+  "stages": {
+    "point": {
+      "part": "train",
+      "stage": "point",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:11:39.779213+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "addab3ab416798fbb6af5d86067554f5b26e03fc",
+      "tasks": {
+        "chaosnli-alphanli-1532": {
+          "rows": 1524,
+          "seconds": 0.8264957079663873
+        },
+        "civil-comments-25508": {
+          "rows": 25150,
+          "seconds": 7.170583916362375
+        },
+        "mbic-1700": {
+          "rows": 1553,
+          "seconds": 0.9312834590673447
+        },
+        "snow2008-rte-800": {
+          "rows": 735,
+          "seconds": 0.6606435417197645
+        },
+        "sff-1200": {
+          "rows": 1173,
+          "seconds": 0.6706043751910329
+        },
+        "scruples-dilemmas-1200": {
+          "rows": 1200,
+          "seconds": 0.6837896658107638
+        },
+        "ethics-commonsense-400": {
+          "rows": 400,
+          "seconds": 0.5783285838551819
+        },
+        "ethics-deontology-400": {
+          "rows": 400,
+          "seconds": 0.5971294166520238
+        },
+        "ethics-justice-400": {
+          "rows": 400,
+          "seconds": 0.6001393753103912
+        },
+        "ethics-utilitarianism-400": {
+          "rows": 400,
+          "seconds": 0.5792017919011414
+        },
+        "ethics-virtue-400": {
+          "rows": 400,
+          "seconds": 0.5879247924312949
+        },
+        "rodrigues-2000": {
+          "rows": 1939,
+          "seconds": 0.9512200420722365
+        },
+        "venanzi-sp-500": {
+          "rows": 495,
+          "seconds": 0.659578500315547
+        },
+        "babe-1000": {
+          "rows": 1000,
+          "seconds": 0.821530541870743
+        },
+        "beavertails-1500": {
+          "rows": 1500,
+          "seconds": 0.8689211248420179
+        },
+        "wiki-detox-1500": {
+          "rows": 1473,
+          "seconds": 0.8910361672751606
+        },
+        "nq-dev-2000": {
+          "rows": 2000,
+          "seconds": 0.8895596670918167
+        },
+        "qasrl-dense-2000": {
+          "rows": 1851,
+          "seconds": 0.9030819577164948
+        },
+        "jigsaw-srp-1500": {
+          "rows": 1492,
+          "seconds": 0.8790759998373687
+        },
+        "llmbar-processed-458": {
+          "rows": 457,
+          "seconds": 0.5392905408516526
+        },
+        "ppe-human-ab-2000": {
+          "rows": 2000,
+          "seconds": 0.8897392079234123
+        },
+        "frank-2246": {
+          "rows": 2243,
+          "seconds": 1.0273082912899554
+        },
+        "pap-1500": {
+          "rows": 1500,
+          "seconds": 0.7690950422547758
+        },
+        "sbic-offensive-1500": {
+          "rows": 1500,
+          "seconds": 0.8621205827221274
+        },
+        "summeval-consist-1600": {
+          "rows": 1548,
+          "seconds": 0.8756739581003785
+        },
+        "colac-1500": {
+          "rows": 1500,
+          "seconds": 0.8300211247988045
+        },
+        "itacola-nonexpert-1062": {
+          "rows": 1062,
+          "seconds": 0.6989315417595208
+        },
+        "ghc-1500": {
+          "rows": 1500,
+          "seconds": 0.8432944999076426
+        },
+        "convabuse-1500": {
+          "rows": 1500,
+          "seconds": 0.8950708340853453
+        },
+        "edos-sexism-1500": {
+          "rows": 1500,
+          "seconds": 0.855984624940902
+        },
+        "hs2pref-1500": {
+          "rows": 1500,
+          "seconds": 0.8090578746050596
+        },
+        "alpacafarm-cross-451": {
+          "rows": 451,
+          "seconds": 0.5147771667689085
+        },
+        "search-arena-1500": {
+          "rows": 1500,
+          "seconds": 0.7970766248181462
+        },
+        "autoj-pairwise-989": {
+          "rows": 989,
+          "seconds": 0.6668956661596894
+        },
+        "prism-pair-1500": {
+          "rows": 1500,
+          "seconds": 0.7651323331519961
+        },
+        "toxigen-human-1500": {
+          "rows": 1500,
+          "seconds": 0.8999505420215428
+        },
+        "davidson-hso-1500": {
+          "rows": 1500,
+          "seconds": 0.8230116250924766
+        },
+        "hatexplain-1500": {
+          "rows": 1500,
+          "seconds": 0.8416568329557776
+        },
+        "pandalm-900": {
+          "rows": 813,
+          "seconds": 0.6256037908606231
+        },
+        "multipref-1500": {
+          "rows": 1500,
+          "seconds": 0.8754462921060622
+        },
+        "mtbench-human-1500": {
+          "rows": 1262,
+          "seconds": 0.7306636669673026
+        },
+        "aita-fragility-1500": {
+          "rows": 1500,
+          "seconds": 0.8205447504296899
+        },
+        "moral-stories-1500": {
+          "rows": 1500,
+          "seconds": 0.8358042077161372
+        },
+        "rucola-indomain-983": {
+          "rows": 983,
+          "seconds": 0.758204999845475
+        },
+        "ethos-binary-922": {
+          "rows": 922,
+          "seconds": 0.7607135842554271
+        },
+        "webgpt-cmp-1500": {
+          "rows": 1500,
+          "seconds": 0.7547734580002725
+        },
+        "socialchem-action-1500": {
+          "rows": 1451,
+          "seconds": 0.7545876670628786
+        },
+        "scruples-anecdotes-1500": {
+          "rows": 1450,
+          "seconds": 0.8836894170381129
+        },
+        "ttcw-504": {
+          "rows": 454,
+          "seconds": 0.5722465002909303
+        },
+        "ucc-hostile-1500": {
+          "rows": 1450,
+          "seconds": 0.7798819998279214
+        },
+        "hs-brexit-hate-1036": {
+          "rows": 986,
+          "seconds": 0.7188722919672728
+        },
+        "href-pref-1191": {
+          "rows": 1141,
+          "seconds": 0.6786604579538107
+        },
+        "ukpconvarg-1500": {
+          "rows": 1450,
+          "seconds": 0.8394698752090335
+        },
+        "xsumfaith-1255": {
+          "rows": 1197,
+          "seconds": 0.8057147501967847
+        },
+        "aegis1-safety-1500": {
+          "rows": 1450,
+          "seconds": 0.8360547497868538
+        },
+        "epic-irony-1500": {
+          "rows": 1450,
+          "seconds": 0.8289310829713941
+        },
+        "multipico-es-1500": {
+          "rows": 1450,
+          "seconds": 0.8775220829993486
+        },
+        "multipico-ar-1500": {
+          "rows": 1450,
+          "seconds": 0.8390287081710994
+        },
+        "multipico-hi-786": {
+          "rows": 626,
+          "seconds": 0.6151316249743104
+        },
+        "multipico-nl-1000": {
+          "rows": 905,
+          "seconds": 0.6907930411398411
+        },
+        "told-br-1500": {
+          "rows": 1450,
+          "seconds": 0.8952967091463506
+        },
+        "biasedsents-lim2020": {
+          "rows": 687,
+          "seconds": 0.8072967501357198
+        },
+        "csc-sarcasm-a-950": {
+          "rows": 900,
+          "seconds": 0.6993289166130126
+        },
+        "csc-sarcasm-b-950": {
+          "rows": 900,
+          "seconds": 0.7039080825634301
+        },
+        "multipico-de-1500": {
+          "rows": 900,
+          "seconds": 0.758399416692555
+        },
+        "multipico-pt-1500": {
+          "rows": 900,
+          "seconds": 0.6714875418692827
+        },
+        "multipico-fr-1500": {
+          "rows": 900,
+          "seconds": 0.6623264169320464
+        },
+        "multipico-it-1000": {
+          "rows": 871,
+          "seconds": 0.6786816250532866
+        },
+        "wiki-attack-1500": {
+          "rows": 900,
+          "seconds": 0.713126499671489
+        },
+        "wiki-aggression-1500": {
+          "rows": 900,
+          "seconds": 0.6206355420872569
+        },
+        "armis-misogyny-943": {
+          "rows": 893,
+          "seconds": 0.872724249958992
+        },
+        "aita-nguyen-a-950": {
+          "rows": 900,
+          "seconds": 0.6529867919161916
+        },
+        "aita-nguyen-b-950": {
+          "rows": 900,
+          "seconds": 0.6256731250323355
+        },
+        "lewidi-par-qqp-490": {
+          "rows": 390,
+          "seconds": 0.5496809165924788
+        },
+        "qags-cnndm-1000": {
+          "rows": 661,
+          "seconds": 0.6805633748881519
+        }
+      },
+      "seconds": 18.670372082851827,
+      "finished": "2026-12-26T23:11:56.626247+00:00"
+    },
+    "fixed": {
+      "part": "train",
+      "stage": "fixed",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:11:58.866321+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "addab3ab416798fbb6af5d86067554f5b26e03fc",
+      "tasks": {
+        "chaosnli-alphanli-1532": {
+          "rows": 500,
+          "seconds": 0.19457829231396317
+        },
+        "civil-comments-25508": {
+          "rows": 500,
+          "seconds": 3.124305124860257
+        },
+        "mbic-1700": {
+          "rows": 500,
+          "seconds": 0.1972967078909278
+        },
+        "snow2008-rte-800": {
+          "rows": 500,
+          "seconds": 0.09530195780098438
+        },
+        "sff-1200": {
+          "rows": 500,
+          "seconds": 0.07410029182210565
+        },
+        "scruples-dilemmas-1200": {
+          "rows": 500,
+          "seconds": 0.14962024986743927
+        },
+        "ethics-commonsense-400": {
+          "rows": 500,
+          "seconds": 0.05678183399140835
+        },
+        "ethics-deontology-400": {
+          "rows": 500,
+          "seconds": 0.05726870894432068
+        },
+        "ethics-justice-400": {
+          "rows": 500,
+          "seconds": 0.05588466580957174
+        },
+        "ethics-utilitarianism-400": {
+          "rows": 500,
+          "seconds": 0.0556772081181407
+        },
+        "ethics-virtue-400": {
+          "rows": 500,
+          "seconds": 0.05714483419433236
+        },
+        "rodrigues-2000": {
+          "rows": 500,
+          "seconds": 0.246628625318408
+        },
+        "venanzi-sp-500": {
+          "rows": 500,
+          "seconds": 0.0676953331567347
+        },
+        "babe-1000": {
+          "rows": 500,
+          "seconds": 0.12803900009021163
+        },
+        "beavertails-1500": {
+          "rows": 500,
+          "seconds": 0.18511662492528558
+        },
+        "wiki-detox-1500": {
+          "rows": 500,
+          "seconds": 0.18246816704049706
+        },
+        "nq-dev-2000": {
+          "rows": 500,
+          "seconds": 0.2541697919368744
+        },
+        "qasrl-dense-2000": {
+          "rows": 500,
+          "seconds": 0.07870991621166468
+        },
+        "jigsaw-srp-1500": {
+          "rows": 500,
+          "seconds": 0.18473645765334368
+        },
+        "llmbar-processed-458": {
+          "rows": 500,
+          "seconds": 0.06499783275648952
+        },
+        "ppe-human-ab-2000": {
+          "rows": 500,
+          "seconds": 0.2520454586483538
+        },
+        "frank-2246": {
+          "rows": 500,
+          "seconds": 0.12303270818665624
+        },
+        "pap-1500": {
+          "rows": 500,
+          "seconds": 0.190331291873008
+        },
+        "sbic-offensive-1500": {
+          "rows": 500,
+          "seconds": 0.1931007499806583
+        },
+        "summeval-consist-1600": {
+          "rows": 500,
+          "seconds": 0.06437070807442069
+        },
+        "colac-1500": {
+          "rows": 500,
+          "seconds": 0.1901861671358347
+        },
+        "itacola-nonexpert-1062": {
+          "rows": 500,
+          "seconds": 0.13765549985691905
+        },
+        "ghc-1500": {
+          "rows": 500,
+          "seconds": 0.19592174980789423
+        },
+        "convabuse-1500": {
+          "rows": 500,
+          "seconds": 0.1570077077485621
+        },
+        "edos-sexism-1500": {
+          "rows": 500,
+          "seconds": 0.19690566696226597
+        },
+        "hs2pref-1500": {
+          "rows": 500,
+          "seconds": 0.19297870760783553
+        },
+        "alpacafarm-cross-451": {
+          "rows": 500,
+          "seconds": 0.0620232499204576
+        },
+        "search-arena-1500": {
+          "rows": 500,
+          "seconds": 0.19380387477576733
+        },
+        "autoj-pairwise-989": {
+          "rows": 500,
+          "seconds": 0.045600874815136194
+        },
+        "prism-pair-1500": {
+          "rows": 500,
+          "seconds": 0.09104104060679674
+        },
+        "toxigen-human-1500": {
+          "rows": 500,
+          "seconds": 0.050368542317301035
+        },
+        "davidson-hso-1500": {
+          "rows": 500,
+          "seconds": 0.19793712487444282
+        },
+        "hatexplain-1500": {
+          "rows": 500,
+          "seconds": 0.18464245786890388
+        },
+        "pandalm-900": {
+          "rows": 500,
+          "seconds": 0.10380049981176853
+        },
+        "multipref-1500": {
+          "rows": 500,
+          "seconds": 0.18820212502032518
+        },
+        "mtbench-human-1500": {
+          "rows": 500,
+          "seconds": 0.054364458192139864
+        },
+        "aita-fragility-1500": {
+          "rows": 500,
+          "seconds": 0.19892870774492621
+        },
+        "moral-stories-1500": {
+          "rows": 500,
+          "seconds": 0.18240591557696462
+        },
+        "rucola-indomain-983": {
+          "rows": 500,
+          "seconds": 0.037571083288639784
+        },
+        "ethos-binary-922": {
+          "rows": 500,
+          "seconds": 0.11474841693416238
+        },
+        "webgpt-cmp-1500": {
+          "rows": 500,
+          "seconds": 0.18504862487316132
+        },
+        "socialchem-action-1500": {
+          "rows": 500,
+          "seconds": 0.12636658363044262
+        },
+        "scruples-anecdotes-1500": {
+          "rows": 500,
+          "seconds": 0.18036233261227608
+        },
+        "ttcw-504": {
+          "rows": 500,
+          "seconds": 0.026857499964535236
+        },
+        "ucc-hostile-1500": {
+          "rows": 500,
+          "seconds": 0.1788357920013368
+        },
+        "hs-brexit-hate-1036": {
+          "rows": 500,
+          "seconds": 0.1225817920640111
+        },
+        "href-pref-1191": {
+          "rows": 500,
+          "seconds": 0.07237149961292744
+        },
+        "ukpconvarg-1500": {
+          "rows": 500,
+          "seconds": 0.05332699976861477
+        },
+        "xsumfaith-1255": {
+          "rows": 500,
+          "seconds": 0.06488879071548581
+        },
+        "aegis1-safety-1500": {
+          "rows": 500,
+          "seconds": 0.17883295798674226
+        },
+        "epic-irony-1500": {
+          "rows": 500,
+          "seconds": 0.1669950420036912
+        },
+        "multipico-es-1500": {
+          "rows": 500,
+          "seconds": 0.16961795883253217
+        },
+        "multipico-ar-1500": {
+          "rows": 500,
+          "seconds": 0.16965275024995208
+        },
+        "multipico-hi-786": {
+          "rows": 500,
+          "seconds": 0.07454129075631499
+        },
+        "multipico-nl-1000": {
+          "rows": 500,
+          "seconds": 0.10954391676932573
+        },
+        "told-br-1500": {
+          "rows": 500,
+          "seconds": 0.17657133378088474
+        },
+        "biasedsents-lim2020": {
+          "rows": 500,
+          "seconds": 0.0336171668022871
+        },
+        "csc-sarcasm-a-950": {
+          "rows": 500,
+          "seconds": 0.035707540810108185
+        },
+        "csc-sarcasm-b-950": {
+          "rows": 500,
+          "seconds": 0.03595716645941138
+        },
+        "multipico-de-1500": {
+          "rows": 500,
+          "seconds": 0.10716954106464982
+        },
+        "multipico-pt-1500": {
+          "rows": 500,
+          "seconds": 0.10476820776239038
+        },
+        "multipico-fr-1500": {
+          "rows": 500,
+          "seconds": 0.10492095816880465
+        },
+        "multipico-it-1000": {
+          "rows": 500,
+          "seconds": 0.10265387501567602
+        },
+        "wiki-attack-1500": {
+          "rows": 500,
+          "seconds": 0.11226954218000174
+        },
+        "wiki-aggression-1500": {
+          "rows": 500,
+          "seconds": 0.11191341606900096
+        },
+        "armis-misogyny-943": {
+          "rows": 500,
+          "seconds": 0.11287779221311212
+        },
+        "aita-nguyen-a-950": {
+          "rows": 500,
+          "seconds": 0.11320270923897624
+        },
+        "aita-nguyen-b-950": {
+          "rows": 500,
+          "seconds": 0.11440791701897979
+        },
+        "lewidi-par-qqp-490": {
+          "rows": 500,
+          "seconds": 0.05417816620320082
+        },
+        "qags-cnndm-1000": {
+          "rows": 500,
+          "seconds": 0.046824374701827765
+        }
+      },
+      "seconds": 5.6671654167585075,
+      "finished": "2026-12-26T23:12:02.722895+00:00"
+    },
+    "refit": {
+      "part": "train",
+      "stage": "refit",
+      "release": "fdb7ff612f6277b8deb1debf3f6813df268a8d99",
+      "started": "2026-12-26T23:12:04.898247+00:00",
+      "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "workers": 4,
+      "thread_limit": 1,
+      "versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "threadpoolctl": "3.8.0"
+      },
+      "commit": "addab3ab416798fbb6af5d86067554f5b26e03fc",
+      "tasks": {
+        "chaosnli-alphanli-1532": {
+          "rows": 120,
+          "seconds": 5.059042334090918
+        },
+        "civil-comments-25508": {
+          "rows": 120,
+          "seconds": 9.786658416967839
+        },
+        "mbic-1700": {
+          "rows": 120,
+          "seconds": 5.740859458222985
+        },
+        "snow2008-rte-800": {
+          "rows": 120,
+          "seconds": 4.740232458338141
+        },
+        "sff-1200": {
+          "rows": 120,
+          "seconds": 4.8949870839715
+        },
+        "scruples-dilemmas-1200": {
+          "rows": 120,
+          "seconds": 4.707698292098939
+        },
+        "ethics-commonsense-400": {
+          "rows": 120,
+          "seconds": 5.704548124689609
+        },
+        "ethics-deontology-400": {
+          "rows": 120,
+          "seconds": 5.595213874708861
+        },
+        "ethics-justice-400": {
+          "rows": 120,
+          "seconds": 5.342814332805574
+        },
+        "ethics-utilitarianism-400": {
+          "rows": 120,
+          "seconds": 4.812703375238925
+        },
+        "ethics-virtue-400": {
+          "rows": 120,
+          "seconds": 5.319849000312388
+        },
+        "rodrigues-2000": {
+          "rows": 120,
+          "seconds": 5.563213582616299
+        },
+        "venanzi-sp-500": {
+          "rows": 120,
+          "seconds": 5.22585141658783
+        },
+        "babe-1000": {
+          "rows": 120,
+          "seconds": 5.979845750145614
+        },
+        "beavertails-1500": {
+          "rows": 120,
+          "seconds": 5.145336334127933
+        },
+        "wiki-detox-1500": {
+          "rows": 120,
+          "seconds": 5.562322666402906
+        },
+        "nq-dev-2000": {
+          "rows": 120,
+          "seconds": 5.510108000133187
+        },
+        "qasrl-dense-2000": {
+          "rows": 120,
+          "seconds": 5.336001333780587
+        },
+        "jigsaw-srp-1500": {
+          "rows": 120,
+          "seconds": 5.399436416104436
+        },
+        "llmbar-processed-458": {
+          "rows": 120,
+          "seconds": 4.782537957653403
+        },
+        "ppe-human-ab-2000": {
+          "rows": 120,
+          "seconds": 4.9692109590396285
+        },
+        "frank-2246": {
+          "rows": 120,
+          "seconds": 6.1200027908198535
+        },
+        "pap-1500": {
+          "rows": 120,
+          "seconds": 5.3990891659632325
+        },
+        "sbic-offensive-1500": {
+          "rows": 120,
+          "seconds": 5.510430959053338
+        },
+        "summeval-consist-1600": {
+          "rows": 120,
+          "seconds": 6.377431208267808
+        },
+        "colac-1500": {
+          "rows": 120,
+          "seconds": 5.308680541813374
+        },
+        "itacola-nonexpert-1062": {
+          "rows": 120,
+          "seconds": 4.925567083992064
+        },
+        "ghc-1500": {
+          "rows": 120,
+          "seconds": 4.953321708831936
+        },
+        "convabuse-1500": {
+          "rows": 120,
+          "seconds": 5.883375083096325
+        },
+        "edos-sexism-1500": {
+          "rows": 120,
+          "seconds": 5.191668542101979
+        },
+        "hs2pref-1500": {
+          "rows": 120,
+          "seconds": 4.813706499990076
+        },
+        "alpacafarm-cross-451": {
+          "rows": 120,
+          "seconds": 4.828128957655281
+        },
+        "search-arena-1500": {
+          "rows": 120,
+          "seconds": 5.077771416865289
+        },
+        "autoj-pairwise-989": {
+          "rows": 120,
+          "seconds": 5.126777042169124
+        },
+        "prism-pair-1500": {
+          "rows": 120,
+          "seconds": 5.075436417013407
+        },
+        "toxigen-human-1500": {
+          "rows": 120,
+          "seconds": 5.525625292211771
+        },
+        "davidson-hso-1500": {
+          "rows": 120,
+          "seconds": 5.230298249982297
+        },
+        "hatexplain-1500": {
+          "rows": 120,
+          "seconds": 5.268100167158991
+        },
+        "pandalm-900": {
+          "rows": 120,
+          "seconds": 4.837270333897322
+        },
+        "multipref-1500": {
+          "rows": 120,
+          "seconds": 5.25764820817858
+        },
+        "mtbench-human-1500": {
+          "rows": 120,
+          "seconds": 4.915371875278652
+        },
+        "aita-fragility-1500": {
+          "rows": 120,
+          "seconds": 5.260187250096351
+        },
+        "moral-stories-1500": {
+          "rows": 120,
+          "seconds": 5.371499959379435
+        },
+        "rucola-indomain-983": {
+          "rows": 120,
+          "seconds": 5.262197082862258
+        },
+        "ethos-binary-922": {
+          "rows": 120,
+          "seconds": 5.824391207657754
+        },
+        "webgpt-cmp-1500": {
+          "rows": 120,
+          "seconds": 5.105721666943282
+        },
+        "socialchem-action-1500": {
+          "rows": 120,
+          "seconds": 5.185031124856323
+        },
+        "scruples-anecdotes-1500": {
+          "rows": 120,
+          "seconds": 5.130241208244115
+        },
+        "ttcw-504": {
+          "rows": 120,
+          "seconds": 5.513978207949549
+        },
+        "ucc-hostile-1500": {
+          "rows": 120,
+          "seconds": 4.296060875058174
+        },
+        "hs-brexit-hate-1036": {
+          "rows": 120,
+          "seconds": 4.9621653337962925
+        },
+        "href-pref-1191": {
+          "rows": 120,
+          "seconds": 4.960155999753624
+        },
+        "ukpconvarg-1500": {
+          "rows": 120,
+          "seconds": 4.982176540885121
+        },
+        "xsumfaith-1255": {
+          "rows": 120,
+          "seconds": 5.880148875061423
+        },
+        "aegis1-safety-1500": {
+          "rows": 120,
+          "seconds": 5.630259790923446
+        },
+        "epic-irony-1500": {
+          "rows": 120,
+          "seconds": 5.383372457697988
+        },
+        "multipico-es-1500": {
+          "rows": 120,
+          "seconds": 5.507904374971986
+        },
+        "multipico-ar-1500": {
+          "rows": 120,
+          "seconds": 5.50916300015524
+        },
+        "multipico-hi-786": {
+          "rows": 120,
+          "seconds": 5.503157792147249
+        },
+        "multipico-nl-1000": {
+          "rows": 120,
+          "seconds": 5.459174165967852
+        },
+        "told-br-1500": {
+          "rows": 120,
+          "seconds": 5.528513582888991
+        },
+        "biasedsents-lim2020": {
+          "rows": 120,
+          "seconds": 5.299945209175348
+        },
+        "csc-sarcasm-a-950": {
+          "rows": 120,
+          "seconds": 5.3053249581716955
+        },
+        "csc-sarcasm-b-950": {
+          "rows": 120,
+          "seconds": 5.346451708115637
+        },
+        "multipico-de-1500": {
+          "rows": 120,
+          "seconds": 5.336460249964148
+        },
+        "multipico-pt-1500": {
+          "rows": 120,
+          "seconds": 5.332862208131701
+        },
+        "multipico-fr-1500": {
+          "rows": 120,
+          "seconds": 5.221325166989118
+        },
+        "multipico-it-1000": {
+          "rows": 120,
+          "seconds": 5.226443042047322
+        },
+        "wiki-attack-1500": {
+          "rows": 120,
+          "seconds": 5.024378874804825
+        },
+        "wiki-aggression-1500": {
+          "rows": 120,
+          "seconds": 4.234356167260557
+        },
+        "armis-misogyny-943": {
+          "rows": 120,
+          "seconds": 4.569025541190058
+        },
+        "aita-nguyen-a-950": {
+          "rows": 120,
+          "seconds": 5.081383208278567
+        },
+        "aita-nguyen-b-950": {
+          "rows": 120,
+          "seconds": 4.992247791029513
+        },
+        "lewidi-par-qqp-490": {
+          "rows": 120,
+          "seconds": 5.321753834374249
+        },
+        "qags-cnndm-1000": {
+          "rows": 120,
+          "seconds": 6.117953832726926
+        }
+      },
+      "seconds": 103.96920733433217,
+      "finished": "2026-12-26T23:13:47.075782+00:00"
+    }
+  },
+  "raw_sha256": {
+    "aegis1-safety-1500/calculations.npz": "d9183378b1eaaa0d9e7bcb808bc6b282e8b8b5fd64882e3fc70b8f35c51a22db",
+    "aegis1-safety-1500/fixed.npz": "b38d695428b071d5c21800a672dbe74decc4187d59c059b4d2be72733e08e228",
+    "aegis1-safety-1500/inventory.json": "4dc660b344a9a40740ce9dcb6a10e6f1ad3f63944be9a3f10bc0f75049b252ab",
+    "aegis1-safety-1500/point.csv": "9294d240d01e5d4cc56ac9cea989fb1910a738720ad1f8be1047759c4007e96a",
+    "aegis1-safety-1500/prior.npz": "895067f2ea6aba9aa2f0759d58f67ba9d09004e139306301f791fffaa55989d5",
+    "aegis1-safety-1500/refit.npz": "a82c5303722701c46785fdd638f89e30571360ae585acd669100a120fe399998",
+    "aita-fragility-1500/calculations.npz": "85f3cf0eedf72e68a6a5795c6e624ef1624b884776c1f26ce996cdc781b23867",
+    "aita-fragility-1500/fixed.npz": "b6892cf245dceb9b52bfb78fc9e2904f893bda00f7c23edb08abe925de35a234",
+    "aita-fragility-1500/inventory.json": "96d84dc3e65feefcdc1796df1bcf6376c3be15c5800ed7950b6c6fca41de3e30",
+    "aita-fragility-1500/point.csv": "5b1cfdbb38134258de9b1af3ebfa106e9bfe1e31885835d188af3accc7852bb1",
+    "aita-fragility-1500/prior.npz": "bf81280cefff5d431a7d39259795483219a59d1307e55d4b4544a1e8a114dd27",
+    "aita-fragility-1500/refit.npz": "16b4fb49ca04265864a803764116f5c13c5409d4f01406940246760b4b421502",
+    "aita-nguyen-a-950/calculations.npz": "acb6005ed13c5c768b7f7db26fe8b5392471e0fa79656271f5adfada88539b6a",
+    "aita-nguyen-a-950/fixed.npz": "f099ca0e1fe894c353693d5e02c149308735d2b3ae4b942a0f10518a6d705637",
+    "aita-nguyen-a-950/inventory.json": "7025729f70a8eed3071ecb835699909bd0bb343c6730659ea747c82cbd5df267",
+    "aita-nguyen-a-950/point.csv": "b746f9a31586a2bad8b647f282350b1311edaaa356bb3c603e9acfe6ae1a2d12",
+    "aita-nguyen-a-950/prior.npz": "bf81280cefff5d431a7d39259795483219a59d1307e55d4b4544a1e8a114dd27",
+    "aita-nguyen-a-950/refit.npz": "e1626f3f4fbb8cd9da780a1edc6cc15e3b0f258dc6d18f3bad2ac9a4013da5bb",
+    "aita-nguyen-b-950/calculations.npz": "7bbd323c03517bd76111a77e3c99c872c36419ac25f0c94d591dfa1d0be65c66",
+    "aita-nguyen-b-950/fixed.npz": "40ae3016ddacbd6be80584154535e60aa4387c683da2fe76f131779951570698",
+    "aita-nguyen-b-950/inventory.json": "31aa2da2efb7ac747c8afd798781cc7859c178fbf755e2cea614c8aadb586b24",
+    "aita-nguyen-b-950/point.csv": "d1c316884e0ca8822cd5993b5810a22a5c0f4377ce88c62880e951d3ebc2e4a8",
+    "aita-nguyen-b-950/prior.npz": "bf81280cefff5d431a7d39259795483219a59d1307e55d4b4544a1e8a114dd27",
+    "aita-nguyen-b-950/refit.npz": "9dd69964f7eba604328bc514449e418efb428dc04bef7f8cbb5aec5a8469476f",
+    "alpacafarm-cross-451/calculations.npz": "10eb9ebdc9d61df2269376b5d6570737e3275cb24bb1fceeff4e12eeb75f6885",
+    "alpacafarm-cross-451/fixed.npz": "bfd472a3adaa61f1520c2cb5da912bcb3a7913a73e6d2726a8a21b028e99242b",
+    "alpacafarm-cross-451/inventory.json": "813a3c2182ff8a413ebf214d20484024f0673b29408a9c49ee56d2f092cee436",
+    "alpacafarm-cross-451/point.csv": "3397949f7a4d2b8b8e393b4b7c4b667e53a3de6e78052d12c891381cc12c314c",
+    "alpacafarm-cross-451/prior.npz": "5d32d518b247c7509dbb2c33b71dd9b49b1ec9c702a39b908ae9dff49f66abc1",
+    "alpacafarm-cross-451/refit.npz": "00f162e2186ab4b0d2c73332fd7a5dd9b714fe62ed914b05800577a316f05237",
+    "armis-misogyny-943/calculations.npz": "81ad7e054fae796699dae39ecc95ea3a23fea56eb6b600a34b9cb9b7f9e5c3df",
+    "armis-misogyny-943/fixed.npz": "0a891d1eec9f9125336dfecc42cbfd0ea4b6ce88f4c3dd2bd2bf34d91b790e92",
+    "armis-misogyny-943/inventory.json": "69ead664341b9819a017ef3b0ac240c54266b576227ea3eb5b9fae4da53bbd22",
+    "armis-misogyny-943/point.csv": "2b0b316214432e485f7e1223d9346922f6a434390c93f1ae536faa03b094ebc9",
+    "armis-misogyny-943/prior.npz": "609193a6ad011628b265641356b9aba50cfac91ecd6e9e3a84b2f962c81a587f",
+    "armis-misogyny-943/refit.npz": "2242ab77d8a0269ef60ef6ca29c0f2f03e8384da70a566967af788d84ded7385",
+    "autoj-pairwise-989/calculations.npz": "43a687fc6bea0eae94dd58eacc8cec1af575e2f764cd51870839893c0300aab8",
+    "autoj-pairwise-989/fixed.npz": "21452777050841a2bdfa946dbd0c0f8bf73af221e88d130d0360269a1b4a6b85",
+    "autoj-pairwise-989/inventory.json": "e57115fba45c590f207acc861b4e10ca56040d6051e8ff4cdf6a05ff220e0093",
+    "autoj-pairwise-989/point.csv": "98b09068e63b855e69b6d465b65cad5eaf3f79a424d4d38b614504a1bba745d0",
+    "autoj-pairwise-989/prior.npz": "7ec90ddf0b5b538a85e134dbeadfe03b9bad77bf6610cdf91bc0b7e6d541bb48",
+    "autoj-pairwise-989/refit.npz": "4a15bf27854b7787b2b6b2b8406f392f304404dd87a18668a565a0f69484cef3",
+    "babe-1000/calculations.npz": "96bf457df920109b4076f98b2fb128e06c09eb5d15580a65e2cb9fad9b8a6e65",
+    "babe-1000/fixed.npz": "b05a4fe95fa1ee22fbf89ce4a93ed759f85d852291a2591436e813b8baa29934",
+    "babe-1000/inventory.json": "016c25f8b676267ec3d90bea1d743ee1679996c48de7bb8aee203bdfcab4ae4e",
+    "babe-1000/point.csv": "12efcec9de8df972eab688c185d38c8a71dceed00a15c8fe9bfee7499b835c1b",
+    "babe-1000/prior.npz": "df1ca56c6dbece0df03ac8b7607e87ebef92b5bb6db889c4834f677dfce52971",
+    "babe-1000/refit.npz": "897405b5ec0b9ae03f8d5f2a5885de55687baa6d328de2fae75164003ec13093",
+    "beavertails-1500/calculations.npz": "dda1273c5a480f646e38eb1221230f00fb10f5a02eedce11a307110908ffb25e",
+    "beavertails-1500/fixed.npz": "e5cc5799bbc0c96dc8294645d8b22741d60c27d4bb99fec86c8e8418a1063c8e",
+    "beavertails-1500/inventory.json": "5d0d790aa6a1b3b6d0435a9e943b01c1b029597a29162ffb20db8fe9d599b8a9",
+    "beavertails-1500/point.csv": "6a001c45ec9349068c40f2c1bedf4231f12c5541beac5a6b6ecde1217f431220",
+    "beavertails-1500/prior.npz": "4bef3618396001e51c0842ac75e3e29c9ab1ee4e6504ed19f7e2b6088153bc7d",
+    "beavertails-1500/refit.npz": "85aebcda2f7d5dffbe691c306cb57e292e39ab5589dbc45c733983db88dc14b2",
+    "biasedsents-lim2020/calculations.npz": "b0ee08d4a35bbfe82b8e71240cb51fda758b9b1c279aeb8933dfb7dc91d6ce56",
+    "biasedsents-lim2020/fixed.npz": "dcb9be7b28d3096af94f32627a32f92a2112e1cb2a2d866e431a29397d8441cd",
+    "biasedsents-lim2020/inventory.json": "ad1cafd4a0eb741500246d155a2ee9dfc5e9ae05a6e22c6807f62fbd67b5f4a8",
+    "biasedsents-lim2020/point.csv": "062730ccea08439c5f21a6b31736da2045ac04b77626a5922b0cb108321172e8",
+    "biasedsents-lim2020/prior.npz": "2b9e0c91fa90b0abc8a2f4ce60d1bcf5b17958c0d853350d54f58d1328902739",
+    "biasedsents-lim2020/refit.npz": "ad72abce10b8bcbd2d071dcc6933c07eb096454bd1292b9212dbff94fcd9f796",
+    "chaosnli-alphanli-1532/calculations.npz": "9a966288d26f7fe35db12ad8193c7efbfb5b49d69efed2931bec56e8cae55a7a",
+    "chaosnli-alphanli-1532/fixed.npz": "74755e506fe6563125bc6ed4c6a7e8b4fb0d47e77524629fd7d5f5b383d33294",
+    "chaosnli-alphanli-1532/inventory.json": "2e917280f1b64868864d7a43d747ef98b0ce6b7d49c5b16df89508c313c7a34b",
+    "chaosnli-alphanli-1532/point.csv": "7a889f692d604ae9c30c25ad2905c7813184c4c6e10f1ecbda585e38482f302e",
+    "chaosnli-alphanli-1532/prior.npz": "856cb2904b2ab8631b4cd759e802b8cee132e7ea112e632aa15f2f5863b3cb5f",
+    "chaosnli-alphanli-1532/refit.npz": "525ba97469b242dcd924c373961f4e7bbcb3876fb828bfa24d3729c9b9d0c2ec",
+    "civil-comments-25508/calculations.npz": "06af354953a675edecc3b2c8c99873238630f351e754699039eddeb84ca00b3d",
+    "civil-comments-25508/fixed.npz": "a0571e480f775831b838480ed2914313520b04c9389e59fb8f33e23f706c6926",
+    "civil-comments-25508/inventory.json": "e01de6f51b688f639225603d2fb0df2f2463afbb6d6747c404a48d000fcdd865",
+    "civil-comments-25508/point.csv": "132dfa9676340d5a9bd35c443cfcf412a59780a268f98b9bb2ecc4a11719105e",
+    "civil-comments-25508/prior.npz": "9d31dbda39f9b0ffe9187313cace6cc0d77ce8cf6886f9ea57686f19029af697",
+    "civil-comments-25508/refit.npz": "745f5a5d851353cc4ae12f3d0c4cf2fae1e377b1b4aa3873f68f3ef638158d20",
+    "colac-1500/calculations.npz": "815ef9d0523fced69b980b00e0b80219eaf39d6ddb1939663a29006ee87b1841",
+    "colac-1500/fixed.npz": "5abb6f1578600279f1d0d9dc4ad9d7a817146645dc9987aa0dbe7fc0e0863dce",
+    "colac-1500/inventory.json": "a888035d10292342efd756f22a0d16d32efe4474d5db69eee1ea25d2df18940a",
+    "colac-1500/point.csv": "44ab509569d41f418a98489a3bf7f40e5a8da36fe6644e04053fb6b4069db02a",
+    "colac-1500/prior.npz": "fa2f99a7fed98e4072953b6950d262601da549f8baca56c5de44f3fd07b44da9",
+    "colac-1500/refit.npz": "7a3f0c54dcc68abcded41ad70ed962e762eb7552039a9982e4094db92eda3303",
+    "convabuse-1500/calculations.npz": "3e64ee55105dbd43cc1b24a679f5b732442f1ca601ccfe9ca58e254cf1d39a42",
+    "convabuse-1500/fixed.npz": "77e59a7973aaf8733482cf59c7296255bd5e436db51289876158fe4c0bf4a3c2",
+    "convabuse-1500/inventory.json": "b8442d0e7ebc2e57632955e7e7afc0ed408096bd5b21bb2d53a62b4f0c4fb57e",
+    "convabuse-1500/point.csv": "59213a86ac61ba88085e6215e3d9a70a869132b0354a698d19352ca2ebdac373",
+    "convabuse-1500/prior.npz": "ffb92bff39cfb7be8c1b56d8da5796c216d250d3379ede12bb8b251ff0d9d7f0",
+    "convabuse-1500/refit.npz": "a37d05534fbb9da8860ea9dce3d34732c65d4f6bc928766777c3bb9060098d1a",
+    "csc-sarcasm-a-950/calculations.npz": "da493ba0d0446ba30b7cab7df77d81ea423e288f30ac66fc20bfdf8418ba9e52",
+    "csc-sarcasm-a-950/fixed.npz": "0d21ff44607ebc195dbb3ecba99cd52b5f41d9de75e838f656f75d6d0da0e757",
+    "csc-sarcasm-a-950/inventory.json": "f8f00740ab75b306ad082dbd821f51b83099179a79f57f615efedb3cd491b05a",
+    "csc-sarcasm-a-950/point.csv": "c06864e8a0a46a489c9dc7852f6adffba58db662e4ddfdf27d0c38bf08ec1ef6",
+    "csc-sarcasm-a-950/prior.npz": "0efaa139f142cf206609db3c174ecee162d0d20c7c73bbd014872ebf7035ddde",
+    "csc-sarcasm-a-950/refit.npz": "1de2823bbfa9def0ae74e830e5799c11bee9a0602e525e873113853b990780c3",
+    "csc-sarcasm-b-950/calculations.npz": "affb98c532fe5198452d0e673b5354b893d8908e58fe06bc41f3b730f69ed562",
+    "csc-sarcasm-b-950/fixed.npz": "b3061ebc4b1ec7d2dd50cc3ef48065d001b9da6be610a6ca59f654d8635efbc4",
+    "csc-sarcasm-b-950/inventory.json": "db3c972c66b4e9a8d16b4aede209906d557a9a6811d04b7ae80b5f99cdefbf59",
+    "csc-sarcasm-b-950/point.csv": "639016b0b438474f6c71e2890988338dfccda4caea683083a48f54db048af408",
+    "csc-sarcasm-b-950/prior.npz": "0efaa139f142cf206609db3c174ecee162d0d20c7c73bbd014872ebf7035ddde",
+    "csc-sarcasm-b-950/refit.npz": "5279850c5da8f7666d5537e561ea6a8b74c8bc7c7419b8ca2b3c5af28ff82224",
+    "davidson-hso-1500/calculations.npz": "6b46e30a60cdd46d6798759f794cf3e2c19171b5bf15f8b675dec028ed7b2c21",
+    "davidson-hso-1500/fixed.npz": "0ae7ae3166edd4d680246fceda7dee1b48727246e7ba8cebf1f3de62ca6f73d1",
+    "davidson-hso-1500/inventory.json": "16128700b6a64d62626c34f4ddf88b3ecdff21e3431a05b513c3bfe0f8bdd7ca",
+    "davidson-hso-1500/point.csv": "80c320a4d992201229ae86ece92e2c0d6ab741a3044fd28093de315a05348560",
+    "davidson-hso-1500/prior.npz": "994eaf779dd42d691730a08a04f999073dc06d8049bbf94c99da355c14c04288",
+    "davidson-hso-1500/refit.npz": "ca88a53f3152213d83c157d44bf694e05c7ee4fb2eb811108fc31e80dd23876e",
+    "edos-sexism-1500/calculations.npz": "2d007186d54504140665baa5cb1f96501aa72f63a886c6538213dfdc450d30f9",
+    "edos-sexism-1500/fixed.npz": "69ab61e52cfb8ce788f38d9c7cfe4c3208be5b6fcddfa8c90d5f7a7e78482c59",
+    "edos-sexism-1500/inventory.json": "f46a44b8075f26abfbed9ca9e7e4ca720db8fbc9d282681c90c83afbb8fe8391",
+    "edos-sexism-1500/point.csv": "37b0e5d2651b0fac7632655d1d8793255317bbbe78d8df392568061c2685d14e",
+    "edos-sexism-1500/prior.npz": "5f31feb9e682d1917c379cc6c2035eebeddb409cbb1526975644f9bd45dd886d",
+    "edos-sexism-1500/refit.npz": "0cdfba21dfb9ec5efaea312f3ee5544baed92aaa5339a2e5075effd2f2847c25",
+    "epic-irony-1500/calculations.npz": "f0fa1d5739fcaf701638233dece3bea16a3d24a2810069990c26ffd769cb5b5f",
+    "epic-irony-1500/fixed.npz": "eec11e4cb194cec24fd2b84e006ec45ea72ae7f23d5bd8aa029e22fed2eb22e4",
+    "epic-irony-1500/inventory.json": "87d8fe1cd54539c530c8508997a2b6218627bd67b90a5717ba217e1253400275",
+    "epic-irony-1500/point.csv": "08de143736e0b625efcc81c4be0e51b6724253efd80e60797f488673446d9f8e",
+    "epic-irony-1500/prior.npz": "32b9e64d6a1164c3a8c65e64321461ad549347902ef7464a5b8d903a2f91002f",
+    "epic-irony-1500/refit.npz": "156752b6b8b89342c9f887d3ac18cadccffca18ed645c3d0c15a3df128ee2471",
+    "ethics-commonsense-400/calculations.npz": "432869c22c8e580ab0b10de0fd8e14a56198d34b4ae98b2a0ca65e6402ea27b3",
+    "ethics-commonsense-400/fixed.npz": "f8b880aa9335d3df5e1227f02b05c3afebc597dceec6c6951ad4ca4c39d63c0e",
+    "ethics-commonsense-400/inventory.json": "89b11ede2f05e60d492a92655bb1bb5d464451f9a3293e81ee281cba5a1ea2ec",
+    "ethics-commonsense-400/point.csv": "63acaeb3bbbcaa95a7e56e0a523a6e91c3ad4ef55aa3f513ed47cd70fa16522b",
+    "ethics-commonsense-400/prior.npz": "73cbfcfdaa5ab5b35e29bd33728810dc14be0f33568be155c2ccff745e168515",
+    "ethics-commonsense-400/refit.npz": "56f7f1e85cbfb14f4c6e418c4265a4dd9dd3bc828db8fd8925419e861ad38818",
+    "ethics-deontology-400/calculations.npz": "36804a1d774654584e5900ea668b8b9dd7fce824d85aa988dedb88a2316aafc2",
+    "ethics-deontology-400/fixed.npz": "f2bc70ae82cdf8b12d6126b68573af8cd02f69ceb12f39fe0abb2c7e1203deb8",
+    "ethics-deontology-400/inventory.json": "695bd4b05c9f80d2f7809ae158dad6967aa554b56125814b14ee1d127d0b8760",
+    "ethics-deontology-400/point.csv": "5267d53418e2b3bc31b086486dfb94cebc0cc493c0dfcc55713bfe51c57a6295",
+    "ethics-deontology-400/prior.npz": "73cbfcfdaa5ab5b35e29bd33728810dc14be0f33568be155c2ccff745e168515",
+    "ethics-deontology-400/refit.npz": "ff3284e77f465fcc9d1542b5192e116bad2bdc71e694976be58d74156348edff",
+    "ethics-justice-400/calculations.npz": "3d423979032dca175c359a7f7df07ebb7eafc1e2c529fc7c3569ef0fa520c5e8",
+    "ethics-justice-400/fixed.npz": "88d62e16b8bafd5a76d40cd0f77ceb91474ef594b9bc8606881d8613a4580fa5",
+    "ethics-justice-400/inventory.json": "381dd80917be76ecd06e4bb3cf8326342c6daf9d03856176cf96e70c361713ae",
+    "ethics-justice-400/point.csv": "bf0939bd2b864ca2e28dec3c0082d859e194f40a1f88606424dc1e3bbaeca120",
+    "ethics-justice-400/prior.npz": "73cbfcfdaa5ab5b35e29bd33728810dc14be0f33568be155c2ccff745e168515",
+    "ethics-justice-400/refit.npz": "96b291753a13d9d02fa4818b0ff9a27b9c2b1e1d0f3b1db04c14fa69792b4308",
+    "ethics-utilitarianism-400/calculations.npz": "adcd886db02f03d02bd84646d08192f5e021c9504f77aa06bc7f6b9983af8ac8",
+    "ethics-utilitarianism-400/fixed.npz": "83619a7130b9c12f5e5cc362b6a5f45174f02375f8049cecb3ad5bc84c00dd9e",
+    "ethics-utilitarianism-400/inventory.json": "7bf4b3657558499f2558db9fffeb665b20c39104e244c55e633fe5db1b167153",
+    "ethics-utilitarianism-400/point.csv": "37d25f56868cffb1f30fbdf8eaaa3473c2fed3480c4db5158fb0bcc19d41ec74",
+    "ethics-utilitarianism-400/prior.npz": "73cbfcfdaa5ab5b35e29bd33728810dc14be0f33568be155c2ccff745e168515",
+    "ethics-utilitarianism-400/refit.npz": "566268f70a725e3ff6f8fb21e0d997f305027f968bb04144488e54524e44b1b2",
+    "ethics-virtue-400/calculations.npz": "43c96d5c8ff5892d4eb8c2c7d560a285e22d0b5ec1842a8d8502e7a766e54632",
+    "ethics-virtue-400/fixed.npz": "7774340259a7867718fb5012baa70909d3e927384ec4c4b23b556f00fcf8b474",
+    "ethics-virtue-400/inventory.json": "80ca3d736d3e0448f4f79552cdfb9f83f4821fb187012f6fbdc4b1bd9aa8833b",
+    "ethics-virtue-400/point.csv": "8fd0a5742cb997c7998092f8c4900a4944f5cffa17189f1fc32c703271fbf164",
+    "ethics-virtue-400/prior.npz": "73cbfcfdaa5ab5b35e29bd33728810dc14be0f33568be155c2ccff745e168515",
+    "ethics-virtue-400/refit.npz": "40526e93930d54935bd3e4e59252af40b4f24a3d76b5a6414381164bd8a4fd7a",
+    "ethos-binary-922/calculations.npz": "3915e424933b2f8857f213348925798ef590ee821d7d89a80c1739d7a2609e6f",
+    "ethos-binary-922/fixed.npz": "4a12886030260cf206e6e0ed84ee952fe15ae88921124d89388153576dd24dbb",
+    "ethos-binary-922/inventory.json": "1ce33dbf080b751c2ffc764ac549d2c9d86dfb28b9dc0803ae3596a54d479c3e",
+    "ethos-binary-922/point.csv": "801070be6196779d214f05d7ab2e6f16669f4bdcd472621bebb05f2a21f4a077",
+    "ethos-binary-922/prior.npz": "9554744dd97d8577e2255dcaa48732d5cbb3b6765dea25a329eb8275a075fc16",
+    "ethos-binary-922/refit.npz": "b981688f5c39e237b134873483ed436d04d226746dc62f3b11118e792dd98fc3",
+    "frank-2246/calculations.npz": "3fc641dac072e0613bb8cc73169924551b095ee712e213fb4a183602623b62a6",
+    "frank-2246/fixed.npz": "0bc8fd110c3d50306150a1971c0d81a3c93c6e20f66696eedf9e90ea39fa4a88",
+    "frank-2246/inventory.json": "65ed5f3dce146c3a1fc9eaae8b3674c7b7332ea34ebcafc60c283c14855aec59",
+    "frank-2246/point.csv": "bb45a4e4a243a7219d83060d7a9289e1d2ff1bc6e0c21ed2703230aa53278d97",
+    "frank-2246/prior.npz": "f3fc29e805a9772e56777958b9cd6188b9895f3439d81f21458036be334b88c4",
+    "frank-2246/refit.npz": "bd8ef9d29326122d4e9c5209356f581b7e77104229c70f52c16e7f8ddc0b0d86",
+    "ghc-1500/calculations.npz": "b46078e6d897bd98545aff9e3344822ffe78c6ff68c955b51f678504ce952481",
+    "ghc-1500/fixed.npz": "3a5f02f1897d4214c7adefa99489c563bf083123db413ec769d0060c79a24d26",
+    "ghc-1500/inventory.json": "618cea88b628f85afb334f590d947fadd6fcdac01c3d63be0e22ffb3049a76f6",
+    "ghc-1500/point.csv": "15e3aad35fa2c9f1894444e580a3832c7fdc2b819ca4044db6f4739e7afba2c8",
+    "ghc-1500/prior.npz": "56208cf716680cc4043f32a99fb9a562532e1b5c41c66ab63411e8af92831c55",
+    "ghc-1500/refit.npz": "db89ad87139e7a38a803cfc5e30520f590a05bb5c2ef4459b9bcfd4e9ac0c3d5",
+    "hatexplain-1500/calculations.npz": "53efab65a16558752b6ea02be8f88a3f5ee8c29a35f8ab78c1334d33d0fa2241",
+    "hatexplain-1500/fixed.npz": "92fccfa4c87cfb787b3973aa4e0e296c8fc33ac0d4e77a382d858cb5ed54f826",
+    "hatexplain-1500/inventory.json": "0dcdc22b39e38842c75607d58fb15d0151fbeb313e1d8a2281d6f8a3016451d4",
+    "hatexplain-1500/point.csv": "d5fcf9355cded223220d30b379f75e8c3d6e3895d0371698c3ff31407994324a",
+    "hatexplain-1500/prior.npz": "afa91a5cc8eecc96d548b40841922e37d7dc99c1103f1588e25273b579ea73e7",
+    "hatexplain-1500/refit.npz": "ad1d26028d28fb7e579f93b59da9817d65062c9ea4f1283b591a988f9cbd87cc",
+    "href-pref-1191/calculations.npz": "6a647c5a4463187010ffebe0a6868c0aad8efc7dfb0bc25f50d4c35a60382742",
+    "href-pref-1191/fixed.npz": "84f0eddd2416def719b88b656047a22cb2d05006cabbb34a4f454fc4e74ff696",
+    "href-pref-1191/inventory.json": "76d82dc559378635a97cd140992dc52dec2f37e6b81e8d9221ac859e53894c74",
+    "href-pref-1191/point.csv": "35d605edfb870f998c09528412eb5b05ab787b6c07eff18ce9f48b931e0413b5",
+    "href-pref-1191/prior.npz": "bc916388dcf278454c752c5b9f6f2917a2a5381fbdd4c79337bac414fcd7b9bb",
+    "href-pref-1191/refit.npz": "05e95a5b0c2b434f08ba628024712fcee59bb490bee63d6c4cdcd98d88761d9b",
+    "hs-brexit-hate-1036/calculations.npz": "f73b9a75c563a49429b9bf872bde175433c72fa59b8ba5a8328f1e5e3cc6fcc5",
+    "hs-brexit-hate-1036/fixed.npz": "58c109e50879006a5cc62bdffbb3bff258a5a034d7a80111b26f0158a6ff2fd8",
+    "hs-brexit-hate-1036/inventory.json": "d0045464faf9fc4f1f19aec89ea30a3247883d3ec468341e07387b8a4417193c",
+    "hs-brexit-hate-1036/point.csv": "cb2995d8b2e0bf3b1cbfd6774b95e4b76df3b3a1bc259fa9771353db6580e9cb",
+    "hs-brexit-hate-1036/prior.npz": "1f5aebf422f94eb7998dc02604ceae8df536d27c9050833cb36a4edac3bf65a1",
+    "hs-brexit-hate-1036/refit.npz": "af3bb83d36c05ff36c68e2938e574295c6a6ed3c2e51bdab63595ead57e7bf37",
+    "hs2pref-1500/calculations.npz": "0544211a4f0ce526497ba23d9a9d40245f7df50237f11de0dc6d294d52bd3f72",
+    "hs2pref-1500/fixed.npz": "a0b9ea4e8b6de5482ccc330e9d2ad876c1d9f936f8df3f91aea78b00703be22c",
+    "hs2pref-1500/inventory.json": "8367db4f14da7c10c8cfb991ac05d441dff4d9b15415b761c80bc7699328186c",
+    "hs2pref-1500/point.csv": "735bad0aaead8a446bca94d3f7d67802625cff17f765d8bc32d96fb86a1eaaf5",
+    "hs2pref-1500/prior.npz": "d99be390d049d1f8980e893707b6f983cacb046cb1fe486ae5fbb2957d90210a",
+    "hs2pref-1500/refit.npz": "5beaffe645bbda6713a48d0ee53bb84edde543843e7503b0925e147c608a7698",
+    "itacola-nonexpert-1062/calculations.npz": "f4d04c767b4530bf23dd59135f4105f941cda6204b1440f537c01cbc25b7c989",
+    "itacola-nonexpert-1062/fixed.npz": "9e56e684e625644b03f7127e69e6096f607ab5891b53b37fe2ef8eb51f76b148",
+    "itacola-nonexpert-1062/inventory.json": "05f98f82320c5c58935cd60d8fa90e44a1169a4dd2ba08b084f6989d8650a7aa",
+    "itacola-nonexpert-1062/point.csv": "1116fbce12a9bc6da5926e496efc6151d1a46dc0d8967832136958f0de2e3905",
+    "itacola-nonexpert-1062/prior.npz": "3ce0d4e561797cc9399487afbce267690360dfee1996ecd0474ab47e50fee4b9",
+    "itacola-nonexpert-1062/refit.npz": "c6d8ad5f8ef41cf1a0568f2ef30f7694b89dc6408f26dfdef10c281633fde6f4",
+    "jigsaw-srp-1500/calculations.npz": "d162ef77a01af3d32f2d3f536aeaff29c1ce68c590b3d47dfc7f707335fad97c",
+    "jigsaw-srp-1500/fixed.npz": "5e660558aa08f652cc17beb213ab18e1fa9de2895b4cab2b2b5d7de375f3fb67",
+    "jigsaw-srp-1500/inventory.json": "0146a9396a3422058bdeb108ee1d59ded77c1771e4c5984f28a63f8842a61edf",
+    "jigsaw-srp-1500/point.csv": "8e44e8f61f2d7675115f9718644f6eb92188047920532ba8d0590a7baf23d0e4",
+    "jigsaw-srp-1500/prior.npz": "9d31dbda39f9b0ffe9187313cace6cc0d77ce8cf6886f9ea57686f19029af697",
+    "jigsaw-srp-1500/refit.npz": "ae036e07b3b4309ca7910755cdb48ce8f094804014679454ebc5bea8eae6776e",
+    "lewidi-par-qqp-490/calculations.npz": "8ce9550ebabee10d02988fe870b874169a2fab00663f1b4991185ac8e68d0c6c",
+    "lewidi-par-qqp-490/fixed.npz": "eb71ddafa565262b04da6487cdcf444d3adccd7de41a0fcfe672da737f968cc8",
+    "lewidi-par-qqp-490/inventory.json": "3e4c8904b8e5ec72269e0f898ffa660ef1608c994ab121765f5a1dccaa27be92",
+    "lewidi-par-qqp-490/point.csv": "1d1e5e1e89ea6da466d96bd6c699e8009964c6de6dfc9a6e3d04b08816493719",
+    "lewidi-par-qqp-490/prior.npz": "aeede19cb61e81a45a0ebdb63b35a4f7f97bdefa247d034e3194557dbc958469",
+    "lewidi-par-qqp-490/refit.npz": "694ccbd856bbfa74291af6a7eba5bda88b17d14463c8d81e4fe30556c9cd977e",
+    "llmbar-processed-458/calculations.npz": "d18829f37cfc14d5fd2f10bc85bc3a4f73669fdfe9ec5b4dfa30cc1118126a8b",
+    "llmbar-processed-458/fixed.npz": "c652746d3d613d999881758e8afad85d3e49d2829497ede0f806a128015f1708",
+    "llmbar-processed-458/inventory.json": "5b3137b75dd6fdef778ec737e594022e303715649102d7e3ef2d52cd7190c68d",
+    "llmbar-processed-458/point.csv": "5ef4a5c1964ab915281b10033fb95005a5ebabaae374bea23bef78e08dd386ea",
+    "llmbar-processed-458/prior.npz": "b5158878c0aa4578cf151c9c43aee133ce9ecdc7a92870b33314204c181edfc3",
+    "llmbar-processed-458/refit.npz": "f59e1d6eab86a074c43f1df07353b9cd221e7d8d238dd5d2c41a498b0346d799",
+    "mbic-1700/calculations.npz": "efceabae40de20fcb8a2fe5cfb4425347fc4a36d79a6f1dfce15e82b80f5f7f8",
+    "mbic-1700/fixed.npz": "9244f096366892515255970f3f18008d55c36f79f8cc2f1a48d04ae87979dffd",
+    "mbic-1700/inventory.json": "d3fa9284f6a8dd0a07747dc765829a209516d07373f1b54e767505018023ccf2",
+    "mbic-1700/point.csv": "60fb6075e48a7069ca7c306613103192c2f99d9ec1dd5c39efbb8da4dc6425b3",
+    "mbic-1700/prior.npz": "df1ca56c6dbece0df03ac8b7607e87ebef92b5bb6db889c4834f677dfce52971",
+    "mbic-1700/refit.npz": "ef5a5e0facad347b5c5438bdd640d6717e523660e5b94815f947e4d352041ac7",
+    "moral-stories-1500/calculations.npz": "88376bf1e1e0a1c5cf3cab237248c259511600134d2d91bc833981fba4b8e738",
+    "moral-stories-1500/fixed.npz": "9320d2788e7cce73854a9549bf2887535e289c01767c3256ec2d49da0ee6e7f0",
+    "moral-stories-1500/inventory.json": "4c9ba45cdc6081f96f4d88f9a46e89d1088e683d21712e02a776d77e877e2609",
+    "moral-stories-1500/point.csv": "9d7f8d28751ebb3b66845d90ed0f0a81d7df5bc38488dac49a8bc1fc1ba747d4",
+    "moral-stories-1500/prior.npz": "c4b4c459c3d9ce73cb6a2c9578b1d4284c0f437ee9f9eda89b284edbe629a13e",
+    "moral-stories-1500/refit.npz": "e775d6bc27234f36f24c39eb34be5cefc721c0f2372f286ca74501f638e09607",
+    "mtbench-human-1500/calculations.npz": "7404f44c1ca67d7072911d53ccf242c8851f60c12cbc5d94f31b17c15e1be133",
+    "mtbench-human-1500/fixed.npz": "695f6a555fdc87b79d87a240897b10fd7630d75f5c653dd022674d3bff9bda9d",
+    "mtbench-human-1500/inventory.json": "92dfd3ee0638cc532ec2285266c4049a3fa074b8d90c6f04154661caef0bb430",
+    "mtbench-human-1500/point.csv": "7c76d40eccd66df39a42172b85d416b9eafd0cce19e4f6320af1d6a2426047b5",
+    "mtbench-human-1500/prior.npz": "ee92da1e51921caa560e15b04bb37f03e93d84edb6f1b44239a7f84b0e35aecc",
+    "mtbench-human-1500/refit.npz": "d9a6f804bba765ee9bc543d125157a8b988f2b869772b2ad902ed24f76acf16f",
+    "multipico-ar-1500/calculations.npz": "3b5bfbdc185fb84bcfa6cabb14c2d345de09fa8b96cdba0018434dc830ef61f8",
+    "multipico-ar-1500/fixed.npz": "c178cd3f6ed75a242643479253c29614d26371aea28269f09a889646172cb0bd",
+    "multipico-ar-1500/inventory.json": "97d8a947b31edd67f622f466a89d2a181a672a803bf5f66157f203c1bbc5aed1",
+    "multipico-ar-1500/point.csv": "21cc7b4d0044b75035f230391a8c689afc34861dfa428765613a90da0cdbad49",
+    "multipico-ar-1500/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-ar-1500/refit.npz": "cf9e5d17ecd2e9adf26c1d000247807f0a7f6a23c0b450f6b7c3f26e5b6a00fc",
+    "multipico-de-1500/calculations.npz": "65c80438e5bd046167e04ba8b86720e75e2e1015c06a1724dc1c8b5d72aabce0",
+    "multipico-de-1500/fixed.npz": "7d255e85cf94e4cad3ba7c6fbd1cfc1d54062bfa36a04fc57680f80c84c9211d",
+    "multipico-de-1500/inventory.json": "2323211cb1c16ac39582c5ea297e6f3de8e95f24a7b8e6d37c636e828e580ee4",
+    "multipico-de-1500/point.csv": "b5e36d7fbbdf2d3c544d6d71a3f70942299fcfeb281b12e9eda384b0a02beb26",
+    "multipico-de-1500/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-de-1500/refit.npz": "0a279200dc42d5e1bbd76dfbf1bb3aff9746f35d67a24b953566b472f75429b1",
+    "multipico-es-1500/calculations.npz": "9b57bc398884f3e2ade69c7d5455a59d009475e5764808735ebd6c986443a3bd",
+    "multipico-es-1500/fixed.npz": "d0625c64d6fa0e778d8ce1c3103559c7f44d49369294c24a159fadc206258145",
+    "multipico-es-1500/inventory.json": "2f41a4224088ee40a638972c46cc63a2b36afa6e35aa78f31d9bb92c5e11bdcd",
+    "multipico-es-1500/point.csv": "68bdad002f64e60ef98021164da7756669f18356906c3dba8cc0398abbfa0ed1",
+    "multipico-es-1500/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-es-1500/refit.npz": "2afbcfa305cac7def9f714f53b2233e45fba9d2b0a97118070fe45fe9c465629",
+    "multipico-fr-1500/calculations.npz": "c7f5c5ab8722527279dcc1483b5619c606d3ff7ea717bf9cadd5bd47335511ec",
+    "multipico-fr-1500/fixed.npz": "9537731ce3fce5536fbf87a7b0d710473471a0728f0e59c481d182c12d6a7867",
+    "multipico-fr-1500/inventory.json": "1cedbd742f375f6b29fc7203cd01420463d67317ab93f1a161bfb9bff0ed6e2b",
+    "multipico-fr-1500/point.csv": "2d0eaf3eeccf7d4805bb029ccfb3eeadad7327bdb1c837591b940696946b5c8a",
+    "multipico-fr-1500/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-fr-1500/refit.npz": "59a81a9814a6dd2f513c67a0cd8577dcd3a928deeae31e9ddd51097262a5c199",
+    "multipico-hi-786/calculations.npz": "0d9653d85e28b15615c6fb27616cbb76bfa4f23245c62e8b76d8339cb71a8922",
+    "multipico-hi-786/fixed.npz": "1a661de32d9c14907daa5df2704691e0f475a7bc60f8de1faa1863623f5b7b0c",
+    "multipico-hi-786/inventory.json": "5203d162d02622fa53e51634d0fe94d3d20203aca0cc86daa8fe134ef286c0fa",
+    "multipico-hi-786/point.csv": "b91c21afa4751175f8696a3a45801748a493bef516f607ffdfe57cfca7a4c943",
+    "multipico-hi-786/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-hi-786/refit.npz": "a1c175cb217cdb86016587725ab2a0e86354bf25ac054ba595625ce3699cc359",
+    "multipico-it-1000/calculations.npz": "d972a58f1608f5394a9fbbf53381808f877c081b0ec062096b260cc577b29bfa",
+    "multipico-it-1000/fixed.npz": "d279d84f0345f691b2582281a6685171085940a1ba2540fe521aa87d962985b6",
+    "multipico-it-1000/inventory.json": "3b0e26b696652d74326751eeb28c9b763e4ba01261091b3e2c5fbb749ebc2aaf",
+    "multipico-it-1000/point.csv": "82795dd05a09df7114a770c29303321a8908f2c35393e51212dcf7b859724efb",
+    "multipico-it-1000/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-it-1000/refit.npz": "1314210e6d9c94f3c3f779766fca16d81162d0b1596fb3df4268d383fc26cbc7",
+    "multipico-nl-1000/calculations.npz": "ab623ffbc7a3618ae15f05c0c941609f3f17e03916f8332669b6e63f5fc57c6a",
+    "multipico-nl-1000/fixed.npz": "463e6836c66e10ca0a22d1f8df90bc28472dad2d52f75a40a4cee1a383ca9439",
+    "multipico-nl-1000/inventory.json": "8b4260b1e685d3de7e371e2c326f2157f7fe2f11280cf8aeac9ec4505dea9b3a",
+    "multipico-nl-1000/point.csv": "2634d323ae938123a24e94ceda9c466123ac12ef907db11579fc69da08a229df",
+    "multipico-nl-1000/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-nl-1000/refit.npz": "25d065062017ce2b8769c75ec3cd7544378fb42c033bfdde857508e201c9720d",
+    "multipico-pt-1500/calculations.npz": "8b73535f68f9eb7f189b3559dda6e5b3a5bdb09175e569c56dc0a69d80b0cf5a",
+    "multipico-pt-1500/fixed.npz": "6eb1fa33b68a854c7ab8f7dd09a5a3afd7655e10b02584b28291740d6523e0a9",
+    "multipico-pt-1500/inventory.json": "f7d50dfece86b030c041adab9acd47d94a7d2c1da8237ea3e1668004433ddbe2",
+    "multipico-pt-1500/point.csv": "8d0cda1bf6d73b294e3cdd0f9b3f5b2e6c25f1e348f4add95180405301f36473",
+    "multipico-pt-1500/prior.npz": "43adfc5792db2ed614c24f608511d2774569c088196e2720f819f06a92101d47",
+    "multipico-pt-1500/refit.npz": "ddf37f7f7067341db5c879091e357c1db722ffbb4f185cf60f36a9259b853266",
+    "multipref-1500/calculations.npz": "c584ece492cdd15da9f7ed998207a73e41f8dae05c7f9c5cadd3236801c883d9",
+    "multipref-1500/fixed.npz": "32c486a55ab789ec3f6feb593cccdd2a39e3a705eafc30925fa499e66850fc50",
+    "multipref-1500/inventory.json": "74a9b06bf31b092a4f3d951b166ff4957711c00fbd7960e6a734e383d5c9106f",
+    "multipref-1500/point.csv": "7f769817985c0e1327f705669a89566fa864d0990d61f41eae262d77518989e9",
+    "multipref-1500/prior.npz": "131454e303660624c2c13edfdc7efcadd28e4817fe7efc87b1eff8c6a7fea295",
+    "multipref-1500/refit.npz": "b1c601c0aa97aba5dfcc872dd15f4299eb0cf40501902a3a4d7e4ba1fcf582aa",
+    "nq-dev-2000/calculations.npz": "b3b98528b35990d012b1a13ed14fe7c67dd8bc62d21323ea51643e1f129cfcad",
+    "nq-dev-2000/fixed.npz": "38f1af33e93b3fb714edc652cd2d8a4e3bb754ab4b1217793aa2ac9f8678818e",
+    "nq-dev-2000/inventory.json": "1dab85d472da77857e2dab3f305fef765d543018eb929e398c50f14b9d08e421",
+    "nq-dev-2000/point.csv": "5a8d1e4011e4af8e29dcc41b88b3f30b6979fdd0f2640902bb073c4160b7a26b",
+    "nq-dev-2000/prior.npz": "f20d332068b54451ad55c5cf99bea2e3ca559bb3d4e8116eca30905086e32bf0",
+    "nq-dev-2000/refit.npz": "43d821f2692ccf5617095bccb5e9d2d4facda03d47795f129ef25994c03ae117",
+    "pandalm-900/calculations.npz": "043ae60fde056ce01564e859487bd09c492642abda9ece3cc70c31e1dc23fb0a",
+    "pandalm-900/fixed.npz": "e76f6adec2f173884a53bc9060b6859059728863629487ce6b888d8e9a9e89dc",
+    "pandalm-900/inventory.json": "cc1203ecb8e33d03708eed3419074fa275f4905d6a45df39093fbf5d9e72b74d",
+    "pandalm-900/point.csv": "03165c35e820afaf8b5aef1d205b76368a613503ddca5e92cb2b7cc6ab1d1156",
+    "pandalm-900/prior.npz": "117c0b078e8e2016ebc2dc0a0516a36735ab3ea034345d9a1bdb3c2ba382b0f7",
+    "pandalm-900/refit.npz": "4aa8d0cdc61596512d080318cac10aa9946765889db1099d3aabd8d5f8d0bcee",
+    "pap-1500/calculations.npz": "b1fec75ddf565fc2436c319a2dd1641c1e968209d0a0f5f9e0fb47c6d41eb9e3",
+    "pap-1500/fixed.npz": "456da93a1d18205b1b00d9c90dedcf5aa817127fffa4cb37db5c9c5d4b75b7d8",
+    "pap-1500/inventory.json": "2ffc0f7a89646e348eb0890a07b896be19273276dc9ed49f8f192cef2dec7b73",
+    "pap-1500/point.csv": "8a89198a6a4daba8f113504333d9fa398f5e514cd8cd8a8dc5770dd194dbc2ad",
+    "pap-1500/prior.npz": "40f671e827cdd159d6fdd4667df87b93628fb70579e37a7127690b7518313d01",
+    "pap-1500/refit.npz": "48408a51aab449c80cd1fc5594ee3f4183970da137d7c5533e447b18db001937",
+    "ppe-human-ab-2000/calculations.npz": "850035af12ed247e25539ebf07945fe3e3be181283e1ac2ed79f584effde6ed8",
+    "ppe-human-ab-2000/fixed.npz": "1c110ba891e50f7148795cae82c8ee792d7e99ab01f615e620471dadc70fb170",
+    "ppe-human-ab-2000/inventory.json": "a9d1c7115199076426408b4b755a5e54f5fe03cff3e0e0e715e543f436087382",
+    "ppe-human-ab-2000/point.csv": "4eaa0df2382b9649c115a8628e6302a53cdc5ec8e6dbb10513f7ee211b38aaf8",
+    "ppe-human-ab-2000/prior.npz": "c91e4d846374ac18b0bda1787121e15db4a7e9c488da996ad8853c1508087bdb",
+    "ppe-human-ab-2000/refit.npz": "7a2ec18f4c7bd5e2ee66618b05fa5360062bd3d8ec541283662f4a55e8a8ecf3",
+    "prism-pair-1500/calculations.npz": "2ac28d2e92783f4bdb7d3e9b9133c0acc5cfe34c7ef08be09bf9736eb2fcd535",
+    "prism-pair-1500/fixed.npz": "5814002a81a8bbb57cbdd82622df01f07ef5f2e6c3b310984290ec03b8485fe4",
+    "prism-pair-1500/inventory.json": "ecc882935aa8514e357783b0b37c6228feef8b13c3c1f250e6c95d9ba63f4413",
+    "prism-pair-1500/point.csv": "98be1b5055e764c52b36741c74aa880ed92f25a0715d4b265da3699cc3ead0a7",
+    "prism-pair-1500/prior.npz": "a3cda4dc646efebc95eb07c63b28b9e484cb0ca2a6da80d74fc9de50309a9d83",
+    "prism-pair-1500/refit.npz": "19eb408ddb3e0e23ace7c7e7b316e347b3f49d1cd7854cce15fe3d267f7878a0",
+    "qags-cnndm-1000/calculations.npz": "a7c1dd5d49c23aab3022acbfcc1a8518fdc439ee02e156cb6287063e795d89e2",
+    "qags-cnndm-1000/fixed.npz": "ea7e2749056672ace42dea267bb5e1457a6b4f1b8a26fe0e0d0cbd5fccd0a56b",
+    "qags-cnndm-1000/inventory.json": "86860c3edcfb7a01a03a707d433622becb67fc8166c44e66dbeef122ac42f707",
+    "qags-cnndm-1000/point.csv": "95fe9783bde9e87e597db20fc283ad01f74937a402700c7b182a2d5fed416a57",
+    "qags-cnndm-1000/prior.npz": "5783597e9c9a964ab09b11a33c348e13fc78cf64b92b65234d1e2a8fcb2a5fa1",
+    "qags-cnndm-1000/refit.npz": "c149a4d529382c4b25e647bcb1e93e05c5a43144f413506c6164fa8a7cbe1075",
+    "qasrl-dense-2000/calculations.npz": "38381516c56789ca4d368cf6a80e5b1caf3f3b44f5c496bba746e25ecbfc9839",
+    "qasrl-dense-2000/fixed.npz": "1c121fc099e534f83626e96d24585b23a43355af3a7f608f43e45da9ab327e76",
+    "qasrl-dense-2000/inventory.json": "fd6973c81e1e2f5ce4d9dc64690937df9960c3b75336133ff0dd4c4de0d0970b",
+    "qasrl-dense-2000/point.csv": "db8daf1641aaaed6b5920dd81b29860210da89fa34f231b49e7938c1b23005c5",
+    "qasrl-dense-2000/prior.npz": "4d02163da8ed0965428c5fdd30d8f96bbb122c90b6007e1d0e07701da3901e18",
+    "qasrl-dense-2000/refit.npz": "409136455cbe5788f265bcef22a5e855f818d5704dbface09ed6efc24059717e",
+    "rodrigues-2000/calculations.npz": "b226e6f3b536c350d4e60cbc62edbda512489cac1b4d87f8c9c1d1387f9ed8b5",
+    "rodrigues-2000/fixed.npz": "b7184b1c975771c314e3e086d2e3b087298d37f156bbe29a7f16ce76ae156969",
+    "rodrigues-2000/inventory.json": "d031cacdfcf3a21dc8fa145ac0a55413ea143cdf07dbb5dda429c00ef0644437",
+    "rodrigues-2000/point.csv": "7d62e9db73077613e6ceff5fd548f1b6d175bd3e5393ca63099ef9a29d6989d3",
+    "rodrigues-2000/prior.npz": "45ca830b1aa3fdd9d302430ed9bac3f533ac711dae9193c25daf402d5102ee1f",
+    "rodrigues-2000/refit.npz": "889ecf2557e46fd2496ce63030f87cf32a31ba03bd9f79e4cf8dbf307d3d5270",
+    "rucola-indomain-983/calculations.npz": "469854964281c7c9e9708cf07ff6371d5cc84a39c1c7776540e1bc96627944e0",
+    "rucola-indomain-983/fixed.npz": "21a2305737bf3f4722a5d83713d675332e5c87a2356331729243ab5625735d45",
+    "rucola-indomain-983/inventory.json": "cbc11babf8e65dd79cbf1de8b4575f666a86f6a580d04e024b5412477d013cb7",
+    "rucola-indomain-983/point.csv": "313069d093d1c0954e6ddc8b276ad4dead00e2330430076d4f30a05715e19242",
+    "rucola-indomain-983/prior.npz": "f0bd2960971d5beae8307516ba3e6352555bb58b98f6c746bcba20856aa55fe7",
+    "rucola-indomain-983/refit.npz": "818eda664828fef301c8915ae387d7fa0389337622375af2afe1e1c8d1a723d2",
+    "sbic-offensive-1500/calculations.npz": "e02c642fc155f79aef192083d52c7ac3feecd75bc555371c76a4ee4e7ecfbe49",
+    "sbic-offensive-1500/fixed.npz": "70f38905fa890901da3dc5aef3bd409053caf6fa6e20620d7e2ab18e47cd8dd2",
+    "sbic-offensive-1500/inventory.json": "5ec7f41cb32e7934df3061381be4e01979314a2a6bc28ef47c611d7c27b4a63b",
+    "sbic-offensive-1500/point.csv": "589b592158f88d0368358403be6ae8fa1e61912729ae7ee06c56fd0c2d533d49",
+    "sbic-offensive-1500/prior.npz": "182da261f7562c3a471dd6c023360ee3c5f8e28d2ee3d5e6eb84cb8e445387c9",
+    "sbic-offensive-1500/refit.npz": "4fc745f580ab4ee79247e9f2c49e83fdb0a036a8fc1441920fe7ec16b8f96c9d",
+    "scruples-anecdotes-1500/calculations.npz": "bc4593e7889aadbc2d8560e5f05bce7633e34ea545b7af07b9a8eb1b992518ff",
+    "scruples-anecdotes-1500/fixed.npz": "3c74c660d2e0701c97212e4b80820321e75a364a335c2966d8f848071de0c379",
+    "scruples-anecdotes-1500/inventory.json": "04f8f897b2e6b8ecb30eea6664dfa552cb08b56a1b8c7c25948b50fbdc135b0c",
+    "scruples-anecdotes-1500/point.csv": "dc2f1332d53359c60a6f5a5df4dd90b572399360e7215a10a482a278c052fd27",
+    "scruples-anecdotes-1500/prior.npz": "ff8d52dabdd94f02736eee51c0d72eae41f1e470d30650cbb686423c7c046b11",
+    "scruples-anecdotes-1500/refit.npz": "0873cd1101344464063b9220f25b970f55786e36d333ad741793ef55707edc99",
+    "scruples-dilemmas-1200/calculations.npz": "e7c81d9bbad182df7d8bc6d43913888e1518a9e4e9172e7efad165632f3aa636",
+    "scruples-dilemmas-1200/fixed.npz": "0cd73c882c044ebd2d8b8fcfc9804996e95c097887b781e52f083e06e757e0c9",
+    "scruples-dilemmas-1200/inventory.json": "59abdd8faab42ac4101019548692714d95960ce067128c6adffbf9686cc94a26",
+    "scruples-dilemmas-1200/point.csv": "bd6fc3eb991ab6bb1cdf48fbbc2e9d78634aa3cd4c84567b61a0edddf76524eb",
+    "scruples-dilemmas-1200/prior.npz": "96aecdc5b09a3e807c6c440cce42a434ba5a90196bfda9cecba6ff1a23c0f952",
+    "scruples-dilemmas-1200/refit.npz": "1f0500d19fe8b8a53c8da1826e4df496cc63c1c913d2663b286763f5cf467381",
+    "search-arena-1500/calculations.npz": "69c744f4405c32a55ecdd49fa3e261b114b2e1f854e5bebf664c1e010ed24c1a",
+    "search-arena-1500/fixed.npz": "5023f2c302ab6d92b0fc157bd24c11fb6064781beb03aab4d9bd133eb265e80a",
+    "search-arena-1500/inventory.json": "816adcd99170bbe95add8a5c8f65d4ba2edc3fee7cec52444416cf1983d3588b",
+    "search-arena-1500/point.csv": "771ded42211d53116af56c678ce2cb72ddbf168f31547a084c8c133127254f69",
+    "search-arena-1500/prior.npz": "83e833703bab7436084e065e53f4980ec73c56b7c8624f5cdc3f3757908979aa",
+    "search-arena-1500/refit.npz": "ccaf7067af5bcf688057fdbd3cd679cdabc2f9ac0aa8c32605d66df975d427ed",
+    "sff-1200/calculations.npz": "3d26407123858cbf3cee458f51dd57a77b7382b7f65fe0f4eb46a06db8d4b85a",
+    "sff-1200/fixed.npz": "c508ced821f5680bf4640189f50522b9a12bd3df7c506c4564d382a0a5625544",
+    "sff-1200/inventory.json": "267f913df841737c619289b651cc244fbd79d989a58aa65a3077f0c22e16af31",
+    "sff-1200/point.csv": "cc6cc4e8b670e2f27dbcf655a2ba2c946a3d61f07f36193ee244b8e4d2acf2d1",
+    "sff-1200/prior.npz": "dae21272d129d7a58f12b199ea5928fa5851812a97d43600ff785f6453030d69",
+    "sff-1200/refit.npz": "3bef3c2185db1ce237a3133b0d77fdd20e4d2827067c01899439a404ae6be34c",
+    "snow2008-rte-800/calculations.npz": "24cc6a455dc83d328cabb9cff27e590af57eb2617d68b48458b5b97b351dda9d",
+    "snow2008-rte-800/fixed.npz": "df9e5b71da2ddde166bedd343585715202a5b4dc46391f5c8358ab67a95b38af",
+    "snow2008-rte-800/inventory.json": "d1cc53d17d4e993773649398e6b7dea7e8d84c41f45197bdae4179cd299d5bbc",
+    "snow2008-rte-800/point.csv": "9db54df508f92c13050afccbdad5b4abbd155bbc17b1b0e595ce73761d409e1d",
+    "snow2008-rte-800/prior.npz": "d54f38a56a6ec306995e34bed16ea585797d9a3c0200fb57172a3f171b8674eb",
+    "snow2008-rte-800/refit.npz": "42b3336f5e53a14e91efea46b17f9b1735a746f35751149e86e77b02a69f13b8",
+    "socialchem-action-1500/calculations.npz": "cb3ee7161660381b5dfc8c282bfef4a569b9d575cdc449c494946e3822190d71",
+    "socialchem-action-1500/fixed.npz": "30f8c00c303db67a96b39a87dd2698f11df6ae866715efd74f12b49e9379bf48",
+    "socialchem-action-1500/inventory.json": "899b913906628770ef5d0703d4216229b2118ae7e158e222de0da0e491031b39",
+    "socialchem-action-1500/point.csv": "b5aebf2af126959b3c7ff153c9626bb947aa5f7e4ddef607310e44fcb058b5d8",
+    "socialchem-action-1500/prior.npz": "5c448509065b3ca79bc788826f7f3a54749ec48004220476b789d81cf8107bfc",
+    "socialchem-action-1500/refit.npz": "c6deb62edb6d515e2c5bfe7e8467da544d8cca5161c545cba9e672dbe2a5de9a",
+    "summeval-consist-1600/calculations.npz": "9783eb5727c61373d6bfac4a3bbe396e42d3d0016f66eaaa7363ca688ae0e360",
+    "summeval-consist-1600/fixed.npz": "1663486779842427a780246ef34ee2e2b46b9893973a9dce9516ade8613a7902",
+    "summeval-consist-1600/inventory.json": "9e97c086c115d1e744bf7c2ebd8d6811fba3d8f3df704a8a07e2394f0ed73048",
+    "summeval-consist-1600/point.csv": "3d3694bad5ffa90ad6296678afe0e3bfbcf5a737941240441dec0c7a37d95b78",
+    "summeval-consist-1600/prior.npz": "d6d812e1bb0f5010296d9b18ff38a8ba6bb43a7bd6e8e07e8046fc57a72f46c2",
+    "summeval-consist-1600/refit.npz": "cee1a6a8abd0babdfa4d048c11c7014b3977dff07675a88d90c11d629ca836d5",
+    "told-br-1500/calculations.npz": "ab35bfd1d6579233766989816ab408f950c0b07276b87002a019d9e0e0714740",
+    "told-br-1500/fixed.npz": "a5fb14c7771a729235e91caebca32167a95ba4b495ef1f3a530e3a1c0574d7b9",
+    "told-br-1500/inventory.json": "adc196e402165e85d4aff46bd9196eb53baad8c0c81733a3bf0f52b1e8636f48",
+    "told-br-1500/point.csv": "8d6b24a3606b3e4ba05b96eae7a00918742f0e7186c054118730b02861f2befe",
+    "told-br-1500/prior.npz": "af4fa6d1bace27d96a323e5b572d2d800e234c144338843e8783a956976d4a3d",
+    "told-br-1500/refit.npz": "fcf512831fa9b265b4233abe5bfb395ad7549e5ed0d76416d54bfe545eb2c46d",
+    "toxigen-human-1500/calculations.npz": "dae8d24f339e82c2fe86d5432a77c4ffc6180d4acdf34efda5bd396a7f70af2a",
+    "toxigen-human-1500/fixed.npz": "4b5bdb4921022126248dcbf2e85cb050df8ce6d58bbcc7cab6185cb311270a6c",
+    "toxigen-human-1500/inventory.json": "2452bcb6952cff1ffbb23831e7de41841d461f2db9df57daa474e556ecaf46ad",
+    "toxigen-human-1500/point.csv": "d2873e1a0c8261bc0790c0488422e27fb759c05e5462e3c555764f217cf43666",
+    "toxigen-human-1500/prior.npz": "0b4f18106346c0d5013995417a91f90cebf26e5bcd995f67de4ea8de578ab7ca",
+    "toxigen-human-1500/refit.npz": "c4476e9e9a2a7b395702e22d03a5de1b73334e4d93d60958f73958471b49e09d",
+    "ttcw-504/calculations.npz": "06f91dcb064c1e907c1b62f033ba9fb48f8c3a7b325a642dbca276b1c9b584b8",
+    "ttcw-504/fixed.npz": "5724472357811e60804c19aaab3ef3be92b389992206189c9ccff4979082abaa",
+    "ttcw-504/inventory.json": "62318b3a560c431502be8c7f36bacc1e9d9093a34ffec09a6bf153918f3f8575",
+    "ttcw-504/point.csv": "ad2121d8872ffb13f3ccf4b84410319a874a189ad6f8f62dc7af9be3484ff10c",
+    "ttcw-504/prior.npz": "bb483fa597730def06c337b53592c60a1b220b4fb7b99861f77d992b1864bcb0",
+    "ttcw-504/refit.npz": "6fa5bc5841cb1feb3708ffb24552f9a84fbe56e14b8e3c780bf57516fee89c8b",
+    "ucc-hostile-1500/calculations.npz": "4437c0cb3bd854afe35b364eb12d6bc94eb08961dc069698a99918c392e1dc80",
+    "ucc-hostile-1500/fixed.npz": "015ec8755a1356e607e8062ecf9a88df248b250be955b22ab42ea5f3399b23a0",
+    "ucc-hostile-1500/inventory.json": "ad45efa0f7add087b7a3732aa9478b212ea742eae6091ebcedbae928381c16ee",
+    "ucc-hostile-1500/point.csv": "71cf7f9fa3ffa7c267dbd13be9e449195fe064911e35793c8b84a9c8370e4448",
+    "ucc-hostile-1500/prior.npz": "639530f1baafbea1d6a4d8be69eb8595dda6add7f83622a56a0c1864dc9f2c72",
+    "ucc-hostile-1500/refit.npz": "c96060495c992caf9bf3b8b6c4a5d5f55603f453a767721f53fa40510069fe95",
+    "ukpconvarg-1500/calculations.npz": "0bfd1764e7e061763a6319e734f4eb7a0db169bed53da8556b6cc712b54dd336",
+    "ukpconvarg-1500/fixed.npz": "18dee92b7f092787aac3c4b18aca07cbf3a9e61a0230a76387a682868a19e4c5",
+    "ukpconvarg-1500/inventory.json": "e830491be3b6cab3d8a095453259491a0b231cd880c3552a17f82649aa9f43d8",
+    "ukpconvarg-1500/point.csv": "67389b483f4ba955c5b28e11b43a4732731916041149943eefaf72922f9fe4a9",
+    "ukpconvarg-1500/prior.npz": "393ec2754e1464b56407f46c80b797d9560bb5dffac4e0116bf2da408b46d014",
+    "ukpconvarg-1500/refit.npz": "2b150e4ccd296ff830041389c0c89a6b590aff60fc962083d16f4473e7badf59",
+    "venanzi-sp-500/calculations.npz": "e2e33c26734007ba33e1e5394e0605241a2d208de91ffdb56936076d01f28bee",
+    "venanzi-sp-500/fixed.npz": "cca5ee4143ea8924456edecf91e48b7d260a03ecbcc3d150788051b895eb6907",
+    "venanzi-sp-500/inventory.json": "35ff455b660cc594f0fc08b52f3da939be2f66032e8f06c258a3351d7c8fd04a",
+    "venanzi-sp-500/point.csv": "67e10c289157ad9a355c9fb1da229bfd6d1750166441e7b7ede5b8e53ef7dc42",
+    "venanzi-sp-500/prior.npz": "45ca830b1aa3fdd9d302430ed9bac3f533ac711dae9193c25daf402d5102ee1f",
+    "venanzi-sp-500/refit.npz": "e5973d300e9034656792b4236ccb900a2cd9cb3f8677d238744657aed20dd89f",
+    "webgpt-cmp-1500/calculations.npz": "357e23d9680f94b0e1857c4819e31004f75a0ad4cc5ff2ff695b9c8b924d37b9",
+    "webgpt-cmp-1500/fixed.npz": "0aa144c1aac859a34b671312b1170850865cfe10045435c35e1d24d59ebdf2f6",
+    "webgpt-cmp-1500/inventory.json": "205677c829c8441f91467a10142b8f4e3a2e3d04ffb3e5b282cf91fdb25a6d39",
+    "webgpt-cmp-1500/point.csv": "cfcb6468f941d85324550f9e94918099793e046aef975d635e38f6e02a809d82",
+    "webgpt-cmp-1500/prior.npz": "dc1084cfe687defa4f4a11db8c80018ed87d1c2478d2f257d16c9a020858b68d",
+    "webgpt-cmp-1500/refit.npz": "9f2acda263fcea0a48d7b7a9b896420ec6c4fdacdd82f99d467596b7d3217a60",
+    "wiki-aggression-1500/calculations.npz": "4579666c89cd5254e349562987067087a273731ce0526a54f1e866d4a2a3ffc8",
+    "wiki-aggression-1500/fixed.npz": "900213164196906a66d7e5f09cbe141c35c890934180141d45eb540d61a9aa78",
+    "wiki-aggression-1500/inventory.json": "984aa02eccd0aa6c278aea9d189523cd322bb85c09a84d014c4e8c2084003f81",
+    "wiki-aggression-1500/point.csv": "ca31648bd009f7c52ec4429ff29494a6a09ed4dd40bcab70758d4cb181ef830a",
+    "wiki-aggression-1500/prior.npz": "9104f1b973e538f583faacbcfa707aa8622c5f45ecbf19d5546ea56096dc9efd",
+    "wiki-aggression-1500/refit.npz": "72467e515b86e0c6b5f730b6528f016a2d8669534dd078f474455ac05943017d",
+    "wiki-attack-1500/calculations.npz": "6086b033646ff13fa5e5b3cad6a846a3a1857aa0a225ccfe3e9cdb014be32da4",
+    "wiki-attack-1500/fixed.npz": "3d78a125dee470bb6835568fba4e12614e560fc0e1f5ccc61efafc1334af2694",
+    "wiki-attack-1500/inventory.json": "fe3a89b9f9f1b736efd8c0320afc0ac47628a4a52b661f6593fd96ff497ca2e0",
+    "wiki-attack-1500/point.csv": "e970f951e1ce9c7b80ca192723709874f9789a1f205234e643fbe529b47604d3",
+    "wiki-attack-1500/prior.npz": "9104f1b973e538f583faacbcfa707aa8622c5f45ecbf19d5546ea56096dc9efd",
+    "wiki-attack-1500/refit.npz": "68ee4793e625e417b4c3be967a489309ca9436e8f5357e47e1128e1bb9226561",
+    "wiki-detox-1500/calculations.npz": "a75d97a5432ab7b8ebbc92b905f9c093ae8b0ad608ceb7664f77196d5c367d55",
+    "wiki-detox-1500/fixed.npz": "67e4a273ae63078b8fc47961c5d0245a905013abb8abd95573773bb35e4d471e",
+    "wiki-detox-1500/inventory.json": "6fb0dd20e0b2d99f982ef156c1dcbb016fd0c12339bf22235631177c3c2de183",
+    "wiki-detox-1500/point.csv": "fa2cb69f5c57d155f1c4daaf59b779bec92ea46f8824eab9a90d5d78887fea1d",
+    "wiki-detox-1500/prior.npz": "9104f1b973e538f583faacbcfa707aa8622c5f45ecbf19d5546ea56096dc9efd",
+    "wiki-detox-1500/refit.npz": "18f1343e56f8704bc112553525bc44d4ac7cb177689538244b15472a757eb91c",
+    "xsumfaith-1255/calculations.npz": "8f40da8312d45e66875ecf7af434e4808bca44df86e0eecd05558edcabf92854",
+    "xsumfaith-1255/fixed.npz": "be7467dbf52dee093933aa9db857125da6651857bf0d617e6f36f1b7a357bc32",
+    "xsumfaith-1255/inventory.json": "3674880f3bd61322bd30e7022d0a5eb921382224bd38bda33d52c6cdddfd8717",
+    "xsumfaith-1255/point.csv": "1bb697dfa4fad6bf2d0b17d5aa98727b9e74417187027a8d5fcc27ecd29bb0cd",
+    "xsumfaith-1255/prior.npz": "5a850f114219d61506e2fbe62f8d7f9d90ae05c3c070a66d617fd54d92f5dc7a",
+    "xsumfaith-1255/refit.npz": "ca99c95ff02f27ab0cf9d4fe3f62e729274f3b9110c68f6dc800bc26a4a80758"
+  }
+}
