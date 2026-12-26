@@ -2,6 +2,8 @@
 
 **When should an AI reviewer overrule a recommendation?** Fluoroscope studies this decision through controlled model training and reanalysis of public judge predictions. The two lines of evidence address different questions.
 
+**Latest development check · 26 December.** [Can coordinated presentation improve a majority while making unanimous decisions less reliable?](docs/research/consensus/README.md) On 385 complete PandaLM comparisons, even the best and worst global order mixtures differed by only 0.71 percentage points at the independent rule's unanimity rate. The fitted comparison missed its continuation criteria. The [county pilot](docs/research/order-assignment/README.md) also stopped before evaluation.
+
 ## Should five judges vote or use 25 labels to pick one member?
 
 [Current decision](docs/research/judge-selection/README.md) · [Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
