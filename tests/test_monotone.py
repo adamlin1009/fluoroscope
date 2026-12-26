@@ -447,3 +447,55 @@ def test_split_evaluation_change_and_pilot_sacrifice(source):
     assert changes[3] == pytest.approx(100 * (left & ~right).mean())
     assert changes[4] == pytest.approx(100 * (~left & right).mean())
     assert (gain[:2].sum(axis=0) == pred["completed"] - pred["unrestricted"]).all()
+
+
+def test_ceiling_probabilities_by_direct_subsets(source):
+    from itertools import combinations
+
+    from mono_limits import cell, distribution
+
+    for pop in range(7):
+        for n in range(pop + 1):
+            for w in range(n + 1):
+                for k in range(pop + 1):
+                    law = distribution(pop, n, w, k)
+                    exact = np.zeros_like(law)
+                    for draw in combinations(range(pop), k):
+                        exact[
+                            cell(sum(i < n for i in draw), sum(i < w for i in draw))
+                        ] += 1
+                    np.testing.assert_allclose(law, exact / exact.sum())
+    with pytest.raises(ValueError):
+        distribution(10, 3, 4, 3)
+
+
+def test_ceiling_over_shared_rule_not_independent_per_team(source):
+    from itertools import product
+
+    from mono_limits import feature, limit
+
+    rng = np.random.default_rng(61)
+    gains = rng.normal(size=(4, 2, 2, 3))
+    pooled = gains.sum(axis=0)
+    options = np.array(list(product([0, 1], repeat=6)))
+    np.testing.assert_allclose(
+        limit(pooled), (pooled.reshape(2, -1) @ options.T).max(axis=1)
+    )
+    assert (limit(pooled) < sum(limit(t) for t in gains)).all()
+    assert feature((0, 2, 3, 7, 9), (1, 4)) == {
+        "counts": (),
+        "counts_size": (2,),
+        "counts_seats": (1, 4),
+        "counts_members": (2, 9),
+    }
+
+
+def test_limits_count_wins_without_marking_losses_as_invalid_labels(source):
+    from mono_limits import weights
+
+    code = np.array([0] * 13 + [1] * 12)
+    sign = np.array([-1] * 10 + [1] * 11 + [-1] * 4)
+    probs, n, w = weights(code, sign, 7)
+    assert np.array_equal(probs[0], probs[1])
+    assert (n[:, :2] == [13, 12]).all() and (w[:, :2] == [3, 8]).all()
+    assert not w[:, 2:].any()
