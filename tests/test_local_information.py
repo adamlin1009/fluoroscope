@@ -163,3 +163,57 @@ def test_shared_draw_fixes_and_harms(lib):
                 direct[0] += weight * (B[selected] > single)
                 direct[1] += weight * (B[selected] < single)
     np.testing.assert_allclose(edits, direct)
+
+
+def test_resampled_oracle_and_mc_bound(lib, monkeypatch):
+    import math
+
+    import info_evaluate as run
+    from info_fit import DRAWS
+
+    # When two equally likely posts favor different singletons the optimal
+    # shared rule breaks even. Optimize anew when the posts are resampled.
+    q = np.zeros((1, 15, 351))
+    q[:, :, 0] = 1
+    gain = np.zeros((2, 1, 15))
+    gain[0, 0, 0] = 100
+    gain[1, 0, 1] = -100
+    case = np.full((2, len(run.SCORES)), 50.0)
+    case[:, run.SCORES.index("majority")] = [0, 100]
+    point = run.points(case.mean(axis=0), gain.mean(axis=0), q)
+    assert point["counts_size"] == 50
+    assert point["team_pattern"] == 100
+    monkeypatch.setattr(run, "RESAMPLES", 303)
+    lo, hi = run.bootstrap(case, gain, q)
+    assert (lo[-3], hi[-3]) == (-50, 0)
+    expected = math.sqrt(math.log(200) * 100**2 / (2 * DRAWS))
+    assert run.radius(gain.mean(axis=0)) == pytest.approx(expected)
+    assert run.radius(np.repeat(gain.mean(axis=0), 4, axis=0)) == pytest.approx(
+        expected / 2
+    )
+
+
+def test_call_cost_and_resolution_on_tied_ballots(lib):
+    from info_evaluate import costs, discordance
+    from info_fit import MEMBER
+
+    votes = np.array(list(product((0, 0.5, 1), repeat=5)))
+    keys, _, _ = lib.outcomes(votes, np.ones(len(votes)), np.arange(5)[None])
+
+    def encode(x):
+        return " ".join(map(str, x))
+
+    row = {
+        "weighted_calls": encode(np.ones(32)),
+        "maj_calls": encode((np.arange(32) % 2) + 3),
+        "minority_only_weighted": encode(MEMBER[0] * (1 - MEMBER[1])),
+        "minority_only_single": encode(MEMBER[1] * (1 - MEMBER[0])),
+    }
+    a, b = costs([row], keys)
+    np.testing.assert_allclose(a, 1)
+    np.testing.assert_allclose(b, 3.5)
+    fix, harm = discordance(keys, [row])
+    np.testing.assert_allclose(fix[:, 0], 100 * votes[:, 0] * (1 - votes[:, 1]))
+    np.testing.assert_allclose(harm[:, 0], 100 * votes[:, 1] * (1 - votes[:, 0]))
+    with pytest.raises(ValueError):
+        costs([dict(row, weighted_calls=encode(np.zeros(32)))], keys)
