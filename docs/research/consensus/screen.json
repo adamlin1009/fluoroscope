@@ -1,0 +1,44 @@
+{
+  "preference_columns_read": false,
+  "revision": "425d3151702327c9523a183487cff05e2fd9486b",
+  "sha256": {
+    "data/pandalm_prepared.parquet": "878d3be20e02c4b4c37f3896775d625f5cfbb73045eeaf8af720a0bf0301e6f8",
+    "responses.parquet": "6b7580a43a73f34ee34b2b94693fb16bbec3e6282b1d7aac8afbbf797481197e"
+  },
+  "records": 945,
+  "groups": 164,
+  "pilot": 393,
+  "pilot_groups": 65,
+  "trios": 1540,
+  "with_cases": 1540,
+  "median_range": 0.03626820801713287,
+  "below_one_point": 32,
+  "focal": {
+    "api": {
+      "panel": "api",
+      "first": "anthropic-claude-haiku-4.5-batch-direct",
+      "second": "google-gemini-3.1-flash-lite-batch-minimal",
+      "third": "openai-gpt-4.1-nano-batch-direct",
+      "pilot_eligible": 182,
+      "complete": 637,
+      "active": 150,
+      "coverage": 0.5364992150706437,
+      "max_gain": 0.056907378335949776,
+      "max_range": 0.08172272692179015,
+      "max_wrong_range": 0.04086136346089508
+    },
+    "open": {
+      "panel": "open",
+      "first": "ollama-llama-3.3-70b-direct",
+      "second": "ollama-mistral-small-3.2-24b-direct",
+      "third": "ollama-qwen3-30b-a3b-direct",
+      "pilot_eligible": 250,
+      "complete": 742,
+      "active": 271,
+      "coverage": 0.4538409703504043,
+      "max_gain": 0.011631313723192316,
+      "max_range": 0.02310138295082908,
+      "max_wrong_range": 0.01155069147541454
+    }
+  }
+}
