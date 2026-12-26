@@ -239,3 +239,60 @@ def test_recover_refit_intervals_and_ceilings(jt):
         if src == "shp":
             empty = joint["all", "close", "cheap_vs_single"]
             assert empty["valid"] == "0" and not empty["low"] and not empty["point"]
+
+
+def test_every_pilot_maximizer_has_a_call_floor(jt):
+    from committee_source import read
+    from tie_bounds import bounds, numeric
+
+    table = read(jt.ROOT / "results/summary.csv")
+    limits = read(jt.ROOT / "bounds/constraints.csv")
+    for src in jt.SOURCES:
+        for budget in map(str, jt.BUDGETS):
+            rows = {
+                r["group"]: numeric(r)
+                for r in table
+                if (r["source"], r["budget"]) == (src, budget)
+            }
+            actual = bounds(rows)
+            expected = {
+                r["bound"]: float(r["point"])
+                for r in limits
+                if (r["source"], r["budget"]) == (src, budget)
+            }
+            assert actual == pytest.approx(expected)
+            assert actual["calls_at_least"] == pytest.approx(
+                2 - rows["tied"]["fraction"] - rows["single_strict"]["fraction"]
+            )
+            assert actual["cheap_calls_above_minimum"] >= 0
+            assert actual["highest_vs_single"] - actual[
+                "lowest_vs_single"
+            ] == pytest.approx(rows["all"]["best_erm"] - rows["all"]["worst_erm"])
+            rows["all"]["cheap_calls"] = 1
+            with pytest.raises(ArithmeticError):
+                bounds(rows)
+
+
+def test_replicate_omissions_report_zero_support(jt):
+    from committee_source import read
+
+    leave = read(jt.ROOT / "results/leave_out.csv")
+    for src, namespaces in [("rb2", 11), ("shp", 6)]:
+        selected = [
+            r
+            for r in leave
+            if r["source"] == src and r["budget"] == "25" and r["group"] == "close"
+        ]
+        assert len(selected) == namespaces
+        assert any(
+            float(r["cheap_vs_single"]) < 0 for r in selected if r["support"] != "0"
+        )
+        for r in selected:
+            assert (
+                0
+                <= float(r["effective"])
+                <= float(r["support"]) + 1e-10
+                <= float(r["teams"]) + 1e-10
+            )
+            if not float(r["support"]):
+                assert r["cheap_vs_single"] == ""
