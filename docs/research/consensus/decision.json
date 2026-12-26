@@ -1,0 +1,40 @@
+{
+  "decisive_references": 842,
+  "check_references": 497,
+  "check_rows": 552,
+  "pilot_groups": 65,
+  "check_groups": 99,
+  "panels": {
+    "api": {
+      "failed_refits": 0,
+      "screen_attempts": 2358,
+      "check_attempts": 3312,
+      "criteria": {
+        "majority_gain": false,
+        "wrong_increase": false,
+        "higher_risk": true,
+        "near_coverage": false,
+        "positive_lower_majority": false,
+        "positive_lower_errors": false,
+        "operational_increase": true
+      },
+      "pass": false
+    },
+    "open": {
+      "failed_refits": 0,
+      "screen_attempts": 2358,
+      "check_attempts": 3312,
+      "criteria": {
+        "majority_gain": false,
+        "wrong_increase": false,
+        "higher_risk": false,
+        "near_coverage": false,
+        "positive_lower_majority": false,
+        "positive_lower_errors": false,
+        "operational_increase": false
+      },
+      "pass": false
+    }
+  },
+  "advance": false
+}
