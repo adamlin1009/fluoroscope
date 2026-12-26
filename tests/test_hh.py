@@ -1,0 +1,117 @@
+"""Disjoint human preference splits and finite-budget decision probabilities."""
+
+import math
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture(scope="module")
+def hh():
+    with pytest.MonkeyPatch.context() as patch:
+        patch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+        import hh_policy as policy
+        import hh_source as src
+
+        yield policy, src
+
+
+def test_turns_and_leakage(hh):
+    _, src = hh
+    row = {
+        "prompt": [
+            {"role": "user", "content": "green  orange"},
+            {"role": "assistant", "content": "reply"},
+        ],
+        "chosen": "A",
+        "rejected": "B",
+    }
+    h = src.first(row)
+    assert src.first({"prompt": [{"role": "user", "content": " green\norange"}]}) == h
+    assert src.reason(row, {h}, set()) == "original"
+    assert src.reason(row, set(), {h}) == "other_target"
+    assert src.reason(row, set(), set()) == ""
+    assert src.reason({**row, "rejected": " A "}, set(), set()) == "identical_or_empty"
+    assert src.contains(
+        "user: green  orange \n reply \n A", ("green orange", "reply"), "A"
+    )
+    assert not src.contains("A green orange reply", ("green orange", "reply"), "A")
+    assert not src.contains("reply green orange A", ("green orange", "reply"), "A")
+
+
+def test_hh_score_and_exclusions(hh):
+    _, src = hh
+    raw = {
+        "model": "test",
+        "model_type": "Seq. Classifier",
+        "id": [1, 2, 3],
+        "subset": ["help", "help", "other"],
+        "text_chosen": ["hi good", "lo ok", "a"],
+        "text_rejected": ["hi bad", "lo weak", "b"],
+        "scores_chosen": [[1.0], 0.0, 1.0],
+        "scores_rejected": [-2.0, 0.0, 1.0],
+        "results": [1, 0, 0],
+    }
+    rows = {
+        1: {"turns": ("hi",), "chosen": "good", "rejected": "bad", "answer": 0},
+        2: {"turns": ("lo",), "chosen": "ok", "rejected": "weak", "answer": 1},
+    }
+    out, v = src.select(rows, "test", raw, "help")
+    assert out["status"] == "included" and v == {1: "0", 2: "T"}
+    raw["scores_chosen"][1] = [0.5, 0.6]
+    assert src.select(rows, "test", raw, "help")[0]["score"] == 1
+    raw["results"][0] = 0
+    assert src.select(rows, "test", raw, "help")[0]["status"] == "score direction"
+    raw["id"][1] = 1
+    assert src.select(rows, "test", raw, "help")[0]["status"] == "duplicate id"
+
+
+@pytest.mark.parametrize("m", range(11))
+def test_exact_switch(hh, m):
+    policy, _ = hh
+    for n in range(m + 1):
+        for w in range(m + 1):
+            count = 0
+            empirical = 0
+            for drawn in combinations(range(m), n):
+                k = sum(i < w for i in drawn)
+                total = math.comb(m, n)
+                tail = sum(
+                    math.comb(m // 2, j) * math.comb(m - m // 2, n - j)
+                    for j in range(k, n + 1)
+                )
+                count += int(40 * tail <= total)
+                empirical += int(2 * k > n)
+            assert policy.chance(m, w, n, "guarded") == pytest.approx(
+                count / math.comb(m, n)
+            )
+            assert policy.chance(m, w, n, "empirical") == pytest.approx(
+                empirical / math.comb(m, n)
+            )
+
+
+def test_uniform_agrees_with_exhaustive(hh):
+    policy, _ = hh
+    for total, m, w in [(12, 9, 8), (10, 4, 4), (10, 7, 2), (7, 0, 0), (6, 6, 5)]:
+        for n in range(total + 1):
+            vals = []
+            for draw in combinations(range(total), n):
+                positives = sum(i < w for i in draw)
+                num = sum(i < m for i in draw)
+                vals.append(positives >= policy.cutoff(m, num))
+            assert policy.uniform(total, m, w, n) == pytest.approx(np.mean(vals))
+
+
+def test_matched_budget_and_strict_votes(hh):
+    policy, _ = hh
+    votes = np.array([[1, 0, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]], bool)
+    assert policy.events(votes) == (2, 1)
+    rows = list(policy.policies((80, 50, 44), (100, 12, 7)))
+    assert len(rows) == 20
+    assert [r[3] for r in rows if r[1] == "matched"] == [12, 12]
+    assert [r[3] for r in rows if r[1] == "uniform"] == [25, 25]
+    with pytest.raises(ValueError):
+        policy.events(votes.astype(float))
+    assert policy.chance(0, 0, 0, "guarded") == 0
