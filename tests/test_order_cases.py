@@ -87,3 +87,24 @@ def test_resource_stop(scripts, monkeypatch):
     )
     with pytest.raises(RuntimeError, match="battery"):
         runner.safe(None)
+
+
+def test_direct_recount_is_invariant_to_the_reference_encoding(scripts):
+    import check_order_allocation as cross
+
+    model_names = cross.JUDGES
+    refs = {}
+    choices = {}
+    for period in "XY":
+        for flip in (0, 1):
+            name = f"11111-net-{period}-{flip}"
+            correct = 80 if period == "X" else 90
+            a, b = (90, 80) if flip else (80, 90)
+            refs[name] = (correct, a, b)
+            for member, vote in zip(model_names, [correct, a, a], strict=True):
+                choices[member, name] = vote
+    n, totals, opp, active, hits, _ = cross.report(refs, choices, "net")
+    assert n == 2 and totals[model_names[0]] == 4
+    assert (totals["000"], totals["001"], totals["010"], totals["011"]) == (2, 4, 4, 2)
+    assert opp["001"] == opp["010"] == 4
+    assert active == hits == {model_names[0]: 2}
