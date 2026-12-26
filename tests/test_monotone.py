@@ -273,3 +273,36 @@ def test_same_learned_rule_across_all_edges(source):
     hit, tie = score_team(v, y, z, np.tile(IDENTITY, (6, 1)))
     np.testing.assert_allclose(hit[:, 0], hit[:, 8])
     assert not tie[:, :6].any()
+
+
+def test_joint_draws_uniform_without_replacement(source):
+    from mono_joint import sample_positions
+
+    rng = np.random.default_rng(489)
+    sizes = np.array([0, 1, 3, 4, 7])
+    result = sample_positions(sizes, rng, k=3, reps=20000)
+    for i, n in enumerate(sizes):
+        pos = result[i][result[i] < n]
+        assert len(pos) == 20000 * min(3, n)
+        assert (np.diff(np.sort(result[i], axis=1), axis=1) > 0).all()
+        if n:
+            np.testing.assert_allclose(
+                np.bincount(pos) / len(pos), np.full(n, 1 / n), atol=0.006
+            )
+
+
+def test_joint_refit_matches_all_when_observed(source):
+    from mono_joint import refit
+    from mono_rules import MONOTONE, placebos
+
+    _, perms = placebos()
+    code = np.array([[0, 0, 0, 0, 0], [2, 2, 0, 1, 0], [5, 5, 5, 4, 3]])
+    signs = np.array([[-1] * 5, [1, 1, 1, -1, -1], [1, -1, 1, -1, 1]])
+    p = refit(code, signs, np.random.default_rng(121), perms, cap=7, reps=64)
+    assert p.shape == (3, 6, 15)
+    assert p[0, 0].sum() == 0
+    assert p[1, 1, 1] == 1 and p[1, 1].sum() == 1
+    assert p[2, 1, 2] == p[2, 1, 4] == 1 and p[2, 1].sum() == 2
+    assert {sum(2**j * int(x) for j, x in enumerate(v)) for v in p[:, 0]} <= set(
+        MONOTONE
+    )
