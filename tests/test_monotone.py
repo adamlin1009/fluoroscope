@@ -79,5 +79,7 @@ def test_no_score_exclusions_for_bad_performance(source):
     assert len(scores) == 1 and not flag
     with pytest.raises(ValueError, match="direction"):
         source.scores({**raw, "results": [1] * 1865}, "name", kept)
+    repeat = dict(raw, id=["008", *raw["id"][:-1]])
+    assert source.scores(repeat, "name", kept)[1] == {"ambiguous": 1}
     raw["text"][0][2] = "wrong"
     assert source.scores(raw, "name", kept)[1] == {"text": 1}

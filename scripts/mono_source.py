@@ -150,11 +150,13 @@ def scores(raw, model, items):
         raise ValueError("unexpected schema")
     keys = list(zip(raw["subset"], raw["id"], strict=True))
     pos = {k: i for i, k in enumerate(keys)}
-    if len(pos) != len(keys):
-        raise ValueError("nonunique row")
+    repeats = {k for k, v in Counter(keys).items() if v > 1}
     result = {}
     bad = Counter()
     for key, x in items.items():
+        if key in repeats:
+            bad["ambiguous"] += 1
+            continue
         if key not in pos:
             bad["absent"] += 1
             continue
@@ -190,6 +192,7 @@ def judge(r, items):
         "namespace": label.split("/")[0],
         "eligible": len(items),
         "absent": "",
+        "ambiguous": "",
         "text": "",
         "score": "",
         "matched": "",
@@ -199,7 +202,7 @@ def judge(r, items):
         raw = json.load(f)
     try:
         selected, bad = scores(raw, label, items)
-        meta.update({k: bad[k] for k in ("absent", "text", "score")})
+        meta.update({k: bad[k] for k in ("absent", "ambiguous", "text", "score")})
         meta["matched"] = len(selected)
         if len(selected) < 0.97 * len(items):
             raise ValueError("below 97%")

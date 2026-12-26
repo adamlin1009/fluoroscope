@@ -1,0 +1,19 @@
+rank,model,namespace,eligible,absent,ambiguous,text,score,matched,status
+1,infly/INF-ORM-Llama3.1-70B,infly,1752,10,10,0,0,1732,included
+2,nicolinho/QRM-Gemma-2-27B,nicolinho,1752,10,10,0,0,1732,included
+5,LxzGordon/URM-LLaMa-3.1-8B,LxzGordon,1752,10,10,0,0,1732,included
+6,Skywork/Skywork-Reward-Llama-3.1-8B-v0.2,Skywork,1752,10,10,0,0,1732,included
+7,nicolinho/QRM-Llama3.1-8B-v2,nicolinho,1752,10,10,0,0,1732,lower rank in namespace
+8,Skywork/Skywork-Reward-Llama-3.1-8B,Skywork,1752,10,10,0,0,1732,lower rank in namespace
+9,Ray2333/GRM-Llama3-8B-rewardmodel-ft,Ray2333,1752,10,10,0,0,1732,included
+10,internlm/internlm2-20b-reward,internlm,1752,10,10,0,0,1732,included
+13,NCSOFT/Llama-3-OffsetBias-RM-8B,NCSOFT,1752,10,10,0,0,1732,included
+14,internlm/internlm2-7b-reward,internlm,1752,10,10,0,0,1732,lower rank in namespace
+15,Ray2333/GRM-llama3-8B-sftreg,Ray2333,1752,10,10,0,0,1732,lower rank in namespace
+16,Ray2333/GRM-llama3-8B-distill,Ray2333,1752,10,10,0,0,1732,lower rank in namespace
+17,Ray2333/GRM-gemma2-2B-rewardmodel-ft,Ray2333,1752,10,10,0,0,1732,lower rank in namespace
+20,CIR-AMS/BTRM_Qwen2_7b_0613,CIR-AMS,1752,10,10,0,0,1732,included
+21,internlm/internlm2-1_8b-reward,internlm,1752,10,10,0,0,1732,lower rank in namespace
+23,weqweasdas/RM-Mistral-7B,weqweasdas,1752,10,10,0,0,1732,included
+28,PKU-Alignment/beaver-7b-v2.0-reward,PKU-Alignment,1752,10,10,0,0,1732,included
+30,OpenAssistant/reward-model-deberta-v3-large-v2,OpenAssistant,1752,10,10,0,0,1732,included
