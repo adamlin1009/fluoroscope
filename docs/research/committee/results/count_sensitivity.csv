@@ -1,0 +1,5 @@
+task,event,advisers,observed,half_width_pp,minimum_count,maximum_count,resampled_p025,resampled_median,resampled_p975,draws,seed
+boolq,harm,61,20,3.422695528163442,5,31,15,18,20,4000,95021
+boolq,control_benefit_to_harm,61,12,3.422695528163442,0,27,6,9,12,4000,95021
+imdb,harm,37,13,3.1063967598058717,0,29,10,12,14,4000,95022
+imdb,control_benefit_to_harm,37,13,3.1063967598058717,0,29,8,11,14,4000,95022

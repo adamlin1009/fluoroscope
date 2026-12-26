@@ -1,0 +1,3 @@
+task,questions,models,committees,unanimous_pct,observed_fixes_pct,observed_losses_pct,reassigned_fixes_pct,reassigned_losses_pct,providers,clusters,unparsed,missing,truncated,unknown_truncation
+boolq,965,61,107970,57.93391658880489,9.215736860315737,4.806290943415965,15.384397874924224,8.394070544354957,14,935,59,0,8,0
+imdb,968,37,23310,85.65957486412033,3.817957567957568,0.9621841440023258,6.670269376540296,2.5919945202257484,10,968,51,0,0,0
