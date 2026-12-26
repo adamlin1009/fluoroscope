@@ -79,3 +79,74 @@ def test_dissent_partitions(design):
     assert result.sum(axis=0).tolist() == [2, 2, 2]
     with pytest.raises(ValueError):
         patterns(np.ones((3, 3)) * 0.5)
+
+
+def brute_choices(sizes, wins, b, counts=None):
+    """Enumerate actual individual samples rather than integrating probabilities."""
+    items = [
+        (j, 1 if h < w else -1)
+        for j, (m, w) in enumerate(zip(sizes, wins, strict=True))
+        for h in range(m)
+    ]
+    policies = []
+    for chosen in combinations(items, min(b, len(items))):
+        draw = [[s for h, s in chosen if h == j] for j in range(3)]
+        if counts is not None and tuple(map(len, draw)) != counts:
+            continue
+        scores = [
+            Fraction(
+                sum(sample) * (m if counts else 1),
+                len(sample) if sample and counts else 1,
+            )
+            for m, sample in zip(sizes, draw, strict=True)
+        ]
+        action = np.zeros((4, 3))
+        for j, score in enumerate(scores):
+            if sizes[j]:
+                action[0, j] = (score > 0) + 0.5 * (score == 0)
+                action[1, j] = score > 0
+        winner = scores.index(max(scores))
+        action[2, winner] = scores[winner] > 0
+        action[3, winner] = 1
+        policies.append(action)
+    return np.mean(policies, axis=0)
+
+
+@pytest.mark.parametrize(
+    "sizes,wins",
+    [
+        ((0, 0, 0), (0, 0, 0)),
+        ((3, 2, 0), (2, 0, 0)),
+        ((2, 2, 2), (1, 1, 1)),
+        ((3, 2, 4), (2, 2, 2)),
+        ((2, 3, 4), (0, 0, 1)),
+        ((0, 3, 2), (0, 1, 2)),
+    ],
+)
+def test_all_four_rules_match_actual_subsets(design, sizes, wins):
+    import dissent_fit as d
+
+    for b in range(sum(sizes) + 2):
+        p = d.uniform(sizes, wins, b)
+        np.testing.assert_allclose(p, brute_choices(sizes, wins, b), atol=1e-13)
+        for counts in design.allocations(sizes, min(b, sum(sizes))):
+            got = d.fixed(sizes, wins, counts)
+            np.testing.assert_allclose(
+                got, brute_choices(sizes, wins, b, counts), atol=1e-13
+            )
+
+
+def test_pilot_corner_cases(design):
+    import dissent_fit as d
+
+    assert d.incumbent(0, 0, 0) == 1
+    assert d.incumbent(4, 2, 4) == 1
+    assert d.incumbent(4, 1, 4) == 0
+    assert d.incumbent(5, 3, 1) == pytest.approx(3 / 5)
+    p = d.fixed((100, 20, 10), (100, 20, 10), (1, 2, 3))
+    np.testing.assert_allclose(p[2:], [[1, 0, 0], [1, 0, 0]])
+    for v in [(2, 1, 3), (2, 3, 1), (2, -1, 1)]:
+        with pytest.raises(ValueError):
+            d.mass(*v)
+    with pytest.raises(ArithmeticError):
+        d.clean(np.zeros((4, 3)))
