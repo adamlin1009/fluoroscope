@@ -3,6 +3,7 @@
 from itertools import permutations
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 
@@ -83,3 +84,94 @@ def test_no_score_exclusions_for_bad_performance(source):
     assert source.scores(repeat, "name", kept)[1] == {"ambiguous": 1}
     raw["text"][0][2] = "wrong"
     assert source.scores(raw, "name", kept)[1] == {"text": 1}
+
+
+def test_exhaustive_cube_recovers_full_rule_set(source):
+    import mono_rules as m
+
+    masks = np.arange(32768)
+    decisions = np.zeros((len(masks), 32), dtype=bool)
+    for word in range(32):
+        pos = [j for j in range(5) if word & (1 << j)]
+        minority = (
+            tuple(pos) if len(pos) < 3 else tuple(j for j in range(5) if j not in pos)
+        )
+        if not minority:
+            decisions[:, word] = bool(pos)
+        else:
+            flip = (masks & (1 << m.GROUPS.index(minority))) != 0
+            decisions[:, word] = (len(pos) >= 3) ^ flip
+    assert np.array_equal(decisions, ~decisions[:, ::-1])
+    ok = np.ones(len(masks), dtype=bool)
+    for w in range(32):
+        for j in range(5):
+            ok &= ~decisions[:, w] | decisions[:, w | (1 << j)]
+    assert np.array_equal(np.flatnonzero(ok), np.sort(m.MONOTONE))
+    assert ok.sum() == 81
+    for j, d in enumerate(m.IDENTITY):
+        assert np.array_equal(decisions[d], (np.arange(32) & (1 << j)) > 0)
+    assert np.array_equal(decisions[0], [w.bit_count() >= 3 for w in range(32)])
+
+
+def test_preserve_rule_capacity_and_ties(source):
+    import mono_rules as m
+
+    perm, classes = m.placebos()
+    assert perm.shape == (64, 10)
+    for row in classes:
+        assert len(set(row)) == 81
+        assert set(m.SIX) <= set(row)
+        for axis in (0, 1):
+            assert np.array_equal(
+                m.indicators(row).sum(axis=axis),
+                m.indicators(m.MONOTONE).sum(axis=axis),
+            )
+    zero = np.zeros((64, 15))
+    decision = m.train(zero, zero, classes)
+    for name, act in decision.items():
+        assert (act == (m.IDENTITY[0] if name == "single" else 0)).all()
+    with pytest.raises(ValueError):
+        m.scramble(list(range(9)))
+
+
+def test_fits_against_direct_ballots(source):
+    import mono_fit as fit
+    import mono_rules as m
+
+    rng = np.random.default_rng(97177)
+    x = rng.choice([-1, 1], size=(41, 5))
+    y = rng.choice([-1, 1], size=41)
+    pat, sign = m.design(x, y)
+    rev = m.design(-x, -y)
+    assert np.array_equal(rev[0], pat) and np.array_equal(rev[1], sign)
+    split = np.abs(x.sum(axis=1)) != 5
+    v = x[split]
+    label = y[split]
+    majority = np.sign(v.sum(axis=1))
+    ids = m.samples(len(v), 25, 128, rng)
+    assert all(len(set(r)) == 25 for r in ids)
+    _, alt = m.placebos()
+    out = fit.trial(pat, sign, ids, alt)
+    ballot = m.BALLOTS.astype(float)
+    for i, s in enumerate(ids):
+        xx, yy = v[s], label[s]
+        baseline = (majority[s] == yy).sum()
+
+        def wins(mask, s=s, yy=yy):
+            flip = (mask & m.BITS[pat[s]]) > 0
+            return np.count_nonzero((majority[s] == yy) ^ flip)
+
+        for name, choices in (
+            ("monotone", m.MONOTONE),
+            ("scrambled", alt[i % 64]),
+            ("six", m.SIX),
+            ("single", m.IDENTITY),
+        ):
+            k = max(choices, key=wins)
+            assert k == out[fit.METHODS.index(name), i]
+        assert wins(out[1, i]) >= max(baseline, wins(out[0, i]), wins(out[2, i]))
+        direct = np.linalg.solve(xx.T @ xx + np.eye(5), xx.T @ yy)
+        expected = sum(2**j for j, u in enumerate(ballot) if u @ direct > 1e-8)
+        assert expected == out[-1, i]
+    with pytest.raises(ValueError):
+        m.patterns(np.zeros((42, 5)))
