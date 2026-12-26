@@ -211,3 +211,42 @@ def test_source_only_extension_never_ships_results(jt, tmp_path):
     target.write_text(json.dumps(raw))
     with pytest.raises(ValueError, match="decisions/policies"):
         verify("pilot", target)
+
+
+def test_offline_aggregate_viewer(jt, tmp_path):
+    import shutil
+
+    import tie_viewer
+
+    built = tie_viewer.html(jt.ROOT)
+    assert built == (jt.ROOT / "figures/index.html").read_text()
+    assert (
+        "__TIE_DATA__" not in built
+        and "http://" not in built
+        and "https://" not in built
+    )
+    assert "default-src 'none'" in built
+    for src, budgets in tie_viewer.prepare(jt.ROOT).items():
+        assert set(budgets) == set(map(str, jt.BUDGETS))
+        for b, summary in budgets.items():
+            assert summary["teams"] == {"rb2": 462, "shp": 89}[src]
+            assert len(summary["intervals"]) == (6 if b in ("25", "all") else 0)
+            assert len(summary["parts"]) == 3
+    # Reject a group share that no longer agrees with the totals.
+    root = tmp_path / "missing"
+    (root / "results").mkdir(parents=True)
+    for s in jt.SOURCES:
+        folder = root / "sensitivity" / s
+        folder.mkdir(parents=True)
+        shutil.copy(jt.ROOT / "sensitivity" / s / "joint.csv", folder)
+    for name in ["summary.csv", "breakdown.csv"]:
+        shutil.copy(jt.ROOT / "results" / name, root / "results")
+    f = root / "results/breakdown.csv"
+    rows = f.read_text().splitlines()
+    values = rows[1].split(",")
+    column = rows[0].split(",").index("fraction")
+    values[column] = str(float(values[column]) + 0.1)
+    rows[1] = ",".join(values)
+    f.write_text("\n".join(rows) + "\n")
+    with pytest.raises(ArithmeticError, match="Components"):
+        tie_viewer.prepare(root)

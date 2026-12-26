@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>What does breaking a tie cost? · Fluoroscope</title>
+<style>
+:root{color-scheme:light;--ink:#122f41;--muted:#476172;--paper:#fbfaf6;--line:#d2ddd9;--blue:#006b7e;--teal:#027873;--orange:#a3461c;--shade:#edf6f3;--green:#246559;--v:clamp(1rem,4vw,2.8rem)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+main{max-width:1140px;margin:auto;padding:0 var(--v) 32px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-size:.81rem;padding:24px 0 19px;border-bottom:1px solid var(--ink);color:var(--muted)}
+.identity{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--ink);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,p,figure{margin:0}
+h1,h2,strong{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1}
+h1{text-wrap:balance;font-size:clamp(2rem,4.7vw,3.45rem);letter-spacing:-.037em;margin:30px 0 12px}
+h2{font-size:1.55rem;letter-spacing:-.02em;margin-bottom:12px}
+h3{margin:.2em 0;font-size:.96rem;font-weight:680}
+p{color:var(--muted);font-size:.91rem;max-width:74ch}
+.intro{font-size:1rem;max-width:85ch}
+.controls{display:flex;gap:22px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin:24px 0 12px}
+legend, .cap{font-weight:700;font-size:.71rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0 0 6px}
+.segment{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:white}
+button{font:inherit;font-weight:550;font-size:.87rem;padding:9px 16px;color:var(--muted);background:transparent;border:0;cursor:pointer;border-radius:6px}
+button:hover{background:#edf2f1;color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:3px solid #b55432;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+#context{font-size:.85rem;max-width:none}
+#rules{margin:24px 0 18px}
+header svg{width:31px;height:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{text-align:left;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:14px 17px;font-weight:400;min-width:0}
+.rule[aria-pressed=true]{background:var(--shade);box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal);color:var(--ink)}
+.rule .dot{display:block;flex:none;width:14px;height:14px;border-radius:50%;border:1px solid #9cb3b6}
+.rule[aria-pressed=true] .dot{border:4px solid var(--teal);background:white}
+.rule .line{font-weight:670;font-size:.95rem}
+.rule .value{display:flex;align-items:baseline;gap:5px;color:var(--blue);margin:8px 0}
+.value strong{font-size:2rem;letter-spacing:-.02em}
+small{font-size:.81rem;color:var(--muted)}
+.rule .pair{display:flex;flex-wrap:wrap;column-gap:11px;justify-content:space-between;font-size:.82rem}
+#hint{font-size:.87rem;min-height:2.9em;padding-top:10px;max-width:98ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:4%;border-top:1px solid var(--line);padding:23px 0 25px;margin-top:12px}
+.grid>section{min-width:0}
+.cap{display:block;color:var(--teal);margin-bottom:8px}
+.measure{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.measure h3,.measure b{font-size:.91rem}
+.measure b{color:var(--blue)}
+.ruler{position:relative;height:26px;margin:4px 1px 1px}
+.track{position:absolute;left:0;right:0;top:12px;background:var(--line);height:1px}
+.zero{position:absolute;top:0;height:25px;width:1px;background:#78919f}
+.limit,.mid{position:absolute;top:11px;height:3px;background:var(--blue);border-radius:3px}
+.limit:before,.limit:after{content:"";position:absolute;top:-4px;width:1.5px;height:11px;background:var(--blue)}
+.limit:after{right:0}
+.mid{height:13px;width:13px;top:6px;transform:translate(-50%,0);border-radius:50%;border:2px solid white;outline:1px solid var(--blue)}
+.ticks{position:relative;height:23px;font-size:.75rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.small{font-size:.8rem;line-height:1.4;max-width:none}
+.axis{margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin:13px 0}
+td,th{text-align:right;padding:8px 0 8px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:.77rem;font-weight:650;color:var(--muted)}
+tfoot td{font-weight:670;border:0}
+tr i{display:inline-block;vertical-align:middle;width:7px;height:11px;margin-right:7px;border-radius:1px}
+.stack{height:17px;display:flex;gap:2px;margin-top:19px;border-radius:3px;overflow:hidden}
+.a{background:#507285}.b{background:#ba571d}.c{background:#087972}
+.footnotes{padding:20px 0;border-top:1px solid var(--line)}
+summary{color:var(--blue);font-weight:650;font-size:.93rem;cursor:pointer}
+details p{max-width:95ch;padding-top:9px;font-size:.84rem}
+footer{padding-top:9px;color:var(--muted);font-size:.77rem}
+#limitNote{color:var(--muted);margin-top:.7em}
+@media(max-width:900px){.controls{gap:12px}button{padding:9px 12px}.rule{padding:12px}.rule .line{font-size:.87rem}.rule .pair{font-size:.8rem}.grid{gap:3%}}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:24px}.grid section+section{padding-top:24px;border-top:1px solid var(--line)}
+.cards{grid-template-columns:1fr;gap:6px}.rule{display:grid;grid-template-columns:1.4fr 1fr .8fr;align-items:center;gap:4px;padding:10px 13px}
+.rule .line{justify-content:flex-start;flex-direction:row-reverse;gap:9px}.rule .pair{display:grid;justify-content:end;text-align:right}.rule .value{margin:0;justify-content:center}
+.value strong{font-size:1.45rem}.rule .line{font-size:.88rem}fieldset{width:100%}.segment button{flex:1}.segment button:first-child{white-space:nowrap}
+header{font-size:.72rem;padding:18px 0 13px}h1{margin-top:23px}.intro{font-size:.94rem}.controls{margin-top:18px}.small{font-size:.8rem}#hint{font-size:.82rem}
+#rules{margin:18px 0 0}.identity{gap:5px}#context{font-size:.8rem}footer{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:450px){.rule{padding:9px;grid-template-columns:1.1fr 1fr .9fr}.rule .dot{display:none}.rule .line{font-size:.8rem}.value strong{font-size:1.24rem}.rule .value{font-size:.75rem;gap:3px}.rule .pair{font-size:.74rem}button{font-size:.81rem;padding:10px 5px}
+header svg{width:25px}.identity{letter-spacing:.06em}.measure h3,.measure b{font-size:.83rem}th{font-size:.7rem}td{font-size:.78rem}h2{font-size:1.4rem}}
+@media(max-width:360px){header{font-size:.67rem}.rule .value{flex-wrap:wrap}.rule .line,.rule .pair,td{font-size:.72rem}th{font-size:.66rem}tr i{display:none}.segment button{font-size:.73rem}.measure{flex-wrap:wrap;gap:2px}}
+@media print{main{padding:0}body{background:white;font-size:14px}.rule,.stack{print-color-adjust:exact}footer{font-size:.7rem}}
+</style></head>
+<body><main>
+<header><div class="identity"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 12h6l4-9 7 18 4-9h9" fill="none" stroke="#087972" stroke-width="2.3" stroke-linejoin="round"/></svg>Fluoroscope</div><div>Exploratory analysis · Five judges</div></header>
+<h1>What does breaking a tie cost?</h1>
+<p class="intro">Five judges screen a pilot sample. Use the labeled disagreements to pick one judge or learn a vote. All three votes below fit the pilot equally well. Choose a rule to see what changes on new pairs.</p>
+<noscript>Enable JavaScript to view the checked aggregate tables offline.</noscript>
+<div class="controls">
+<fieldset><legend>Archive</legend><div class="segment" id="source">
+<button data-source="rb2">RewardBench 2</button><button data-source="shp">Stanford preferences</button>
+</div></fieldset>
+<fieldset><legend>Labels per team</legend><div class="segment" id="budget">
+<button data-budget="25">25</button><button data-budget="50">50</button><button data-budget="100">100</button><button data-budget="all">All</button>
+</div></fieldset></div>
+<p id="context"></p>
+<section id="rules" aria-label="Choice among equally accurate pilot votes">
+<div class="cap">Agreement versus a selected judge · Percentage points</div>
+<div class="cards"></div>
+<p id="hint"></p>
+</section>
+<div class="grid">
+<section><span class="cap">01 &nbsp; New comparisons</span><h2>Against one selected judge</h2>
+<p id="comparison"></p>
+<div id="axes"></div>
+<p class="small" id="precision"></p></section>
+<section><span class="cap">02 &nbsp; Same pilot scores</span><h2>Which choices matter?</h2>
+<p id="shares"></p>
+<div class="stack" aria-hidden="true"><div class="a"></div><div class="b"></div><div class="c"></div></div>
+<table><thead><tr><th scope="col">Best in pilot</th><th scope="col">Share</th><th scope="col">Gap (pp)</th><th scope="col">Extra calls</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<p class="small">Each row already accounts for its share of all draws. Columns add to the total before rounding.</p>
+<p class="small" id="limitNote"></p>
+</section></div>
+<div class="footnotes"><details><summary>Methods, other baselines and limits</summary>
+<p id="extra"></p>
+<p id="sourceNote"></p>
+<p>“All” uses every pilot disagreement available to each team. Every procedure pays for the same five-judge screen before labeling. One call is an equally priced judgment per new pair. It can require two model scores. None of these costs measure time, money or deployment safety.</p>
+<p>Every vote is a single function chosen from 81 possible monotone rules, including the five individual members. Voting can stop early only if the answer is certain under every completion of the remaining ballots. If one vote alone ever forces the answer, unanimity and answer reversal require that it always decides. A genuine panel needs at least two calls on every case. Add the share of panel-only wins to one to get the lower bound.</p>
+<p>Results average over a fixed roster of overlapping five-member teams. Each archive has its own preference signal. The follow-up was designed after earlier results on both archives. The displayed differences do not establish equivalence or a general effect across new judges. “pp” means percentage points.</p>
+<p>Data from the Fluoroscope tie analysis, using the checked summary, group contributions and paired refit tables. All data in this file are aggregate values. The viewer makes no requests.</p>
+</details></div>
+<footer><span>Fluoroscope · Research record · 26 December 2026 UTC</span><span>RewardBench 2 &amp; Stanford Human Preferences</span></footer>
+</main>
+<script>
+"use strict";
+const rows={"rb2":{"25":{"teams":462.0,"labels":25.0,"multiple":0.7533318325554653,"majority":85.80417346821554,"single":88.06556973211534,"ridge":87.66893691104387,"best_erm":88.57841163396934,"weighted":87.74241684391532,"delegate":87.96113830152576,"cheap":88.07107398361583,"weighted_calls":2.116731295342592,"delegate_calls":1.5855483306914706,"cheap_calls":1.480700237584237,"parts":[{"fraction":0.20803000710227273,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.38058247091450215,"weighted_vs_single":-0.2187214576094778,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.5311829646511191,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.4113875219832251,"weighted_vs_single":-0.1044314305885612,"delegate_vs_single":-0.1044314305885612,"cheap_vs_single":0.005504251501344631,"weighted_extra_calls":0.5855483306914705,"delegate_extra_calls":0.5855483306914705,"cheap_extra_calls":0.480700237584235}],"intervals":{"weighted_vs_single":[-0.6645658106657081,0.04639917625572099],"weighted_extra_calls":[0.9919775758687334,1.239761564289944],"delegate_vs_single":[-0.3078160940897643,0.13741829253462728],"delegate_extra_calls":[0.4560443700185462,0.732613960154632],"cheap_vs_single":[-0.18802063038760508,0.2285345674213601],"cheap_extra_calls":[0.38023716131879653,0.5951756964029853]}},"50":{"teams":462.0,"labels":50.0,"multiple":0.6305877553436147,"majority":85.80417346821554,"single":88.46880143202844,"ridge":88.481256996344,"best_erm":88.77465115136334,"weighted":88.33703954742613,"delegate":88.44949807052934,"cheap":88.52636150207722,"weighted_calls":1.9544099091698808,"delegate_calls":1.6393614182558776,"cheap_calls":1.5760281730487629,"parts":[{"fraction":0.25757839979031383,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.24957671722808442,"weighted_vs_single":-0.11245852310275732,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.3150484909140042,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.49284488298160173,"weighted_vs_single":-0.019303361497931718,"delegate_vs_single":-0.019303361497931718,"cheap_vs_single":0.05756007004997423,"weighted_extra_calls":0.6393614182558753,"delegate_extra_calls":0.6393614182558753,"cheap_extra_calls":0.5760281730487593}],"intervals":{}},"100":{"teams":462.0,"labels":100.0,"multiple":0.4646101782332251,"majority":85.80417346821554,"single":88.67446779150585,"ridge":88.88418614766475,"best_erm":88.94783132490882,"weighted":88.75208805686412,"delegate":88.79364210123515,"cheap":88.83030801014958,"weighted_calls":1.8251271979193546,"delegate_calls":1.6282336218487983,"cheap_calls":1.5990377578867954,"parts":[{"fraction":0.3214597495603355,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.16433411965638528,"weighted_vs_single":-0.04155404437084379,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.19689357607055816,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.5142061307832793,"weighted_vs_single":0.11917430973028442,"delegate_vs_single":0.11917430973028442,"cheap_vs_single":0.1558402186446709,"weighted_extra_calls":0.6282336218487973,"delegate_extra_calls":0.6282336218487973,"cheap_extra_calls":0.5990377578867939}],"intervals":{}},"all":{"teams":462.0,"labels":341.3939393939394,"multiple":0.19696969696969696,"majority":85.8041734682155,"single":88.80682843937434,"ridge":89.10256167473999,"best_erm":89.17231305682726,"weighted":89.13847890225827,"delegate":89.13027285730675,"cheap":89.13437587978245,"weighted_calls":1.649098155659833,"delegate_calls":1.5355984542336227,"cheap_calls":1.5321115163634826,"parts":[{"fraction":0.44155844155844154,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.09740259740259741,"weighted_vs_single":0.00820604495145273,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.11349970142621059,"delegate_extra_calls":0.0,"cheap_extra_calls":-1.0813860629465811e-17},{"fraction":0.461038961038961,"weighted_vs_single":0.3234444179326532,"delegate_vs_single":0.3234444179326532,"cheap_vs_single":0.327547440408383,"weighted_extra_calls":0.5355984542336244,"delegate_extra_calls":0.5355984542336244,"cheap_extra_calls":0.5321115163634843}],"intervals":{"weighted_vs_single":[-0.05811119730995919,0.5108753736491983],"weighted_extra_calls":[0.4541860904742991,0.9300288907780372],"delegate_vs_single":[-0.034964670472439605,0.5050000063119798],"delegate_extra_calls":[0.381565909059347,0.8791456781286194],"cheap_vs_single":[-0.015132262507632865,0.5133117829964433],"cheap_extra_calls":[0.3791747204484321,0.865208064811436]}}},"shp":{"25":{"teams":89.0,"labels":25.0,"multiple":0.7529516327247191,"majority":75.98655976903783,"single":79.13904521547384,"ridge":79.14587335193517,"best_erm":79.65554068894927,"weighted":78.52879342663608,"delegate":78.91834186009213,"cheap":79.12990801789641,"weighted_calls":2.1656724954539284,"delegate_calls":1.5580086834099272,"cheap_calls":1.4520156624115965,"parts":[{"fraction":0.19938539655021068,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.4207132746664326,"weighted_vs_single":-0.38954843345614676,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.607663812044014,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.37990132878335675,"weighted_vs_single":-0.22070335538152147,"delegate_vs_single":-0.22070335538152147,"cheap_vs_single":-0.009137197577902564,"weighted_extra_calls":0.5580086834099295,"delegate_extra_calls":0.5580086834099295,"cheap_extra_calls":0.4520156624115731}],"intervals":{"weighted_vs_single":[-1.0973163450751173,-0.12133969716905897],"weighted_extra_calls":[1.051663117005931,1.2806412402441547],"delegate_vs_single":[-0.44998015754185905,0.010787128856481837],"delegate_extra_calls":[0.44074613814844077,0.6856526459032327],"cheap_vs_single":[-0.20769659003462665,0.1944893080147348],"cheap_extra_calls":[0.3619511706304213,0.5433545189205427]}},"50":{"teams":89.0,"labels":50.0,"multiple":0.6377947517995084,"majority":75.98655976903783,"single":79.64321608796989,"ridge":80.00099471445701,"best_erm":79.8178452528646,"weighted":79.19965448996464,"delegate":79.40636148563595,"cheap":79.55434389080487,"weighted_calls":2.021055867770694,"delegate_calls":1.6539903372761828,"cheap_calls":1.584434544251383,"parts":[{"fraction":0.22765221756495788,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.2820482575491573,"weighted_vs_single":-0.20670699567197015,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.3670655304945115,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.49029952488588485,"weighted_vs_single":-0.23685460233277458,"delegate_vs_single":-0.23685460233277458,"cheap_vs_single":-0.088872197164588,"weighted_extra_calls":0.6539903372761854,"delegate_extra_calls":0.6539903372761854,"cheap_extra_calls":0.584434544251363}],"intervals":{}},"100":{"teams":89.0,"labels":100.0,"multiple":0.4864378511235955,"majority":75.98655976903783,"single":79.9573609494532,"ridge":80.56182164824301,"best_erm":79.9502244454029,"weighted":79.62145707084204,"delegate":79.73440586156073,"cheap":79.81317905500487,"weighted_calls":1.9256740706516855,"delegate_calls":1.6951369559125053,"cheap_calls":1.6579543238523842,"parts":[{"fraction":0.2608183099982444,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.18663384941186797,"weighted_vs_single":-0.1129487907195197,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.2305371147391687,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.5525478405898876,"weighted_vs_single":-0.2229550878905576,"delegate_vs_single":-0.2229550878905576,"cheap_vs_single":-0.14418189444714097,"weighted_extra_calls":0.6951369559125004,"delegate_extra_calls":0.6951369559125004,"cheap_extra_calls":0.6579543238523651}],"intervals":{}},"all":{"teams":89.0,"labels":448.1011235955056,"multiple":0.2808988764044944,"majority":75.98655976903872,"single":80.23003472222224,"ridge":81.12661906991259,"best_erm":80.23174157303367,"weighted":80.15712780898873,"delegate":80.16493055555553,"cheap":80.14981273408239,"weighted_calls":1.7969262055243442,"delegate_calls":1.7833811251560545,"cheap_calls":1.7690143180399494,"parts":[{"fraction":0.33707865168539325,"weighted_vs_single":0.0,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.0,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.011235955056179775,"weighted_vs_single":-0.007802746566791652,"delegate_vs_single":0.0,"cheap_vs_single":0.0,"weighted_extra_calls":0.013545080368289636,"delegate_extra_calls":0.0,"cheap_extra_calls":0.0},{"fraction":0.651685393258427,"weighted_vs_single":-0.06510416666666198,"delegate_vs_single":-0.06510416666666198,"cheap_vs_single":-0.08022198813981227,"weighted_extra_calls":0.783381125156055,"delegate_extra_calls":0.783381125156055,"cheap_extra_calls":0.7690143180399492}],"intervals":{"weighted_vs_single":[-0.9212178624376558,0.448999297752698],"weighted_extra_calls":[0.447505254662141,1.0817756490909796],"delegate_vs_single":[-0.8481890312890968,0.4265724972689943],"delegate_extra_calls":[0.32003513674313366,1.0550422811329583],"cheap_vs_single":[-0.8339307311173364,0.4653606819601022],"cheap_extra_calls":[0.31410651236735365,1.0290345076466918]}}}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const methods={
+ weighted:["Fewest exceptions","Choose the rule that overrules majority on the fewest minority patterns. This favors a panel over an equally accurate single judge."],
+ delegate:["One judge if tied","Choose the best individual whenever one can match the best panel on the pilot. Otherwise keep the fewest-exceptions rule."],
+ cheap:["Lowest estimated cost","Prefer a tied judge. If only panels win, choose the one predicted to need the fewest calls on the pilot ballots."]
+};
+const state={source:"shp",budget:"25",method:"cheap"};
+const fixed=(v,d=3)=>Number(v).toFixed(d);
+const fmt=(x,d=3)=>Math.abs(x)<.5*10**(-d)?fixed(0,d):(x<0?"−":"+")+fixed(Math.abs(x),d);
+const pct=x=>fixed(100*x,2)+"%";
+const names=["Only singles","Both kinds","Only panels"], colors=["a","b","c"];
+for(const k of Object.keys(methods)){
+ const b=document.createElement("button");
+ b.className="rule"; b.dataset.method=k;
+ b.innerHTML='<span class="line"><span>'+methods[k][0]+'</span><i class="dot" aria-hidden="true"></i></span><span class="value"><strong></strong> pp</span><span class="pair"><span class="score"></span><span class="calls"></span></span>';
+ $(".cards").append(b);
+}
+function ruler(label,kind,v,q,min,max,ticks){
+ const position=x=>100*(x-min)/(max-min);
+ if([v,...(q||[])].some(x=>x>max||x<min))throw new Error("Interval out of range");
+ const marks=ticks.map(t=>'<span style="left:'+position(t)+'%">'+String(t).replace("-","−")+'</span>').join("");
+ const band=q?'<div class="limit" style="left:'+position(q[0])+'%;width:'+(position(q[1])-position(q[0]))+'%"></div>':"";
+ const span=q?"  ["+fmt(q[0])+", "+fmt(q[1])+"]":"";
+ return '<div class="axis" id="'+kind+'"><div class="measure"><h3>'+label+'</h3><b>'+fmt(v)+span+'</b></div><div aria-hidden="true"><div class="ruler"><div class="track"></div><div class="zero" style="left:'+position(0)+'%"></div>'+band+'<span class="mid" style="left:'+position(v)+'%"></span></div><div class="ticks">'+marks+'</div></div></div>';
+}
+function show(){
+ const {source:s,budget:b,method:k}=state;
+ const r=rows[s][b], rb=s==="rb2", full=b==="all", gap=r[k]-r.single, extra=r[k+"_calls"]-1;
+ for(const button of $$("button")){
+   const key=Object.keys(button.dataset)[0];
+   button.setAttribute("aria-pressed",String(button.dataset[key]===state[key]));
+ }
+ for(const el of $$(".rule")){
+   const rule=el.dataset.method;
+   el.querySelector("strong").textContent=fmt(r[rule]-r.single);
+   el.querySelector(".score").textContent=fixed(r[rule],2)+"% agree";
+   el.querySelector(".calls").textContent=fixed(r[rule+"_calls"],2)+" calls";
+   el.setAttribute("aria-label",methods[rule][0]+", "+fmt(r[rule]-r.single)+" percentage points versus one selected judge, "+fixed(r[rule+"_calls"],2)+" calls");
+ }
+ const audits=full?"All disagreements, "+fixed(r.labels,1)+" labels per team on average":(rb?"4,096":"16,384")+" pilot samples per team";
+ $("#context").textContent=r.teams+" teams  ·  "+(rb?"1,142 prompt groups":"1,152 evaluation posts")+"  ·  "+audits;
+ $("#hint").textContent=methods[k][1];
+ $("#comparison").textContent="The selected member agrees with the reference on "+fixed(r.single,2)+"% of pairs and uses one call. The gaps below use this baseline.";
+ $("#axes").innerHTML=ruler("Agreement, pp","agreement",gap,r.intervals[k+"_vs_single"],-1.2,.8,[-1.2,-.8,-.4,0,.4,.8])+ruler("Extra calls per pair","overhead",extra,r.intervals[k+"_extra_calls"],0,1.5,[0,.3,.6,.9,1.2,1.5]);
+ $("#precision").textContent=r.intervals[k+"_vs_single"]?"Brackets show the central 95% of 500 paired refits, resampling both the pilot and the evaluation prompts.":"Point estimates only. Paired resampling was specified for 25 labels and the full pilot.";
+ $("#shares").textContent="Several rules tied for the best pilot score in "+pct(r.multiple)+" of fits. A single and a panel tied in "+pct(r.parts[1].fraction)+".";
+ const tr=(name,x,y,z,i)=>'<tr><td>'+(i===null?"":'<i class="'+colors[i]+'"></i>')+name+'</td><td>'+pct(x)+'</td><td>'+fmt(y)+'</td><td>'+fmt(z)+'</td></tr>';
+ $(".stack").querySelectorAll("div").forEach((part,i)=>part.style.flex=String(r.parts[i].fraction));
+ $("tbody").innerHTML=r.parts.map((p,i)=>tr(names[i],p.fraction,p[k+"_vs_single"],p[k+"_extra_calls"],i)).join("");
+ $("tfoot").innerHTML=tr("All fits",1,gap,extra,null);
+ $("#limitNote").textContent="Any exact vote with the top pilot score needs at least "+fixed(1+r.parts[2].fraction)+" calls on average. This rule uses "+fixed(1+extra)+".";
+ $("#extra").textContent="Against ordinary majority the chosen rule changes agreement by "+fmt(r[k]-r.majority)+" pp. Against a ridge vote it changes agreement by "+fmt(r[k]-r.ridge)+" pp. Even choosing one top pilot rule per fit with hindsight, the highest possible mean gap against the selected judge is "+fmt(r.best_erm-r.single)+" pp on these draws.";
+ $("#sourceNote").textContent=rb?"RewardBench 2 compares one preferred answer with three alternatives per evaluation row. Prior seat order breaks residual ties. The pilot screens 588 pairs.":"Stanford Human Preferences uses a later reply with higher community score as its preferred answer. Residual ties among equally ranked rules are averaged uniformly. The pilot screens 585 pairs.";
+ $("#axes").setAttribute("aria-live","polite");
+ $("#hint").setAttribute("aria-live","polite");
+}
+for(const button of $$("button"))button.addEventListener("click",()=>{Object.assign(state,button.dataset);show()});
+show();
+</script></body></html>

@@ -2,7 +2,7 @@
 
 **Exploratory reanalysis · 26 December 2026 UTC.** With 25 labels, about three quarters of the pilots had several equally accurate voting rules. Choosing the one with the lowest estimated cost improved reference agreement over the original tie rule and saved calls on both archives. It still needed **45–48% more judgments** than selecting a single member, with no clear advantage in agreement. A single member chosen using the *whole* audit also beat a powerful but information-limited competitor.
 
-[Question and predictions](plan.md) · [Independent review](../reviews/selection/README.md) · [Earlier results](../audits.md#what-25-labels-bought) · [Verification](#reproduce)
+[Explore all 24 settings offline](figures/index.html) · [Question and predictions](plan.md) · [Independent review](../reviews/selection/README.md) · [Earlier results](../audits.md#what-25-labels-bought) · [Verification](#reproduce)
 
 ![Relative to the selected member, changing the tie rule moves both agreement estimates towards zero and reduces average calls.](figures/ties.png)
 
@@ -18,7 +18,7 @@ Five judges screen every pilot pair. An audit labels 25 of the pairs where the j
 2. **One judge if tied** picks the best single when it can match the best panel. Otherwise it applies the original fit.
 3. **Lowest estimated cost** takes a tied maximizer needing the fewest judgments on the unlabeled pilot distribution, then breaks remaining ties as in the original. An [exact query tree](../monotone/cost-plan.md) can stop early only when every completion gives the same answer.
 
-Further ties use prior order on RewardBench 2 and uniform averaging on Stanford. The ballots are the same for every method. This is a comparison of simulated equally priced judgments. Screening costs 2,940 pair judgments on RewardBench 2 and 2,925 on Stanford per team before any new cases. A call on a new pair can itself require two scalar scores. We measured neither latency nor monetary cost.
+Further ties use prior order on RewardBench 2 and uniform averaging on Stanford. The cheapest decision uses unlabeled ballot frequencies beyond the audited disagreements. That side information is available from the screen and unused by ordinary selection. This comparison cannot isolate the effect of price alone. The ballots are the same for every method. This is a comparison of simulated equally priced judgments. Screening costs 2,940 pair judgments on RewardBench 2 and 2,925 on Stanford per team before any new cases. A call on a new pair can itself require two scalar scores. We measured neither latency nor monetary cost.
 
 ## Where the difference comes from
 
@@ -106,7 +106,7 @@ The original vote's prospective [Stanford stability criterion](../local-informat
 
 ## Reproduce
 
-Run in the synced Python 3.12 environment. The first command reconstructs all decisions from isolated pilot files, then scores, verifies and resamples. The second only renders from saved tables. Add `--compare-pixels` on a matching graphics stack.
+Run in the synced Python 3.12 environment. The first command reconstructs all decisions from isolated pilot files, then scores, verifies and resamples. The second only renders from saved tables. Both commands also build an [offline viewer](figures/index.html) of the eight archive and budget settings and three tie policies. Save the HTML and open it locally. It embeds only the aggregate results. Add `--compare-pixels` on a matching graphics stack to compare the PNG pixels and viewer bytes. The optional `python scripts/check_tie_viewer.py` browser check needs Playwright and Chromium.
 
 ```bash
 UV_OFFLINE=1 bash scripts/replay_judge_ties.sh

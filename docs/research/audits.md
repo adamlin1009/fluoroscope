@@ -61,7 +61,7 @@ The command writes to a new `figures/research/audits.XXXXXXXX/` directory. It re
 | `bash scripts/replay_dissent.sh` | [Summary votes](dissent/votes) and earlier Anthropic packets |
 | `bash scripts/replay_monotone.sh` | [Five-judge packets](monotone/votes) and [frozen mask hashes](monotone/decisions/masks.csv) |
 | `bash scripts/replay_info.sh` | [Stanford votes](local-information/votes), historical vote packets and [frozen draw hashes](local-information/decisions/arrays.csv) |
-| `bash scripts/replay_judge_ties.sh` | Separate post-review reanalysis of the two five-judge studies. [Isolated choices](judge-ties/decisions/sources.csv), all tables and three figure pairs. Add `--plots-only` to render from saved tables. |
+| `bash scripts/replay_judge_ties.sh` | Separate post-review reanalysis of the two five-judge studies. [Isolated choices](judge-ties/decisions/sources.csv), all tables, three figure pairs and the [interactive comparison](judge-ties/figures/index.html). Add `--plots-only` to render from saved tables. |
 
 For the optional source-level check, run `bash scripts/replay_audits.sh --raw`. The first run retrieves several gigabytes of public data, including sensitive real conversations and safety-test material. Each file is checked against its version manifest. Parsed input tables and independent raw recounts get checked in addition to the analyses. A missing upstream file or changed digest should stop this check. Validated inputs are cached under `artifacts/reviewer/{committee-v1,reward-screen-v1,preference-v1,monotone-v1}`. Individual replay commands also take `--raw`. The default offline replay makes no requests for these files.
 

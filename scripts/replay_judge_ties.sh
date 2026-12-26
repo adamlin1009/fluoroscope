@@ -35,7 +35,9 @@ else
   "$py" scripts/tie_bounds.py "$root" "$out/bounds"
   verify bounds
 fi
+"$py" scripts/tie_viewer.py "$root" "$out/figures/index.html"
 if (( pixels )); then
+  cmp "$ref/figures/index.html" "$out/figures/index.html"
   "$py" scripts/plot_judge_ties.py "$root" "$out/figures" --compare "$ref/figures"
 else
   "$py" scripts/plot_judge_ties.py "$root" "$out/figures"
