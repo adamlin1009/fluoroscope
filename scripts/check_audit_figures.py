@@ -10,6 +10,7 @@ NAMES = {
     "reward": ("safety", "fixed"),
     "transfer": ("transfer",),
     "dissent": ("exceptions", "labels"),
+    "monotone": ("comparison", "information", "cost"),
 }
 
 
@@ -52,7 +53,7 @@ def validate(out, compare_pixels=False):
         )
         for name in names:
             check(out / key / "figures", name, ref if compare_pixels else None)
-    print("Verified six PDF and 300 DPI PNG pairs")
+    print("Verified", sum(map(len, NAMES.values())), "PDF and 300 DPI PNG pairs")
 
 
 if __name__ == "__main__":
