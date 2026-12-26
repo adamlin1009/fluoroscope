@@ -112,3 +112,54 @@ def test_duplicate_post_and_word_order(lib):
     assert list(data) == [1] and stats["repeat"] == 1 and stats["original"] == 1
     assert data[1]["words" + str(data[1]["answer"])] == 1
     assert data[1]["words" + str(1 - data[1]["answer"])] == 2
+
+
+def test_permutation_neutral_vote_and_single(lib):
+    from itertools import permutations
+
+    from info_fit import MEMBER, B, distribution, trained
+    from mono_rules import GROUPS
+
+    rng = np.random.default_rng(123)
+    sizes = rng.integers(0, 6, size=(18, 15))
+    d = 2 * rng.binomial(sizes, 0.4) - sizes
+    d[0] = 0
+    same_ids = {entry: k for k, entry in enumerate(GROUPS)}
+    avg, w, _ = trained(d, sizes)
+    same = distribution(d)
+    assert same[0, 0] == 1
+    np.testing.assert_allclose(w @ B, avg[0])
+    expected = 0
+    for row, margin in zip(same, d, strict=True):
+        total = B @ margin
+        keep = np.flatnonzero(total == total.max())
+        ids = keep[B[keep].sum(axis=1) == B[keep].sum(axis=1).min()]
+        assert np.array_equal(ids, np.flatnonzero(row))
+        assert np.allclose(row[ids], 1 / len(ids))
+        value = MEMBER @ margin
+        expected += MEMBER[value == value.max()].mean(axis=0)
+    np.testing.assert_allclose(avg[1], expected / len(d))
+    for order in permutations(range(5)):
+        ix = [same_ids[tuple(sorted(order[i] for i in entry))] for entry in GROUPS]
+        p, _, _ = trained(d[:, ix], sizes[:, ix])
+        np.testing.assert_allclose(p[:2], avg[:2, ix], atol=1e-12)
+
+
+def test_shared_draw_fixes_and_harms(lib):
+    from info_fit import MEMBER, B, distribution, trained
+
+    rng = np.random.default_rng(22)
+    m = rng.integers(0, 4, size=(7, 15))
+    d = 2 * rng.binomial(m, 0.5) - m
+    result, _, edits = trained(d, m)
+    np.testing.assert_allclose(edits[0] - edits[1], result[0] - result[1], atol=1e-12)
+    direct = np.zeros_like(edits)
+    for margin, q in zip(d, distribution(d), strict=True):
+        gain = MEMBER @ margin
+        best = MEMBER[gain == gain.max()]
+        for single in best:
+            for selected in np.flatnonzero(q):
+                weight = q[selected] / len(best) / len(m)
+                direct[0] += weight * (B[selected] > single)
+                direct[1] += weight * (B[selected] < single)
+    np.testing.assert_allclose(edits, direct)
