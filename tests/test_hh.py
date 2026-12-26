@@ -154,3 +154,28 @@ def test_group_bootstrap_and_weighting(hh):
     assert np.allclose([a, b], [c, d])
     with pytest.raises(ValueError):
         evaluate.bootstrap(v, ["a", "a", "a"], 1, n=400)
+
+
+def test_verification_tolerance_and_field_identity(hh, tmp_path):
+    from verify_audit_tables import compare
+
+    orig, saved = tmp_path / "ref", tmp_path / "new"
+    orig.mkdir()
+    saved.mkdir()
+    fp = orig / "test.csv"
+    test = saved / "test.csv"
+    fp.write_text("votes,rate\n01110,0.25\n")
+    test.write_text("votes,rate\n01110,0.250000001\n")
+    compare(orig, saved, True)
+    with pytest.raises(ValueError):
+        compare(orig, saved)
+    for contents in [
+        "votes,rate\n1110,0.25\n",
+        "votes,rate\n01110,0.250002\n",
+        "votes,rate\n01110,nan\n",
+        "votes,rate\n",
+        "votes,other\n01110,0.25\n",
+    ]:
+        test.write_text(contents)
+        with pytest.raises(ValueError):
+            compare(orig, saved, True)
