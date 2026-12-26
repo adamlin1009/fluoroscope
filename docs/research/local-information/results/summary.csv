@@ -1,0 +1,2 @@
+groups,teams,per_team_draws,weighted_calls,single_calls,majority_calls,fixes_pct,harms_pct,single_comparison_pp,weighted_better_teams,weighted_worse_teams,unrestricted_exact_pct,unrestricted_mc_pct,mc_minus_exact_pp
+1152,89,16384,2.165672495453942,1,3.4219383973158553,2.959575921292938,3.5698277101319604,-0.6102517888390224,12,77,77.94098532295965,77.93921733765715,-0.0017679853024930026
