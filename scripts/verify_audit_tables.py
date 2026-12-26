@@ -1,7 +1,8 @@
 """Compare reconstructed numeric results across CPU libraries.
 
 By default all fields must match byte for byte. Pass --numbers for result
-tables only. Integers (including vote strings and identifiers) stay exact.
+tables only. Decimal scalar and vector fields may round differently.
+Integers (including vote strings and identifiers) stay exact.
 """
 
 import argparse
@@ -12,6 +13,19 @@ from itertools import zip_longest
 from pathlib import Path
 
 NUMBER = re.compile(r"[+-]?(?:\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)\Z")
+
+
+def close_decimal(first, second):
+    """Require each element to be a decimal. Disallow changes to ID lists."""
+    x, y = first.split(" "), second.split(" ")
+    return len(x) == len(y) and all(
+        NUMBER.fullmatch(a)
+        and NUMBER.fullmatch(b)
+        and math.isfinite(float(a))
+        and math.isfinite(float(b))
+        and math.isclose(float(a), float(b), abs_tol=1e-8, rel_tol=0)
+        for a, b in zip(x, y, strict=True)
+    )
 
 
 def compare(expected, actual, numbers=False):
@@ -40,14 +54,7 @@ def compare(expected, actual, numbers=False):
                 for j, (r, s) in enumerate(zip(x, y, strict=True), 1):
                     if r == s:
                         continue
-                    if (
-                        i > 1
-                        and NUMBER.fullmatch(r)
-                        and NUMBER.fullmatch(s)
-                        and math.isfinite(float(r))
-                        and math.isfinite(float(s))
-                        and math.isclose(float(r), float(s), abs_tol=1e-8, rel_tol=0)
-                    ):
+                    if i > 1 and close_decimal(r, s):
                         changes += 1
                         continue
                     raise ValueError(f"Mismatch in {a}, row {i}, column {j}")

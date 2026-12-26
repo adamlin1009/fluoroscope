@@ -10,8 +10,8 @@ fi
 mkdir -p figures/research
 FLUOROSCOPE_AUDIT_DIR="$(mktemp -d figures/research/audits.XXXXXXXX)"
 export FLUOROSCOPE_AUDIT_DIR
-for name in committee reward hh dissent monotone; do
+for name in committee reward hh dissent monotone info; do
   bash "scripts/replay_$name.sh" "$@"
 done
 uv run --locked python scripts/check_audit_figures.py "$FLUOROSCOPE_AUDIT_DIR"
-printf 'Rebuilt and verified the five audit studies under %s\n' "$FLUOROSCOPE_AUDIT_DIR"
+printf 'Rebuilt and verified the six audit studies under %s\n' "$FLUOROSCOPE_AUDIT_DIR"

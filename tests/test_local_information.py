@@ -299,3 +299,18 @@ def test_direct_ballot_refit_agrees_with_pattern_fit(lib):
     np.testing.assert_allclose(rule, target, atol=1e-12)
     np.testing.assert_allclose(single @ MEMBER, means[1])
     np.testing.assert_allclose(frequencies(np.zeros((1, 5))), 1 / 32)
+
+
+def test_decimal_vectors_are_checked_coordinate_by_coordinate(lib):
+    from verify_audit_tables import close_decimal
+
+    assert close_decimal("0.0 1.5 3.17", "1e-15 1.5 3.1700000001")
+    for x in (
+        "0.0 1.5",
+        "0.0 1.5001 3.17",
+        "0.0 nan 3.17",
+        "0.0 1.5 3.17 ",
+        "0 1.5 3.17",
+    ):
+        assert not close_decimal("0.0 1.5 3.17", x)
+    assert not close_decimal("12 09", "12 9")

@@ -11,6 +11,7 @@ NAMES = {
     "transfer": ("transfer",),
     "dissent": ("exceptions", "labels"),
     "monotone": ("comparison", "information", "cost"),
+    "local-information": ("limits", "decisions"),
 }
 
 
