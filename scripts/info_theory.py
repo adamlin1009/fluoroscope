@@ -1,4 +1,4 @@
-"""Two logical counterexamples on every possible split of a five-voter team.
+"""Exact logical examples for the information comparison on five and seven seats.
 
 There are no learned parameters, dataset inputs or simulated draws here.
 Each of 15 patterns occurs twice in the 30-item hypothetical audit pool.
@@ -56,6 +56,83 @@ def estimate(ref, pred, count, mass):
     ) / (15 * int(mass.sum()))
 
 
+def minorities(seats):
+    if seats < 3 or not seats % 2:
+        raise ValueError("Expected an odd number of at least three seats")
+    return [
+        frozenset(s)
+        for k in range(1, 1 + seats // 2)
+        for s in combinations(range(seats), k)
+    ]
+
+
+def contributions(seats, accepted, pilot, test, b):
+    """Exact signed gap components for a single noiseless monotone reference.
+
+    Inputs are integer pilot and test masses, indexed by sets of dissenters.
+    The returned fractions are the gains over majority-on-unseen for the
+    sparsest monotone rule and for the best local rule, respectively.
+    """
+    patterns = minorities(seats)
+    known = set(patterns)
+    if not (set(pilot) | set(test) | set(accepted)) <= known:
+        raise ValueError("Not a minority")
+    if any(not a & b for a, b in combinations(accepted, 2)) or any(
+        p <= s and s not in accepted for p in accepted for s in patterns
+    ):
+        raise ValueError("Inconsistent monotone reference")
+    k, n = sum(pilot.values()), sum(test.values())
+    if (
+        not 0 <= b <= k
+        or n < 1
+        or any(
+            type(v) is not int or v < 0 for pool in (pilot, test) for v in pool.values()
+        )
+    ):
+        raise ValueError("Expected integer examples and a feasible budget")
+    total = comb(k, b) * n
+    forced = 0
+    margins = Counter()
+    for s in patterns:
+        unseen = comb(k - pilot.get(s, 0), b)
+        count = test.get(s, 0)
+        if s in accepted:
+            m = sum(pilot.get(a, 0) for a in accepted if a <= s)
+            forced += count * (unseen - comb(k - m, b))
+            margins[len(s)] += count * unseen
+        else:
+            margins[len(s)] -= count * unseen
+    return Fraction(forced, total), Fraction(
+        sum(max(0, v) for v in margins.values()), total
+    )
+
+
+def seven():
+    """One label, seven judges, reference is a majority of the first three."""
+    patterns = minorities(7)
+    positive = {s for s in patterns if len(s & {0, 1, 2}) >= 2}
+    population = dict.fromkeys(patterns, 1)
+    a, b = contributions(7, positive, population, population, 1)
+    # Count each prediction from each possible labeled ballot on every other
+    # ballot. Separately optimize the local mapping over these observations.
+    actual = 0
+    cells = Counter()
+    for sampled in patterns:
+        for test in patterns:
+            found = sampled in positive and sampled <= test
+            actual += int(found == (test in positive))
+            n = int(test == sampled)
+            cells[len(test), n, n * int(sampled in positive), test in positive] += 1
+    local = sum(
+        max(cells[i, n, w, True], cells[i, n, w, False])
+        for i, n, w in {key[:3] for key in cells}
+    )
+    gap = Fraction(actual - local, len(patterns) ** 2)
+    if a - b != gap or gap != Fraction(15, 63**2):
+        raise ArithmeticError("Seven-seat example differs")
+    return gap
+
+
 def verify():
     count, mass = observed()
     w = np.stack([positive_weights(x) for x in MONOTONE])
@@ -70,6 +147,12 @@ def verify():
         k = int(ref.sum())
         best = oracle(ref, count, mass)
         weighted = estimate(ref, decisions, count, mass)
+        patterns = minorities(5)
+        population = dict.fromkeys(patterns, 2)
+        accepted = {p for p, yes in zip(patterns, ref, strict=True) if yes}
+        extra, local = contributions(5, accepted, population, population, 25)
+        if weighted - best != extra - local:
+            raise ArithmeticError("General formula differs from enumeration")
         if best != 1 - miss * k / 15:
             raise ArithmeticError("Shared local bound differs")
         if ref[:5].any():
@@ -102,3 +185,4 @@ if __name__ == "__main__":
             vote - local,
             vote - selected,
         )
+    print("Seven seats, no delegation. Gap", seven())

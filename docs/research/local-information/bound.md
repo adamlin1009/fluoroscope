@@ -88,3 +88,40 @@ uv run --locked pytest -q tests/test_local_information.py
 ```
 
 [The enumeration](../../../scripts/info_theory.py) explicitly visits every subset, then compresses duplicate count vectors with integer multiplicities. It scores all 81 references against every possible weighted decision, maximizes shared cell scores using integer counts and checks the formulas above with exact rational arithmetic. The [tests](../../../tests/test_local_information.py) also verify the single-pattern deletion argument for every rule. These constructions illustrate limitations of the inference. The [archival estimates](README.md) stand separately.
+
+## Which part extends to larger panels?
+
+For an odd team of 2m + 1 judges, use **all** monotone, unanimous, answer-symmetric rules. For more than five judges we do not assume that every such rule can be represented by weights. Let a reference of this type give noiseless labels to the training and evaluation ballots. Conditioning on a split, let S range over all nonempty minorities (size at most m), with pilot multiplicity M(S) and evaluation mass π(S). Some masses may be zero.
+
+Write A for the set of minorities that overrule the majority under the reference. Its members are pairwise intersecting. Otherwise two disjoint winning coalitions would let both sides win a ballot by monotonicity. A also contains every minority superset of a member. Conversely, these conditions suffice. When a winning minority grows without becoming a majority, closure keeps it winning. Once it becomes a majority, a disjoint minority cannot beat it. If the majority was winning already, the opposing minority can only shrink and cannot become an accepted one. Applying the same criterion regardless of answer order gives symmetry.
+
+**Smallest consistent fit.** Take the set of all minority supersets of any observed winning minority, including the observed winners themselves. This set intersects pairwise, is closed under taking minority supersets and lies inside A. It misclassifies no observed pattern and every consistent rule must include it. It is therefore the unique sparsest empirical maximizer. This is a restricted version of a familiar extension argument for [partially specified Boolean functions](https://doi.org/10.1006/inco.1997.2687).
+
+### An exact gap for arbitrary pattern frequencies
+
+Let K be the sum of the pilot counts, and define the chance of missing a specified block of h items by
+
+    f(h) = C(K−h,b) / C(K,b).
+
+Use zero for an infeasible numerator. For each minority S define
+
+    U(S) = f(M(S))
+    V(S) = f(Σ_{R ∈ A, R ⊆ S} M(R)).
+
+U(S) is the probability of never seeing S. For S in A, V(S) is the probability of seeing no positive pattern forcing acceptance of S. Use as a common baseline the rule that fits each observed pattern and follows majority on unseen ones. On noiseless data the sparsest fit improves on that baseline by
+
+    F = Σ_{S ∈ A} π(S) [U(S) − V(S)].
+
+Indeed the baseline misses a winning minority if S itself was absent. The sparse rule misses it only if every winning subset was absent. Neither accepts a losing minority. For a hindsight rule limited to (n,w,size), all observed patterns are perfectly predicted. Among unseen ones there is just one decision per size j. The gain over the same baseline is
+
+    L = Σ_j max(0, Σ_{|S|=j} π(S) U(S) [2·1{S ∈ A} − 1]).
+
+The exact agreement difference is **F − L**. The first term counts wins deduced from other observed patterns. The second lets a hindsight rule exploit imbalance among the unseen patterns of each size. The formula is for a single fixed team. For a common mapping across teams, pool the signed terms inside L before taking the positive part and average F over the teams.
+
+When pilot counts and evaluation masses are each equal within every minority size, L vanishes. To see this, connect two size-j coalitions when disjoint. All have the same positive number of neighbors and no two winners are adjacent. Counting edges from winners to losers shows that there cannot be more winners than losers. With unequal frequencies even a noiseless reference need not favor the sparse fit. For instance, if only one winning pair ever occurs at evaluation, a hindsight rule can always follow pairs. A sparse fit may have missed that pair in training.
+
+### A counterexample to extending the delegation inference
+
+Give seven judges all 63 minority patterns, once each in the pilot and equally often at evaluation. The reference is majority among judges 1, 2 and 3. Sample one pilot label. Observing a winning pair forces any three-judge minority containing it to win too. Each of the three winning pairs has five such supersets. These are 15 distinct ordered training and test events out of 63². Thus F − L = 15/63², strictly positive even though the reference requires more than one vote. The [exact checker](../../../scripts/info_theory.py) verifies the identity by enumerating the 3,969 events. The [tests](../../../tests/test_local_information.py) also check nonuniform, incomplete pilot and evaluation pools against all 81 five-seat rules.
+
+The same logic explains a limited part of the earlier data without assuming noiseless labels. In [RewardBench 2's existing decomposition](../monotone/support/changes.csv), the +0.149 pp from accepting previously unseen pairs and +0.042 pp from accepting tied pairs must both come from the one-judge decisions of the sparse fit. The five-seat deletion argument alone establishes this. A rule that delegates to one seat may select a different judge than the separate single-judge training procedure. Both contributions use independent exceptions as their baseline.

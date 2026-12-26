@@ -14,6 +14,8 @@
 2. **Is that advantage stable?** The planned test failed. Recomputing the best local rule on new samples of the same posts gave ranges crossing zero. Omitting one model namespace could also reverse the result.
 3. **Should a team pay to combine votes?** This study gives no such reason. Picking one judge uses information from every split as well. The selected judge matched the reference more often and only takes one call. A learned panel has to earn its extra calls against that alternative.
 
+[Two exact counterexamples](bound.md#a-balanced-example-with-all-81-possible-reference-rules) show why the first and third questions are logically separate. Under a reference that always follows one judge, a trained vote can beat the local ceiling. Under a reference that truly needs three, a trained vote can tie that ceiling yet beat every individual. These are mathematical examples created after the analysis.
+
 ## What the labels mean
 
 The [Stanford dataset](https://huggingface.co/datasets/stanfordnlp/SHP/blob/e94b5f32602712d78ed494fe79105b1959396686/README.md) uses the timing and scores of replies to Reddit posts to infer which reply readers favored. These preferences can reflect exposure, style or community norms. No adjudicator certified factual accuracy, harmlessness or which response should be deployed. All scores below measure agreement with this proxy.

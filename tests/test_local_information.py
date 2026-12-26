@@ -335,3 +335,46 @@ def test_deleting_nonpositive_entries_and_two_exact_examples(lib):
         "one": (Fraction(16417, 16443), Fraction(259, 261), 1),
         "three": (Fraction(433, 435), Fraction(433, 435), Fraction(11, 15)),
     }
+
+
+def test_asymmetric_pools_and_seven_seats(lib):
+    from collections import Counter
+    from fractions import Fraction
+
+    from info_theory import contributions, minorities, seven
+    from mono_rules import BALLOTS, MONOTONE, positive_weights
+
+    assert seven() == Fraction(15, 63**2)
+    patterns = minorities(5)
+    core = {s for s in patterns if len(s & {0, 1, 2}) == 2}
+    with pytest.raises(ValueError):
+        contributions(5, {patterns[0]}, {}, {}, 0)
+    with pytest.raises(ValueError):
+        contributions(5, core | {frozenset([3, 4])}, {}, {}, 0)
+    pilot = dict.fromkeys(patterns, 1)
+    test = {frozenset([0, 1]): 1}
+    assert contributions(5, core, pilot, test, 1) == (0, Fraction(14, 15))
+    batch = [0, 0, 1, 4, 6, 7, 9, 11, 12, 12]
+    items = [1, 2, 2, 3, 4, 5, 9, 10, 11, 13, 14, 14, 14]
+    # Compare the general identity with full ERM on nonuniform, incomplete
+    # pools including a pilot pattern with no test mass and vice versa.
+    rules = BALLOTS @ np.stack([positive_weights(v) for v in MONOTONE]).T > 0
+    counts = Counter(patterns[i] for i in batch)
+    mass = Counter(patterns[i] for i in items)
+    samples = np.array(list(combinations(batch, 3)))
+    for ref in rules.T:
+        a = {p for p, b in zip(patterns, ref, strict=True) if b}
+        force, exception = contributions(5, a, counts, mass, 3)
+        consistent = ((rules == ref[:, None])[samples]).all(axis=1)
+        best = np.where(consistent, rules.sum(axis=0), 16).argmin(axis=1)
+        hits = int((rules[items][:, best] == ref[items, None]).sum())
+        states = Counter()
+        for i in items:
+            ns = (samples == i).sum(axis=1)
+            for k, total in enumerate(np.bincount(ns)):
+                states[len(patterns[i]), k, k * int(ref[i]), bool(ref[i])] += int(total)
+        oracle = sum(
+            max(states[l, n, w, False], states[l, n, w, True])
+            for l, n, w in {x[:3] for x in states}
+        )
+        assert Fraction(hits - oracle, len(samples) * len(items)) == force - exception
