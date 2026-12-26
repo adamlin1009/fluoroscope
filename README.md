@@ -2,13 +2,31 @@
 
 **When should an AI reviewer overrule a recommendation?** Fluoroscope studies this decision through controlled model training and reanalysis of public judge predictions. The two lines of evidence address different questions.
 
-**Current study · 26 December.** [How much supervision makes voting worth the extra calls?](docs/research/judgefolio/README.md) We are comparing a learned vote against a single judge with exactly the same pilot labels and historical evidence.
+## When is a panel worth the extra judgments?
+
+[Research assessment](docs/research/judgefolio/assessment.md) · [Tables and five figures](docs/research/judgefolio/README.md) · [Protocol committed before evaluation](docs/research/judgefolio/protocol.md) · [Independent calculations](docs/research/judgefolio/files.md#verification-of-the-external-run)
+
+**Give the single judge the same audit.** Across 12 public JudgeFolio sources, a 30-member vote scored **85.416%** agreement with the reference after 100 labels. Selecting one member using exactly the same historical and audit evidence scored **84.688%**. For 1,000 subsequent decisions that difference amounts to about **7.3 additional agreements for 29,000 additional judgments**. These are [nominal calls](docs/research/judgefolio/results/calls.csv) on archived predictions.
+
+![The selected single gains more than the vote from the first audit. The best fixed member in hindsight remains ahead on average.](docs/research/judgefolio/results/figures/agreement.png)
+
+The best fixed member selected in hindsight scored **86.410%**. This optimistic comparison uses the evaluation answers. The vote fell short at every measured budget on average. The [continuation criterion](docs/research/judgefolio/results/screen.json) failed and the study closed on 26 December 2026. The result leaves open whether a panel can beat the best member on future cases.
+
+Check the records and rebuild the tables and figures on CPU with Python 3.12. After the first sync this works offline. [Replication from the public data](docs/research/judgefolio/files.md) uses the pinned upstream release and a reduced historical prior.
+
+```sh
+uv sync --locked
+bash scripts/judgefolio.sh check
+bash scripts/judgefolio.sh figures
+```
+
+## Earlier judge studies
 
 **Earlier development check · 26 December.** [Can coordinated presentation improve a majority while making unanimous decisions less reliable?](docs/research/consensus/README.md) On 385 complete PandaLM comparisons, even the best and worst global order mixtures differed by only 0.71 percentage points at the independent rule's unanimity rate. The fitted comparison missed its continuation criteria. The [county pilot](docs/research/order-assignment/README.md) also stopped before evaluation.
 
 ## Should five judges vote or use 25 labels to pick one member?
 
-[Current decision](docs/research/judge-selection/README.md) · [Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
+[Original decision](docs/research/judge-selection/README.md) · [Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
 
 Give each team 25 labeled disagreements. A weighted vote improved agreement with the reference over ordinary majority by **1.94 percentage points** on RewardBench 2 and **2.54 points** on Stanford preferences. Spend those same labels selecting one member and the comparison changes. The weighted vote trailed the selected judge by **0.32 and 0.61 points**, respectively, and used more than two judgments per new pair. The first deficit was uncertain when both pilot and evaluation prompts varied.
 

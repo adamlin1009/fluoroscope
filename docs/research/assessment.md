@@ -1,5 +1,11 @@
 # Research assessment · 26 December 2026 UTC
 
+**After the external evaluation.** [JudgeFolio](judgefolio/assessment.md) answered the practical question for these 12 sources. The 30-member vote gained 0.728 pp over a history-matched single at 100 labels, requiring 29 additional judgments per decision. The extra labels improved selection faster than voting from history alone. The vote lost to the best fixed member in hindsight at every measured budget on average. The [primary test](judgefolio/results/screen.json) failed and the study is closed.
+
+**Recommendation.** When comparing voting methods, give a single member the same audit and history at every budget. The useful contribution here is a reproducible measurement of how that changes the answer. [Existing work](judgefolio/related.md), anonymous judges and the gap between agreement and actual correctness limit the novelty and scope. No additional month on this protocol.
+
+## Before the external assessment
+
 **Updated direction after independent review.** [Judge selection](judge-selection/README.md) is the single active question. [Saved refits](judge-selection/evidence.md) give a reason to distinguish the effect of an audit from the effect of extra calls. The [source inventory](judge-selection/source.md) bounds what an external check can establish. The earlier assessment below records why two preference archives alone cannot justify a month of work.
 
 ## Before the direction review

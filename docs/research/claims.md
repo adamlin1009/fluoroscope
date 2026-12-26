@@ -1,5 +1,18 @@
 # Claims and evidence
 
+## External JudgeFolio comparison
+
+On the [frozen comparison](judgefolio/protocol.md) a vote V and a selected single S used the same information. H was the best fixed member in hindsight on each assessment split. Equal weights across 12 sources. All differences below are percentage points of reference agreement.
+
+| Claim | Evidence | Status |
+| --- | --- | --- |
+| V exceeded H by more than one point at 100 labels. | [Decision record](judgefolio/results/screen.json) and [omissions](judgefolio/results/omissions.csv). Observed −0.994, complete cases −0.911, every omission negative. | **Failed primary screen.** No measured budget beat H in the aggregate. No conclusion of impossibility on future cases. |
+| V beat the single selected from its own posterior at 100. | [Results](judgefolio/results/tables.md) and [joint draws](judgefolio/results/refit_draws.csv.gz). +0.728 [+0.369, +1.175], positive on nine sources. | Prespecified practical prediction supported here. Requires [29 additional calls](judgefolio/results/calls.csv) per decision. Financial return unknown. |
+| The single gained more from the first 100 target labels. | [Paired changes](judgefolio/results/changes.csv). ΔS +2.646, ΔV +1.558. Δ(V − S) −1.089 from 0 to 100 and −0.086 from 25 to 100. | Supported from history alone. More labels after 25 showed no consistent widening or narrowing. |
+| History helped the vote more at 25 than with a full pilot. | [Controls](judgefolio/results/macro.csv). Advantage over no prior −0.046 at 25 and +0.045 at full pilot. | Secondary prediction missed. Both mean and covariance treatment differ. |
+| Ridge improved even with constant penalty per label. | [Paired estimates](judgefolio/results/changes.csv). +4.574 from 25 to 100, against +3.672 with constant total penalty. | Supported for this rule. The [archive crossover](judgefolio/archive/README.md) remains exploratory. |
+| Imperfect selection explains the practical gain on future cases. | [H − S](judgefolio/results/tables.md) was +1.722. [Rehearsal](judgefolio/training/README.md) and [resampling](judgefolio/results/sensitivity.csv.gz) show effects of maximizing noisy scores. | Unresolved. H − S covers V − S on observed cases. H uses the answers, and its gap to S is not an estimate of recoverable selection regret. |
+
 ## Small audits of judge panels
 
 These claims concern agreement with public references. They do not extend the original training endpoint.

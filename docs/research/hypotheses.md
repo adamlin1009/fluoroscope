@@ -6,6 +6,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 The [JudgeFolio protocol](judgefolio/protocol.md#predictions-exposed-to-possible-failure) sets one external screen before access to the 12 eligible test tasks. At 100 labels we predict a positive vote advantage over the history-matched single, with insufficient gain against the hindsight ceiling to pass. We expect the vote to improve from 25 to 100 labels, while the single improves faster from 0 to 100. These development-informed forecasts can fail separately. No minimum number of labels is assumed.
 
+**Outcome after the freeze.** The [prespecified screen](judgefolio/results/screen.json) failed as forecast. The [practical advantage and paired changes](judgefolio/results/tables.md) went in the predicted directions. The vote with history did worse relative to its no-prior variant at 25 than at full pilot, contrary to the prediction. Ridge improved under both penalty schedules. [Interpretation and limits](judgefolio/assessment.md).
+
 ## Decisions with a small number of labels
 
 - [After the direction review](judge-selection/README.md), separate improvement with audit size from the actual value of querying more judges. The [two source estimates](judge-selection/evidence.md) motivated the distinction after the fact. No prospective result or independent replication has yet established it.

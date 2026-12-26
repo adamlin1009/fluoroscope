@@ -2,6 +2,9 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Maximizing over 30 members](judgefolio/assessment.md#why-the-observed-score-lies-outside-its-resampling-range) | H can overstate attainable performance. Choosing again within each draw gained H another 0.559 pp on average. Joint draws can also repeat pilot items. The percentiles are sensitivity ranges for these sources. |
+| [Shared supervision](judgefolio/protocol.md#inputs-and-deviations-from-judgefolio) | The historical pool uses only 75 released binary training tasks and retains three scalar constants calibrated by the authors. The no-prior control changes covariance treatment too. |
+| [Votes and reference labels](judgefolio/results/inventory.csv) | Of 367 incomplete items, 230 were from HarmBench. Labels vary in meaning. Source omissions preserve the aggregate signs but cannot certify an individual source or deployment. |
 | [Choice of estimator](judge-selection/evidence.md) | The budget contrast was noticed after results were available. Ridge allows negative weights and a fixed penalty weakens relative to the sample. A post hoc contrast cannot identify the reason for the gain. |
 | [JudgeFolio coverage](judge-selection/source.md) | Ten task families, one pairwise preference task, withheld model mapping and no metered costs. Task transfer, named model replication and real cost savings are different claims. |
 | [Cost and ties](judge-ties/plan.md) | Choosing the cheapest pilot maximizer is a post-result sensitivity. Costs assume equally priced calls and exact tree evaluation. Separate models differ in latency, tokenization and monetary price. |

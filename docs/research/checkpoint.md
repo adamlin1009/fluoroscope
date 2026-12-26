@@ -1,5 +1,9 @@
 # Development checkpoint
 
+**26 December 2026 UTC · JudgeFolio complete.** [Assessment](judgefolio/assessment.md) · [Tables and figures](judgefolio/README.md) · [Reproduction](judgefolio/files.md). At 100 labels the learned vote gained 0.728 pp over matched selection and lost 0.994 pp to the best fixed member in hindsight. All four [continuation checks](judgefolio/results/screen.json) failed. Close this protocol. The [sealed study](judgefolio/protocol.md) ran once and was independently recounted from saved votes. Use the aggregate replay for verification. No pending study, paid inference, prospective validation or paper draft.
+
+## Earlier checkpoints
+
 **26 December 2026 UTC · One question for the next decision.** [Direction](judge-selection/README.md) · [Review](judge-selection/review.md) · [Paired estimates](judge-selection/evidence.md) · [External source](judge-selection/source.md). Can multiple judges correct errors that even the best fixed judge would make? Selection quality could otherwise explain a win. Proposed next step is a two-day feasibility check before deciding on one month. JudgeFolio metadata only so far. No test votes or reference outcomes used. No queued jobs.
 
 The [county pilot](order-assignment/README.md) stopped at failed controls. WikiQA stopped before inference. The experimental training endpoint stays closed. Resume from the direction decision before extending any of these branches.

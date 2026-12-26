@@ -1,5 +1,9 @@
 # Research decisions
 
+## JudgeFolio outcome
+
+**26 December 2026 UTC.** Closed after the one [frozen evaluation](judgefolio/assessment.md). At 100 labels V − H was −0.994 pp and V − S +0.728 pp. [All four checks failed](judgefolio/results/screen.json). Preserve the result, the unadjusted maximum and the [numerical audit](judgefolio/files.md#verification-of-the-external-run). No prospective validation or additional month on this comparison. A useful gain over an available selector remains consistent with a loss to an optimistic retrospective winner.
+
 ## JudgeFolio feasibility
 
 **26 December 2026 UTC.** The investigator authorized one external evaluation conditional on a successful rehearsal and a prior public freeze. [Rehearsal](judgefolio/training/README.md) and [review](judgefolio/review.md) support interpreting raw V − H as a finite hurdle. Keep the joint refit sensitivity distinct from the observed result. Do not replace H with the pilot or a bias-corrected winner. [Decision rule](judgefolio/protocol.md#decision-and-verification).

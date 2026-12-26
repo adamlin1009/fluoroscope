@@ -1,5 +1,7 @@
 # What do extra judges buy after a good audit?
 
+**Outcome · 26 December 2026 UTC.** The [external evaluation](../judgefolio/README.md) completed the plan below. The vote beat matched selection by 0.728 pp and lost to hindsight by 0.994 pp at 100 labels. The [continuation test](../judgefolio/results/screen.json) failed. [Close the protocol](../judgefolio/assessment.md). The original direction decision follows.
+
 **Direction decision · 26 December 2026 UTC.** Concentrate on judge selection. Give the question at most two days of feasibility work before committing a month. The public benchmark is a way to decide whether the next study is worth doing. No new inference, rental or release is needed to make this decision.
 
 > **After auditing a team of AI judges, can a vote correct mistakes that even the best fixed member would make on future cases?**

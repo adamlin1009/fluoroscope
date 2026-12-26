@@ -4,6 +4,9 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [JudgeFolio external screen](judgefolio/results/screen.json) | At 100 labels V − H −0.994 pp. All four criteria failed. V − S +0.728 pp. | No evidence of a budget that beats H on average here. The [upward pressure on H](judgefolio/assessment.md) limits inference about future cases. Closed. |
+| [History prediction](judgefolio/results/macro.csv) | The vote with historical priors trailed its no-prior variant by 0.046 pp at 25 and led by 0.045 pp with all pilot labels. The order was opposite the forecast. | The history ablation also changes covariance estimation. Small differences cannot establish equivalence. |
+| [Optimizer fallbacks](judgefolio/files.md#verification-of-the-external-run) | Six of 480,000 joint refits used equal weights after nonconvergence. A second optimizer altered 257 resampled case scores, including 65 near zero weight. | No change to observed decisions or joint percentile endpoints. Retain the registered solver. |
 | [Coordinated orders](order-assignment/README.md) | Only one member passed direct lookup, and the sole stable vote was correct on 24 of 48 relevant subtraction questions. Five progression criteria failed. | No assessment scoring. The pilot cannot settle whether better judges benefit from coordinated orders. |
 | [Cheaper maximizers](judge-ties/README.md) | Mean differences against selection were close to zero at 25, with 45–48% more calls. More labels gave opposite point directions across the two archives. | No established benefit or equivalence on new judges. |
 | [Similarly skilled judges](judge-ties/results/leave_out.csv) | Both close groups lost to majority at 25. Their advantage over selection reversed under some omissions. No Stanford draw qualified using remaining labels. | The proposed exception lacks stable support. |
