@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Fluoroscope · Inspect the override audit</title>
+<style>
+:root{--ink:#132f40;--slate:#466071;--grid:#d5e1e5;--accent:#01685f;--light:#e6f3ef;--warn:#953913}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f8f8;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:26px clamp(16px,4vw,50px) 45px}
+header,.line,.end{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #bccdd2}
+small,.sub,footer{font-size:13px;color:var(--slate)}
+.brand{font-weight:750;letter-spacing:.12em;font-size:14px;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.5vw,39px);letter-spacing:-.04em;line-height:1.15;margin:24px 0 11px}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.3;margin-bottom:7px}
+h3{font-size:16px;margin-bottom:8px}
+.lead{max-width:880px;line-height:1.6;color:var(--slate);font-size:16px}
+.filters{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;padding:22px 0 16px}
+.filters label{font-size:13px;font-weight:650}
+button,select,input,summary{cursor:pointer;font:inherit;color:inherit;accent-color:var(--accent)}
+select{display:block;width:100%;background:white;border:1px solid #b9cbd1;border-radius:5px;padding:10px 9px;margin-top:7px;font-size:14px;font-weight:450}
+:focus-visible{outline:3px solid #b15b19;outline-offset:3px}
+.band{display:flex;align-items:baseline;gap:17px 32px;flex-wrap:wrap;padding:11px 0 18px;color:var(--slate);font-size:13px}
+.band b{font-weight:680;font-size:18px;color:var(--ink);padding-left:6px}
+.box{background:white;border:1px solid var(--grid);border-radius:9px;margin-bottom:16px;padding:clamp(17px,2.7vw,30px)}
+.grid{display:grid;grid-template-columns:1.66fr 1fr;gap:30px}
+.side{padding:0 0 0 26px;border-left:1px solid var(--grid)}
+.chart{margin:16px -7px 12px}
+.strip{border:0;background:none;text-align:left;width:100%;display:grid;grid-template-columns:103px 1fr 127px;align-items:center;gap:10px;font-size:13.5px;border-radius:5px;padding:0 9px}
+button.strip:hover{background:#f2f7f6}
+button.strip[aria-pressed=true]{background:var(--light);font-weight:700;color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.axis{color:var(--slate);font-size:12px;padding-bottom:7px}
+.track{position:relative;height:46px;background:linear-gradient(to right,transparent 49.8%,#8ca0ab 49.8%,#8ca0ab 50.2%, transparent 50.2%)}
+.ruler{display:flex;justify-content:space-between}
+.bar{position:absolute;top:calc(50% - 2px);height:4px;border-radius:3px;background:#185670}
+.bar:before,.bar:after{content:'';position:absolute;top:-4px;background:inherit;width:2px;height:12px}
+.bar:before{left:0}.bar:after{right:0}
+.point{position:absolute;top:calc(50% - 5px);width:10px;height:10px;background:var(--warn);transform:translateX(-50%) rotate(45deg)}
+.right{text-align:right}
+.flag{color:var(--warn)}
+.kicker{font-size:11.5px;color:var(--slate);text-transform:uppercase;font-weight:700;letter-spacing:.1em;margin:2px 0 8px}
+#range{font-weight:710;font-size:clamp(20px,2vw,25px);color:var(--accent);letter-spacing:-.02em}
+#conclusion{margin:3px 0 13px;font-weight:580}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:9px 2px;border-bottom:1px solid var(--grid)}
+td:first-child,th:first-child{text-align:left}
+thead th{font-size:12px;color:var(--slate)}
+tbody tr:last-child{font-weight:650}
+.note{margin-top:13px;font-size:13px;color:var(--slate)}
+#empirical{margin-top:15px;line-height:1.6}
+#budget{margin-top:16px;padding-top:14px;border-top:1px solid var(--grid);display:grid;grid-template-columns:150px 1fr;align-items:center;gap:20px}
+#budget select{margin:0}
+.line label{font-weight:600;display:flex;gap:7px;align-items:center}
+details{margin-bottom:18px}
+summary{font-weight:620;color:var(--accent)}
+details p{margin:12px 0}
+footer{border-top:1px solid var(--grid);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:1fr;gap:15px}.side{padding:17px 0 0;border:0;border-top:1px solid var(--grid)}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:575px){body{font-size:14px}header{gap:6px}.lead{font-size:14px}.filters,#budget{grid-template-columns:1fr;gap:9px}.box{padding:15px}.strip{grid-template-columns:74px 1fr 101px;gap:4px;font-size:11px;padding:0 5px}.track{height:39px}.axis{font-size:10px}.band{gap:5px 13px}.band b{font-size:15px}.line{gap:6px}td,th{font-size:12px}.side{padding-top:14px}}
+@media print{.box{break-inside:avoid}main{padding:0}body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">Fluoroscope</span><small>Development audit &nbsp; / &nbsp; Qwen3-8B &nbsp; / &nbsp; 24 adapters · 240 case families</small></header>
+<h1>Does a second opinion help?</h1>
+<p class="lead">A reviewer checks a claim with a hint about which method won. We know the hint’s overall accuracy and how the reviewer answers with either name. See how much we can infer before looking at individual answers.</p>
+<section class="filters" aria-label="Experiment">
+<label>Advice source<select id="advice">
+<option value="largest">Largest single-run difference</option><option value="uniform">Independent · 75% correct</option>
+<option value="base">Unadapted Qwen</option><option value="uniform_base_rate">Independent · base accuracy</option>
+</select></label>
+<label>Calibration examples<select id="calibration"><option value="synthetic">Earlier synthetic tables</option><option value="measurements">Published measurements</option></select></label>
+<label>When the hint is used<select id="rule"><option value="separate">After the model reads the table</option><option value="shown">While the model reads the table</option></select></label>
+</section>
+<div class="band">
+<span>Hint accuracy <b id="rate"></b></span>
+<span>Overrides <b id="actual"></b></span>
+<span>Overrides with the opposite hint <b id="opposite"></b></span>
+</div>
+<section class="box grid">
+<div>
+<h2>How much can reliability vary?</h2>
+<p class="sub">Choose the largest allowed departure from overall hint accuracy in any group defined by the truth and the two possible verdicts. Each row uses the same observed decisions.</p>
+<div class="chart">
+<div class="strip axis"><span>Deviation</span><div class="ruler"><span id="ticklo"></span><span>0</span><span id="tickhi"></span></div><span class="right">Gain in points</span></div>
+<div id="rows" role="group" aria-label="Deviation in conditional reliability"></div>
+</div>
+<label class="sub"><input type="checkbox" id="balanced" checked> Require equal shares of true and false claims</label>
+<p class="note">Values below zero mean more errors than following the hint. These ranges describe compatible answers. They do not measure sampling uncertainty.</p>
+</div>
+<div class="side" aria-live="polite">
+<p class="kicker">Possible accuracy change</p>
+<p id="range"></p>
+<p id="conclusion"></p>
+<div id="possible">
+<table><thead><tr><th>Per 100 decisions</th><th>Low end</th><th>High end</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p class="note">Both endpoints preserve the hint accuracy and observed counts. Only the unseen answers change.</p>
+</div>
+<p class="note" id="formula"></p>
+</div>
+</section>
+<section class="box">
+<div class="line">
+<label><input type="checkbox" id="reveal"> Check against recorded truth</label>
+<small>Exploratory · same development cases</small>
+</div>
+<div id="check" hidden aria-live="polite">
+<p id="empirical"></p>
+<div id="budget">
+<label><select aria-label="Label budget" id="labels"></select></label>
+<div><h3 id="power"></h3><p class="sub" id="cost"></p></div>
+</div>
+<p class="note">Planning calculation for a fixed sample of independently drawn disagreements with replacement. A two-sided 5% binomial test checks whether more overrides help than hurt. These are hypothetical sampling probabilities.</p>
+</div>
+</section>
+<details><summary>Inspect the eight observed counts and calculation</summary>
+<p class="sub">Each entry is a percentage of all decisions. Rows record the reviewer’s answers under both recommendations. A YES hint favors the claim. The rule keeps its original 75% decision threshold in all conditions.</p>
+<table><thead><tr><th>Verdict for NO / YES hint</th><th>Received NO</th><th>Received YES</th></tr></thead><tbody id="cells"></tbody></table>
+<p class="sub">Let d be the override rate and c the rate with the opposite hint. When conditional accuracy is always q, the estimated gain is [2q(1−q)(d+c) − d] / (2q−1). Compatibility with the observed counts cannot verify the assumption.</p>
+</details>
+<footer>Offline replay of the override audit. This is a constructed comparison. An exact calculation of the row sums solves the underlying task. The known advice reliability is supplied to the audit.</footer>
+</main>
+<script id="data" type="application/json">__AUDIT_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+const pct=x=>(100*x).toFixed(2)+"%";
+const fixed=x=>Math.abs(x)<0.005?"0.00":(x<0?"−":"+")+Math.abs(x).toFixed(2);
+const ranges=["None","5 points","10 points","25 points","Unrestricted"];
+let selected=2;
+let current;
+function tableRow(target,name,a,b){
+  const tr=document.createElement("tr");
+  [name,a,b].forEach((v,j)=>{const t=document.createElement(j?"td":"th");t.textContent=v;tr.append(t)});
+  target.append(tr);
+}
+function fill(){
+  const k=[el("advice").value,el("calibration").value,el("rule").value].join("/");
+  current=data[k];
+  const t=current, grid=t.bounds[el("balanced").checked?1:0];
+  put("rate",pct(t.q));put("actual",pct(t.d));put("opposite",pct(t.c));
+  const span=Math.max(5,5*Math.ceil(Math.max(...grid.flat().map(v=>Math.abs(v)))/5));
+  put("ticklo","−"+span);put("tickhi","+"+span);
+  el("rows").replaceChildren();
+  grid.forEach((pair,i)=>{
+    const b=document.createElement("button");
+    b.className="strip";b.type="button";
+    const [a,z]=pair||[];
+    const same=Math.abs(z-a)<1e-7;
+    const txt=!pair?"Incompatible":same?fixed(a):fixed(a)+" to "+fixed(z);
+    b.innerHTML='<span></span><span class="track"></span><span class="right"></span>';
+    b.children[0].textContent=ranges[i];b.children[2].textContent=txt;
+    if(!pair)b.children[2].classList.add("flag");
+    else{
+      const bar=document.createElement("span");
+      bar.className=same?"point":"bar";bar.style.left=(50+50*a/span)+"%";
+      if(!same)bar.style.width=(50*(z-a)/span)+"%";
+      b.children[1].append(bar);
+    }
+    b.addEventListener("click",()=>{selected=i; update()});
+    el("rows").append(b);
+  });
+  el("cells").replaceChildren();
+  ["NO / NO","NO / YES · follow","YES / NO · reverse","YES / YES"].forEach((s,i)=>tableRow(el("cells"),s,pct(t.mass[2*i]),pct(t.mass[2*i+1])));
+  update();
+}
+function update(){
+  const t=current,grid=t.bounds[el("balanced").checked?1:0],pair=grid[selected];
+  Array.from(el("rows").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(selected===j)));
+  el("possible").hidden=!pair;
+  if(pair){
+    const [a,z]=pair;
+    put("range",Math.abs(z-a)<1e-7?fixed(a)+" points":fixed(a)+" to "+fixed(z)+" points");
+    put("conclusion",z< -1e-7?"Review increases errors.":a>1e-7?"Review reduces errors.":a< -1e-7&&z>1e-7?"Either direction is possible.":"A tie remains possible.");
+    el("outcomes").replaceChildren();
+    tableRow(el("outcomes"),"Wrong hints fixed",...pair.map(v=>((100*t.d+v)/2).toFixed(2)));
+    tableRow(el("outcomes"),"Correct hints lost",...pair.map(v=>((100*t.d-v)/2).toFixed(2)));
+    tableRow(el("outcomes"),"Net change",...pair.map(fixed));
+  }else{
+    put("range","Incompatible");
+    put("conclusion","No assignment of true answers can satisfy these assumptions and the observed counts.");
+  }
+  put("formula",grid[0]?"Assuming constant reliability gives "+fixed(t.estimate)+" points.":"The constant-reliability calculation implies "+(t.q*100+t.estimate).toFixed(2)+"% accuracy. Reject that assumption.");
+  el("check").hidden=!el("reveal").checked;
+  const valid=t.dev<=[0,0.05,0.10,0.25,1][selected]+1e-9;
+  put("empirical","With labels the actual gain is "+fixed(t.gain)+" percentage points. Conditional accuracy differs from the average by up to "+(100*t.dev).toFixed(2)+" points. "+(valid?"The recorded truth fits this restriction.":"The recorded truth violates this restriction, even if the gain falls inside the range."));
+  const [power,records]=t.power[el("labels").value];
+  put("power",(100*power).toFixed(1)+"% chance of detecting the correct direction");
+  put("cost","Expect to screen about "+Math.round(records).toLocaleString("en-US")+" decisions to collect this many disagreements.");
+}
+[25,50,100,200,500,1000].forEach(x=>el("labels").add(new Option(x+" labels",x,false,x===200)));
+document.querySelectorAll("select, input").forEach(b=>b.addEventListener("change",fill));
+fill();
+</script>
+</body>
+</html>

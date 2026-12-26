@@ -8,6 +8,7 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| Opposite-name responses and a marginal accuracy can give a misleading estimate of review utility. | [Override audit](override-audit/README.md), estimated −6.95 versus actual −4.03 points for the selected largest-column stress test. | Exploratory. The sign was correct. Underlying labels are needed to check the assumption. |
 | Calibration source may change the relative benefit of withholding a name during review. | [Same targets, two source panels](calibration/results.md), +2.31 [−0.02, +4.51] points. | Planned development contrast inconclusive. |
 | All four transferred rules fell short of following the name on the new constructed tables. | [66.09% to 71.80% versus 75%](calibration/results/performance.csv), equally weighted fitted adapters. | Observed on this panel under imposed reliability. |
 | With balanced local calibration the forecasts improved more clearly than the binary decisions. | [Log loss](calibration/results/loss_intervals.csv) and [accuracy](calibration/results/utility_intervals.csv) versus the known hint forecast. | Exploratory, same Qwen family, matched tables. |

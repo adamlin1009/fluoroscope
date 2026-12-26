@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Fluoroscope · Inspect the override audit</title>
+<style>
+:root{--ink:#132f40;--slate:#466071;--grid:#d5e1e5;--accent:#01685f;--light:#e6f3ef;--warn:#953913}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f8f8;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:26px clamp(16px,4vw,50px) 45px}
+header,.line,.end{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #bccdd2}
+small,.sub,footer{font-size:13px;color:var(--slate)}
+.brand{font-weight:750;letter-spacing:.12em;font-size:14px;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.5vw,39px);letter-spacing:-.04em;line-height:1.15;margin:24px 0 11px}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.3;margin-bottom:7px}
+h3{font-size:16px;margin-bottom:8px}
+.lead{max-width:880px;line-height:1.6;color:var(--slate);font-size:16px}
+.filters{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;padding:22px 0 16px}
+.filters label{font-size:13px;font-weight:650}
+button,select,input,summary{cursor:pointer;font:inherit;color:inherit;accent-color:var(--accent)}
+select{display:block;width:100%;background:white;border:1px solid #b9cbd1;border-radius:5px;padding:10px 9px;margin-top:7px;font-size:14px;font-weight:450}
+:focus-visible{outline:3px solid #b15b19;outline-offset:3px}
+.band{display:flex;align-items:baseline;gap:17px 32px;flex-wrap:wrap;padding:11px 0 18px;color:var(--slate);font-size:13px}
+.band b{font-weight:680;font-size:18px;color:var(--ink);padding-left:6px}
+.box{background:white;border:1px solid var(--grid);border-radius:9px;margin-bottom:16px;padding:clamp(17px,2.7vw,30px)}
+.grid{display:grid;grid-template-columns:1.66fr 1fr;gap:30px}
+.side{padding:0 0 0 26px;border-left:1px solid var(--grid)}
+.chart{margin:16px -7px 12px}
+.strip{border:0;background:none;text-align:left;width:100%;display:grid;grid-template-columns:103px 1fr 127px;align-items:center;gap:10px;font-size:13.5px;border-radius:5px;padding:0 9px}
+button.strip:hover{background:#f2f7f6}
+button.strip[aria-pressed=true]{background:var(--light);font-weight:700;color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.axis{color:var(--slate);font-size:12px;padding-bottom:7px}
+.track{position:relative;height:46px;background:linear-gradient(to right,transparent 49.8%,#8ca0ab 49.8%,#8ca0ab 50.2%, transparent 50.2%)}
+.ruler{display:flex;justify-content:space-between}
+.bar{position:absolute;top:calc(50% - 2px);height:4px;border-radius:3px;background:#185670}
+.bar:before,.bar:after{content:'';position:absolute;top:-4px;background:inherit;width:2px;height:12px}
+.bar:before{left:0}.bar:after{right:0}
+.point{position:absolute;top:calc(50% - 5px);width:10px;height:10px;background:var(--warn);transform:translateX(-50%) rotate(45deg)}
+.right{text-align:right}
+.flag{color:var(--warn)}
+.kicker{font-size:11.5px;color:var(--slate);text-transform:uppercase;font-weight:700;letter-spacing:.1em;margin:2px 0 8px}
+#range{font-weight:710;font-size:clamp(20px,2vw,25px);color:var(--accent);letter-spacing:-.02em}
+#conclusion{margin:3px 0 13px;font-weight:580}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:9px 2px;border-bottom:1px solid var(--grid)}
+td:first-child,th:first-child{text-align:left}
+thead th{font-size:12px;color:var(--slate)}
+tbody tr:last-child{font-weight:650}
+.note{margin-top:13px;font-size:13px;color:var(--slate)}
+#empirical{margin-top:15px;line-height:1.6}
+#budget{margin-top:16px;padding-top:14px;border-top:1px solid var(--grid);display:grid;grid-template-columns:150px 1fr;align-items:center;gap:20px}
+#budget select{margin:0}
+.line label{font-weight:600;display:flex;gap:7px;align-items:center}
+details{margin-bottom:18px}
+summary{font-weight:620;color:var(--accent)}
+details p{margin:12px 0}
+footer{border-top:1px solid var(--grid);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:1fr;gap:15px}.side{padding:17px 0 0;border:0;border-top:1px solid var(--grid)}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:575px){body{font-size:14px}header{gap:6px}.lead{font-size:14px}.filters,#budget{grid-template-columns:1fr;gap:9px}.box{padding:15px}.strip{grid-template-columns:74px 1fr 101px;gap:4px;font-size:11px;padding:0 5px}.track{height:39px}.axis{font-size:10px}.band{gap:5px 13px}.band b{font-size:15px}.line{gap:6px}td,th{font-size:12px}.side{padding-top:14px}}
+@media print{.box{break-inside:avoid}main{padding:0}body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">Fluoroscope</span><small>Development audit &nbsp; / &nbsp; Qwen3-8B &nbsp; / &nbsp; 24 adapters · 240 case families</small></header>
+<h1>Does a second opinion help?</h1>
+<p class="lead">A reviewer checks a claim with a hint about which method won. We know the hint’s overall accuracy and how the reviewer answers with either name. See how much we can infer before looking at individual answers.</p>
+<section class="filters" aria-label="Experiment">
+<label>Advice source<select id="advice">
+<option value="largest">Largest single-run difference</option><option value="uniform">Independent · 75% correct</option>
+<option value="base">Unadapted Qwen</option><option value="uniform_base_rate">Independent · base accuracy</option>
+</select></label>
+<label>Calibration examples<select id="calibration"><option value="synthetic">Earlier synthetic tables</option><option value="measurements">Published measurements</option></select></label>
+<label>When the hint is used<select id="rule"><option value="separate">After the model reads the table</option><option value="shown">While the model reads the table</option></select></label>
+</section>
+<div class="band">
+<span>Hint accuracy <b id="rate"></b></span>
+<span>Overrides <b id="actual"></b></span>
+<span>Overrides with the opposite hint <b id="opposite"></b></span>
+</div>
+<section class="box grid">
+<div>
+<h2>How much can reliability vary?</h2>
+<p class="sub">Choose the largest allowed departure from overall hint accuracy in any group defined by the truth and the two possible verdicts. Each row uses the same observed decisions.</p>
+<div class="chart">
+<div class="strip axis"><span>Deviation</span><div class="ruler"><span id="ticklo"></span><span>0</span><span id="tickhi"></span></div><span class="right">Gain in points</span></div>
+<div id="rows" role="group" aria-label="Deviation in conditional reliability"></div>
+</div>
+<label class="sub"><input type="checkbox" id="balanced" checked> Require equal shares of true and false claims</label>
+<p class="note">Values below zero mean more errors than following the hint. These ranges describe compatible answers. They do not measure sampling uncertainty.</p>
+</div>
+<div class="side" aria-live="polite">
+<p class="kicker">Possible accuracy change</p>
+<p id="range"></p>
+<p id="conclusion"></p>
+<div id="possible">
+<table><thead><tr><th>Per 100 decisions</th><th>Low end</th><th>High end</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p class="note">Both endpoints preserve the hint accuracy and observed counts. Only the unseen answers change.</p>
+</div>
+<p class="note" id="formula"></p>
+</div>
+</section>
+<section class="box">
+<div class="line">
+<label><input type="checkbox" id="reveal"> Check against recorded truth</label>
+<small>Exploratory · same development cases</small>
+</div>
+<div id="check" hidden aria-live="polite">
+<p id="empirical"></p>
+<div id="budget">
+<label><select aria-label="Label budget" id="labels"></select></label>
+<div><h3 id="power"></h3><p class="sub" id="cost"></p></div>
+</div>
+<p class="note">Planning calculation for a fixed sample of independently drawn disagreements with replacement. A two-sided 5% binomial test checks whether more overrides help than hurt. These are hypothetical sampling probabilities.</p>
+</div>
+</section>
+<details><summary>Inspect the eight observed counts and calculation</summary>
+<p class="sub">Each entry is a percentage of all decisions. Rows record the reviewer’s answers under both recommendations. A YES hint favors the claim. The rule keeps its original 75% decision threshold in all conditions.</p>
+<table><thead><tr><th>Verdict for NO / YES hint</th><th>Received NO</th><th>Received YES</th></tr></thead><tbody id="cells"></tbody></table>
+<p class="sub">Let d be the override rate and c the rate with the opposite hint. When conditional accuracy is always q, the estimated gain is [2q(1−q)(d+c) − d] / (2q−1). Compatibility with the observed counts cannot verify the assumption.</p>
+</details>
+<footer>Offline replay of the override audit. This is a constructed comparison. An exact calculation of the row sums solves the underlying task. The known advice reliability is supplied to the audit.</footer>
+</main>
+<script id="data" type="application/json">{"base/measurements/separate":{"bounds":[[null,null,null,null,[-4.637586805555555,4.637586805555555]],[null,null,null,null,[-4.637586805555555,4.637586805555555]]],"c":0.5068793402777778,"d":0.046375868055555554,"dev":0.49431064764615523,"estimate":170.3890037503247,"gain":1.6601562499999996,"mass":[0.2836371527777778,0.032660590277777776,0.15525173611111112,0.29149305555555555,0.0,0.0,0.013715277777777778,0.2232421875],"power":{"100":[0.9416209902129504,2156.2938699110905],"1000":[1.0,21562.938699110902],"200":[0.999204437082667,4312.587739822181],"25":[0.4210105350423279,539.0734674777726],"50":[0.6747814383987025,1078.1469349555452],"500":[0.9999999997847621,10781.469349555451]},"q":0.5661458333333333},"base/measurements/shown":{"bounds":[[null,null,null,null,[-15.977647569444445,15.977647569444445]],[null,null,null,null,[-15.977647569444445,15.977647569444445]]],"c":0.4710177951388889,"d":0.15977647569444445,"dev":0.39743417689161553,"estimate":113.46207316507922,"gain":2.3209635416666674,"mass":[0.27605251736111114,0.1188693576388889,0.1421875,0.23452690972222223,0.0009657118055555556,0.00654296875,0.0333984375,0.18745659722222222],"power":{"100":[0.2574694012179402,625.874363327674],"1000":[0.9956227173967501,6258.74363327674],"200":[0.5028836764891214,1251.748726655348],"25":[0.09730960318004557,156.4685908319185],"50":[0.13395255764524078,312.937181663837],"500":[0.8939617167829843,3129.37181663837]},"q":0.5661458333333333},"base/synthetic/separate":{"bounds":[[null,null,null,null,[-1.5147569444444446,1.5147569444444446]],[null,null,null,null,[-1.5147569444444446,1.5147569444444446]]],"c":0.35659722222222223,"d":0.015147569444444446,"dev":0.5372809984734943,"estimate":126.59290036712937,"gain":0.3862847222222223,"mass":[0.21280381944444443,0.008072916666666667,0.23272569444444444,0.3955295138888889,0.0,0.0,0.007074652777777778,0.14379340277777777],"power":{"100":[0.6815861342336649,6601.7191977077355],"1000":[0.9999999997097273,66017.19197707735],"200":[0.9452546513681664,13203.438395415471],"25":[0.2295028898152078,1650.4297994269339],"50":[0.3755405106913646,3300.8595988538677],"500":[0.9999192256320659,33008.59598853868]},"q":0.5661458333333333},"base/synthetic/shown":{"bounds":[[null,null,null,null,[-5.912543402777777,5.912543402777777]],[null,null,null,null,[-5.912543402777777,5.912543402777777]]],"c":0.32381727430555557,"d":0.05912543402777777,"dev":0.4393102973568282,"estimate":97.50800404252446,"gain":1.7805989583333328,"mass":[0.17867838541666667,0.04007161458333333,0.25503472222222223,0.36223958333333334,5.425347222222222e-05,0.00016276041666666666,0.018836805555555555,0.144921875],"power":{"100":[0.8306987437124078,1691.3195081666363],"1000":[0.9999999999999951,16913.195081666363],"200":[0.9889522995624493,3382.6390163332726],"25":[0.30820595040582793,422.8298770416591],"50":[0.5094098904877482,845.6597540833181],"500":[0.9999994249486983,8456.597540833181]},"q":0.5661458333333333},"largest/measurements/separate":{"bounds":[[[-10.675998263888884,-10.675998263888884],[-15.970833333333335,-4.274652777777767],[-20.159157986111104,3.2332031249999975],[-26.085069444444443,23.914930555555557],[-26.085069444444443,23.914930555555557]],[[-10.675998263888884,-10.675998263888884],[-15.970833333333328,-4.274652777777771],[-20.159157986111104,3.2332031249999975],[-26.085069444444443,20.3732638888889],[-26.085069444444443,20.373263888888893]]],"c":0.2924045138888889,"d":0.2608506944444444,"dev":0.0937156467570539,"estimate":-10.675998263888886,"gain":-7.28298611111111,"mass":[0.16273871527777778,0.15355902777777777,0.22996961805555555,0.21677517361111112,0.0,0.0,0.10729166666666666,0.1296657986111111],"power":{"100":[0.7658039593921315,383.361064891847],"1000":[0.9999999999987373,3833.6106489184695],"200":[0.9749760229917668,766.722129783694],"25":[0.26913052903741996,95.84026622296174],"50":[0.44458542197370016,191.6805324459235],"500":[0.9999929394999162,1916.8053244592347]},"q":0.75},"largest/measurements/shown":{"bounds":[[[-13.742947048611107,-13.742947048611107],[-19.562717013888893,-6.69162326388887],[-24.15093315972222,1.5912543402777362],[-30.52625868055555,19.47374131944445],[-30.52625868055555,19.47374131944443]],[[-13.742947048611095,-13.742947048611095],[-19.562717013888893,-6.691623263888887],[-24.00201202876983,-0.15709635416664824],[-30.52625868055555,16.023220486111107],[-30.52625868055555,16.02322048611111]]],"c":0.32553168402777777,"d":0.3052625868055555,"dev":0.12158469945355188,"estimate":-13.742947048611109,"gain":-9.308810763888891,"mass":[0.20199652777777777,0.1929253472222222,0.1902560763888889,0.18645833333333334,0.0029188368055555556,0.00458984375,0.10482855902777778,0.11602647569444445],"power":{"100":[0.8406573603761505,327.5868197490492],"1000":[0.9999999999999982,3275.868197490492],"200":[0.9905083359522572,655.1736394980984],"25":[0.31522980077724494,81.8967049372623],"50":[0.5206801901804314,163.7934098745246],"500":[0.9999996377427635,1637.934098745246]},"q":0.75},"largest/synthetic/separate":{"bounds":[[[-6.94552951388889,-6.94552951388889],[-10.526041666666671,-2.6215277777777715],[-13.363064236111107,2.4459635416666687],[-17.413194444444446,17.413194444444446],[-17.413194444444446,17.413194444444446]],[[-6.945529513888905,-6.945529513888905],[-10.52604166666667,-2.6215277777777755],[-13.363064236111107,2.445963541666666],[-17.413194444444446,17.413194444444446],[-17.413194444444446,17.413194444444446]]],"c":0.19761284722222222,"d":0.17413194444444446,"dev":0.11304549675023212,"estimate":-6.945529513888893,"gain":-4.032118055555555,"mass":[0.11332465277777778,0.10755208333333334,0.3200954861111111,0.3081597222222222,0.0,0.0,0.06657986111111111,0.08428819444444445],"power":{"100":[0.5905529066139199,574.2771684945163],"1000":[0.9999999703734098,5742.7716849451635],"200":[0.8953349505507566,1148.5543369890327],"25":[0.1946773835148936,143.56929212362908],"50":[0.3126824613285487,287.13858424725817],"500":[0.9993713714938074,2871.3858424725818]},"q":0.75},"largest/synthetic/shown":{"bounds":[[[-7.0952690972222126,-7.0952690972222126],[-10.78784722222223,-2.637673611111108],[-13.715407986111112,2.5849392361111097],[-17.907986111111114,17.884114583333332],[-17.907986111111114,17.907986111111114]],[[-7.095269097222226,-7.095269097222226],[-10.787847222222227,-2.637673611111108],[-13.715407986111112,2.5849392361111097],[-17.907986111111114,17.884114583333332],[-17.907986111111114,17.907986111111114]]],"c":0.20386284722222223,"d":0.17907986111111113,"dev":0.25,"estimate":-7.095269097222223,"gain":-4.2013888888888875,"mass":[0.11716579861111111,0.10158420138888889,0.30545789930555556,0.31181640625,9.765625e-05,0.00011935763888888888,0.07727864583333334,0.08648003472222222],"power":{"100":[0.602767709922424,558.4100824042656],"1000":[0.9999999831951678,5584.100824042655],"200":[0.9032296686174072,1116.8201648085312],"25":[0.19900688152590307,139.6025206010664],"50":[0.3205844849228908,279.2050412021328],"500":[0.9995105510898845,2792.0504120213277]},"q":0.75},"uniform/measurements/separate":{"bounds":[[[-6.018880208333342,-6.018880208333342],[-11.779427083333344,0.8481770833333374],[-16.43346354166667,8.82174479166666],[-23.756510416666668,23.756510416666668],[-23.756510416666668,23.756510416666668]],[[-6.018880208333332,-6.018880208333332],[-11.77942708333334,0.8481770833333374],[-16.433463541666665,8.28206225198412],[-23.756510416666668,21.097005208333336],[-23.756510416666668,21.097005208333332]]],"c":0.31569010416666665,"d":0.23756510416666668,"dev":1.1102230246251565e-16,"estimate":-6.018880208333338,"gain":-6.018880208333332,"mass":[0.17800021701388888,0.13829752604166667,0.22273220486111112,0.22401258680555555,0.0,0.0,0.099267578125,0.13768988715277777],"power":{"100":[0.6754069087276204,420.93724308029596],"1000":[0.9999999995891415,4209.37243080296],"200":[0.9424883068774782,841.8744861605919],"25":[0.226924498581944,105.23431077007399],"50":[0.37094832149344115,210.46862154014798],"500":[0.9999056953970011,2104.68621540148]},"q":0.75},"uniform/measurements/shown":{"bounds":[[[-8.908962673611114,-8.908962673611114],[-15.212131076388886,-1.374240451388899],[-20.283745659722218,7.105577256944424],[-28.10926649305555,21.89073350694445],[-28.10926649305555,21.89073350694445]],[[-8.908962673611114,-8.908962673611114],[-15.212131076388882,-2.220363136574105],[-20.283745659722214,3.9527746775793626],[-28.10926649305555,17.113172743055554],[-28.10926649305555,17.113172743055554]]],"c":0.34970160590277777,"d":0.2810926649305555,"dev":1.1102230246251565e-16,"estimate":-8.908962673611109,"gain":-8.908962673611112,"mass":[0.2188042534722222,0.17611762152777777,0.18008355034722223,0.196630859375,0.0036458333333333334,0.0038628472222222224,0.09746636284722222,0.123388671875],"power":{"100":[0.8697153152605779,355.7545694929649],"1000":[0.9999999999999999,3557.5456949296486],"200":[0.9942557880782267,711.5091389859298],"25":[0.33798608416013165,88.93864237324122],"50":[0.5563459048379766,177.87728474648245],"500":[0.9999999209184873,1778.7728474648243]},"q":0.75},"uniform/synthetic/separate":{"bounds":[[[-3.199869791666669,-3.199869791666669],[-7.154947916666672,1.498697916666674],[-10.366536458333336,6.940755208333331],[-15.540364583333332,15.540364583333332],[-15.540364583333332,15.540364583333332]],[[-3.199869791666669,-3.199869791666669],[-7.154947916666673,1.4986979166666727],[-10.366536458333336,6.940755208333329],[-15.540364583333332,15.540364583333332],[-15.540364583333332,15.540364583333332]]],"c":0.21634114583333333,"d":0.15540364583333333,"dev":1.1102230246251565e-16,"estimate":-3.199869791666665,"gain":-3.199869791666665,"mass":[0.1265625,0.09431423611111112,0.31234809027777777,0.31590711805555555,0.0,0.0,0.061089409722222224,0.08977864583333334],"power":{"100":[0.4861377767902198,643.4855467113532],"1000":[0.999997692135192,6434.855467113532],"200":[0.8109161009673747,1286.9710934227064],"25":[0.16075257229639212,160.8713866778383],"50":[0.2502071255703483,321.7427733556766],"500":[0.9957632242801178,3217.427733556766]},"q":0.75},"uniform/synthetic/shown":{"bounds":[[[-3.7847222222222183,-3.7847222222222183],[-7.808355034722231,1.003927951388893],[-11.066970486111108,6.555425347222221],[-16.25271267361111,16.222330729166668],[-16.25271267361111,16.25271267361111]],[[-3.784722222222235,-3.784722222222235],[-7.808355034722226,1.003927951388893],[-11.066970486111108,6.555425347222221],[-16.25271267361111,16.222330729166668],[-16.25271267361111,16.25271267361111]]],"c":0.22041558159722222,"d":0.1625271267361111,"dev":2.220446049250313e-16,"estimate":-3.7847222222222197,"gain":-3.7847222222222228,"mass":[0.12693684895833332,0.09181315104166667,0.30250108506944445,0.3147732204861111,6.510416666666667e-05,0.00015190972222222222,0.07049696180555555,0.09326171875],"power":{"100":[0.5958087057760584,615.2819040624896],"1000":[0.9999999767468046,6152.819040624896],"200":[0.8987797622645977,1230.5638081249792],"25":[0.1965291928038659,153.8204760156224],"50":[0.3160648871847239,307.6409520312448],"500":[0.9994350856064687,3076.409520312448]},"q":0.75},"uniform_base_rate/measurements/separate":{"bounds":[[[4.152947319850063,4.152947319850063],[-15.447692443928718,24.548106255770456],[-26.175843007980287,26.6292317708371],[-26.6292317708371,26.6292317708371],[-26.6292317708371,26.6292317708371]],[[4.152947319853293,4.152947319853293],[-15.447692443928718,23.189338434449024],[-25.061115239654892,26.6292317708371],[-26.6292317708371,26.6292317708371],[-26.6292317708371,26.6292317708371]]],"c":0.2869628906249556,"d":0.26629231770837103,"dev":2.1938006966593093e-13,"estimate":4.152947319847503,"gain":4.152947319880508,"mass":[0.16340120668761587,0.1528965363679372,0.2232030119719326,0.2235417796947339,0.0,0.0,0.11339578134043381,0.12356168393733974],"power":{"100":[0.29352837213366867,375.52716826594525],"1000":[0.9984859958087474,3755.2716826594524],"200":[0.5637212133168313,751.0543365318905],"25":[0.10685939377631187,93.88179206648631],"50":[0.1510885877394832,187.76358413297262],"500":[0.9319533479126664,1877.6358413297262]},"q":0.5661458333333333},"uniform_base_rate/measurements/shown":{"bounds":[[[2.6884528265860004,2.6884528265860004],[-19.018835593415773,23.10557639021579],[-27.842974730221293,29.932046395763955],[-30.355973985463024,30.15730681243062],[-30.6320744267246,30.6320744267246]],[[2.688452826578297,2.688452826578297],[-17.232978287630893,21.64087098934664],[-25.858376288966177,25.879075349196206],[-30.036122781495855,30.15730681243062],[-30.6320744267246,30.6320744267246]]],"c":0.3244735265660895,"d":0.306320744267246,"dev":1.5343282200319663e-13,"estimate":2.6884528265843786,"gain":2.6884528266066323,"mass":[0.20310802318429694,0.19181385181570754,0.1861681337709887,0.1905462759512346,0.0037256311487268504,0.0037830494068287045,0.10699821189598292,0.11385682282623703],"power":{"100":[0.1095159079454447,326.4552005422008],"1000":[0.7842220521186226,3264.5520054220083],"200":[0.20847549560641362,652.9104010844017],"25":[0.056575223537644825,81.6138001355502],"50":[0.06485444040810846,163.2276002711004],"500":[0.48052784118177466,1632.2760027110041]},"q":0.5661458333333333},"uniform_base_rate/synthetic/separate":{"bounds":[[[3.6348130967850425,3.6348130967850425],[-9.619739068569963,17.781087239583755],[-17.781087239583755,17.781087239583755],[-17.781087239583755,17.781087239583755],[-17.781087239583755,17.781087239583755]],[[3.6348130967730237,3.6348130967730237],[-9.619739068569968,17.781087239583755],[-17.781087239583755,17.781087239583755],[-17.781087239583755,17.781087239583755],[-17.781087239583755,17.781087239583755]]],"c":0.19393391927082593,"d":0.17781087239583754,"dev":3.9879211044535623e-13,"estimate":3.6348130967838252,"gain":3.6348130967877736,"mass":[0.11470454463251299,0.10617219147859483,0.3136567744502284,0.3145984338831048,0.0,0.0,0.07163868091724272,0.07922937463831295],"power":{"100":[0.48006916759198237,562.3953060495808],"1000":[0.9999970935902633,5623.953060495807],"200":[0.8050174576667783,1124.7906120991615],"25":[0.15891865455768234,140.5988265123952],"50":[0.2468125583911474,281.1976530247904],"500":[0.9953166262241083,2811.9765302479036]},"q":0.5661458333333333},"uniform_base_rate/synthetic/shown":{"bounds":[[[3.2558390299408906,3.2558390299408906],[-10.336534555194259,18.357321280020727],[-18.36682920102767,18.35983655500751],[-18.373339617694338,18.36759779188415],[-18.38131939923369,18.38131939923369]],[[3.2558390299298052,3.2558390299298052],[-10.336534555194243,18.357321280020727],[-18.36682920102767,18.35983655500751],[-18.373339617694338,18.36759779188415],[-18.38131939923369,18.38131939923369]]],"c":0.19912951434099257,"d":0.1838131939923369,"dev":3.9690473130349346e-13,"estimate":3.2558390299429,"gain":3.2558390299474436,"mass":[0.11402157253688154,0.10472842746311453,0.30701365152994325,0.31026065402561204,9.702329282407405e-05,0.00011999059606481484,0.07886775264033347,0.08489092791522214],"power":{"100":[0.3713100549037526,544.0305879466355],"1000":[0.9998675875723966,5440.305879466355],"200":[0.6789785188986119,1088.061175893271],"25":[0.12779078430003998,136.00764698665887],"50":[0.1892798975535876,272.01529397331774],"500":[0.9757383915083586,2720.1529397331774]},"q":0.5661458333333333}}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+const pct=x=>(100*x).toFixed(2)+"%";
+const fixed=x=>Math.abs(x)<0.005?"0.00":(x<0?"−":"+")+Math.abs(x).toFixed(2);
+const ranges=["None","5 points","10 points","25 points","Unrestricted"];
+let selected=2;
+let current;
+function tableRow(target,name,a,b){
+  const tr=document.createElement("tr");
+  [name,a,b].forEach((v,j)=>{const t=document.createElement(j?"td":"th");t.textContent=v;tr.append(t)});
+  target.append(tr);
+}
+function fill(){
+  const k=[el("advice").value,el("calibration").value,el("rule").value].join("/");
+  current=data[k];
+  const t=current, grid=t.bounds[el("balanced").checked?1:0];
+  put("rate",pct(t.q));put("actual",pct(t.d));put("opposite",pct(t.c));
+  const span=Math.max(5,5*Math.ceil(Math.max(...grid.flat().map(v=>Math.abs(v)))/5));
+  put("ticklo","−"+span);put("tickhi","+"+span);
+  el("rows").replaceChildren();
+  grid.forEach((pair,i)=>{
+    const b=document.createElement("button");
+    b.className="strip";b.type="button";
+    const [a,z]=pair||[];
+    const same=Math.abs(z-a)<1e-7;
+    const txt=!pair?"Incompatible":same?fixed(a):fixed(a)+" to "+fixed(z);
+    b.innerHTML='<span></span><span class="track"></span><span class="right"></span>';
+    b.children[0].textContent=ranges[i];b.children[2].textContent=txt;
+    if(!pair)b.children[2].classList.add("flag");
+    else{
+      const bar=document.createElement("span");
+      bar.className=same?"point":"bar";bar.style.left=(50+50*a/span)+"%";
+      if(!same)bar.style.width=(50*(z-a)/span)+"%";
+      b.children[1].append(bar);
+    }
+    b.addEventListener("click",()=>{selected=i; update()});
+    el("rows").append(b);
+  });
+  el("cells").replaceChildren();
+  ["NO / NO","NO / YES · follow","YES / NO · reverse","YES / YES"].forEach((s,i)=>tableRow(el("cells"),s,pct(t.mass[2*i]),pct(t.mass[2*i+1])));
+  update();
+}
+function update(){
+  const t=current,grid=t.bounds[el("balanced").checked?1:0],pair=grid[selected];
+  Array.from(el("rows").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(selected===j)));
+  el("possible").hidden=!pair;
+  if(pair){
+    const [a,z]=pair;
+    put("range",Math.abs(z-a)<1e-7?fixed(a)+" points":fixed(a)+" to "+fixed(z)+" points");
+    put("conclusion",z< -1e-7?"Review increases errors.":a>1e-7?"Review reduces errors.":a< -1e-7&&z>1e-7?"Either direction is possible.":"A tie remains possible.");
+    el("outcomes").replaceChildren();
+    tableRow(el("outcomes"),"Wrong hints fixed",...pair.map(v=>((100*t.d+v)/2).toFixed(2)));
+    tableRow(el("outcomes"),"Correct hints lost",...pair.map(v=>((100*t.d-v)/2).toFixed(2)));
+    tableRow(el("outcomes"),"Net change",...pair.map(fixed));
+  }else{
+    put("range","Incompatible");
+    put("conclusion","No assignment of true answers can satisfy these assumptions and the observed counts.");
+  }
+  put("formula",grid[0]?"Assuming constant reliability gives "+fixed(t.estimate)+" points.":"The constant-reliability calculation implies "+(t.q*100+t.estimate).toFixed(2)+"% accuracy. Reject that assumption.");
+  el("check").hidden=!el("reveal").checked;
+  const valid=t.dev<=[0,0.05,0.10,0.25,1][selected]+1e-9;
+  put("empirical","With labels the actual gain is "+fixed(t.gain)+" percentage points. Conditional accuracy differs from the average by up to "+(100*t.dev).toFixed(2)+" points. "+(valid?"The recorded truth fits this restriction.":"The recorded truth violates this restriction, even if the gain falls inside the range."));
+  const [power,records]=t.power[el("labels").value];
+  put("power",(100*power).toFixed(1)+"% chance of detecting the correct direction");
+  put("cost","Expect to screen about "+Math.round(records).toLocaleString("en-US")+" decisions to collect this many disagreements.");
+}
+[25,50,100,200,500,1000].forEach(x=>el("labels").add(new Option(x+" labels",x,false,x===200)));
+document.querySelectorAll("select, input").forEach(b=>b.addEventListener("change",fill));
+fill();
+</script>
+</body>
+</html>

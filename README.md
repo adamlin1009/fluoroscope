@@ -14,6 +14,8 @@ For each of three seeds, two Qwen3-8B adapters saw the same 800 tables in the sa
 
 ## When does a predictive hint help a reviewer?
 
+The [override audit](docs/research/override-audit/README.md) asks how much we can infer without individual labels. In the [offline explorer](docs/research/override-audit/figures/explorer.html), switch the adviser or relax the reliability assumption to see which conclusions survive. Download and open the file locally, or rebuild with `bash scripts/replay_override_audit.sh`.
+
 In a [prospective test on 240 new families](docs/research/calibration/results.md), we held the evidence fixed and changed which labeled examples calibrated the reviewer. Keeping the hint outside the prompt helped by 2.89 points under one calibration and 0.58 under the other. The difference was inconclusive (+2.31 points, 95% interval −0.02 to +4.51). **All four transferred procedures fell short of the 75%-accurate hint alone.** An exploratory check found that balanced local calibration recovered most of the loss. The calibrated probabilities improved, while gains in binary accuracy remained uncertain.
 
 Run `UV_OFFLINE=1 bash scripts/replay_calibration.sh` after installing the locked dependencies to [verify the responses and regenerate the tables and three figures](docs/research/calibration/README.md). The study used six training blocks. The second model family failed a neutral task screen.
