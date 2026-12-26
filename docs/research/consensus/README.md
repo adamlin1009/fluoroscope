@@ -46,6 +46,8 @@ These are **finite-sample limits** for global mixtures on a fixed table. They ar
 
 **Does the target matter?** A [post-result calculation](bounds.md) lets both rules choose any common rate. The largest spread rises to 0.779 points on the API trio and 0.817 on the open trio. Even eliminating the constraint on coverage cannot produce both target effects at once in these tables. Eight rows of counts suffice to check that conclusion.
 
+The [mathematical note](theory.md) derives the largest possible effect in constructed populations with fixed pairwise correctness and unanimity. The measured limits above apply to the actual recorded ballots.
+
 ## Data and safeguards
 
 - [DIAL](https://huggingface.co/datasets/CSML/DIAL/tree/425d3151702327c9523a183487cff05e2fd9486b/pandalm) by Cai, Fan, Chen and Du provides recorded judgments on PandaLM in both orders. We used version `425d315`. The [label-free inventory](screen.json) covers 41,213 responses across 22 judge configurations and 945 comparisons. The [1,540 overlapping trios](screen.csv) are descriptive. Only two prespecified trios were evaluated with human references.
