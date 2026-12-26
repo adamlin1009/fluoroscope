@@ -50,4 +50,10 @@ For the extended ZIP, run `bash scripts/review_ties_from_source.sh` in a fresh e
 3. Compute the expected change from accepting each minority in each team. Obtain the exact probability of each local observation with integer combinations. Pool all signed changes sharing the same available information, then optimize. Check the answer against both earlier sources and the [logical examples](../../local-information/bound.md).
 4. Verify conditional resampling at the prompt level and examine whether a refit can be treated as a population interval. Report uncertainty from sampling posts separately from simulation of the audit lottery.
 
-Before any new data, see the [research assessment](../../assessment.md) and [prospective resource examples](resources.csv). No further archived target or external release is authorized by this review record.
+## Verification and resource planning
+
+A fresh extraction of the extended archive passed 46 synthetic tests, the two original study checks, all 25-label decisions and both sets of paired refits in 479.52 seconds on the investigator's Mac. It used local copies of the pinned public source files. A direct comparison to the research tree then matched 81 CSVs byte for byte and eight PNGs pixel for pixel. A separate extraction without the original sources ran the mathematical checks in 7.46 seconds. The repository's newer interactive tie viewer also rendered identically from the reconstructed tables when generated separately. It is outside the ZIP. These checks were internal. See [the verification record](../../log.md#2026-12-26--natural-task-feasibility).
+
+The locally verified extended build contains 73 files, 193,947 bytes. SHA-256 `3d46c1813de642faa9c291d79eef8b6c051f4c22b492eac0411d634b19b119e5`. Rebuilding with a different uv release can change lockfile metadata. Check the included source hashes first.
+
+Before any new data, see the [research assessment](../../assessment.md), [prospective detection scenarios](resources.csv) and [one-sided benefit limits](margins.md). No further archived target or external release is authorized by this review record.
