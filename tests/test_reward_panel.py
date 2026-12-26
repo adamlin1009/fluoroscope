@@ -178,3 +178,62 @@ def test_cluster_ranking(api):
     # Duplicated prompts move together.
     w = replay.weights(np.random.default_rng(11), np.array([0, 1, 1, 2]), 100)
     assert np.all(w[:, 1] == w[:, 2]) and np.allclose(w.sum(axis=1), 1)
+
+
+def test_exact_error_control(api):
+    import math
+
+    import reward_fixed as fixed
+
+    for m in range(1, 16):
+        for n in range(1, m + 1):
+
+            def exact(count, critical, pop=m, draws=n):
+                return sum(
+                    math.comb(count, k) * math.comb(pop - count, draws - k)
+                    for k in range(critical, draws + 1)
+                ) / math.comb(pop, draws)
+
+            cut = fixed.critical(m, n)
+            assert exact(m // 2, cut) <= 0.025 < exact(m // 2, cut - 1)
+            win = np.arange(m + 1)
+            _, p, q, t, e = fixed.outcomes(np.full_like(win, m), win, n)
+            for w in win:
+                assert p[w] == pytest.approx(exact(w, cut))
+                assert q[w] == pytest.approx(exact(m - w, cut))
+                assert e[w] == pytest.approx(exact(w, n // 2 + 1))
+                assert t[w] == (2 * w == m and n == m)
+                assert p[w] * (2 * w <= m) + q[w] * (2 * w >= m) <= 0.05 + 1e-12
+
+
+def test_census_recovers_ties(api):
+    import reward_fixed as fixed
+
+    m = np.array([0, 3, 3, 2, 4])
+    w = np.array([0, 2, 1, 1, 1])
+    a, b = fixed.cost(m, w, 10, 4)
+    assert a["correct_direction_pct"] == 60.0
+    assert a["tie_established_pct"] == 40.0
+    assert a["unresolved_pct"] == 0.0
+    assert b[0]["regret_pp"] == 2.0
+    assert b[1]["regret_pp"] == 6.0
+    assert b[2]["regret_pp"] == 0.0
+    assert b[3]["regret_pp"] == 0.0
+    with pytest.raises(ValueError):
+        fixed.outcomes(m, w, 0)
+    with pytest.raises(ValueError):
+        fixed.outcomes(w, m, 2)
+
+
+def test_fixed_trios_and_oracle(api):
+    import reward_fixed as fixed
+
+    correct = np.array([[1, 0, 0], [1, 0.5, 0], [0, 1, 1], [0.5, 1, 1], [0, 0, 0]])
+    rows, cases = fixed.triples(correct)
+    assert cases == 3
+    assert rows[0]["gain_pp"] == 0.0
+    assert rows[0]["untied_wins"] == 1
+    assert rows[0]["untied_disagreements"] == 2
+    s = fixed.summary(np.array([-3.0, 0.5, 1.0, 0.0]))
+    assert s["win_one"] == 1 and s["lose_one"] == 1
+    assert s["oracle_increment_pp"] == pytest.approx(0.375)
