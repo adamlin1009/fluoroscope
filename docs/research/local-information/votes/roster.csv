@@ -1,0 +1,14 @@
+task,model,total,absent,text,score,matched,status
+shp,CIR-AMS/BTRM_Qwen2_7b_0613,1741,0,0,0,1741,included
+shp,OpenAssistant/reward-model-deberta-v3-large-v2,1741,0,0,0,1741,included
+shp,PKU-Alignment/beaver-7b-v2.0-reward,1741,0,0,0,1741,included
+shp,Ray2333/GRM-Gemma-2B-sftreg,1741,0,0,0,1741,included
+shp,Ray2333/GRM-llama3-8B-distill,1741,0,0,0,1741,included
+shp,Ray2333/GRM-llama3-8B-sftreg,1741,0,0,0,1741,included
+shp,Ray2333/Gemma-2B-rewardmodel-baseline,1741,0,0,0,1741,included
+shp,allenai/llama-3-tulu-2-8b-uf-mean-rm,1741,0,0,0,1741,included
+shp,allenai/tulu-v2.5-13b-preference-mix-rm,1741,0,0,0,1741,included
+shp,allenai/tulu-v2.5-13b-uf-rm,1741,0,0,0,1741,included
+shp,allenai/tulu-v2.5-70b-preference-mix-rm,1741,0,0,0,1741,included
+shp,allenai/tulu-v2.5-70b-uf-rm,1741,0,0,0,1741,included
+shp,weqweasdas/RM-Mistral-7B,1741,0,0,0,1741,included

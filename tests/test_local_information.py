@@ -92,3 +92,23 @@ def test_namespaces_and_priority_are_distinct(lib):
     np.testing.assert_array_equal(choices, [[5, 4, 3, 2, 0], [5, 4, 3, 2, 1]])
     with pytest.raises(ValueError):
         lib.teams(names, names[:-1])
+
+
+def test_duplicate_post_and_word_order(lib):
+    from committee_source import digest
+    from info_source import references
+
+    x = {
+        "prompt": [{"role": "user", "content": "One post"}],
+        "id": 3,
+        "chosen": "one",
+        "rejected": "two words",
+        "subset": "group",
+    }
+    data, stats = references(
+        [x, dict(x, id=1), dict(x, id=2, prompt=[{"role": "user", "content": "old"}])],
+        {digest("old")},
+    )
+    assert list(data) == [1] and stats["repeat"] == 1 and stats["original"] == 1
+    assert data[1]["words" + str(data[1]["answer"])] == 1
+    assert data[1]["words" + str(1 - data[1]["answer"])] == 2
