@@ -179,3 +179,34 @@ def test_verification_tolerance_and_field_identity(hh, tmp_path):
         test.write_text(contents)
         with pytest.raises(ValueError):
             compare(orig, saved, True)
+
+
+def test_priority_tie_breaking_and_null_tails(hh):
+    import hh_compare as cmp
+
+    p = cmp.rank_switch(np.array([1, 1, 0, -1]), 0.25)
+    assert p == pytest.approx([0.5, 0.5, 0, 0])
+    # Equal one-sided tails share the cutoff, never source order.
+    choices = [(12, 9, 7), (12, 9, 7), (12, 2, 7), (12, 7, 7)]
+    out = cmp.strongest(choices, 0.25)
+    assert out.mean() == pytest.approx(0.25)
+    assert 1 > out[0] == pytest.approx(out[1])
+    assert out[0] > out[3] > out[2]
+    source = cmp.probs(choices, "guarded")
+    assert cmp.strongest(choices, source.mean()) == pytest.approx(source)
+    assert cmp.strongest(choices[::-1], 0.25)[::-1] == pytest.approx(out)
+
+
+def test_quality_and_opportunity_loss(hh):
+    import hh_compare as cmp
+
+    g = np.array([2.0, -1.0, 0.5, -2.0])
+    p = np.array([0.8, 0.0, 0.4, 0.1])
+    stats = cmp.quality(g, p)
+    assert stats["increment_pp"] == pytest.approx(0.4)
+    assert stats["loss_on_switch_pp"] == pytest.approx(0.05)
+    assert stats["foregone_benefit_pp"] == pytest.approx(0.175)
+    assert stats["loses_one_pct"] == pytest.approx(2.5)
+    assert stats["increment_pp"] + stats["loss_on_switch_pp"] + stats[
+        "foregone_benefit_pp"
+    ] == pytest.approx(0.625)
