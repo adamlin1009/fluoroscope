@@ -50,6 +50,8 @@ def input_module(study):
         import evidence_inputs as inputs
     elif study == "placement-v1":
         import placement_inputs as inputs
+    elif study == "calibration-v1":
+        import calibration_inputs as inputs
     elif study == "selection-v1":
         import selection_inputs as inputs
     else:
@@ -76,7 +78,12 @@ def validate(rows, prompts):
 
 
 def check_payload(plan, payload):
-    layout = LAYOUTS[plan["study"]]
+    # The calibration study has its own launcher and an additional model screen.
+    layout = (
+        {"calibration": 9600}
+        if plan["study"] == "calibration-v1"
+        else LAYOUTS[plan["study"]]
+    )
     if plan["study"] == "selection-v1":
         fits = {
             f"0/{sentence}-{arm}"
