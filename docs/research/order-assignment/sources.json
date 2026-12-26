@@ -1,0 +1,112 @@
+{
+  "qwen": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": {
+      "config.json": [
+        660,
+        null
+      ],
+      "generation_config.json": [
+        242,
+        null
+      ],
+      "merges.txt": [
+        1671839,
+        null
+      ],
+      "model.safetensors": [
+        3087467144,
+        "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      ],
+      "tokenizer.json": [
+        7031645,
+        null
+      ],
+      "tokenizer_config.json": [
+        7305,
+        null
+      ],
+      "vocab.json": [
+        2776833,
+        null
+      ]
+    }
+  },
+  "smol": {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "files": {
+      "config.json": [
+        908,
+        null
+      ],
+      "generation_config.json": [
+        132,
+        null
+      ],
+      "merges.txt": [
+        466391,
+        null
+      ],
+      "model.safetensors": [
+        3422777952,
+        "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8"
+      ],
+      "special_tokens_map.json": [
+        655,
+        null
+      ],
+      "tokenizer.json": [
+        2104556,
+        null
+      ],
+      "tokenizer_config.json": [
+        3764,
+        null
+      ],
+      "vocab.json": [
+        800662,
+        null
+      ]
+    }
+  },
+  "olmo": {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct",
+    "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+    "files": {
+      "config.json": [
+        625,
+        null
+      ],
+      "generation_config.json": [
+        121,
+        null
+      ],
+      "merges.txt": [
+        916646,
+        null
+      ],
+      "model.safetensors": [
+        2969854224,
+        "36d044c73655bb904f822915e6294ba3dae8e6e1af5e703e9d452f2d6a3a294f"
+      ],
+      "special_tokens_map.json": [
+        581,
+        null
+      ],
+      "tokenizer.json": [
+        7137177,
+        null
+      ],
+      "tokenizer_config.json": [
+        4884,
+        null
+      ],
+      "vocab.json": [
+        1611056,
+        null
+      ]
+    }
+  }
+}
