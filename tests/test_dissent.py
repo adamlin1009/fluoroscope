@@ -190,3 +190,58 @@ def test_check_conditional_resampling(design):
     lo, hi = d.bootstrap(x, y, 95071, n=400)
     assert lo[0] == -hi[1] and lo[1] == -hi[0]
     assert lo[0] <= 2 <= hi[0]
+
+
+def test_resampling_acceleration_against_exact(design):
+    from dissent_fit import fixed
+    from dissent_resample import batch_choices, budgets
+
+    rng = np.random.default_rng(1521)
+    for b in (5, 15, 25):
+        m = np.vstack(
+            (
+                rng.integers(b + 1, 1200, (250, 3)),
+                rng.integers(0, b + 3, (30, 3)),
+                [[35, 35, 35], [0, 0, 0], [60, 0, 100], [b + 1] * 3],
+            )
+        )
+        w = rng.integers(0, m + 1)
+        n = budgets(m, b)
+        got = batch_choices(m, w, n)
+        for i in range(len(n)):
+            sizes = tuple(m[i].tolist())
+            expect = design.allocate(sizes, b, "minimax")
+            assert tuple(n[i]) == expect
+            p = fixed(sizes, w[i].tolist(), expect)
+            np.testing.assert_allclose(got[i], p[[0, 2, 3]].T, atol=1e-12)
+    with pytest.raises(ValueError):
+        budgets(np.array([[50, 50, 25]]), 10)
+
+
+def test_resampling_even_and_tied_scores(design):
+    from dissent_fit import fixed
+    from dissent_resample import batch_choices
+
+    m = np.array([[15, 15, 15], [8, 0, 3], [4, 20, 9], [0, 5, 5]])
+    w = m // 2
+    n = np.array([[4, 4, 4], [5, 0, 2], [0, 7, 6], [0, 0, 0]])
+    got = batch_choices(m, w, n)
+    for i in range(len(n)):
+        expected = fixed(m[i].tolist(), w[i].tolist(), n[i].tolist())
+        np.testing.assert_allclose(got[i], expected[[0, 2, 3]].T, atol=1e-13)
+
+
+def test_direct_grouping_of_repeated_summaries(design):
+    from dissent_raw_check import matches
+
+    rows = [
+        {"id": i, "chosen": a, "rejected": b, "prompt": [{"content": source}]}
+        for i, a, b, source in (
+            (7, " aa ", "bb", "document"),
+            (2, "bb", "aa", " document"),
+            (8, "aa", "bb", "other"),
+            (9, "aa", "bb", "other"),
+            (1, "aa", "cc", "document"),
+        )
+    ]
+    assert matches(rows) == {"2": (2, 1), "8": (2, 0), "1": (1, 0)}
