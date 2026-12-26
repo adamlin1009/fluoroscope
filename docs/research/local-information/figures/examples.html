@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>When does voting help? · Fluoroscope</title>
+<style>
+:root{color-scheme:light;--paper:#f7f7f3;--ink:#142f45;--sub:#465f71;--line:#cad8dd;--blue:#006785;--rust:#a4481c;--soft:#edf4f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:0 32px 40px}
+header,.line,.legend,.choices,.budget,.mini{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header{font-size:14px;color:var(--sub);border-bottom:1px solid var(--line);padding:18px 0}
+header strong{font-size:17px;letter-spacing:-.045em;color:var(--ink)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(32px,4.2vw,52px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:22px 0 10px}
+h2{font-size:18px;line-height:1.22;letter-spacing:-.025em}
+p{color:var(--sub)}
+.intro{font-size:17px;max-width:864px}
+button{color:var(--sub);font:inherit;font-weight:600;background:white;cursor:pointer;border:1px solid #a1b4be;padding:10px 14px;border-radius:7px}
+button:hover{background:var(--soft)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #bd6428;outline-offset:3px}
+section,aside,details{border:1px solid var(--line);border-radius:13px;padding:22px;background:white;min-width:0}
+.controls{display:grid;grid-template-columns:1.03fr 1fr;gap:40px;margin:24px 0 16px}
+.choices{justify-content:flex-start;gap:8px}
+.choices button{font-size:15px;flex:auto}
+.legend{font-size:14px;flex-wrap:wrap;justify-content:flex-start;gap:6px 24px}
+.label,legend{font-size:12px;letter-spacing:.055em;font-weight:720;text-transform:uppercase;color:var(--sub)}
+.controls p,.sub,.hint{font-size:14px}
+.controls p{margin-top:9px}.label{display:block;margin-bottom:9px}
+.budget{gap:10px;height:45px}
+input[type=range]{margin:0;accent-color:var(--blue);cursor:pointer;width:100%;height:32px;min-width:70px}
+output{display:block;min-width:63px;text-align:center;font-weight:bold;font-size:18px}
+#reset{font-size:13px;padding:7px 9px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}
+.layout h2{margin-bottom:6px}
+.blue{color:var(--blue)}.orange{color:var(--rust)}
+.swatch{font-weight:680;display:flex;gap:8px;align-items:center}
+.swatch:before{content:'';width:22px;display:inline-block;border-top:3px solid currentColor}
+.orange:before{border-top-style:dashed}
+#plot{display:block;width:100%;height:280px;margin:11px 0;cursor:crosshair;user-select:none;touch-action:pan-y}
+#plot text{font-family:system-ui,-apple-system,sans-serif;font-size:12px;fill:var(--sub)}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+td,th{font-size:14px;text-align:right;padding:11px 0 11px 7px}
+th{font-size:12px;color:var(--sub);font-weight:580;vertical-align:bottom}
+td{border-top:1px solid #d9e4e9;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;white-space:normal;padding-left:0}
+td:first-child{font-weight:630}
+.current{font-weight:700}
+#insight{background:var(--soft);border-radius:9px;padding:13px 14px 15px;margin-top:11px}
+#insight p{font-size:14px;margin-top:5px}
+#insight b{font-size:15.5px;letter-spacing:-.02em}
+.mini{margin-top:14px;gap:12px}
+.ballot{display:flex;gap:4px;align-items:center}
+.ballot i{font-size:12px;font-weight:700;font-style:normal;border-radius:50%;border:1px solid #b6c7ce;width:22px;height:22px;display:grid;place-items:center}
+.ballot .in{background:var(--blue);border-color:var(--blue);color:white}
+.small{font-size:13px;color:var(--sub)}
+details{margin-top:16px;padding:17px 22px}
+summary{cursor:pointer;font-weight:640}
+details p,li{font-size:14.5px;margin-top:10px;max-width:870px}
+ol{padding-left:20px;margin-bottom:0}
+code{font-size:13px;overflow-wrap:anywhere}
+footer{margin-top:16px;font-size:13px;color:var(--sub)}
+@media(max-width:910px){main{padding:0 19px 30px}.controls{gap:22px}.choices button{font-size:14px;padding:9px 8px}.layout{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}section,aside,details{padding:17px}.mini{flex-wrap:wrap}}
+@media(max-width:750px){.layout,.controls{grid-template-columns:1fr}.controls{gap:17px}header{font-size:12px}.mini{justify-content:flex-start}#plot{height:237px}.intro{font-size:16px}h1{margin-top:17px}.choices button{font-size:15px}.legend{font-size:13px}}
+@media(max-width:480px){main{padding:0 12px 27px}header{gap:12px;padding:13px 0}header span{text-align:right}header strong{font-size:15px}section,aside,details{padding:14px}h2{font-size:17px}td,th{padding:10px 0 10px 4px}.choices button{padding:9px 6px;font-size:14px}#plot{height:218px}.legend{gap:6px 15px}.swatch:before{width:16px}.budget{gap:6px}.line{gap:6px}.controls p,.sub,.hint{font-size:13px}}
+@media print{body{background:white}button:not([aria-pressed=true]),input{display:none}.controls,.layout{break-inside:avoid}#plot{height:200px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Fluoroscope</strong><span>Mathematical examples · Five judges</span></header>
+<h1>When is one judge enough?</h1>
+<p class="intro">Five judges disagree. Use the same labels to learn a vote or pick one judge. A third rule sees only past counts for the same dissenters. Try both constructed examples.</p>
+<noscript>Enable JavaScript to explore the examples offline.</noscript>
+<section class="controls" aria-label="Choose the example and audit size">
+<div>
+<span class="label" id="pick">Who determines the correct answer?</span>
+<div class="choices" role="group" aria-labelledby="pick">
+<button id="one" aria-pressed="true">Judge 1 alone</button>
+<button id="three" aria-pressed="false">Majority of judges 1–3</button>
+</div>
+<div class="mini"><span class="ballot" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span><span class="small" id="world"></span></div>
+</div>
+<div>
+<label for="amount" class="label">Labels available for training</label>
+<div class="budget">
+<input type="range" id="amount" min="0" max="30" value="25" step="1">
+<output for="amount" id="count">25 / 30</output>
+<button id="reset">Reset</button>
+</div>
+<p><strong id="draws"></strong> <span id="drawLabel"></span></p>
+</div>
+</section>
+<div class="layout">
+<section>
+<h2>Advantage of a weighted vote</h2>
+<p class="sub">Percentage points of agreement. Above zero favors voting.</p>
+<svg id="plot" role="img" aria-label="Difference between the learned vote and two alternatives by audit size"></svg>
+<div class="legend"><span class="swatch blue">vs. picking one</span><span class="swatch orange">vs. best local rule</span></div>
+</section>
+<aside aria-live="polite">
+<h2 id="headline"></h2>
+<p class="sub">Average over training sets and 15 equally likely ways to split the vote.</p>
+<table><thead><tr><th>Decision</th><th>Agreement</th><th>Vote minus<br>this rule</th></tr></thead>
+<tbody>
+<tr class="current"><td>Weighted vote</td><td id="vote"></td><td>—</td></tr>
+<tr><td class="blue">Pick one</td><td id="selected"></td><td class="blue" id="vsSingle"></td></tr>
+<tr><td class="orange">Best local</td><td id="local"></td><td class="orange" id="vsLocal"></td></tr>
+</tbody></table>
+<div id="insight"><b id="message"></b><p id="reason"></p></div>
+</aside>
+</div>
+<details>
+<summary>What does the best local rule know?</summary>
+<p>There are five possible lone dissenters and ten possible pairs. The training pool contains each split twice. For a given minority, the local rule sees how many training labels match that split, how many favor the minority, and whether it has one or two members. All splits share one rule. It cannot consult identities, text or how the judges voted on other splits.</p>
+<p>Let this competitor choose the best mapping even in hindsight. In both examples the correct side of a split is fixed. One label on it is enough. If the split is missing, the best action on average is to follow the majority. Fewer than half the minorities of each size can win, and all are equally likely to be missing. The weighted learner can sometimes infer a missing answer by looking at other splits.</p>
+</details>
+<details id="arithmetic">
+<summary>How are the exact answers computed?</summary>
+<ol>
+<li><b>Weighted vote.</b> Among 81 tie-free positive weighted votes, keep a perfect fit accepting the fewest minorities. In the first example, observing judge 1 correctly dissenting alone forces that member to decide every split. In the second, the fit accepts just the observed winning pairs.</li>
+<li><b>Pick one.</b> Use the judge with the fewest audit errors, averaging uniformly over tied leaders. Count all subsets by their size and four judges’ error differences from the fifth. Each new training item can be included or omitted. The final count at size b is the binomial coefficient C(30,b).</li>
+<li><b>Best local rule.</b> A specified split is missing with probability C(28,b) / C(30,b). Two specified splits are both missing with probability C(26,b) / C(30,b). The exact vote and local scores follow by counting missed winning minorities.</li>
+</ol>
+<p id="fractions"></p>
+</details>
+<footer>Offline research aid · Exact finite calculations · No benchmark examples, model outputs or network requests.</footer>
+</main>
+<script>
+"use strict";
+const values={"one":[[1,[2,3],[2,3],[43,75]],[30,[53,75],[31,45],[17,25]],[435,[4847,6525],[103,145],[589,725]],[4060,[11806,15225],[106,145],[13849,15225]],[27405,[13232,16443],[196,261],[13631,14175]],[142506,[13663,16443],[67,87],[1052827,1068795]],[593775,[16723,19575],[343,435],[8858593,8906625]],[2035800,[1772,2025],[1052,1305],[97699,97875]],[5852925,[52466,58725],[358,435],[2249893,2251125]],[14307150,[1187,1305],[73,87],[750263,750375]],[30045015,[5063,5481],[223,261],[450209,450225]],[54627300,[128266,137025],[126,145],[2251109,2251125]],[86493225,[43244,45675],[128,145],[14257109,14257125]],[119759850,[56141,58725],[1169,1305],[128314109,128314125]],[145422675,[11321,11745],[79,87],[2181340109,2181340125]],[155117520,[760,783],[80,87],[1,1]],[145422675,[57334,58725],[1214,1305],[1,1]],[119759850,[403301,411075],[409,435],[1,1]],[86493225,[44993,45675],[413,435],[1,1]],[54627300,[934,945],[250,261],[1,1]],[30045015,[776,783],[28,29],[1,1]],[14307150,[6481,6525],[141,145],[1,1]],[5852925,[58433,58725],[1277,1305],[1,1]],[2035800,[58516,58725],[428,435],[1,1]],[593775,[27338,27405],[86,87],[1,1]],[142506,[16417,16443],[259,261],[1,1]],[27405,[410693,411075],[433,435],[1,1]],[4060,[2174,2175],[434,435],[1,1]],[435,[6524,6525],[1304,1305],[1,1]],[30,[1,1],[1,1],[1,1]],[1,[1,1],[1,1],[1,1]]],"three":[[1,[4,5],[4,5],[47,75]],[30,[61,75],[61,75],[149,225]],[435,[599,725],[599,725],[1499,2175]],[4060,[608,725],[608,725],[53461,76125]],[27405,[74,87],[74,87],[1457639,2055375]],[142506,[25,29],[25,29],[3822727,5343975]],[593775,[633,725],[633,725],[10691503,14844375]],[2035800,[1922,2175],[1922,2175],[2761867,3817125]],[5852925,[648,725],[648,725],[318748883,438969375]],[14307150,[131,145],[131,145],[30055073,41270625]],[30045015,[397,435],[397,435],[1644433573,2253376125]],[54627300,[668,725],[668,725],[149719247,204852375]],[86493225,[674,725],[674,725],[316441129,432466125]],[119759850,[2039,2175],[2039,2175],[3288831367,4490994375]],[145422675,[137,145],[137,145],[7991483903,10906700625]],[155117520,[138,145],[138,145],[532960946,727113375]],[145422675,[2084,2175],[2084,2175],[7996315427,10906700625]],[119759850,[699,725],[699,725],[658606013,898198875]],[86493225,[703,725],[703,725],[1585638709,2162330625]],[54627300,[424,435],[424,435],[21460477,29264625]],[30045015,[142,145],[142,145],[36721637,50075025]],[14307150,[713,725],[713,725],[11,15]],[5852925,[2147,2175],[2147,2175],[11,15]],[2035800,[718,725],[718,725],[11,15]],[593775,[144,145],[144,145],[11,15]],[142506,[433,435],[433,435],[11,15]],[27405,[723,725],[723,725],[11,15]],[4060,[724,725],[724,725],[11,15]],[435,[2174,2175],[2174,2175],[11,15]],[30,[1,1],[1,1],[11,15]],[1,[1,1],[1,1],[11,15]]]};
+const id=s=>document.getElementById(s);
+const fmt=new Intl.NumberFormat("en-US");
+const percent=x=>100*x[0]/x[1];
+const delta=(x,y)=>percent(x)-percent(y);
+const sign=x=>Math.abs(x)<1e-10?"0.000":(x>0?"+":"−")+Math.abs(x).toFixed(3);
+let mode="one";
+const svg=id("plot");
+function label(v){return v>0?"+"+v:v<0?"−"+(-v):"0";}
+function dimensions(){
+ const w=svg.clientWidth,h=svg.clientHeight,l=36,r=15,top=17;
+ return {w,h,l,r,x:i=>l+i*(w-l-r)/30,y:v=>top+(30-v)*(h-top-39)/50};
+}
+function plot(b){
+ const {w,h,l,r,x,y}=dimensions(),d=values[mode];
+ let marks="";
+ for(const v of [-20,-10,0,10,20,30]){
+   marks+='<line x1="'+l+'" x2="'+(w-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===0?"#6a8492":"#dbe4e7")+'"/>';
+   marks+='<text text-anchor="end" x="'+(l-8)+'" y="'+(y(v)+4)+'">'+label(v)+'</text>';
+ }
+ for(let i=0;i<=30;i+=5){
+   marks+='<text text-anchor="middle" x="'+x(i)+'" y="'+(h-20)+'">'+i+'</text>';
+ }
+ marks+='<text text-anchor="middle" x="'+x(15)+'" y="'+(h-2)+'">Training labels</text>';
+ marks+='<path d="M '+x(b)+' '+y(30)+' V '+y(-20)+'" stroke="#142f45" stroke-dasharray="2 3"/>';
+ for(const [j,color,dash] of [[3,"#006785","none"],[2,"#a4481c","6 4"]]){
+   const path=d.map((v,i)=>(i?"L":"M")+x(i)+" "+y(delta(v[1],v[j]))).join(" ");
+   marks+='<path d="'+path+'" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="'+dash+'" fill="none"/>';
+   const cy=y(delta(d[b][1],d[b][j]));
+   marks+='<circle cx="'+x(b)+'" cy="'+cy+'" r="'+(j===3?5.3:4.1)+'" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ }
+ svg.innerHTML=marks;
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ svg.setAttribute("aria-label",mode==="one"?"At two through twenty-eight labels the vote trails single selection. It beats the best local mapping at one through twenty-eight labels.":"The vote and local rule tie at every budget. Both outperform selecting one judge.");
+}
+function update(){
+ const b=Number(id("amount").value),single=mode==="one";
+ id("amount").setAttribute("aria-valuetext",b+" of 30 training labels");
+ const [n,v,l,s]=values[mode][b];
+ id("count").textContent=b+" / 30";
+ id("draws").textContent=fmt.format(n);
+ id("drawLabel").textContent=n===1?"possible training set.":"equally likely training sets.";
+ id("headline").textContent="With "+b+" training label"+(b===1?"":"s");
+ for(const [name,ratio] of [["vote",v],["local",l],["selected",s]]){
+    const pct=percent(ratio).toFixed(3);
+    const roundedUp=pct==="100.000"&&ratio[0]<ratio[1];
+    id(name).textContent=(roundedUp?"<":"")+pct+"%";
+ }
+ const member=delta(v,s),local=delta(v,l);
+ id("vsSingle").textContent=sign(member);
+ id("vsLocal").textContent=sign(local);
+ id("world").textContent=single?"Judge 1 wins even alone.":"Any two of the first three can win.";
+ document.querySelectorAll(".ballot i").forEach((el,i)=>el.classList.toggle("in",i<(single?1:3)));
+ for(const key of ["one","three"])id(key).setAttribute("aria-pressed",String(key===mode));
+ let title,reason;
+ if(!single){
+   title="Voting helps even when the local rule ties it.";
+   reason="No judge always agrees with the first three together. The vote and the local rule both follow the full majority on unseen splits.";
+ }else if(b===0){
+   title="No labels, no learned exceptions.";
+   reason="Both rules default to the full majority. Picking one chooses a judge at random.";
+ }else if(b===1){
+   title="With one label, the vote leads.";
+   reason="One correct lone dissenter identifies judge 1. The single-judge policy often has several tied candidates.";
+ }else if(b>=29){
+   title="Every split is represented.";
+   reason="Each split occurs twice. With so few omissions, all three methods recover the reference exactly.";
+ }else{
+   title="Picking one beats the vote. The vote beats the local rule.";
+   reason="The vote can learn from judge 1 winning alone. Picking one can identify the same judge from other disagreements too.";
+ }
+ id("message").textContent=title;
+ id("reason").textContent=reason;
+ const exact=a=>a[1]===1?String(a[0]):fmt.format(a[0])+" / "+fmt.format(a[1]);
+ id("fractions").textContent="At this budget the exact agreement fractions are "+exact(v)+" for voting, "+exact(s)+" for picking one and "+exact(l)+" for the local rule.";
+ plot(b);
+}
+for(const key of ["one","three"])id(key).onclick=()=>{mode=key;update()};
+id("amount").oninput=update;
+id("reset").onclick=()=>{mode="one";id("amount").value=25;update()};
+svg.onclick=e=>{
+ const {w,l,r}=dimensions();
+ id("amount").value=Math.round((e.clientX-svg.getBoundingClientRect().left-l)*30/(w-l-r));
+ update();
+};
+window.addEventListener("resize",update);
+update();
+</script>
+</body>
+</html>

@@ -80,11 +80,21 @@ Take r = 2 and b = 25. There are C(30,25) = 142,506 possible audits. Compare the
 
 These two strict policy comparisons do not require a perfect evaluation judge. Independently reversing each evaluation label with probability e below one half, and leaving pilot labels unchanged, maps the expected agreement s of every fixed rule to e + (1 − 2e)s. This preserves the ordering in expectation, with a local rule optimized for the expectation. A hindsight oracle allowed to refit after observing a particular realization of the reversals would be a different comparison.
 
+### What changes with the number of labels?
+
+Download and open the [offline illustration](figures/examples.html) to compare both references at any budget from 0 to 30. It uses exact fractions. With judge 1 as the reference, the vote beats local decisions from one through 28 labels. It **loses to selecting one member** from two through 28 labels. With the three-judge reference, voting ties the best local rule and outperforms selection at every budget. The [calculation](../../../scripts/info_examples.py) includes all 2³⁰ subsets under each reference. It groups subsets by their size and the first four judges' training error counts relative to the fifth. Every new item can be omitted or included. At each final state average the evaluation scores of all tied training leaders, then weight by how many subsets reach that state.
+
+There is also a closed check when judge 1 is always correct. Suppose m other judges made no pilot errors. Judge 1 wins a uniform tie with probability 1/(1 + m). For k specified rivals to remain tied, every sampled pattern must place them on judge 1's side. Describing a split by who votes against judge 1 gives 2^(4−k) − 1 compatible nonempty sets, each with two copies. Expanding the integral of (1−x)^m over [0,1] and averaging gives
+
+    P(select judge 1) = Σ_{k=0}⁴ (−1)^k C(4,k) C(2(2^(4−k)−1),b) / ((k+1) C(30,b)).
+
+Every other judge matches the reference on 7 of 15 patterns. The score is therefore (7 + 8 P(select judge 1)) / 15. The [tests](../../../tests/test_info_examples.py) compare this expression with the grouped subset calculation for all 31 budgets and enumerate every small and near-complete training set for both references.
+
 ### Check the arithmetic
 
 ```bash
 uv run --locked python scripts/info_theory.py
-uv run --locked pytest -q tests/test_local_information.py
+uv run --locked pytest -q tests/test_local_information.py tests/test_info_examples.py
 ```
 
 [The enumeration](../../../scripts/info_theory.py) explicitly visits every subset, then compresses duplicate count vectors with integer multiplicities. It scores all 81 references against every possible weighted decision, maximizes shared cell scores using integer counts and checks the formulas above with exact rational arithmetic. The [tests](../../../tests/test_local_information.py) also verify the single-pattern deletion argument for every rule. These constructions illustrate limitations of the inference. The [archival estimates](README.md) stand separately.

@@ -1,6 +1,6 @@
 # Research assessment · 26 December 2026 UTC
 
-**Current decision.** Send the scientific claim and numerical record through independent scrutiny before collecting another result. There is a useful finding about how to spend a small audit. There is no evidence here that deploying a panel improves safety, that the same ordering will persist on fresh judges, or that the idea is new. The [comparison](audits.md#what-25-labels-bought), [mathematical check](local-information/bound.md) and [review packet](reviews/selection/README.md) are ready for that scrutiny. The archive sequence has reached its [stopping point](local-information/plan.md#sensitivity-and-stopping). Paper preparation remains deferred.
+**Current decision.** Send the scientific claim and numerical record through independent scrutiny before collecting another result. There is a useful finding about how to spend a small audit. There is no evidence here that deploying a panel improves safety, that the same ordering will persist on fresh judges, or that the idea is new. The [comparison](audits.md#what-25-labels-bought), [mathematical check](local-information/bound.md), [interactive examples](local-information/figures/examples.html) and [review packet](reviews/selection/README.md) are ready for that scrutiny. The archive sequence has reached its [stopping point](local-information/plan.md#sensitivity-and-stopping). Paper preparation remains deferred.
 
 ## Which question is worth defending?
 

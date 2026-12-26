@@ -47,3 +47,7 @@ if [[ "${1:-}" == "--raw" ]]; then
   check provenance --numbers
 fi
 "$py" scripts/plot_info.py "$out" "$out/figures" --rb2-root "$rb2"
+
+"$py" scripts/info_examples.py "$out/figures/examples.html"
+cmp "$src/figures/examples.html" "$out/figures/examples.html"
+echo "Verified offline mathematical examples"

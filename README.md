@@ -10,9 +10,9 @@ Give each team 25 labeled disagreements. A weighted vote improved agreement with
 
 ![The weighted vote beats majority and separately learned exceptions but trails selecting one judge on both archives.](docs/research/local-information/figures/decisions.png)
 
-A narrower finding concerns which evidence helps. The weighted vote beat even the best hindsight rule confined to the counts for today's dissenters and the size of that minority on both fixed archives. The [planned transfer check](docs/research/local-information/README.md#finite-limit-and-sensitivity) found a small advantage sensitive to the posts and the judge pool. [Two exact examples](docs/research/local-information/bound.md) explain why using information from other disagreements and needing several judges at decision time are distinct questions.
+A narrower finding concerns which evidence helps. The weighted vote beat even the best hindsight rule confined to the counts for today's dissenters and the size of that minority on both fixed archives. The [planned transfer check](docs/research/local-information/README.md#finite-limit-and-sensitivity) found a small advantage sensitive to the posts and the judge pool. [Two exact examples](docs/research/local-information/bound.md) explain why using information from other disagreements and needing several judges at decision time are distinct questions. [Try both examples](docs/research/local-information/figures/examples.html) by downloading the file and opening it locally.
 
-After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce all six archived studies, eleven figure pairs and the interactive explorer on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
+After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce all six archived studies, eleven figure pairs and both interactive tools on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
 
 ## Can correct labels train a biased reviewer?
 
