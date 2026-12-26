@@ -150,3 +150,43 @@ def test_pilot_corner_cases(design):
             d.mass(*v)
     with pytest.raises(ArithmeticError):
         d.clean(np.zeros((4, 3)))
+
+
+def test_enumerate_tie_resolution_and_correctness(design):
+    import dissent_evaluate as d
+
+    x = np.array(list(product((0, 0.5, 1), repeat=3)))
+    for reference in (0, 1):
+        maj, delta = d.differences(x, np.full(len(x), reference), np.array([[0, 1, 2]]))
+        for i, row in enumerate(x):
+            scenarios = list(product(*[(0, 1) if a == 0.5 else (a,) for a in row]))
+            success = [(sum(s) >= 2) == reference for s in scenarios]
+            assert maj[i] == 100 * np.mean(success)
+            for j in range(3):
+                own = [s[j] == reference for s in scenarios]
+                assert delta[i, 0, j] == 100 * np.mean(own) - maj[i]
+
+
+def test_oracle_matches_all_eight_options(design):
+    import dissent_evaluate as d
+
+    gains = np.array(list(product((-1, 0, 1, 3), repeat=3)))
+    counts, single, four, eight = d.ceiling(gains)
+    for i, row in enumerate(gains):
+        scores = [sum(row * np.array(a)) for a in product((0, 1), repeat=3)]
+        assert eight[i] == max(scores)
+        assert four[i] == max(0, *row)
+        assert single[i] == max(row)
+        assert counts[i] == sum(x > 0 for x in row)
+    with pytest.raises(ValueError):
+        d.ceiling(np.zeros((3, 2)))
+
+
+def test_check_conditional_resampling(design):
+    import dissent_evaluate as d
+
+    y = np.repeat([1, 2, 3], 3)
+    x = np.column_stack((y, -y))
+    lo, hi = d.bootstrap(x, y, 95071, n=400)
+    assert lo[0] == -hi[1] and lo[1] == -hi[0]
+    assert lo[0] <= 2 <= hi[0]
