@@ -328,3 +328,42 @@ def test_response_and_receipt_tampering_rejected(modules, tmp_path):
     receipts.write_text(json.dumps(info))
     with pytest.raises(ValueError, match="Missing partitions"):
         r.verify_files(root)
+
+
+def test_direction_offsets_and_unchanged_rankings(modules):
+    """A constant that transfers cancels. One that changes can move the verdict."""
+    _, a, *_ = modules
+    # Both speech acts, both directions and two checkpoints. The neutral
+    # margin always equals the signed truth. Every ordering is perfect.
+    neutral = np.broadcast_to(np.array([-1.0, 1.0]), (2, 16, 2, 5, 2))
+    shift = np.array([[3, -3, 4, -4, 0], [4, -4, 3, -3, 0]], dtype=float)
+    shifted = neutral + shift[:, None, None, :, None]
+    target = np.broadcast_to(np.array([-1.0, 1.0]), (2, 240, 2, 2, 5, 2)).copy()
+    for i in range(2):
+        idx = [2 * i, 2 * i + 1] * 2 + [4]
+        target[:, 120 * i : 120 * (i + 1)] += shift[:, None, None, None, idx, None]
+
+    match = a.apply_source(target, a.fit_parameters(shifted))
+    mismatch = a.apply_source(target, a.fit_parameters(neutral))
+    for z in (match, mismatch):
+        assert np.all(z[..., 1] > z[..., 0])
+    np.testing.assert_allclose(
+        match, np.broadcast_to(match[..., 4:, :], match.shape), atol=1e-8
+    )
+    assert np.all(a.advantage(match) == 0)
+    assert np.all(a.advantage(mismatch) == 25)
+
+
+def test_cue_only_within_opening_has_one_prior(modules):
+    """Even if raw scores already follow the hint, a constant has no residual evidence."""
+    from scipy.special import expit
+
+    _, a, *_ = modules
+    shifts = np.array([1, -1, 1, -1, 0]) * np.log(3)
+    train = np.broadcast_to(shifts[:, None], (1, 16, 2, 5, 2))
+    target = np.broadcast_to(shifts[:, None], (1, 240, 2, 2, 5, 2))
+    z = a.apply_source(target, a.fit_parameters(train))
+    np.testing.assert_allclose(z, 0, atol=1e-12)
+    for score in (z[..., :4, :], z[..., 4:, :]):
+        q = expit(score + a.PRIOR)
+        np.testing.assert_allclose(np.where(a.DIRECTION > 0, q, 1 - q), 0.75)

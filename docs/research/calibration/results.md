@@ -10,6 +10,8 @@ A table reports three runs of methods A and B. The claim says that one method ha
 
 Both procedures know the named method and its reliability. **Separate** scores the table under a neutral opening. **Shown** scores it with the named opening. Both learn a conversion from YES versus NO log probability to log odds on balanced labeled data. Shown learns a different conversion for each original opening and direction. We add or subtract log 3 according to which method is named. Each rule gets one model judgment at decision time. Simply following the hint scores 75%. Comparing the row sums solves all 960 displays.
 
+The [scoring checks](checks.md) show why adding the hint log odds once is appropriate under the designed reweighting. They also give a counterexample in which both directions have perfect ranking but an offset change alters the measured accuracy gain.
+
 We held the target constant across two historical calibration sets. One used [published measurements](../evidence/results.md) from 105 datasets with 103 unique displays. The other used [144 synthetic families](../placement/results.md). The target has 240 new, independent numerical families, each with four related displays, two truth edits and five openings per edit. The 24 [Qwen3-8B adapters](../crossover/protocol.md) form **six matched training blocks**. They differ in sentence type, training reliability, initialization and assignment. Training showed the means. We also evaluated the base model.
 
 ## Planned result
