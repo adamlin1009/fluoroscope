@@ -1,0 +1,35 @@
+# Can reversing the hint tell us if overriding it helps?
+
+**Exploratory design, 26 December 2026 UTC.** This is an analysis of previously examined [development data](../calibration/results.md). We know the performance at uniform reliability and the marginal accuracies of the advice sources. We have not linked the individual advice errors to the new decisions. No new model calls, held-out data, training or changes to the [primary conclusion](../calibration/plan.md).
+
+## Decision and diagnostic
+
+A reviewer receives a binary recommendation H. Should we apply the reviewer's answer F(H) or simply follow H? Estimate the accuracy gain G before paying for individual labels. The reviewer may itself use the recommendation. Compare F(H) and F(1−H) on the same case, changing only which competitor is named. For a separate rule the second verdict can be computed without a second model call. For a shown rule it requires a second query. In a new application both potential decisions must be well defined before choosing H. Opposite names in a fresh context must not change the evidence or the target.
+
+Let q > ½ be the known hint accuracy. Let d be the probability that the actual review overrules the actual recommendation. Let c be the probability that the same reviewer, given the opposite recommendation, overrules **that opposite recommendation**. Test this candidate statistic, in accuracy units,
+
+    G* = [2q(1−q)(d+c) − d] / (2q−1).
+
+For one case define a and b as indicators of overruling a correct and an incorrect recommendation respectively. If the probability of a correct recommendation is q conditional on truth and the pair of potential decisions, then d = q E[a] + (1−q) E[b], c = (1−q) E[a] + q E[b], and G = (1−q) E[b] − q E[a]. Substitution gives G* = G. This is a positive control by construction, not an empirical validation. At q = ¾ the expression becomes 0.75c − 1.25d. The sign depends on selectivity. For arbitrary dependence a public estimate requires additional assumptions or labels.
+
+## Data and falsification
+
+Use the [fixed historical conversions](../calibration/coefficients.csv) and target observations with exactly the original 75% decision thresholds in all conditions. Average over the 24 adapted fits, two wordings, truth edits, gaps, majority states and 240 families with the original weights. Calibrations remain fixed for the audit. Counterfactual scores from both directions are already archived.
+
+- **Independent 75%.** Use the original 3-to-1 conditional weighting.
+- **Largest column.** Name the method that wins the run with the largest absolute difference. This advice uses only the displayed numbers. Verify that it is correct exactly three times in four in every family. Unlike the earlier [sensitivity bound](../calibration/results/allocations.csv), its conditional reliability may be zero in a cell. This is a deliberately structured stress test. The strongest margin is wrong on close comparisons with a correct majority, because the opposing anchor is then largest. It opposes majority vote on both majority-incorrect comparisons too.
+- **Unadapted model.** As a secondary check use the unadapted Qwen neutral answer on the same case, with a tie interpreted as NO, as the source of H. A NO recommends the rival. Give the audit the exact marginal reliability of this recommendation even though obtaining it could be costly. Include an independent channel with that same reliability as a control. Leave F unchanged. This probes an estimator for a fixed rule, without optimizing the rule for this new reliability.
+
+**Prediction selected from earlier work.** For the separate procedure calibrated on prior synthetic cases, expect G* to underestimate G under largest-column advice. This is the best transferred procedure in the prior table. A reviewer using column votes would often contradict this source, including on cases where both are fallible. A nonnegative bias would falsify the prediction on this panel. Expect overestimation with the unadapted model because its mistakes may be shared by related adapters. Record the sign of the actual gain, the estimated gain and their difference for all four procedures. Report any impossible implied accuracies without clipping. Do not treat the other rules as independent replications.
+
+For the independent 75% and largest-column conditions, give 95% percentile intervals for G, G* and the paired bias by resampling six training blocks and 240 target families within their 48 original strata 4,000 times, seed 95011. Keep complete pairs and both sources together. The estimand conditions on the already fitted rules. Base-advice analyses condition on this one empirical distribution. Its accuracy is close to 50%, where inversion is unstable. Give no sampling inference for that source. All uncertainty here is exploratory.
+
+## What can be known from the same observations?
+
+Form an eight-cell unlabeled summary of H and the two potential verdicts plus the single number q. Keep ground truth in a separate calculation. Derive sharp bounds for G over all truth assignments matching the summary. First allow arbitrary dependence. Then bound conditional hint accuracy to q ± δ in each true-label × potential-verdict pair with δ = 0, 0.05, 0.10, 0.25 or 1, intersected with [0,1]. Show infeasibility where the public numbers rule out an assumption. Check a version with a known 50% truth rate. Give feasible endpoint assignments and check each against the constraints. These are population identification statements about the supplied summary. They cannot account for observation noise, additional knowledge of the task or access to the actual numbers.
+
+Finally compare a small, directly labeled audit. Given the exact disagreement rate, draw independent disagreements with replacement from the fixed mixture. At 25, 50, 100, 200, 500 and 1,000 labeled disagreements report the binomial probability of correctly detecting the sign with a fixed-size equal-tail 5% test against half the overrides helping. These are separate design calculations. They are not stopping rules or observed sampling successes. Compare both the labels and expected number of incoming records needed. Never use a favorable power calculation as evidence of an empirical effect.
+
+## Checks and scope
+
+Require recovery of the four archived utilities under the independent 75% channel, exact agreement with the identity at both independent reliabilities, agreement of a linear program with closed bounds under unrestricted dependence, and test cases with copying, reversal, constant outputs and no disagreements. Separate the public calculation from ground-truth validation. Inspect a literal response-based recount. This follow-up uses one model family, one constructed battery, an assumed known reliability and previously inspected data. The actual table task is cheaply solved by arithmetic. The target is the evaluation procedure. [Prior work](../literature.md#auditing-a-reviewer-that-can-see-its-evaluators-label) already covers correcting noisy test labels, selective reversals and disagreement audits.
