@@ -2,6 +2,10 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Calibration and verdicts
+
+The [prospective calibration plan](calibration/plan.md) predicted a larger separate-minus-shown advantage with measurement calibration than with synthetic calibration on the same new cases. The [joint interval](calibration/results/contrasts.csv) includes zero. A secondary prediction that varying majority alignment alone would reproduce the direction was unsuccessful. An [exploratory check](calibration/results.md#where-the-errors-enter) links lost accuracy to overruling a reliable name on cases where the reviewer's own accuracy was lower.
+
 ## Learning and cue placement
 
 The [draft pilot](drafts/plan.md) predicted weaker report-free verification after predictive training. The [learning gate failed](drafts/results.md). The [placement test](placement/plan.md) predicted a larger error penalty for the 90% recipe when cue failures coincide with harder cases. The [positive estimate](placement/results.md) missed one of the two required interval criteria. The [scoring-rule comparisons](placement/decisions.md) are post hoc, including the cross-family ranking and transfer checks.

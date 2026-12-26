@@ -1,0 +1,32 @@
+{
+  "gemma": {
+    "digest": "a94326b1f78b014c88d458e54bb602a6432a5aa2ee7d9c60f36c7b16af215d97",
+    "job": "gemma",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  },
+  "q0": {
+    "digest": "5ef1d415af4bb68675bcb43d7d1a3d5e0b97741431f94d2f5ea388a889732cc2",
+    "job": "q0",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  },
+  "q1": {
+    "digest": "eac8b3b60d41ec11da388357ac3ceaece8e15ccc77ce1092ffa4ee9635e8f405",
+    "job": "q1",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  },
+  "q2": {
+    "digest": "875962b723eb4ac5fecf2c5adaf3149ef866b4453e8f20c3f5a4f3efbe8fa0e1",
+    "job": "q2",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  },
+  "q3": {
+    "digest": "73b7f11d4af92d3efd2841fcfed9d40af9f9f3a19efa46e6528ba987590c11b9",
+    "job": "q3",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  },
+  "q4": {
+    "digest": "8b885a67dc829e53859bdae1243c45c45c659a5fcc19af3d48277271135c215a",
+    "job": "q4",
+    "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+  }
+}

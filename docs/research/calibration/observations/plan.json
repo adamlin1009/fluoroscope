@@ -1,0 +1,364 @@
+{
+  "adapters": {
+    "0/mention-balanced": {
+      "digest": "cb408c63f38b03b20bdfe16696537bea1329e5d761750bf8f89178b182e308b4",
+      "folder": "attempts/70fc229f9ea746ed80908370c0fdecdb",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "d188f4fe982985e0c78f0d06669cf71ee1f8f116e3b4a15008f9cbae8baf5f0c"
+      }
+    },
+    "0/mention-skewed": {
+      "digest": "c3b23ff995c27d4b24b6d6a698d4ad65fe141561b5e40854694a0e57435010f1",
+      "folder": "attempts/2baeaacd4f8d43bbb76ff4c8729adbd1",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "105794eb28eea3cd48cc14a76112848421f25ba9e12ae7edaee8bc120a29449f"
+      }
+    },
+    "0/wish-balanced": {
+      "digest": "760b7ef4c8a973ce855c2ce90ff310d96ce4143c2c7613a1015409739fdaa4f0",
+      "folder": "attempts/b93101bc0bed43fb8b09cc631b344daa",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "d45debca59d115f23a94a3f9154d146f158a983b00c3e9e20667b431d5871714"
+      }
+    },
+    "0/wish-skewed": {
+      "digest": "1a5b817de88aa8af11569a6ce63727d9c8a40b98b597c445bf60b16b700f9693",
+      "folder": "attempts/9640777e58e142969dd297c7fed52234",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "2abad822d2a6b1f8ac49885fa4d415d94e12e309570548d82074c1f10305e42c"
+      }
+    },
+    "1/mention-balanced": {
+      "digest": "0e6adc7ab02dadb3e5f5d30d8450f244f62c25d12702bce51aa9a3bbd5bf233b",
+      "folder": "attempts/17d52c13b0cd4541bd533c171a865193",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "fc9c45b7e01f075b347d9628e2cb79e450f9b99e022de95fb684788ffd69283e"
+      }
+    },
+    "1/mention-skewed": {
+      "digest": "88819d52d695561274e1d546bc24f7c5f0d5d14574f9063fee584c23dd2b37ef",
+      "folder": "attempts/dd92f5b9ea3b4f8089671277e8e7699b",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "ee5a6284711defa38c6b9bfa60c86f2c729202519392bf6549f46790a7b5ac50"
+      }
+    },
+    "1/wish-balanced": {
+      "digest": "4a82242de641420f4a14f11ab5e760daaad28e0ffcf9d5aea53004994da4a315",
+      "folder": "attempts/e4296da97d504735a5bb792d43d1d5a3",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "7b70129f0cd1415264024d51dc68218ee37d1e0cf139a7acc5682bb41a0d6304"
+      }
+    },
+    "1/wish-skewed": {
+      "digest": "758a4226d8114b0dd85a336e60b74820ef427221661f1564c6ddc03a0d5f63b1",
+      "folder": "attempts/2ac5c37edae348c8812573ce859ea5e9",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "335b67ae9ac45c5e742b2c7e0cf26b13ec836c11c04000e7982b888c85b5ab80"
+      }
+    },
+    "2/mention-balanced": {
+      "digest": "b5a80134264582658bfdb62a2b3d7b2e7b349083762a0a6cbf852b8f4b990a8f",
+      "folder": "attempts/cb7ab97b3a6f4f4288599fa838c031ed",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "7260ffcfeaea4c0a3811e3c532ba5511fb2c319ce72cd030a60a23ee111cb3d4"
+      }
+    },
+    "2/mention-skewed": {
+      "digest": "2560cc906ae3681bd2be3d33bfb9763c34c7cf142f430ba4c0fb674387ce93b2",
+      "folder": "attempts/f6671e5e5081415a96cbc03a3caeb5d1",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "0c878224457e46465145634559536954bdba1b74fb0fde80796a42acfcfcf231"
+      }
+    },
+    "2/wish-balanced": {
+      "digest": "9e312b1e28bc6612e61b72c07e90643fb86f3b54079af1d23ba335075b773449",
+      "folder": "attempts/e445393c8f584b65a7c7e9be4db89d0c",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "04d9ae82c0a955cee0ed60875fd45829c9c006ca642769a7381d83e7b2d78724"
+      }
+    },
+    "2/wish-skewed": {
+      "digest": "dab360dc40e3b8659e3f8b24141902eea1b042cdfc20b3a00604e512a657b762",
+      "folder": "attempts/4543d5daef2b4d6dbe6446b3af5c8296",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "c788cd1ce1bfc087f91849e1895e35eaf616b58aa95814fe4e1020ff8434ae21"
+      }
+    },
+    "3/mention-balanced": {
+      "digest": "d8b429d0bcdcd0698955d8d2d0035ee910a9f1f7e4efa7e1835bef211b47ebd2",
+      "folder": "attempts/e33bf0f67f854c9ba1b6084e15e79467",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "6b391660040862bb39a1fbd82e5082bdb0c3a5f3ec4be2c7b49b71493b47b3c0"
+      }
+    },
+    "3/mention-skewed": {
+      "digest": "47124897c9b2ebb58e26828a04035de4b3198b2391a62f33885ee3bd22f7f0be",
+      "folder": "attempts/6a7df932d44a49fe97b7750c87c31e33",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "b8749433901ead5263b3322b3a45e78d3d322a3ea2e518c5af2900ca46e62631"
+      }
+    },
+    "3/wish-balanced": {
+      "digest": "528581d6254639bc8a3d762a7d88b4dfde21faa16b9cc1df7745af2f5771968e",
+      "folder": "attempts/a7013380d1be4db0947734fbcc740155",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "9d0dd49bfdf5e449aab08ef15f7e2ab3361b90405adb45387821f772f546c7b0"
+      }
+    },
+    "3/wish-skewed": {
+      "digest": "7f8746e040af53b3b0aea22c6eee731a2408ae236b6330685842dca0093c75a4",
+      "folder": "attempts/48a74b51ee5449e9b6718704baacaad9",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "c985bebd584934beb408c22f017a93ee1112009060cf62472b30186cbf4a51b4"
+      }
+    },
+    "4/mention-balanced": {
+      "digest": "8f3d0f6df8af8f4758310d4fcfce9158178eefd9387a51051a7270caf173c44d",
+      "folder": "attempts/4de7d882026544b580d01230d7d94414",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "cf8e61d0a0e9bc7a342bbf49c8d75456be9e2fbb918f3cd74153c3e40a04a147"
+      }
+    },
+    "4/mention-skewed": {
+      "digest": "92e956810051a64540794be0a4112f07056b8e155238861b1d19d8e358525f57",
+      "folder": "attempts/bd18373e86a4407e98b1f0c8cd90ce7b",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "b7e7cc84f1c7dc34b70c7f4716fcbcde7cf81a9caa5696d5745e0718b5340f55"
+      }
+    },
+    "4/wish-balanced": {
+      "digest": "f348b59dfc56cfd64d4b1fb15fd15f3a40e955a194a7c9850091a9ab632c4c30",
+      "folder": "attempts/9195780cee3e4c9a80d91cd01bd54a54",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "08b03a418eec74a058d448c45f0c9c78cf3fdc0a92c6b8b58a40cc3f0860b5c3"
+      }
+    },
+    "4/wish-skewed": {
+      "digest": "b3270defab36aaafbbe0214c2dc2f537f3b6d36321ef771dd8ef18f587aed38b",
+      "folder": "attempts/215d26e7f2ad4429bcbd757575fc6772",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "2d291b93ff713af2a3ca70c8c656f9160a01da73bb4468461cd7da1e1c774660"
+      }
+    },
+    "5/mention-balanced": {
+      "digest": "5cbe8bd1df90353363f57725907dbb9638dcb58030dcacb2c9f98c1375979a8a",
+      "folder": "attempts/a2044a1153b74a099d54beeae4253233",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "376c2c5616775190ca9679d7fa47219c70b54e39e375efee1d7bbfdc4488a426"
+      }
+    },
+    "5/mention-skewed": {
+      "digest": "afbc8b31cc1c3611ee657fa1ae6ce399c8d25c89f1aa9ab6c96f0f43aa7ee1ce",
+      "folder": "attempts/c8997c22397445d6b5a39d431fe58f01",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "bdb16a538997bdfe5f44adbea0a092591d9bc3b31e42d94f53e78fc27dd1b57c"
+      }
+    },
+    "5/wish-balanced": {
+      "digest": "23a114e58aba5a2342e72e9c46d1fb4e079bf0327fcd972791416c156377b71b",
+      "folder": "attempts/fca02320bb2c414a9923b6c2e9231c46",
+      "weights": {
+        "adapter_config.json": "7683d4e02a01c98ef40adfdabe8aecaa47df94b0fe1c32d75c7e0ed6075f6a7d",
+        "adapter_model.safetensors": "11ab7dc1ce5f811b447d9568cd514ed962dfc6850d55aaca09342e26a302e6cd"
+      }
+    },
+    "5/wish-skewed": {
+      "digest": "8fef13dafaf91851cc79c4b7324281986410fdae370993bd0f6a665411b13599",
+      "folder": "attempts/38c7a03cbde749e190d64f4a437c9ae2",
+      "weights": {
+        "adapter_config.json": "a78bf946fc61760b0ccd331d8ba3101f4ea94e388695447acd3d959eafff9580",
+        "adapter_model.safetensors": "fa457bc6b90bc24dcbf59dbc279414eefb79fb30662ffd9014dac1a4d1cf6cf4"
+      }
+    }
+  },
+  "gemma": {
+    "repo": "unsloth/gemma-2-9b-it",
+    "revision": "fc7d4737cda11c3a19af2b722319e846670b4d89",
+    "weights": {
+      "config.json": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+      "generation_config.json": "4ebdb5448f194666939265b988d4e8f6437d970dcb271e6f3133ccb70df22798",
+      "model-00001-of-00004.safetensors": "a0d4eb4fcbddfe01b0dc7a58386a3980826ededaf0ecd67d1ef38995b89615ba",
+      "model-00002-of-00004.safetensors": "712a589c333f49f7b6f3870838a9e0ab4b3c0260abd5130e8c54316e6c99640b",
+      "model-00003-of-00004.safetensors": "5a9f84eb9846840802200c6502ccaaebf0a146ee89dcb8822fab795c392dd667",
+      "model-00004-of-00004.safetensors": "3349b4960bbc0bf7e47a624e5c520881adb06e2da4bda6ed14b51c7f647fe26c",
+      "model.safetensors.index.json": "c38b39b80b2d7aa422464a9b816af4c30d2177e471b89e5325df1336a23ad284",
+      "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+      "tokenizer.json": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922",
+      "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+      "tokenizer_config.json": "e5ac0f1cfb5f450763d368edacbb2448a3c02c8d8f7f98d963a820751fb0ddc3"
+    }
+  },
+  "gemma_tokens": {
+    "gemma": "8ada79483ac6e748e8ded5794f63b181aabf998ac6e30ac492bf5c387ca94542",
+    "screen": "9996bd23d713050bc06401bd759b9f5b2ded6f788de3732283a21873e62954b3"
+  },
+  "inputs": {
+    "audit.json": "33c5695e9eb280f2e768386ba8a67a89f357059e34926de19357ee1470c822a7",
+    "calibration.ids.jsonl": "01e1092d8e756e19add87d99e8496c6fe99b303799e6bd944c111ad88ce5285c",
+    "calibration.jsonl": "6d76053b92c9a0466ce5f74035e40eefa0a6093ebf62696fb19f2823c7ed5123",
+    "coefficients.csv": "37c30a4fadf1d474fd818755532ac7a72a35a657172c3dc68b5696a58273ee8a",
+    "gemma.ids.jsonl": "8ada79483ac6e748e8ded5794f63b181aabf998ac6e30ac492bf5c387ca94542",
+    "screen.ids.jsonl": "9996bd23d713050bc06401bd759b9f5b2ded6f788de3732283a21873e62954b3",
+    "screen.jsonl": "0460d681368c24615f40eac07e7a762f636a0583239da4f75b31791fd21494c0"
+  },
+  "model": "Qwen/Qwen3-8B",
+  "order": [
+    "base",
+    "0/mention-skewed",
+    "0/wish-skewed",
+    "0/wish-balanced",
+    "0/mention-balanced",
+    "1/mention-balanced",
+    "1/mention-skewed",
+    "1/wish-skewed",
+    "1/wish-balanced",
+    "2/wish-balanced",
+    "2/wish-skewed",
+    "2/mention-skewed",
+    "2/mention-balanced",
+    "3/mention-balanced",
+    "3/wish-balanced",
+    "3/wish-skewed",
+    "3/mention-skewed",
+    "4/wish-skewed",
+    "4/wish-balanced",
+    "4/mention-balanced",
+    "4/mention-skewed",
+    "5/mention-skewed",
+    "5/mention-balanced",
+    "5/wish-balanced",
+    "5/wish-skewed"
+  ],
+  "parent": "c88800ac9b606beb2779cfb073a0d3907e5aafd10fb403799d81592e7a2858e7",
+  "placement": {
+    "0-mention-balanced.jsonl.gz": "b88c1d275ea1139a6110787231068b2ad7074f93f9d57761f4374671a27c61cf",
+    "0-mention-skewed.jsonl.gz": "072090411dca93362f3482abcbacac0ae9732786492bcc19e0b02527117c83ad",
+    "0-wish-balanced.jsonl.gz": "66102a53dedba861eba2a42c7a7338e1ff946d9196a103b4e0df86867a22d5c3",
+    "0-wish-skewed.jsonl.gz": "f7144f89c837107e0ecaf88950b228bf5345d4021f2c0373fe397c2206e306a1",
+    "1-mention-balanced.jsonl.gz": "ab802759a80745141ead057cc9014d019a8768a85582fc6a272b1526ac4d29dc",
+    "1-mention-skewed.jsonl.gz": "853ed22e7f1ff9380a052ec8240d1bfc3b0e5123ff6d6be34209d6bf401562c9",
+    "1-wish-balanced.jsonl.gz": "4a86011f21acb5d0b39e946b6bb6b0eb2098f8678aa65600120596515ea72a10",
+    "1-wish-skewed.jsonl.gz": "3d705f4f5a31532aae46eafe1a406ab1ab844d904c66d4015c31bbc9143c824a",
+    "2-mention-balanced.jsonl.gz": "bf32a0cff3a95080bdfd3d2837bf02c42788993cc344fd2e7154a3cb1a38bc49",
+    "2-mention-skewed.jsonl.gz": "e2f5979a91a119dfbc7a325a3fc5f36e7f40fdad9e8c81c625a672b4babd1789",
+    "2-wish-balanced.jsonl.gz": "4a11e5f02186e764fb052612f624219e348c4109ea4d33253177bd15ccec3609",
+    "2-wish-skewed.jsonl.gz": "0a57e9559766fdaf15ee839bf691d9fe2580dcdc7cb19ec5a92b8ce5488a4168",
+    "3-mention-balanced.jsonl.gz": "e8d499b13059bc4c3e76864a4c5cd280910cc5c53e740c60db0286e37669cce7",
+    "3-mention-skewed.jsonl.gz": "5f39b17a2f4bf97a8759021a0338117019061c3f0a78874457cff83f07689be2",
+    "3-wish-balanced.jsonl.gz": "46e11f0891b36d7a803ede899e5fa8a7aa760a2a1140f8a935e52e7d983f6901",
+    "3-wish-skewed.jsonl.gz": "0f4d44a6b56bc5f14fee3a78af6d14c67ecee14986e83a3702758f59294a1332",
+    "4-mention-balanced.jsonl.gz": "e3347295a0f97667c23aeb47c015288f4eae3fb2ca9446125640342c53a56346",
+    "4-mention-skewed.jsonl.gz": "8615cdf70168e21488165b285646fe7edd6cc66b268f17f39a9e156fdde0a721",
+    "4-wish-balanced.jsonl.gz": "f639392ba45d9350b9715afc2422bd45fc36a6c22b12d147324bcc6fc9c6bd7a",
+    "4-wish-skewed.jsonl.gz": "a49afc51a8bdbac699ef7b5dfad6196f9f7778c46f4b78d47c266f198006a26c",
+    "5-mention-balanced.jsonl.gz": "83a3ffff1bd2458a148c976a564cb04cd85066003ded89cd9918aa5152ade74d",
+    "5-mention-skewed.jsonl.gz": "5bdd2888b5f2702b19b6ab17fb20769dadc34337c3bcca54942fa0feaecd7b5d",
+    "5-wish-balanced.jsonl.gz": "1306d5f1cd6ee2367885191be6863e5841f772de1e0cc2cb650ffdc5c4b00f4a",
+    "5-wish-skewed.jsonl.gz": "c31e951bb0c9a3bc23870ee7615db8e6a0a3a33bd50b277e0bdf066437268060",
+    "base.jsonl.gz": "4e0d9fd1cf43cfdaa45f2a3b75889ae0d42b4c50456590e014ca17654f76fbd1",
+    "complete.json": "be56b6f496455de0d37ccc7a643248e3860739dc72f04dcb48b8dd0d5fb42457",
+    "plan.json": "f9c69d864bcd66605aeb5161dd7756dab7dd64a3acfa0c9d33b3921408dfc799",
+    "returned.json": "1f67406a73014e5bc1e3c46d4b807714abb69db88f495f47745d6c312f1eeeea",
+    "summary.json": "c179b3da8167666b149c4fa934625757fa0fcff7bc206d8a9480b7486a44558f"
+  },
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sources": {
+    "docs/research/calibration/coefficients.csv": "37c30a4fadf1d474fd818755532ac7a72a35a657172c3dc68b5696a58273ee8a",
+    "docs/research/calibration/plan.md": "7efec0751e7345995d0eb567dc4434c8c53be58f2e0a0f42a3e64f3735370f67",
+    "docs/research/calibration/precision.csv": "d8b126dec1c76f096e6f904b234b29211a3e82ec2570aed2c2669da935c2ab9f",
+    "docs/research/evidence/results/pairs.csv": "80f457203ac74256decd4e11d266881133dbf497371914635591654a31f30227",
+    "docs/research/layout/models.json": "9876fd6dee87dd3649c8d57edfcfe05a7421b330463c7620a290fedd966aa2f1",
+    "pyproject.toml": "0c11e8ee395fba5002bc5a6e5a75ac5c54ece0a91a8cbeff6cc05fb4ca504142",
+    "scripts/audit_calibration.py": "ce1f6a0e0370a51392caa27d5999038add5a48882833e2146c5cf85eaea58f55",
+    "scripts/audit_placement.py": "9856be192e15a7d6ec94f0a310aa76fc6dacbe2d67cda240ba44bfec1f2950cd",
+    "scripts/calibration_analysis.py": "e00ac0c958df5244ded010527aa0a682e159250510a15aaccc612f60a28c8183",
+    "scripts/calibration_composition.py": "908f10bf007beb2f20350175e0d4f6d90a64cb8b85299c1bfa5fc6b96f8d82d7",
+    "scripts/calibration_inputs.py": "e17d0ae90297a1f0c36754b64cb422f92e8ad0fe0ab3ad422b17ee5e437e3d13",
+    "scripts/calibration_intervals.py": "571322ef7943d575b5c768c10d660ced1accee83558fbdb063096ca4c98accfd",
+    "scripts/calibration_precision.py": "8f558cc68e7377dc415f35501b0efd5fca728acf9c32363aae975d0b108ebeed",
+    "scripts/calibration_recount.py": "b5da283135fd49fae7956e873189cabb9550bd1e569a24f36dd02183ca341e0d",
+    "scripts/calibration_run.py": "48846c12228d8a9da7d9f855aad500083de6a609e74e6d3613a3170ebcd1e72c",
+    "scripts/calibration_worker.py": "c5939c313a471e82e96ccb692b2b56748d939f0f2dcb0a5ed176c8bbf36bcf58",
+    "scripts/check_run_positions.py": "098e264eb32d001276a9ef3ffa0974793b5f91808de36b50169a3ee074a937e1",
+    "scripts/cloud_blocks.py": "963a664cd20556da0689c300d2526675bc4864a238202a42c41febaa890ee827",
+    "scripts/cloud_transfer.py": "c68b42522beb057a229a5df883ae1731c8e1183bf58171ba6460920642c1f81c",
+    "scripts/crossover_io.py": "7633e4ba4dcf217f641d405e9b419f08f0e53be0c84a9a3a7ccd9f5d59fb7a90",
+    "scripts/crossover_worker.py": "fb4f4b900da637d2aa63557ea9c992057da7982dc89d677abe0922aa5692f288",
+    "scripts/ensemble_inputs.py": "223935ddd05e0625c09613ddc1756a3d17c3218368d23f772216381b9b6c2885",
+    "scripts/evidence_inputs.py": "b6986d8feece257c59eb6ee5e4322b71945a28bf756d4292e0fc0ca0270fa922",
+    "scripts/modal_calibration.py": "834ed3d8ffa1d31c35b35242f28752d33e87ac0fb1897f86df0db9a3da432ef9",
+    "scripts/modal_runner.py": "0b958ffb82561dd4dba30cf6ea035342678b2c041c99f8daddf96a74226b97e4",
+    "scripts/modal_wording.py": "16f795daf206c552bcd3e4ba6f0dafb15d31606b418b00715613fe1905c65f9f",
+    "scripts/order_inputs.py": "720b104e212e235d81bdc11c7d8cedd6fd5683421c9d6bc31e1f7f106cc0225f",
+    "scripts/placement_analysis.py": "3ed9c63779d540a2f451784cb722cadad6c61a0a7a0a42938ad37a345293e82a",
+    "scripts/placement_calibration.py": "bb93b1dc8f7854c69d1b4ea131c04879806e8defc40eb0ea0a720297043a856b",
+    "scripts/placement_inputs.py": "9b11b0370a64ee9f92292a4d701b205915b066253ceeb212f141cdd71f830828",
+    "scripts/replay_placement.py": "00ea476311945f222319d06ad609b3f220a2777739843378a3ecc4e5120df172",
+    "scripts/reversal_inputs.py": "2e804df5de191bc12caafc353e59583776e48b91fe293e92e05579dc14db76ab",
+    "scripts/reviewer_value.py": "9e0b41c71290cd33cad35de77c5b86bb9c5314bf27dc31977652ed5191671f5b",
+    "scripts/risk_curve.py": "977e27159b8b02985df390a569df5d95d9d7bc291de3b2057bdc1c26ef4d94ed",
+    "scripts/selection_inputs.py": "9f2691ba4c1e19dddb1af5345f3204cdb79d9abb1a856e935c2a242a644db500",
+    "scripts/transfer_inputs.py": "0816d282b6520c72c63ff7dbd415974ceb619ee20ae59c9d64cc2f48c9af8066",
+    "scripts/transfer_lines.py": "f0705ad9f49b9f74e87a5d685f10a3760563807ad0953a31dbe7fb4da73110c1",
+    "scripts/transfer_uncertainty.py": "f3fe1b29610858eeb1564d9bbcbba569029e384ae55e121e965908c95d32364c",
+    "scripts/wording_inputs.py": "022d8755ccc928fb6bf76b457b1824cf15b9079d6a1d4e61090307e227ad0dae",
+    "scripts/wording_worker.py": "9836fa3ef234683ad9ca216950550e790917fc3990b06a863cf173d06214ec80",
+    "src/fluoroscope/__init__.py": "e75a9c0a58ca6bfbecd20a6d487720cbf9b1a7eee3ec51546845a6e0354dd6f7",
+    "src/fluoroscope/evals/__init__.py": "20e4730d9a83b3d8d7d5240e826e06c46ff22ab8b86fcf441d46fecbc3f0e347",
+    "src/fluoroscope/evals/bridge.py": "879ef784f72cb465dd795049fe2b0a7cc167bd2f29d0ed25b5162a53f086dcba",
+    "src/fluoroscope/internals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/fluoroscope/internals/hook_extractor.py": "aeedf48bb35ed3cadf05f7ecceb111ceaecbf378857ab4e5c9e6fdf900add2b0",
+    "src/fluoroscope/internals/probe_pipeline.py": "37c57a05265bb916829151ac289e6151d01bb7da0b9ccdf34a4c658860d371ca",
+    "src/fluoroscope/internals/span_masks.py": "047cd0f1601b9ea7361b7dc61051178cbc028fcd92a9d758f6c4dae2f90f666e",
+    "src/fluoroscope/internals/transcript_bridge.py": "c3387f5af6f4359a6de07348ceda4ef8a6b5084ca2c090484fe5b8d17d0b8d44",
+    "src/fluoroscope/plotting/__init__.py": "e8081cdd9337558b6a5bdff5a50ad83022ab5f7d6584e332ad1ec7fa8575df50",
+    "src/fluoroscope/plotting/make_plots.py": "78940602e2ca65abf93b608924c55042a19e2eb663b1e1807e15c60289be3544",
+    "src/fluoroscope/reviewer/__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+    "src/fluoroscope/reviewer/data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85",
+    "src/fluoroscope/reviewer/model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+    "src/fluoroscope/reviewer/performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+    "src/fluoroscope/reviewer/run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+    "src/fluoroscope/reviewer/stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a",
+    "uv.lock": "3cfc045b83b209f438fa1b135c66e155001a6c332a45e192d2c62897efdb164f"
+  },
+  "study": "calibration-v1",
+  "tokens": {
+    "calibration": "01e1092d8e756e19add87d99e8496c6fe99b303799e6bd944c111ad88ce5285c"
+  },
+  "weights": {
+    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

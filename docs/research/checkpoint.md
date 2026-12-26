@@ -1,5 +1,9 @@
 # Development checkpoint
 
+**26 December 2026 UTC · Calibration study complete.** [Findings](calibration/results.md) · [Plan](calibration/plan.md) · [Replay](calibration/README.md). All 25 Qwen configurations and the Gemma neutral screen finished. The calibrated accuracy advantage of separating a hint changed by +2.31 points [−0.02, +4.51] between two sources on identical fresh cases. The primary prediction remains unresolved. Gemma missed the individual accuracy gate.
+
+All transferred rules scored below following the hint. With locally balanced calibration, the reviewer's probabilities improved log loss over the hint alone but its binary verdicts had little clear added value. This was an exploratory follow-up. Which decisions the reviewer takes away from the hint is more informative than aggregate ranking alone. The [current decision](decisions.md#after-the-calibration-study) preserves the original endpoint.
+
 **25 December, 18:00 UTC · Two jobs complete.** [Planned placement result](placement/results.md) · [Scoring and transfer](placement/decisions.md) · [Draft verifier](drafts/results.md) · [Next decision](decisions.md#after-the-draft-and-placement-studies). Both Modal apps stopped. Run `bash scripts/replay_verification.sh` for the offline audit. No new GPU job queued. The original held-out comparison stays closed.
 
 The 90% training recipe increased sensitivity to unreliable names. Moving where names failed at the same reliability had an inconclusive effect on the training comparison. In a separate failed pilot, even the control did not learn to check state edits. Do not infer impaired learning.

@@ -1,0 +1,7 @@
+rule,displays,accuracy_pct
+majority,960,50.0
+exact,960,100.0
+largest,960,75.0
+run_1,960,50.0
+run_2,960,50.0
+run_3,960,50.0

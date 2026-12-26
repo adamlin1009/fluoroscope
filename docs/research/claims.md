@@ -8,6 +8,9 @@ The [seven later development studies](panel.md) use the same 24 fits in six matc
 
 | Claim | Evidence and selection | Status |
 | --- | --- | --- |
+| Calibration source may change the relative benefit of withholding a name during review. | [Same targets, two source panels](calibration/results.md), +2.31 [−0.02, +4.51] points. | Planned development contrast inconclusive. |
+| All four transferred rules fell short of following the name on the new constructed tables. | [66.09% to 71.80% versus 75%](calibration/results/performance.csv), equally weighted fitted adapters. | Observed on this panel under imposed reliability. |
+| With balanced local calibration the forecasts improved more clearly than the binary decisions. | [Log loss](calibration/results/loss_intervals.csv) and [accuracy](calibration/results/utility_intervals.csv) versus the known hint forecast. | Exploratory, same Qwen family, matched tables. |
 | Moving the same share of unreliable cues to close comparisons may reduce the advantage of predictive training. | [New families](placement/results.md), +0.52 points [−0.05, +1.12] across cases and blocks. | Planned development test inconclusive. Same point preference for both policies. |
 | Showing the name gave lower transferred decision accuracy on synthetic comparisons despite a positive estimate for paired ranking. | [Scores](placement/decisions.md), 90% training, −3.92 [−6.17, −1.43] points in accuracy and +1.58 [−1.64, +4.71] in paired ranking. | Exploratory. Paired ranking remains uncertain. Neither transfer interval on published measurements excludes zero. |
 | A predictive self-report impaired acquisition of a verification skill. | [Draft conflicts](drafts/results.md), zero whole conflict quartets solved with reports absent, including by the control fits. | Unresolved. Failed learning check. |

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "screen.jsonl": "4d3d8c212e5111c0dde5401abe7fe43dfbd4de8f4f2d1ea5e107718aa72f939d",
+    "summary.json": "270b87b4a9b65ce54ce32be1efd4bb0a051a9f9654cfa4f863d001981f6e704e"
+  },
+  "job": "gemma",
+  "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+}

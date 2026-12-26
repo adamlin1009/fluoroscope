@@ -1,4 +1,4 @@
-"""Prospective checks without target predictions or remote access."""
+"""Calibration design, decision identities and offline archive checks."""
 
 import json
 from pathlib import Path
@@ -152,3 +152,179 @@ def test_malformed_manifest(modules):
         worker.check(raw, sha256(raw).hexdigest())
     with pytest.raises(ValueError):
         worker.models({}, "q5")
+
+
+def test_constant_decisions_recover_six_vertex_envelope(modules):
+    from calibration_sensitivity import allocations
+
+    _, a, _, _, _, _, _ = modules
+    # Simulate distinct preferences at a fixed prior. The average of the
+    # six extreme distributions must recover the uniform-policy statistic.
+    rng = np.random.default_rng(551)
+    raw = rng.normal(size=(25, 240, 2, 2, 5, 2)) + np.array([-1.1, 2.0])
+    panels = a.sources()
+    points = list(allocations(raw, panels))
+    assert len(points) == 7
+    for key in ("measurements_A_pp", "synthetic_A_pp", "C_pp"):
+        assert points[0][key] == pytest.approx(np.mean([r[key] for r in points[1:]]))
+    for label, data in zip(a.SOURCES, panels, strict=True):
+        effect = a.advantage(a.apply_source(raw, a.fit_parameters(data)))
+        assert points[0][label + "_A_pp"] == pytest.approx(effect[1:].mean())
+
+
+def test_separate_is_identical_if_scores_and_parameters_identical(modules):
+    _, a, _, _, _, _, _ = modules
+    x = np.random.default_rng(37).normal(size=(3, 240, 2, 2, 1, 2))
+    full = np.repeat(x, 5, axis=-2)
+    assert np.count_nonzero(a.advantage(full)) == 0
+    assert a.ranking(np.zeros((3, 8, 2, 2))) == pytest.approx((50, 50))
+
+
+def test_screen_file_screen_counts(modules):
+    from calibration_sensitivity import screen_counts
+
+    _, _, _, g, _, _, w = modules
+    rows = g.rows(True)
+    scores = [
+        {
+            "request_id": r["request_id"],
+            "top_token": 5349,
+            "logp_yes": -3.0,
+            "logp_no": -0.1,
+            "verdict": "NO",
+        }
+        for r in rows
+    ]
+    w.gemma_validate(scores, rows)
+    counts = list(screen_counts(scores))
+    assert counts[0]["rank_tied"] == 192
+    assert counts[0]["true_approved"] == 0 and counts[0]["false_approved"] == 0
+    assert counts[1]["pairs"] == counts[2]["pairs"] == 96
+    scores[0]["top_token"] = 17480
+    with pytest.raises(ValueError):
+        w.gemma_validate(scores, rows)
+    with pytest.raises(ValueError):
+        list(screen_counts(scores[::-1]))
+
+
+def test_threshold_identity_and_ties(modules):
+    from calibration_utility import HINT_LOSS, votes
+
+    # Neutral verdicts: abstain, correct both, reverse both, always approve.
+    z = np.zeros((1, 4, 1, 1, 5, 2))
+    z[0, 1, :, :, 4] = [-2, 2]
+    z[0, 2, :, :, 4] = [2, -2]
+    z[0, 3, :, :, 4] = [2, 2]
+    r = votes(z, True)[0, :, 0, 0]
+    assert r[:, 0, 0] == pytest.approx([0, 25, -75, -25])
+    assert r[:, 0, 1] == pytest.approx([0, 25, 0, 12.5])
+    assert r[:, 0, 2] == pytest.approx([0, 0, 75, 37.5])
+    assert r[:, 0, 4] == pytest.approx([0, 100, 100, 100])
+    assert r[:, 0, 5] == pytest.approx([0, 100, 0, 50])
+    assert np.allclose(r[:, 1, 0], 0)
+    assert np.allclose(r[:, 1, 3], HINT_LOSS)
+    simple = votes(z, False)[0, :, 0, 0]
+    assert np.allclose(simple[..., 0], r[..., 0])
+    assert np.allclose(simple[..., 1], HINT_LOSS - r[..., 3])
+    z[..., 4, :] = np.log(3)
+    with pytest.raises(ValueError, match="boundary"):
+        votes(z, False)
+
+
+def test_utility_point_and_draws(modules):
+    import calibration_utility as u
+    from calibration_sensitivity import overrides
+
+    _, a, comp, _, _, _, _ = modules
+    rng = np.random.default_rng(10)
+    raw = rng.normal(size=(25, 240, 2, 2, 5, 2)) + np.array([-0.5, 1.1])
+    panels = a.sources()
+    rows = list(u.describe(raw, panels))
+    gain = {
+        (row["source"], row["rule"]): row["gain_over_hint_pp"]
+        for row in rows
+        if row["cases"] == "all"
+    }
+    local = comp.paired(raw, np.arange(240))[:, 1:].mean(axis=1)
+    for k, src in enumerate(("aligned", "mixed", "opposed")):
+        assert gain[src, "separate"] - gain[src, "shown"] == pytest.approx(local[k])
+    for v in overrides(raw, panels):
+        assert v["accuracy_pct"] == pytest.approx(75 + gain[v["source"], v["rule"]])
+    d = u.bootstrap(raw, panels, n=2)
+    assert d.shape == (2, 5, 2, 2)
+    changes = list(u.uncertainty(rows, d))
+    assert len(changes) == 18
+    assert changes[0]["mean_pp"] == pytest.approx(gain["measurements", "separate"])
+    assert changes[-1]["mean_pp"] == pytest.approx(
+        gain["mixed", "shown"] - gain["opposed", "shown"]
+    )
+    assert len(list(u.uncertainty(rows, d, loss=True))) == 18
+
+
+def test_cross_fit_recount_is_order_invariant(modules):
+    import calibration_fold_check as independent
+
+    _, a, comp, generator, _, _, _ = modules
+    target = generator.rows()
+    rng = np.random.default_rng(12)
+    series = [
+        {"request_id": q["request_id"], "logp_yes": x, "logp_no": -6}
+        for q, x in zip(target, rng.uniform(-11, -1, len(target)), strict=True)
+    ]
+    records = {"test": series}
+    raw = a.margins(target, records, ["test"])
+    expected = comp.paired(raw, np.arange(240))
+    rng.shuffle(target)
+    rng.shuffle(series)
+    (result,) = independent.recount(target, records, ["test"], expected)
+    assert result["mixed"] == pytest.approx(expected[1, 0])
+    with pytest.raises(ValueError, match="discrepancy"):
+        list(independent.recount(target, records, ["test"], expected + 1))
+
+
+def test_monte_carlo_precision_uses_order_statistics(modules):
+    import calibration_utility as u
+
+    joint = np.zeros((4000, 3, 1))
+    joint[:, 2, 0] = np.arange(3999, -1, -1)
+    left, right = u.endpoint_precision(joint)
+    assert left["estimate"] == pytest.approx(99.975)
+    for row in [left, right]:
+        assert row["mc_lower"] == row["rank_lower"] - 1
+        assert row["mc_upper"] == row["rank_upper"] - 1
+        assert row["mc_lower"] < row["estimate"] < row["mc_upper"]
+    with pytest.raises(ValueError, match="Insufficient"):
+        list(u.endpoint_precision(joint[:10]))
+
+
+def test_archived_calibration_coverage(modules):
+    import replay_calibration as r
+
+    prompts, records, performance = r.verify_files(r.PUBLIC)
+    assert len(prompts) == 9600 and set(records) == {"screen", *r.analysis.FITS}
+    assert sum(row["examples"] for row in performance) == 240384
+    assert not r.worker.gate(records["screen"])["pass"]
+
+
+def test_response_and_receipt_tampering_rejected(modules, tmp_path):
+    import gzip
+    import shutil
+
+    import replay_calibration as r
+
+    root = tmp_path / "archive"
+    shutil.copytree(r.PUBLIC, root)
+    data = root / "q0" / "base.jsonl.gz"
+    data.write_bytes(gzip.compress(gzip.decompress(data.read_bytes()) + b"\n"))
+    with pytest.raises(ValueError, match="corrupted"):
+        r.verify_files(root)
+    receipts = root / "receipts.json"
+    info = json.loads(receipts.read_text())
+    info["q0"]["digest"] = "0" * 64
+    receipts.write_text(json.dumps(info))
+    with pytest.raises(ValueError, match="Receipt identity"):
+        r.verify_files(root)
+    del info["gemma"]
+    receipts.write_text(json.dumps(info))
+    with pytest.raises(ValueError, match="Missing partitions"):
+        r.verify_files(root)

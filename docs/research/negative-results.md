@@ -4,6 +4,8 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Calibration transfer](calibration/results.md) | No clear difference between the two relative gains. The matched majority control's point estimate ran against prediction. | The cost of using these particular scores does not identify a general cause. |
+| [Gemma neutral check](calibration/results/screen_counts.csv) | 198/384 correct, below the 55% requirement, despite 124/192 correctly ranked pairs. Stopped before comparative scoring. | No independent model-family check on this intervention. |
 | [Decision transfer](placement/decisions.md) | No uniform benefit from withholding the name during model scoring across two panels. | The calibration source, difficulty and evaluation cases changed together. |
 | [Placement](placement/results.md) | The crossed interval included zero. Neither policy reversed the point preference at 75% cue validity. | Small changes remain possible. No conclusion on real-world errors. |
 | [Draft verifier](drafts/results.md) | The balanced model said YES on all 384 familiar conflicts without a report. Neither control solved a full quartet. | The task failed to measure a skill lost through reliance on the report. |

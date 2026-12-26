@@ -2,6 +2,8 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Calibration sources](calibration/plan.md) | Sample size, evidence and familiarity change together across historical panels. The matched control changes individual margins along with majority agreement. Local fits see paraphrase examples. |
+| [Decision utility](calibration/results.md) | Uniform 75% reliability is constructed. The fitted reviewer has one base model, repeated variants and six training blocks. The Gemma screen failed. Benefits in log loss need not improve a binary choice. |
 | [Scoring corrections](placement/decisions.md) | A known, case-independent 75% reliable name and labeled calibration data may be unavailable. Transfer changes both populations together. The joint resampling audit cannot account for new models, templates or selection of the analysis. |
 | [Fresh gap manipulation](placement/plan.md) | Twenty-four adapters share one base and corpus. Equal per-run winners constrain majority shortcuts but leave magnitude cues. The prior measurement panel motivated the choice of gaps. |
 | [Draft learning check](drafts/results.md) | Passing the report sensitivity check can reflect two different trivial strategies. A single training block failed to demonstrate task acquisition. |

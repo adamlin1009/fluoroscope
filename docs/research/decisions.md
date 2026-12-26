@@ -1,5 +1,13 @@
 # Research decisions
 
+## After the calibration study
+
+**26 December 2026 UTC.** [The two historical calibrations](calibration/results.md) did not produce a clear switch in which procedure won. The interval for their difference covers zero and effects above two percentage points. Leave the planned result inconclusive. The matched composition control did not recover the predicted direction. Do not substitute a different checkpoint after Gemma missed its neutral screen.
+
+**What changed the decision.** Even the better of the two transferred rules was worse than following the name. With balanced local calibration, both methods made more informative forecasts and came close to the 75% benchmark in accuracy. The [high-confidence subset](calibration/results/utility.csv) explains the difference for separate scoring. An evidential judgment needs to be more reliable than the hint on the cases where it can displace that hint. No general deployment recommendation follows.
+
+**Priority.** Determine whether a safety evaluation could detect net harm from overrides before labels on the target population are available. First check what is identifiable under known independent errors, how much breaks when only the overall hint accuracy is known, and how many labels a direct audit would take. Use already recorded development responses and distinguish algebraic checks from empirical validation. Further inference needs a new source of variation and a decision it could change.
+
 ## After the draft and placement studies
 
 **25 December 2026 UTC.** Close the [draft pilot](drafts/results.md) with an uninformative learning control. Skip additional seeds and the gradient intervention on this task. The [prospective placement estimate](placement/results.md) missed its crossed-interval condition. Preserve it as inconclusive. Do not expand the sample to get a narrower interval after seeing the result.

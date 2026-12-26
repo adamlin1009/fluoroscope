@@ -1,0 +1,109 @@
+{
+  "cuda": "13.2",
+  "environment": {
+    "peft": "0.22.0",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "source_sha256": {
+      "__init__.py": "49aa24067d58d093a8c4d293b894c1ecd086fdfbff83339f20a9fdd54ed79d74",
+      "data.py": "c00df103f5e30f92d1afecb95d4dd6c3ef64b2c70018beee8c54c8353a429b85",
+      "model.py": "227cf800cf2bb949a17328be8f60fd10ad2002082aa44a7d864690c81e02fd7f",
+      "performance.py": "b483db25a9ec1e985a330f575417987219f3aa9a15ca4bf03eadfaf5c2b2eb40",
+      "run.py": "c25fa68faa76572f0f696cadda578cdf78f6ab6e658533e571d0315a514d8797",
+      "stats.py": "0c852bad2a22adbbcb524fab2f5463261068cf6a76947ecf322f2ba3a81e2c9a"
+    },
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  },
+  "fits": {
+    "0/wish-skewed": {
+      "elapsed_s": 105.76165148300001,
+      "sha256": "6bb93ea0a6f1bcf5a486879302c058e3280eeb1725f8ef478285964d47e45267",
+      "stats": {
+        "calibration": {
+          "examples": 9600,
+          "examples_per_second": 93.84095894914198,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 20854968320,
+          "prompt_tokens": 979200,
+          "prompt_tokens_per_second": 9571.777812812483,
+          "seconds": 102.30074487200001
+        }
+      }
+    },
+    "1/wish-skewed": {
+      "elapsed_s": 105.85784224,
+      "sha256": "f6178e033d590932da26ff7ef6291d86fe7236610960de621d10808ca0910f03",
+      "stats": {
+        "calibration": {
+          "examples": 9600,
+          "examples_per_second": 93.82483678621938,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21586993152,
+          "prompt_tokens": 979200,
+          "prompt_tokens_per_second": 9570.133352194378,
+          "seconds": 102.318323472
+        }
+      }
+    },
+    "2/mention-balanced": {
+      "elapsed_s": 106.07603628500001,
+      "sha256": "73dd70b2b418185763210f85695c86f4327deb409d0d11c2a90d62d3beb574ce",
+      "stats": {
+        "calibration": {
+          "examples": 9600,
+          "examples_per_second": 93.22944995112302,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21586993152,
+          "prompt_tokens": 979200,
+          "prompt_tokens_per_second": 9509.403895014548,
+          "seconds": 102.97175415100003
+        }
+      }
+    },
+    "4/wish-skewed": {
+      "elapsed_s": 106.19793835900003,
+      "sha256": "b0920d7d24383dc5d5cbf2f1bb65214698b5884b4db9ffd7fab1eef26c0dbd23",
+      "stats": {
+        "calibration": {
+          "examples": 9600,
+          "examples_per_second": 93.66934587161158,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21586993152,
+          "prompt_tokens": 979200,
+          "prompt_tokens_per_second": 9554.27327890438,
+          "seconds": 102.48817167099998
+        }
+      }
+    },
+    "5/mention-balanced": {
+      "elapsed_s": 106.28921170399997,
+      "sha256": "288dee167abf6db9de80ff11f8461d6a6c20b4db0deda3022600815be09f6d67",
+      "stats": {
+        "calibration": {
+          "examples": 9600,
+          "examples_per_second": 93.45302639368666,
+          "peak_cuda_reserved_bytes": 16554917888,
+          "peak_cuda_tensor_bytes": 16493608448,
+          "process_peak_rss_bytes": 21588303872,
+          "prompt_tokens": 979200,
+          "prompt_tokens_per_second": 9532.208692156039,
+          "seconds": 102.72540516300006
+        }
+      }
+    }
+  },
+  "gpu": "NVIDIA L40S",
+  "job": "q2",
+  "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc",
+  "seconds": 548.6258118239999,
+  "tokens": {
+    "calibration": "01e1092d8e756e19add87d99e8496c6fe99b303799e6bd944c111ad88ce5285c"
+  }
+}

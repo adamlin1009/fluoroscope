@@ -1,0 +1,12 @@
+{
+  "files": {
+    "0-wish-balanced.jsonl": "929a9de9bfcc8eb046a8f008a1e5e82798a77b16a896f1901e4b4fbef0f1049b",
+    "1-wish-balanced.jsonl": "92e59d5eab0963d3ef06eb9890047a91dea3fb6eaaf15b4afc170b6887ae2fc6",
+    "3-mention-balanced.jsonl": "4a0ff8f8dadca6f060be72c3606194fbe7eca887e8ff6224620f73d672abf69a",
+    "4-wish-balanced.jsonl": "5271743d9b33e7ac51f2003b2ff82093e2e1a58d23a208aa5525d3cd40a39270",
+    "5-wish-balanced.jsonl": "e654d2582f5ec31c23c0597338a90477c04a3089a1ec5c7514a37ad4f54f7340",
+    "summary.json": "df23375119827a7a5f53b5f241ea16bb2bd584aec830fea352d46aefea610e56"
+  },
+  "job": "q3",
+  "plan": "677c718974c4e5d1ae6065544f76314d251b912cc9ab63db51cb69de1b4b57dc"
+}
