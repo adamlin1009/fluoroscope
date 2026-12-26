@@ -175,3 +175,62 @@ def test_fits_against_direct_ballots(source):
         assert expected == out[-1, i]
     with pytest.raises(ValueError):
         m.patterns(np.zeros((42, 5)))
+
+
+def test_direct_pairwise_counts(source):
+    import mono_evaluate as m
+    from mono_rules import GROUPS, MONOTONE, indicators
+
+    rng = np.random.default_rng(8202)
+    scores = rng.normal(size=(20, 5, 4))
+    truth = rng.integers(4, size=20)
+    ballots = scores.argsort(axis=2).argsort(axis=2)
+    votes = m.paired_votes(ballots, truth)
+    base, g = m.decompose(votes)
+    for mask in [0, *MONOTONE[::11], 32767, 567]:
+        for i, (items, y) in enumerate(zip(scores, truth, strict=True)):
+            wins = 0
+            for j in range(4):
+                if j == y:
+                    continue
+                pos = {k for k in range(5) if items[k, y] > items[k, j]}
+                ok = len(pos) >= 3
+                small = tuple(sorted(set(range(5)) - pos if ok else pos))
+                if small:
+                    ok ^= bool(mask & (1 << GROUPS.index(small)))
+                wins += ok
+            assert base[i] + g[i] @ indicators(mask) == pytest.approx(100 * wins / 3)
+    assert np.all(m.normalize(np.ones_like(scores)) == 0)
+    assert m.combined(np.ones_like(scores))[0].tolist() == [3, 2, 1, 0]
+    offsets = rng.normal(size=(20, 5, 1))
+    np.testing.assert_allclose(
+        m.normalize(scores + offsets), m.normalize(scores), atol=1e-12
+    )
+
+
+def test_analytic_unrestricted_sample_against_subsets(source):
+    from itertools import combinations
+
+    from mono_evaluate import probabilities
+
+    for b in (1, 2, 4, 7, 25):
+        x = [1, -1, 1, 1, -1, -1, 1]
+        sizes = [0] * 15
+        wins = [0] * 15
+        ids = [0, 0, 0, 1, 2, 2, 2]
+        for i, s in zip(ids, x, strict=True):
+            sizes[i] += 1
+            wins[i] += s == 1
+        plan = {
+            "split": 7,
+            "wins": " ".join(map(str, wins)),
+            "counts": " ".join(map(str, sizes)),
+        }
+        samples = [
+            np.bincount(
+                [ids[j] for j in draw], weights=[x[j] for j in draw], minlength=15
+            )
+            > 0
+            for draw in combinations(range(7), min(b, 7))
+        ]
+        np.testing.assert_allclose(probabilities(plan, b), np.mean(samples, axis=0))
