@@ -247,3 +247,55 @@ def test_refit_uses_only_eligible_copies_and_same_audit(lib):
     )
     assert len(result) == 7
     assert all(all(v == 0 for k, v in r.items() if k.startswith("vs_")) for r in result)
+
+
+def test_upstream_shuffle_handles_repeated_text_and_catches_inversion(lib):
+    from info_raw_check import match
+
+    p = {
+        "post_id": 2,
+        "history": "topic",
+        "domain": "x",
+        "human_ref_A": "one",
+        "human_ref_B": "two",
+        "score_A": 9,
+        "score_B": 3,
+        "created_at_utc_A": 300,
+        "created_at_utc_B": 150,
+        "labels": 1,
+    }
+    r = {
+        "prompt": [{"content": "topic"}],
+        "chosen": "one",
+        "rejected": "two",
+        "subset": "x",
+    }
+    counts = match([p, dict(p, score_B=4)], [r])
+    assert counts["x", "nonunique_text"] == counts["x", "exact"] == 1
+    for changed in (
+        dict(p, labels=0),
+        dict(p, created_at_utc_A=100),
+        dict(p, score_B=10),
+    ):
+        with pytest.raises(ValueError, match="conversion differs"):
+            match([changed], [r])
+    with pytest.raises(ValueError, match="number of original"):
+        match([p, dict(p, post_id=3)], [r])
+
+
+def test_direct_ballot_refit_agrees_with_pattern_fit(lib):
+    from info_fit import MEMBER, trained
+    from info_raw_check import frequencies, train
+
+    rng = np.random.default_rng(472)
+    ballots = rng.choice([-1, 1], (90, 5))
+    d = ballots[np.ptp(ballots, axis=1) > 0]
+    ids = np.stack([rng.choice(len(d), 25, replace=False) for _ in range(99)])
+    rule, single = train(ballots, ids)
+    labels = np.ones(len(d))
+    code, sign = lib.design((d + 1) // 2, labels, np.arange(5)[None, :])
+    count, win = lib.totals(code[0, ids], sign[0, ids])
+    means, target, _ = trained(2 * win - count, count)
+    np.testing.assert_allclose(rule, target, atol=1e-12)
+    np.testing.assert_allclose(single @ MEMBER, means[1])
+    np.testing.assert_allclose(frequencies(np.zeros((1, 5))), 1 / 32)
