@@ -33,6 +33,7 @@ if [[ "${1:-}" == "--raw" ]]; then
   check votes
 fi
 
+"$py" scripts/info_theory.py
 "$py" scripts/info_prior.py "$out/prior"
 check prior --numbers
 bash scripts/choose_info.sh "$out/decisions" "$out/draws"

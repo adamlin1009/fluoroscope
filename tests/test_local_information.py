@@ -314,3 +314,24 @@ def test_decimal_vectors_are_checked_coordinate_by_coordinate(lib):
     ):
         assert not close_decimal("0.0 1.5 3.17", x)
     assert not close_decimal("12 09", "12 9")
+
+
+def test_deleting_nonpositive_entries_and_two_exact_examples(lib):
+    from fractions import Fraction
+
+    from info_theory import verify
+    from mono_rules import MONOTONE, indicators
+
+    # A rule that uses only pairs can drop any accepted pair and stay valid.
+    # A delegating rule can drop its designated singleton and retain the star.
+    for word in MONOTONE:
+        flags = indicators(word)
+        deletable = [
+            i for i in np.flatnonzero(flags) if word ^ (1 << int(i)) in MONOTONE
+        ]
+        expected = flags[:5] if flags[:5].any() else flags
+        assert deletable == list(np.flatnonzero(expected))
+    assert verify() == {
+        "one": (Fraction(16417, 16443), Fraction(259, 261), 1),
+        "three": (Fraction(433, 435), Fraction(433, 435), Fraction(11, 15)),
+    }
