@@ -499,3 +499,19 @@ def test_limits_count_wins_without_marking_losses_as_invalid_labels(source):
     assert np.array_equal(probs[0], probs[1])
     assert (n[:, :2] == [13, 12]).all() and (w[:, :2] == [3, 8]).all()
     assert not w[:, 2:].any()
+
+
+def test_direct_tallies_in_original_candidate_order(source):
+    from mono_raw_check import decisions, direct_tally
+    from mono_rules import IDENTITY
+
+    rng = np.random.default_rng(33)
+    order = rng.normal(size=(120, 5, 4)).argsort(axis=2)
+    table = decisions()
+    values = np.stack([IDENTITY, np.full(5, IDENTITY[3])])
+    p, q = direct_tally(order, values, table)
+    assert np.allclose(p[0], 100 * order[:, :, 0].mean(axis=1) / 3)
+    assert np.allclose(q[0], 100 * (order[:, :, 0] == 3).mean(axis=1))
+    assert np.allclose(p[1], 100 * order[:, 3, 0] / 3)
+    assert np.allclose(q[1], 100 * (order[:, 3, 0] == 3))
+    assert np.array_equal(table[:, ::-1], 1 - table)
