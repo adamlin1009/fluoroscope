@@ -11,7 +11,7 @@ from mono_cost import POLICIES, choose
 from mono_evaluate import packet
 from mono_fit import DRAWS, SEED, load
 from mono_query import BIT, ROOT, TERMINAL, counts, policy, space, truth
-from mono_rules import GROUPS, MONOTONE, design, samples
+from mono_rules import GROUPS, MONOTONE, design, positive_weights, samples
 from mono_rules import counts as margins
 from mono_source import DOC
 
@@ -97,7 +97,13 @@ def payload(root, raw):
                 ],
             }
         )
-    return {"names": labels, "patterns": GROUPS, "teams": rows, "draws": DRAWS}
+    return {
+        "names": labels,
+        "patterns": GROUPS,
+        "weights": {str(m): positive_weights(m).tolist() for m in MONOTONE},
+        "teams": rows,
+        "draws": DRAWS,
+    }
 
 
 def build(root, raw, out):

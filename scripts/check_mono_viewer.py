@@ -49,6 +49,8 @@ with sync_playwright() as p:
             const maj=Number(v.reduce((a,b)=>a+b,0)>=3);
             const k=masks.indexOf(maj?31-word:word);
             const decision=maj^Number(k>=0&&Boolean((mask>>k)&1));
+            const margin=archive.weights[mask].reduce((s,w,i)=>s+w*(2*v[i]-1),0);
+            if(margin===0||decision!==Number(margin>0))throw Error("invalid weights");
             const [out,ask]=traverse(t.trees[mask],v);
             if(out!==decision||new Set(ask).size!==ask.length||ask.length>5)throw Error("bad verdict");
             points++;

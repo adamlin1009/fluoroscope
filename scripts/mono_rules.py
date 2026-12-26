@@ -42,6 +42,31 @@ MONOTONE = tie_order(rules())
 SIX = tie_order([0, *IDENTITY])
 
 
+def positive_weights(mask):
+    """One tie-free weighted majority representation on the five named seats."""
+    if mask not in MONOTONE:
+        raise ValueError("Expected a five-judge monotone rule")
+    weights = np.ones(5, dtype=int)
+    if mask == 0:
+        return weights
+    accept = indicators(mask)
+    if accept[:5].any():
+        weights[np.flatnonzero(accept[:5])] = 5
+        return weights
+    pairs = [set(GROUPS[k]) for k in np.flatnonzero(accept)]
+    members = set.union(*pairs)
+    weights[list(members)] = 3
+    common = set.intersection(*pairs)
+    if common:
+        # A single edge has two interchangeable centers, both of weight 3.
+        weights[min(common)] = 2 * len(pairs) + 1
+    elif len(members) != 3 or len(pairs) != 3:
+        raise ArithmeticError(
+            "An intersecting family of pairs must be a star or triangle"
+        )
+    return weights
+
+
 def scramble(mapping):
     if sorted(mapping) != list(range(10)):
         raise ValueError("Not a permutation")

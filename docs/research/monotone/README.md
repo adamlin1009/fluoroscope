@@ -16,6 +16,21 @@ We required a unanimous verdict to stand and the names A and B to be interchange
 
 Open [the local explorer](figures/explorer.html) in a browser to change votes, inspect the 15 possible patterns and try the first 12 pilot samples for each team. The example votes are hypothetical. Its agreement and cost table uses all 4,096 actual resamples for that team.
 
+### Each of these rules is a positive weighted vote
+
+This is the five-player case of a known result on constant-sum voting games, described by [Gvozdeva and Slinko](https://arxiv.org/pdf/0912.5364#page=4). Here is a direct construction. Give the winner to the side whose weights add up to more than half the total.
+
+| Accepted minorities | One set of weights |
+| --- | --- |
+| None | Each judge has weight 1. |
+| A winning singleton | That judge has weight 5, the others 1 each. |
+| All accepted pairs share one judge, with k such pairs | Give the common judge 2k + 1, its k partners 3 each and the remaining judges 1 each. |
+| The three pairs on a triangle | Give its three judges 3 each and the other two 1 each. |
+
+Those are all possibilities. If two accepted pairs share judge i and a third pair omits i, it must join their two other members. A fourth distinct pair cannot meet all three sides of this triangle. In the shared-judge case the total is 4k + 5. A pair of the common judge and a partner reaches 2k + 4. The common judge and any nonpartner reach 2k + 2. Without the common judge the best possible pair has weight at most 4 when k = 1 and at most 6 when k ≥ 2. This proves that exactly the intended pairs win. All totals are odd. Conversely a positive weighted vote without ties satisfies all three requirements. [Exhaustive checks](../../../tests/test_monotone.py) compare all 81 representations against all 32 inputs.
+
+This means that the main procedure is exact empirical accuracy maximization over the tie-free positive weighted votes on five seats. The ridge baseline minimizes a different loss, allows negative coefficients and has its own rules for ties and unanimity. The displayed integers are one representation of each decision function. They do not identify how reliable an individual judge is.
+
 ## Planned comparison
 
 ![The monotone rule outperforms unrestricted learning and matched-size scrambled rules. It does not improve on selecting a single judge.](figures/comparison.png)

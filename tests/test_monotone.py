@@ -529,3 +529,17 @@ def test_example_trees_preserve_cost_and_answer(source):
         validate(tree(plans[0, i], i), decisions[i], cost[0, i])
     with pytest.raises(ValueError):
         validate([0, [0, 1, 1], 1], decisions[0], cost[0, 0])
+
+
+def test_every_rule_is_a_positive_weighted_vote(source):
+    from mono_query import VOTES, truth
+    from mono_rules import MONOTONE, positive_weights
+
+    weights = np.stack([positive_weights(mask) for mask in MONOTONE])
+    scores = weights @ VOTES.T
+    assert weights.min() == 1 and weights.max() == 9
+    assert (weights.sum(axis=1) % 2 == 1).all()
+    assert (scores != 0).all()
+    assert np.array_equal(scores > 0, truth(MONOTONE))
+    with pytest.raises(ValueError):
+        positive_weights(3)

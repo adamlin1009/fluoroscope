@@ -46,7 +46,7 @@ td{border-top:1px solid #dce5e9}tr.chosen{background:var(--tint)}
 .mini{width:24%}meter{display:block;width:100%;height:12px;accent-color:var(--blue)}meter::-webkit-meter-optimum-value{background:var(--blue)}meter::-webkit-meter-bar{background:#d9e6ea;border:0}
 summary{cursor:pointer;font-weight:640;line-height:1.45}details{margin-top:14px}details p{font-size:14px;margin:10px 0}footer{margin:24px 0 0;font-size:13px;color:var(--weak)}
 td button{font-size:13px;padding:5px 10px;min-height:34px}.ex{color:var(--rust);font-weight:600}
-#overall{margin-top:16px}#fitInfo{margin-top:12px;margin-bottom:0}#stats td:nth-child(1){font-weight:550}
+#weights{margin:12px 0 0}#overall{margin-top:16px}#fitInfo{margin-top:12px;margin-bottom:0}#stats td:nth-child(1){font-weight:550}
 @media(max-width:880px){.grid{grid-template-columns:1fr}main{padding:0 20px 40px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:span 2}header{font-size:12px}}
 @media(max-width:540px){main{padding:0 12px 32px}.box,details{padding:15px 13px}.voter{grid-template-columns:32px minmax(0,1fr) 80px;gap:4px 9px}.rank{grid-area:1/1/3/2;width:31px;height:31px;font-size:12px}.person{grid-area:1/2;font-size:13px}.votes{grid-area:1/3/3/4;align-self:center}.call{grid-area:2/2;text-align:left;font-size:12px}.votes button{min-width:39px;padding:6px}.mini{display:none}th,td{padding:7px 3px;line-height:1.32}td{font-size:13px}th{font-size:11px}td button{font-size:12px;min-height:38px;padding:4px 6px}.lead{font-size:15px}.controls{gap:9px;grid-template-columns:.77fr 1.23fr}.controls select{font-size:14px;padding:6px}h1{margin-top:22px}header span{text-align:right;max-width:48%}#outcome{font-size:36px}#queryCount{font-size:16px}.link{font-size:13px}.label,label{font-size:11px}.flex{gap:6px}h2{font-size:19px}.stats th:first-child{width:45%}}
 </style>
@@ -76,6 +76,7 @@ td button{font-size:13px;padding:5px 10px;min-height:34px}.ex{color:var(--rust);
 <hr>
 <div class="label">Why this decision?</div>
 <p id="reason"></p>
+<p id="weights" class="small"></p>
 <p id="fitInfo" class="small"></p>
 </div>
 </section>
@@ -95,6 +96,7 @@ td button{font-size:13px;padding:5px 10px;min-height:34px}.ex{color:var(--rust);
 </details>
 <details><summary>Reading this experiment</summary>
 <p><b>Monotone.</b> If A wins, one more vote for A cannot make it lose. We test all 81 monotone rules that respect unanimous decisions and treat answer names symmetrically. Pick the one with most correct pilot choices. Break ties by fewer minority exceptions, then the smaller pattern mask in prior-rank order.</p>
+<p><b>Weights.</b> All 81 rules can be written as positive weighted votes. We show one set of equivalent weights, in the order of the five rows. These integers reproduce the decision. They do not estimate judge reliability. The displayed totals include skipped votes to show the same verdict with all judges present.</p>
 <p><b>Cheapest in ties.</b> Among rules with the same best pilot accuracy, prefer the one requiring the fewest calls on the 588 pilot vote patterns. Keep the original priority for further ties. This variant is exploratory.</p>
 <p><b>Pick one judge.</b> Use the judge most often correct on those 25 cases, with ties going to the higher prior rank. <b>Majority.</b> Use whichever answer gets at least three votes, with no labels needed.</p>
 <p><b>Query order.</b> All four procedures stop only when every possible completion agrees. The order minimizes calls on the unlabeled pilot distribution with both answer orientations weighted equally. Skipped votes can be edited. Effects on the illustrated minority pattern can change even when the returned answer stays fixed.</p>
@@ -192,6 +194,9 @@ function render(){
     text="The rule follows the "+(result===major?"majority":"minority")+". "+ranks+(archive.patterns[k].length===1?" dissents. ":" dissent. ")+observed;
   }
   get("reason").textContent=text;
+  const weights=archive.weights[mask];
+  const tally=side=>weights.reduce((s,w,i)=>s+(votes[i]===side?w:0),0);
+  get("weights").textContent="Equivalent vote weights in row order are "+weights.join(", ")+". Counting all five gives A "+tally(1)+" and B "+tally(0)+".";
   get("fitInfo").textContent=method<2 ? (ties===1?"One monotone rule scored best on the pilot.":ties+" of 81 monotone rules tied for best on the pilot.") :
     method===2?"One member decides every case after the pilot.":"The majority rule needs no pilot labels.";
   [...get("stats").children].forEach((tr,i)=>tr.classList.toggle("chosen",i===method));
