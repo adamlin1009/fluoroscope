@@ -131,7 +131,40 @@ def paths():
     }
 
 
-def build(out):
+def extend(content):
+    from check_tie_outputs import PILOT, RESULTS
+    from check_tie_outputs import commitments as tie_commitments
+
+    files = (
+        "scripts/judge_ties.py",
+        "scripts/choose_judge_ties.sh",
+        "scripts/review_ties_from_source.sh",
+        "scripts/check_tie_outputs.py",
+        "scripts/tie_evaluate.py",
+        "scripts/tie_joint.py",
+        "scripts/tie_bounds.py",
+        "scripts/check_judge_ties.py",
+        "scripts/plot_judge_ties.py",
+        "tests/test_judge_ties.py",
+    )
+    content.update({k: Path(k).read_bytes() for k in files})
+    plan = "docs/research/judge-ties/plan.md"
+    original = Path(plan).read_text()
+    if original.count("Roundtable `790c98492`") != 1:
+        raise ValueError("Check review reference")
+    content[plan] = original.replace("Roundtable `790c98492`", "Roundtable").encode()
+    content["README.md"] = (
+        Path("docs/research/reviews/selection/extended.md").read_bytes()
+        + b"\n"
+        + content["README.md"]
+    )
+    content["ties.json"] = (
+        json.dumps(tie_commitments(PILOT + RESULTS), indent=2, sort_keys=True).encode()
+        + b"\n"
+    )
+
+
+def build(out, include_ties=False):
     if out.exists() or out.suffix != ".zip":
         raise ValueError("Provide a new .zip filename")
     content = {k: Path(v).read_bytes() for k, v in paths().items()}
@@ -139,6 +172,8 @@ def build(out):
     content["answers.json"] = (
         json.dumps(commitments(), indent=2, sort_keys=True).encode() + b"\n"
     )
+    if include_ties:
+        extend(content)
     content["SOURCE_ONLY.sha256"] = "".join(
         f"{hashlib.sha256(v).hexdigest()}  {k}\n" for k, v in sorted(content.items())
     ).encode()
@@ -162,4 +197,6 @@ def build(out):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
-    build(cli.parse_args().out)
+    cli.add_argument("--include-ties", action="store_true")
+    args = cli.parse_args()
+    build(args.out, args.include_ties)

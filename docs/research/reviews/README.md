@@ -35,6 +35,12 @@ For the next three consequential reviews, append one row per critic or follow-up
 
 Compare verified changes per reviewer-hour and per call. Count the elapsed wall time of a concurrent round once for the decision. Count each critic's own time separately for reviewer-hours when available. Include time spent checking false leads. Leave unknown times, costs and token counts blank. The three decisions are a practical workload check with selection bias. They cannot establish model rankings. If observed follow-ups add no verified changes, drop routine discussion. If additional openings also add none, start with one specialist next time.
 
+### What the three most recent panels added
+
+[ProcedureReview](procedure/README.md), [CalibrationProtocol](calibration/README.md) and [SelectionDecision](selection/README.md) used 12 independent openings in three summary-only reviews. Elapsed panel times were 257, 486 and 250 seconds, respectively, or 993 seconds in total. The [ledger](ledger.csv) records 10 openings with an added verified change to the analysis or decision. Count the first specific proposal for each distinct check. In the selection round the four changes are the Stanford cost comparison, the spread cutoff, the budget comparison and the roster omissions within the spread comparison. Repeated mentions receive no extra credit. The latter two rounds changed analyses and claim boundaries while retaining the high-level decision. This is a workload record. It cannot tell us how many checks the lead would have added alone.
+
+The three preselected critics each supplied a check. Seven additional openings also led to a distinct check, out of nine. Individual elapsed times, costs and verification effort are incomplete. Concurrent wall time is not a sum of reviewer-hours. No directed discussion was observed for these decisions, so its extra value is unknown. Retain one short independent review for consequential questions and stop there unless a specific unresolved objection could change the action. Fluoroscope's standing permission covers these reviews. It does not authorize disclosure of sensitive artifacts, external publication or spending on new experiments.
+
 ### Retrospective evidence
 
 | Archived round | Independent opening | Later contribution or correction |
