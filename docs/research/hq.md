@@ -4,7 +4,9 @@ Read [decisions](decisions.md), [claims](claims.md), [hypotheses](hypotheses.md)
 
 ## Open the workspace
 
-Use macOS, cmux with local tmux support, Homebrew tmux, Python 3.12+ and uv. From the project root inside cmux, run `uv sync --locked` once. The first setup can adopt a single-pane Codex workspace with `python3 scripts/hq.py up --here`. Repeat `python3 scripts/hq.py up` to create missing workspaces and ensure the persistent session exists. Existing names are left alone. A newly created HQ provides a terminal for `codex resume`. No assistant is automatically started.
+Use macOS, cmux, Homebrew tmux, Python 3.12+ and uv. From the project root inside cmux, run `uv sync --locked` once. In cmux 0.x the first setup can adopt a single-pane Codex workspace with `python3 scripts/hq.py up --here`. Repeat `python3 scripts/hq.py up` to create missing workspaces and ensure the persistent session exists. Existing names are left alone. A newly created HQ provides a terminal for `codex resume`. No assistant is automatically started.
+
+**cmux 2 Nightly.** Use the imported five-workspace layout. Here `python3 scripts/hq.py up` checks for one workspace of each name and verifies the runner and worktree. It leaves the layout intact. The runner uses tmux directly on the same socket as cmux 0.x. Use `tmux -S "$HOME/.cmux/local-tmux/server.sock" list-sessions` to inspect it. If a pane restores scrollback only, use the dashboard commands below or `python3 scripts/hq.py attach` in Persistent runner. Keep the metrics relay enabled in just one app. If Lead Codex reports an open conversation elsewhere, exit the old Codex client and retry in Nightly to keep the same thread.
 
 | Workspace | Purpose |
 | --- | --- |

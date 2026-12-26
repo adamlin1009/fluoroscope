@@ -95,3 +95,95 @@ def test_stale_status_and_terminal_safety(modules, monkeypatch):
     frame = panel.render(lambda *_: ["\033[2Jhidden", "A" * 100], {}, 24, 8, False)
     assert "\033" not in frame and "hidden" in frame
     assert max(map(len, frame.splitlines())) <= 26
+
+
+def test_imported_nightly_workspaces_are_reused(modules, monkeypatch):
+    hq, _, _ = modules
+    existing = [{"id": f"ws_{i}", "name": name} for i, name in enumerate(hq.NAMES)]
+    monkeypatch.setattr(hq, "query", lambda *args: existing)
+    monkeypatch.setattr(hq, "cmux", lambda *args: pytest.fail(str(args)))
+    monkeypatch.setattr(hq, "runner", lambda: None)
+    monkeypatch.setattr(hq, "worktree", lambda: None)
+    hq.setup(False)
+    existing.append(existing[1])
+    with pytest.raises(SystemExit, match="Expected one"):
+        hq.setup(False)
+    existing.pop()
+    existing.pop()
+    with pytest.raises(SystemExit, match="Engineering"):
+        hq.setup(False)
+
+
+def test_direct_tmux_checks_persistent_directory(modules, monkeypatch, tmp_path):
+    hq, _, _ = modules
+    socket = tmp_path / "server.sock"
+    socket.touch()
+    root = tmp_path / "original"
+    root.symlink_to(hq.ROOT, target_is_directory=True)
+
+    def read(cmd, *, text):
+        assert cmd[:3] == ["tmux", "-S", str(socket)] and text
+        if cmd[3] == "list-sessions":
+            return f"another\n{hq.SESSION}\n"
+        assert cmd[3:7] == ["display-message", "-p", "-t", f"={hq.SESSION}:"]
+        return str(root) + "\n"
+
+    monkeypatch.setattr(hq.subprocess, "check_output", read)
+    monkeypatch.setattr(hq.subprocess, "run", lambda *a, **kw: pytest.fail(str(a)))
+    session = hq.tmux_runner(socket)
+    assert session == {"socket_path": str(socket), "direct_tmux": True}
+    root = tmp_path
+    with pytest.raises(SystemExit, match="another directory"):
+        hq.tmux_runner(socket)
+
+
+def test_nightly_relay_targets_only_experiments(modules, monkeypatch):
+    _, _, backend = modules
+    commands = []
+    monkeypatch.setenv("FLUOROSCOPE_WORKSPACE", "ws_test")
+    monkeypatch.setattr(
+        backend.subprocess, "run", lambda cmd, **kw: commands.append(cmd)
+    )
+    data = {"name": "demo", "state": "running", "phase": "check", "progress": 0.3}
+    backend.sidebar(data)
+    backend.sidebar({**data, "state": "completed"})
+    prefix = ["cmux", "workspace", "ws_test"]
+    assert commands == [
+        [*prefix, "status", "set", "experiment", "demo · check"],
+        [*prefix, "progress", "set", "0.3", "--label", "check"],
+        [*prefix, "status", "set", "experiment", "demo · completed"],
+        [*prefix, "progress", "clear"],
+        [
+            "cmux",
+            "notify",
+            "--title",
+            "Experiment completed",
+            "--body",
+            "demo",
+            "--workspace",
+            "ws_test",
+        ],
+    ]
+
+
+def test_nightly_relay_resolves_exported_uuid(modules, monkeypatch):
+    _, panel, _ = modules
+    monkeypatch.setenv("FLUOROSCOPE_WORKSPACE", "old-uuid")
+    monkeypatch.setenv("CMUX_WORKSPACE_ID", "old-uuid")
+    monkeypatch.setattr(panel.sys, "argv", ["hq_panel.py", "metrics"])
+    monkeypatch.setattr(panel.sys.stdout, "isatty", lambda: True)
+    calls = {
+        ("cmux", "--version"): "cmux 2.0.0",
+        ("cmux", "--json", "workspace", "current", "show"): '{"id":"ws_experiments"}',
+    }
+    monkeypatch.setattr(panel, "command", lambda *cmd: calls[cmd])
+    monkeypatch.setattr(panel, "render", lambda *args: "view")
+    received = []
+
+    def record(*args):
+        received.append(panel.os.environ["FLUOROSCOPE_WORKSPACE"])
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(panel, "relay", record)
+    panel.main()
+    assert received == ["ws_experiments"]

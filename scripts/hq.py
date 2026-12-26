@@ -32,7 +32,31 @@ def query(*args):
     return json.loads(cmux("--json", *args))
 
 
+def tmux_runner(socket):
+    """cmux 2 has no local-tmux command. Reuse the original server directly."""
+    socket.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    prefix = ["tmux", "-S", str(socket)]
+    if not socket.exists() or not any(
+        name == SESSION
+        for name in subprocess.check_output(
+            [*prefix, "list-sessions", "-F", "#{session_name}"], text=True
+        ).splitlines()
+    ):
+        subprocess.run(
+            [*prefix, "new-session", "-d", "-s", SESSION, "-c", str(ROOT)], check=True
+        )
+    cwd = subprocess.check_output(
+        [*prefix, "display-message", "-p", "-t", f"={SESSION}:", "#{session_path}"],
+        text=True,
+    ).strip()
+    if not cwd or Path(cwd).resolve() != ROOT:
+        raise SystemExit(f"{SESSION} belongs to another directory")
+    return {"socket_path": str(socket), "direct_tmux": True}
+
+
 def runner():
+    if cmux("--version").startswith("cmux 2."):
+        return tmux_runner(Path.home() / ".cmux/local-tmux/server.sock")
     sessions = query("local-tmux", "list")["sessions"]
     for session in sessions:
         if session["session_name"] == SESSION and session["live"]:
@@ -235,9 +259,20 @@ def add_to_lead(ws, layout):
 
 
 def setup(here):
+    listing = query("workspace", "list")
+    if isinstance(listing, list):
+        # The new app imports named workspaces. Never duplicate or replace them.
+        for name in NAMES:
+            matches = [row["id"] for row in listing if row["name"] == name]
+            if len(matches) != 1:
+                raise SystemExit(f"Expected one imported cmux 2 workspace named {name}")
+            print("Kept", matches[0], name)
+        runner()
+        worktree()
+        return
     runner()
     worktree()
-    existing = query("workspace", "list")["workspaces"]
+    existing = listing["workspaces"]
     caller = query("identify").get("caller") or {}
     previous = None
     for i, (name, layout) in enumerate(zip(NAMES, layouts(), strict=True)):
@@ -353,7 +388,18 @@ def main():
     )
     args = parser.parse_args()
     if args.action == "attach":
-        runner()
+        session = runner()
+        if session.get("direct_tmux"):
+            os.execlp(
+                "tmux",
+                "tmux",
+                "-S",
+                session["socket_path"],
+                "attach-session",
+                "-E",
+                "-t",
+                f"={SESSION}",
+            )
         os.execlp("cmux", "cmux", "local-tmux", "attach", SESSION, "--headless")
     if args.action == "station":
         station_help(args.name)

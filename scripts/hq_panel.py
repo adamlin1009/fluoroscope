@@ -77,19 +77,24 @@ def phase(data):
 
 
 def status(data, width):
-    pending = re.search(
-        r"^\*\*Pending\*\* (.+)$", read(DOCS / "decisions.md"), re.MULTILINE
-    )
+    decisions = read(DOCS / "decisions.md")
+    pending = re.search(r"^\*\*Pending\*\* (.+)$", decisions, re.MULTILINE)
     yield "# Fluoroscope   /   HQ"
-    yield "Development only  ·  Holdout closed"
-    yield "Qwen3-8B  ·  LoRA  ·  Reviewer study"
+    yield "Development only"
     yield ""
-    yield "# Pending decision"
-    yield from textwrap.wrap(pending[1] if pending else "See decisions.md", width)
+    yield "# Pending decision" if pending else "# Decision record"
+    heading = re.search(r"^## (.+)$", decisions, re.MULTILINE)
+    summary = pending or heading
+    yield from textwrap.wrap(
+        summary[1] if summary else "See decisions.md",
+        width,
+        max_lines=3,
+        placeholder="…",
+    )
     yield ""
     yield "# Experiment runner"
     yield runner(data)
-    if "elapsed_s" in data:
+    if "elapsed_s" in data and data["state"] == "running":
         yield f"{phase(data)}  ·  {duration(data['elapsed_s'])}"
     yield ""
     yield "# docs/research/"
@@ -104,6 +109,8 @@ def changes(data, width):
     if lines:
         branch, *paths = lines
         yield f"{branch[3:].split('...')[0]}  ·  {len(paths)} changed paths"
+        if "[" in branch:
+            yield branch.split("[", 1)[1].rstrip("]")
         diff = command("git", "--no-optional-locks", "diff", "--shortstat", "HEAD")
         if diff:
             yield from textwrap.wrap(diff, width, max_lines=2, placeholder="…")
@@ -117,7 +124,7 @@ def changes(data, width):
     sections = re.split(r"^#{2,3} +", read(DOCS / "log.md"), flags=re.MULTILINE)
     heading, _, body = sections[-1].partition("\n")
     yield from textwrap.wrap(heading, width, max_lines=2, placeholder="…")
-    excerpt = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", body.strip().split("\n\n")[0])
+    excerpt = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", body.strip().split("\n\n")[-1])
     excerpt = excerpt.replace("**", "").replace("`", "")
     yield from textwrap.wrap(excerpt, width, max_lines=4, placeholder="…")
 
@@ -249,6 +256,22 @@ def main():
     parser.add_argument("--once", action="store_true", help="Print one plain snapshot")
     args = parser.parse_args()
     live = not args.once and sys.stdout.isatty()
+    if (
+        live
+        and args.panel == "metrics"
+        and os.getenv("FLUOROSCOPE_WORKSPACE")
+        and os.getenv("FLUOROSCOPE_WORKSPACE") == os.getenv("CMUX_WORKSPACE_ID")
+        and command("cmux", "--version").startswith("cmux 2.")
+    ):
+        # Nightly exports a legacy UUID, but the v2 API takes ws_ identifiers.
+        try:
+            target = json.loads(
+                command("cmux", "--json", "workspace", "current", "show")
+            )["id"]
+        except (ValueError, TypeError, KeyError):
+            target = ""
+        if isinstance(target, str) and target.startswith("ws_"):
+            os.environ["FLUOROSCOPE_WORKSPACE"] = target
     if live:
         print("\033[?1049h\033[?25l", end="", flush=True)
     try:

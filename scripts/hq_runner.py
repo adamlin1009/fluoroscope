@@ -59,9 +59,18 @@ def sidebar(status):
 
     def send(*args):
         # Losing the GUI must never terminate training.
+        if workspace.startswith("ws_") and args[0] != "notify":
+            action = {
+                "set-status": ("status", "set"),
+                "clear-progress": ("progress", "clear"),
+                "set-progress": ("progress", "set"),
+            }[args[0]]
+            cmd = ["cmux", "workspace", workspace, *action, *args[1:]]
+        else:
+            cmd = ["cmux", *args, "--workspace", workspace]
         with suppress(OSError, subprocess.TimeoutExpired):
             subprocess.run(
-                ["cmux", *args, "--workspace", workspace],
+                cmd,
                 check=False,
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
