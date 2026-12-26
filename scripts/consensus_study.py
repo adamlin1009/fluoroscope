@@ -192,12 +192,13 @@ def groups_by_row(g):
     return [np.flatnonzero(g == i) for i in np.unique(g)]
 
 
-def joint(seed, groups, eligible_ids, rows, test_groups, results, n=REPS, inner=INNER):
+def resamples(
+    seed, groups, eligible_ids, rows, test_groups, results, n=REPS, inner=INNER
+):
     """Whole source questions are resampled, including all their comparisons."""
     rng = np.random.default_rng(seed + 100)
     index = [s[eligible_ids[s]] for s in groups_by_row(groups)]
     grouped = np.array([results[sub].sum(axis=0) for sub in groups_by_row(test_groups)])
-    resampled = []
     for _ in range(n):
         sampled = [index[k] for k in rng.integers(len(index), size=len(index))]
         holdout = grouped[rng.integers(len(grouped), size=len(grouped))].sum(axis=0)
@@ -205,8 +206,13 @@ def joint(seed, groups, eligible_ids, rows, test_groups, results, n=REPS, inner=
         if len(ids) < LABELS_PAID or (holdout[:, 0] == 0).any():
             continue
         _, _, fits = sample_audits(rng, rows, ids, inner)
-        # The two fitted policies are compared on exactly the same question groups.
-        resampled.append(contrast(fits.mean(0) @ quantities(holdout)))
+        yield ids, fits.mean(0), quantities(holdout)
+
+
+def joint(seed, groups, eligible_ids, rows, test_groups, results, n=REPS, inner=INNER):
+    # The two fitted policies are compared on exactly the same question groups.
+    draws = resamples(seed, groups, eligible_ids, rows, test_groups, results, n, inner)
+    resampled = [contrast(fit @ scores) for _, fit, scores in draws]
     if not resampled:
         raise ValueError("No valid resamples")
     return np.stack(resampled)

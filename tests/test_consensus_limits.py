@@ -83,3 +83,69 @@ def test_unsafe_bound_inputs(bounds):
     a[2, 1] += 1
     with pytest.raises(ValueError, match="sum changed"):
         list(bounds.limits(a, F(0)))
+
+
+def test_components_agree_with_direct_counts(bounds):
+    import consensus_review_cost as cost
+
+    from fluoroscope.consensus import global_weights
+
+    # Every possible two-order table, two truth choices, one shared grouping.
+    x = np.repeat(TABLES, 2, axis=0)
+    y = np.tile([0, 1], len(TABLES))
+    scores = events(x, y)
+    weights = np.vstack([np.eye(7)[[0, 1, 4]], global_weights(x)])
+    weights[-1, :4] = [0, 0.4, 0.6, 0]
+    details = list(cost.components(x, y, np.arange(len(x)) // 4, weights))
+    for i, j in cost.COMPARISONS[:3]:
+        rows = [d for d in details if d["policy"] == i and d["comparator"] == j]
+        assert len(rows) == 7
+        total, *groups = rows
+        assert sum(d["n"] for d in groups) == total["n"] == len(x)
+        delta = weights[cost.METHODS.index(i)] - weights[cost.METHODS.index(j)]
+        direct = delta @ scores.sum(0)[:, 1:] * [0.5, -0.5, -0.5]
+        for k, v in zip(
+            ("majority_correct_change", "extra_reviews", "avoided_wrong"),
+            direct,
+            strict=True,
+        ):
+            assert total[k] == pytest.approx(v)
+            assert sum(d[k] for d in groups) == pytest.approx(v)
+
+
+def test_secondary_contrasts_match_saved_policy_rates():
+    def read(name):
+        with (RECORD / name).open() as f:
+            return list(csv.DictReader(f))
+
+    raw = {(r["panel"], r["subset"], r["policy"]): r for r in read("policies.csv")}
+    for r in read("review_cost.csv"):
+        assert int(r["resamples"]) == 2000 and int(r["failed"]) == 0
+        a, b = [raw[r["panel"], r["subset"], r[k]] for k in ["policy", "comparator"]]
+
+        def diff(k, first=a, second=b):
+            return float(first[k]) - float(second[k])
+
+        expected = {
+            "answered_pp": 100 * diff("majority_coverage"),
+            "majority_pp": 100 * diff("majority_accuracy"),
+            "extra_reviews_per_1000": -1000 * diff("unanimity"),
+            "avoided_wrong_per_1000": -diff("wrong_per_1000"),
+            "risk_pp": 100 * diff("risk"),
+            "avoided_wrong_equalized_per_1000": -1000
+            * diff("risk")
+            * min(float(row["unanimity"]) for row in (a, b)),
+        }
+        assert float(r["point"]) == pytest.approx(expected[r["metric"]], abs=1e-10)
+    for r in read("contributions.csv"):
+        if r["stable"] != "total":
+            continue
+        a, b = [raw[r["panel"], "complete", r[k]] for k in ["policy", "comparator"]]
+        for key, field, mult in [
+            ("majority_accuracy", "majority_correct_change", 1),
+            ("unanimity", "extra_reviews", -1),
+            ("wrong_per_1000", "avoided_wrong", -0.001),
+        ]:
+            assert float(r[field]) == pytest.approx(
+                int(r["n"]) * mult * (float(a[key]) - float(b[key])), abs=1e-10
+            )

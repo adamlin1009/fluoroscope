@@ -2,7 +2,9 @@
 
 **Development result · 26 December 2026. Stop before external transfer.** We can change a panel's decisions while giving each judge the original and reversed presentation equally often. On the three API judges in DIAL's PandaLM archive, a policy trained for majority agreement scored **84.90%**, versus **84.97%** for one trained to minimize unanimous mistakes. The latter's small lead is uncertain. The reason to stop is stronger than an inconclusive fit. Even with the answers in hand, the best possible spread at the independent rule's unanimity rate is **0.71 percentage points** on these 385 comparisons.
 
-[Plan before inspecting votes](plan.md) · [Calibration before assessment](fit.json) · [All seven criteria](decision.json) · [Raw-text recount](certificate.csv) · [Limit at any coverage](bounds.md) · [Log](../log.md)
+[Plan before inspecting votes](plan.md) · [Calibration before assessment](fit.json) · [All seven criteria](decision.json) · [Raw-text recount](certificate.csv) · [Limit at any coverage](bounds.md) · [Review costs and the role of one judge](review.md) · [Log](../log.md)
+
+**A practical caution.** On the open panel, a fitted ordering rule beat independent randomization by 4.49 points. A single shared coin beat the same baseline by 4.95. The [exploratory decomposition](review.md) shows why the result largely reflects following one member. Shared order sent 85 more comparisons per 1,000 to review. The API panel had no clear corresponding majority gain.
 
 ## What changed
 
