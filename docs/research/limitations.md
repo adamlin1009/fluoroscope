@@ -2,6 +2,9 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Cost and ties](judge-ties/plan.md) | Choosing the cheapest pilot maximizer is a post-result sensitivity. Costs assume equally priced calls and exact tree evaluation. Separate models differ in latency, tokenization and monetary price. |
+| [Spread and dependence](judge-ties/results/leave_out.csv) | Conditioning on the same small pilot as selection creates noisy groups. Some omissions leave no eligible observations. No general claim about teams of comparable skill follows. |
+| [Local ceilings](judge-ties/results/limits.csv) | Hindsight can exploit noise. The ceiling requires shared actions for a deliberately narrow set of inputs. More side information or a different objective changes the comparison. |
 | [Stanford labels](local-information/README.md#what-the-labels-mean) | A later reply has higher community score. Timing, exposure, subject, style and selection criteria limit interpretation. The reference is a proxy. |
 | [Stanford stability](local-information/results/sensitivity.csv) | Two namespace removals reverse the finite sign. Few teams survive. Reoptimizing a hindsight mapping can capitalize on resample noise. The simulation bound covers only the finite calculation. |
 | [Historical rank](local-information/provenance/models.csv) | Some earlier tasks appear in the top model's documented training sources. Without exact model histories we cannot separate task familiarity from distribution shift. |

@@ -6,6 +6,9 @@ These claims concern agreement with public references. They do not extend the or
 
 | Claim | Evidence | Status |
 | --- | --- | --- |
+| Changing the choice among tied pilot winners changes cost and agreement. | [25-label differences](judge-ties/README.md#where-the-difference-comes-from) and [direct recount](../../scripts/check_judge_ties.py) | Exploratory. Lower estimated cost improved agreement over the original choice on both archives, with no clear gain over selection. |
+| One judge selected across all patterns exceeds the best shared function of local counts and size. | [Fixed limits](judge-ties/results/limits.csv) and [paired refits](judge-ties/figures/evidence.pdf) | Supported on the two fixed archives. Positive lower refit percentiles. Rank-aware ceilings reverse the comparison. |
+| Exact evaluation of a pilot maximizer costs at least one plus the panel-only win probability. | [Argument and scope](judge-ties/README.md#a-lower-bound-on-calls) and [table](judge-ties/bounds/constraints.csv) | Logical for these rule constraints, with one fixed function per fit. No equivalent guarantee for approximate or unrestricted policies. |
 | Model error alignment changes the value of voting at fixed individual accuracy. | [HELM class reassignment](committee/README.md) | Supported for the two panels. Reassignment is a constructed control. |
 | A vote can beat a random member and lose to a feasible alternative. | [RewardBench Safety](reward/README.md) | Supported against a member selected on non-safety data. |
 | A guarded switch learned locally is more accurate than one learned on prior Safety examples. | [Anthropic preference transfer](audit-transfer/README.md) | Unresolved for harmlessness. |

@@ -1,5 +1,9 @@
 # Development checkpoint
 
+**26 December 2026 UTC · Tie comparison verified.** [Assessment](assessment.md) · [Review](reviews/selection/README.md) · [Analysis](judge-ties/README.md) · [Call bounds](judge-ties/bounds/constraints.csv). On both archives, preferring a cheaper vote among the best pilot fits closed most of the gap against selecting one member. It still needed 45–48% more judgments. The joint ranges versus selection crossed zero. Larger pilot budgets and closely matched teams failed the criteria for a new multi-judge test. Keep the model-training endpoint closed. Prioritize external reproduction and verifiable decisions on a fresh population. No new archive search, rental or paper draft.
+
+The [calibration critique](reviews/calibration/README.md) found four separated regressions among 319,640 measurement refits and none in the original fits. Calibration gap size alone failed the predicted direction. Retain the original joint interval and the failed Gemma eligibility check.
+
 **26 December 2026 UTC · Archive sequence complete.** [Decision](decisions.md#after-the-stanford-transfer-test) · [Main comparison](audits.md#what-25-labels-bought) · [Independent review packet](reviews/selection/README.md) · [Mathematical check](local-information/bound.md).
 
 The [Stanford test](local-information/README.md) met its finite prediction of a weighted vote beating every shared mapping of local audit counts and minority size (+0.349 pp). The advantage failed its prespecified stability test. Picking a member with the same 25 audit labels achieved 79.139% versus 78.529% for the vote with one versus 2.166 calls. Even the selected member is using evidence shared across patterns. The historical leader had little predictive value here. Pilot and test posts, judge pools, label quality and practical cost all limit the conclusion. No paid jobs are queued. The original training result remains separate and closed.

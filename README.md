@@ -10,9 +10,11 @@ Give each team 25 labeled disagreements. A weighted vote improved agreement with
 
 ![The weighted vote beats majority and separately learned exceptions but trails selecting one judge on both archives.](docs/research/local-information/figures/decisions.png)
 
+**What changes when several votes fit equally well?** About three quarters of 25-label pilots had multiple optimal rules. An [exploratory replay](docs/research/judge-ties/README.md) chose the rule with the lowest estimated call cost among them. Its agreement moved within 0.01 points of selection on both archives, with uncertainty in both directions. It still used **1.48 and 1.45 judgments** per pair. [Costs and ranges](docs/research/judge-ties/figures/ties.pdf) · [Pilot budgets](docs/research/judge-ties/figures/budgets.pdf)
+
 A narrower finding concerns which evidence helps. The weighted vote beat even the best hindsight rule confined to the counts for today's dissenters and the size of that minority on both fixed archives. The [planned transfer check](docs/research/local-information/README.md#finite-limit-and-sensitivity) found a small advantage sensitive to the posts and the judge pool. [Two exact examples](docs/research/local-information/bound.md) explain why using information from other disagreements and needing several judges at decision time are distinct questions. [Try both examples](docs/research/local-information/figures/examples.html) by downloading the file and opening it locally.
 
-After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce all six archived studies, eleven figure pairs and both interactive tools on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
+After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce all six archived studies, eleven figure pairs and both interactive tools on CPU. For the additional tie analysis use `UV_OFFLINE=1 bash scripts/replay_judge_ties.sh`. A [source-only option](docs/research/reviews/selection/README.md#separate-source-only-reproduction) rebuilds both five-judge studies and the follow-up without receiving any saved votes. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
 
 ## Can correct labels train a biased reviewer?
 

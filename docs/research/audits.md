@@ -32,7 +32,13 @@ The first three intervals resample evaluation groups with the pilot fixed. The l
 
 **What evidence does the vote exploit?** On RewardBench 2, the [post-result bound](monotone/limits/limits.csv) gave the vote an edge of 0.483 points over any shared rule of minority size, the number of audit cases with those dissenters and their wins. On Stanford, the [prospective bound](local-information/results/finite.csv) held even with a rank-neutral fit. This is a finite information comparison. The Stanford advantage [failed the stability test](local-information/figures/limits.pdf). Adding seat ranks to a local rule also raises both hindsight ceilings above the learned vote. The one tested ranking transferred poorly.
 
-**What does the result leave open?** Selecting one judge also uses evidence across all patterns. [Exact constructions](local-information/bound.md) show why a positive gap over a local rule can coexist with optimal single selection. Conversely, a vote that matches the best local mapping can still beat every available single. [Try both examples](local-information/figures/examples.html) at label budgets from 0 to 30. Download the file and open it locally. The next useful check is [independent assessment](reviews/selection/README.md) of the information claim, the practical alternatives and the references before new model work.
+**What does the result leave open?** Selecting one judge also uses evidence across all patterns. [Exact constructions](local-information/bound.md) show why a positive gap over a local rule can coexist with optimal single selection. Conversely, a vote that matches the best local mapping can still beat every available single. [Try both examples](local-information/figures/examples.html) at label budgets from 0 to 30. Download the file and open it locally. The [independent AI critique](reviews/selection/README.md) led to a bounded reanalysis. Independent reproduction by an outside investigator remains open.
+
+## What the choice among ties changes
+
+The [additional check](judge-ties/README.md) changes the tie decision while preserving the best achievable pilot score. At 25 labels, the cheapest maximizer exceeded the original vote by 0.329 and 0.601 points. It came within 0.01 points of one selected judge on both fixed archives but used 1.481 and 1.452 calls. Both [joint ranges](judge-ties/figures/ties.pdf) versus selection cross zero. Full-pilot results differ between tasks. The proposed close-team exception failed the omission and majority checks.
+
+A single selected member also beats the counts-and-size hindsight ceiling by 0.807 and 0.960 points, with positive lower percentiles in both reanalyses. Giving the local mapping seat ranks reverses both signs. [Information comparison](judge-ties/figures/evidence.pdf) · [Limits on cost and agreement](judge-ties/bounds/constraints.csv). Preserve the original endpoint and intervals in the table above. The new results are exploratory checks on the same inputs.
 
 ## Rebuild on CPU
 
@@ -55,6 +61,7 @@ The command writes to a new `figures/research/audits.XXXXXXXX/` directory. It re
 | `bash scripts/replay_dissent.sh` | [Summary votes](dissent/votes) and earlier Anthropic packets |
 | `bash scripts/replay_monotone.sh` | [Five-judge packets](monotone/votes) and [frozen mask hashes](monotone/decisions/masks.csv) |
 | `bash scripts/replay_info.sh` | [Stanford votes](local-information/votes), historical vote packets and [frozen draw hashes](local-information/decisions/arrays.csv) |
+| `bash scripts/replay_judge_ties.sh` | Separate post-review reanalysis of the two five-judge studies. [Isolated choices](judge-ties/decisions/sources.csv), all tables and three figure pairs. Add `--plots-only` to render from saved tables. |
 
 For the optional source-level check, run `bash scripts/replay_audits.sh --raw`. The first run retrieves several gigabytes of public data, including sensitive real conversations and safety-test material. Each file is checked against its version manifest. Parsed input tables and independent raw recounts get checked in addition to the analyses. A missing upstream file or changed digest should stop this check. Validated inputs are cached under `artifacts/reviewer/{committee-v1,reward-screen-v1,preference-v1,monotone-v1}`. Individual replay commands also take `--raw`. The default offline replay makes no requests for these files.
 

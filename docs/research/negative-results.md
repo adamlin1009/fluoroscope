@@ -4,6 +4,9 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Cheaper maximizers](judge-ties/README.md) | Mean differences against selection were close to zero at 25, with 45–48% more calls. More labels gave opposite point directions across the two archives. | No established benefit or equivalence on new judges. |
+| [Similarly skilled judges](judge-ties/results/leave_out.csv) | Both close groups lost to majority at 25. Their advantage over selection reversed under some omissions. No Stanford draw qualified using remaining labels. | The proposed exception lacks stable support. |
+| [Gap control](reviews/calibration/README.md) | Calibration on larger gaps changed the contrast by −0.255 points. The interval crossed zero. | This control does not reproduce the anticipated difficulty effect or exclude other confounding. |
 | [Stanford finite margin](local-information/figures/limits.pdf) | Both stability ranges extended below zero. Omitting either of two namespaces reversed the sign. | The result may be specific to these posts and judges. |
 | [Stanford practical comparison](local-information/results/comparisons.csv) | The vote lost 0.610 points to a pilot-selected member. A historical rank-aware local mapping also lagged the simpler size-based transfer. | A prospective comparison needs clear label utility and heterogeneous judgment costs. |
 | [Five-judge practicality](monotone/README.md) | The constrained panel failed to beat the pilot-selected single. Even the cheaper exploratory tie policy used 0.481 extra judgments for an uncertain difference. | Is a learned vote preferable on other panels or at a different cost? |

@@ -1,5 +1,11 @@
 # Research decisions
 
+## After the tie analysis
+
+**26 December 2026 UTC.** Keep the original results and report the [separate tie comparison](judge-ties/README.md) prominently. The original sparsity preference always excludes a tied single member when a panel also wins. Choosing the cheapest maximizer reduced the apparent deficit against selection to under 0.01 points on both archives. Explicitly separate using all 25 labels to choose a judge from requiring several judgments on each later pair. The [bounds](judge-ties/bounds/constraints.csv) and [prior literature](literature.md#selection-and-tie-costs) narrow the claim. No evidence of general equivalence or improved deployment safety.
+
+**What could change the decision.** None of the close-team, budget or namespace checks passed the combined criterion. Conclude this archive comparison. A stronger next step is a [source-level replication](reviews/selection/README.md#separate-source-only-reproduction) and a credible, verifiable task with fresh judges, real prices and enough reliable independent labels. A performance advantage should justify its cost against a matched single judge and other simple procedures. No further inference on the old targets is needed. Keep the separate [calibration conclusion](reviews/calibration/README.md) unchanged.
+
 ## After the Stanford transfer test
 
 **26 December 2026 UTC.** Conclude the sequence of [six archive studies](audits.md) at the [specified stopping point](local-information/plan.md#sensitivity-and-stopping). Preserve the practical failure alongside the finite information result. The same labels that train a vote can select a single judge. Treat selection as the necessary baseline for any proposal that uses more calls.

@@ -4,6 +4,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 ## Decisions with a small number of labels
 
+- The [post-review predictions](judge-ties/plan.md) fixed the comparisons on two already observed archives. [Results](judge-ties/README.md) support lower Stanford call cost and a narrower deficit against selection. The close-team point direction held, but failed the resampling and omission tests. A larger pilot did not consistently improve the cheaper vote over selection. This does not reopen the transfer criterion.
+
 - The [Stanford prediction](local-information/plan.md) distinguished a finite advantage over local counts from stability under resampling and a practical advantage over competing procedures. [Finite direction supported](local-information/results/finite.csv). [Stability](local-information/sensitivity/joint.csv) and [practical criteria](local-information/results/comparisons.csv) failed. The [mathematical examples](local-information/bound.md) were derived after the results.
 
 - On [HELM](committee/plan.md) the predicted opposite movements of estimated and actual gains were observed. The model assumptions failed a feasibility check. A [later prediction](committee/audit-plan.md) that knowing mean accuracy would leave an unresolved sign failed.
@@ -12,6 +14,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 - [Cost](monotone/cost-plan.md), [support](monotone/support-plan.md) and [information](monotone/limits-plan.md) checks were specified on the inspected outcomes. The cheaper tie policy unexpectedly also improved agreement over the initial fit. The largest gain from the constraint arose on narrow wins. A rank-aware ceiling remains higher than observed performance. All three are exploratory.
 
 ## Calibration and verdicts
+
+[Review checks](reviews/calibration/plan.md) were motivated by the earlier evidence. Separating calibration gaps gave the opposite sign from the simple proposed explanation, with a range across zero. Matching sample size retained a positive point estimate. [Interpretation](reviews/calibration/README.md).
 
 The [prospective calibration plan](calibration/plan.md) predicted a larger separate-minus-shown advantage with measurement calibration than with synthetic calibration on the same new cases. The [joint interval](calibration/results/contrasts.csv) includes zero. A secondary prediction that varying majority alignment alone would reproduce the direction was unsuccessful. An [exploratory check](calibration/results.md#where-the-errors-enter) links lost accuracy to overruling a reliable name on cases where the reviewer's own accuracy was lower.
 
