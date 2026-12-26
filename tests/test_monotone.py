@@ -402,3 +402,48 @@ def test_query_cost_symmetry_and_pair_contributions(source):
     )
     assert parts[:, 0].sum() == 6 and parts[:, 1].sum() == 3 and parts[:, 2].sum() == 2
     assert parts[:, 3:].sum() == delta.sum()
+
+
+def test_empirical_tie_probabilities_on_full_family(source):
+    from mono_rules import MONOTONE, indicators
+    from mono_support import BITS, ODDS, probabilities
+
+    d = np.array(
+        [[0] * 15, [1, -2, 3, 0, 0, 1, 0, -1, 0, 1, 2, -1, 0, 2, 1], [-1] * 15]
+    )
+    for rules in (np.arange(32768), MONOTONE):
+        all_bits = indicators(rules)
+        best = d @ all_bits.T
+        mx = d @ BITS.T
+        for odds in ODDS.values():
+            out = probabilities(d, mx == mx.max(axis=1, keepdims=True), odds)
+            check = out[int(len(rules) == 32768)]
+            for i, x in enumerate(best):
+                w = all_bits[x == x.max()]
+                n = w.sum(axis=1)
+                weights = odds ** (n - n.min())
+                assert np.allclose(check[i], np.average(w, axis=0, weights=weights))
+
+
+def test_split_evaluation_change_and_pilot_sacrifice(source):
+    from mono_rules import BITS, MONOTONE, empirical, indicators
+    from mono_support import breakdown, support
+
+    rng = np.random.default_rng(143)
+    n = rng.integers(0, 7, size=(64, 15))
+    d = 2 * rng.binomial(n, 0.38) - n
+    mono = empirical(d, MONOTONE)
+    a = (d > 0) @ BITS
+    pred, gain, cost = support(n, d, mono, a)
+    truth = rng.integers(0, 2, size=(52, 15))
+    effect = (2 * truth - 1).mean(axis=0) * 100 / 15
+    changes = sum(breakdown(gain, cost, np.full(15, 100 / 15), effect).values())
+    left = indicators(mono)[:, None, :] == truth
+    right = indicators(a)[:, None, :] == truth
+    assert (
+        changes[1]
+        == ((d * (d > 0)).sum(axis=1) - (d * indicators(mono)).sum(axis=1)).mean()
+    )
+    assert changes[3] == pytest.approx(100 * (left & ~right).mean())
+    assert changes[4] == pytest.approx(100 * (~left & right).mean())
+    assert (gain[:2].sum(axis=0) == pred["completed"] - pred["unrestricted"]).all()
