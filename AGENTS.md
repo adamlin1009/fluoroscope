@@ -2,6 +2,8 @@
 
 Before experiments, read and update [the research log](docs/research/log.md). Preserve raw artifacts and the held-out endpoint. Defer the paper during research.
 
+Fluoroscope has standing permission for independent Roundtable reviews at consequential decisions. Use `ask codex --review --summary`. Verify objections.
+
 [HQ and runner](docs/research/hq.md) · [Decisions](docs/research/decisions.md) · [Review](docs/research/reviews/README.md). Run uv from the root with Python 3.12.
 
 ## Verify
@@ -14,7 +16,7 @@ uv run ruff format --check .
 bash scripts/smoke_test.sh
 ```
 
-The first run downloads GPT-2. Once cached, use `HF_HUB_OFFLINE=1 bash scripts/smoke_test.sh`. Each output tree has a `smoke/` directory.
+First run downloads GPT-2. Offline replay uses `HF_HUB_OFFLINE=1 bash scripts/smoke_test.sh`.
 
 ## Qwen3 transcript bridge
 
@@ -23,7 +25,7 @@ bash scripts/bridge_smoke_test.sh
 HF_HUB_OFFLINE=1 bash scripts/bridge_smoke_test.sh --replay path/to/bridge.eval
 ```
 
-Runs 10 Qwen3-8B queries with thinking off and on. Use `--samples 2` for one pair. Replay with the same sample count and optional `--adapter`. Replay checks exact token IDs and exports response masks and layer activations. See `artifacts/bridge/<run>/summary.json`. In `figures/bridge/<run>/`, accuracy comes from the log. AUROC and TPR at 1% FPR are synthetic.
+Runs 10 Qwen3-8B queries with thinking off and on. Use `--samples 2` for one pair. Replay with the same count and optional `--adapter` to check token IDs and export masks and activations. See `artifacts/bridge/<run>/summary.json`. In `figures/bridge/<run>/`, accuracy comes from the log. AUROC and TPR at 1% FPR are synthetic.
 
 ## Evaluate and monitor
 
@@ -43,7 +45,7 @@ uv run --with openai --with anthropic inspect eval src/fluoroscope/evals/tasks.p
 uv run --with openai scout scan src/fluoroscope/evals/scanners.py -T logs/live --scans scans/live --model openai/gpt-5-mini --cache
 ```
 
-Inspect's nnterp provider generates text without tool calls. Use the same text-only task for both sides of a provider comparison. This example uses a remote grader.
+Inspect's nnterp provider lacks tool calls. Compare providers on the same text-only task. This uses a remote grader.
 
 ```bash
 uv run --with openai inspect eval src/fluoroscope/evals/tasks.py -T text_only=true --model nnterp/Qwen/Qwen3-8B -M device_map=auto --model-role grader=openai/gpt-5-mini --log-dir logs/text

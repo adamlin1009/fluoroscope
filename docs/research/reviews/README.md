@@ -4,20 +4,20 @@ The [selection study packet](selection/README.md) is prepared for independent sc
 
 The [research reset](../reset.md#how-to-use-roundtable) proposes when to use a panel and when ordinary verification suffices. See the [historical accounting](history.md) and [paper choice review](paper-choice.md). The [procedure review](procedure/README.md) records the four independent positions, corrections and checks on saved outputs.
 
-The investigator owns the research question and consequential decisions. Lead Codex maintains continuity, records the plan, checks evidence and integrates changes. Reviewers advise independently. Start a reviewer only when requested. No scheduled panel runs.
+The investigator owns the research question and consequential decisions. Lead Codex maintains continuity, records the plan, checks evidence and integrates changes. Reviewers advise independently. The investigator gave standing permission on 26 December 2026 UTC for Fluoroscope panel reviews. Use one short, independent, summary-only review when an objection could change the decision. Do not send raw records, sensitive material or conversation history. Keep routine work local. No scheduled panel runs.
 
 | Event | Default handling |
 | --- | --- |
 | Routine implementation or an unchanged seed | Lead checks tests, identities, costs and deviations. |
 | New analysis | Isolated code review and independent calculation on the same inputs. |
-| New hypothesis, unexpected result or expensive commitment | Offer one compact independent review if a plausible objection could change the decision. |
+| New hypothesis, unexpected result or expensive commitment | Conduct one compact independent review if a plausible objection could change the decision. |
 | Before opening held-out outcomes | Freeze the plan. Obtain a fresh methodological audit of the protocol, estimand, code and failure handling without revealing outcomes. The investigator authorizes opening. |
 | Before publication | Seek adversarial peer review, independent reproduction and human review of claims, sources and release materials. |
 
 ## Keep the first answers independent
 
 1. Write the proposed decision, predictions, alternative and what could change it privately. Choose a first critic in advance. Rotate over decisions. Freeze the [development packet](template.md) with a hash. Keep the first recommendation out. Include denominators, uncertainty, code excerpts or original sources and a compute limit. Mask condition identities when practical.
-2. For one specialist, use the [review stations](roles.md). Give each panelist the same packet. In Roundtable 1.6, run `~/.local/bin/roundtable reviewers` to check the saved panel. Add `--reviewers Codex,Claude,Gemini,Neon` for an explicit one-round selection if those names are configured. Preview the recipients, models and reply count below. Replace the example, then remove `--preview` only for an authorized review. This command shares the question and summary only, even on a reused discussion ID.
+2. For one specialist, use the [review stations](roles.md). Give each panelist the same packet. In Roundtable 1.6, run `~/.local/bin/roundtable reviewers` to check the saved panel. Add `--reviewers Codex,Claude,Gemini,Neon` for an explicit one-round selection if those names are configured. Preview the recipients, models and reply count below. Replace the example, then remove `--preview` when the packet is ready. This command shares the question and summary only, even on a reused discussion ID.
 
 ```bash
 ~/.local/bin/roundtable ask codex --review --summary --preview <<'QUESTION'

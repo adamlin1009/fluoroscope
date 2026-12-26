@@ -24,7 +24,7 @@ python3 scripts/hq_review.py design artifacts/hq/packet.md --reviewers Codex,Cla
 
 Replace every placeholder. Inspect the outgoing message and check the recipients with `roundtable reviewers`. The last two examples require Roundtable 1.6 and a configured Neon profile. The first three direct a question to one built-in speaker. Custom names and explicit lists use a fresh review-only round. Each selected profile receives a separate request. The saved panel stays unchanged.
 
-Credential detection is partial. Append `--send` only for an explicitly requested review. Reviewers receive the question and packet without session history or access to the project files. Only excerpts supplied in the packet can be checked. Each provider receives that material and uses its allowance. Each attempt saves the packet, its hash, the prompt, recipients, reply, CLI status, discussion ID if available, elapsed time and exit code under `artifacts/hq/reviews/`. The app also retains the discussion. Use one of these commands or the [lead’s procedure](README.md) once per review.
+Credential detection is partial. Use `--send` after checking the outgoing summary and recipients for an authorized research review. Reviewers receive the question and packet without session history or access to the project files. Only excerpts supplied in the packet can be checked. Each provider receives that material and uses its allowance. Each attempt saves the packet, its hash, the prompt, recipients, reply, CLI status, discussion ID if available, elapsed time and exit code under `artifacts/hq/reviews/`. The app also retains the discussion. Use one of these commands or the [lead’s procedure](README.md) once per review.
 
 ## Verify before acting
 
