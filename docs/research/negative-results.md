@@ -4,6 +4,8 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Stanford finite margin](local-information/figures/limits.pdf) | Both stability ranges extended below zero. Omitting either of two namespaces reversed the sign. | The result may be specific to these posts and judges. |
+| [Stanford practical comparison](local-information/results/comparisons.csv) | The vote lost 0.610 points to a pilot-selected member. A historical rank-aware local mapping also lagged the simpler size-based transfer. | A prospective comparison needs clear label utility and heterogeneous judgment costs. |
 | [Five-judge practicality](monotone/README.md) | The constrained panel failed to beat the pilot-selected single. Even the cheaper exploratory tie policy used 0.481 extra judgments for an uncertain difference. | Is a learned vote preferable on other panels or at a different cost? |
 | [Initial archive import](monotone/initial-import/roster.csv) | All 18 files failed the first key-uniqueness check. Before estimating effects, excluded ten ambiguous and ten missing keys from every file. | The 20 lost rows may differ from the retained set. |
 | [Rank-aware ceiling](monotone/limits/limits.csv) | An upper bound with within-team ranks exceeds the trained rule. Count-only results cannot show that using the other labels is essential when rank information is available. | How well does a prior transfer? |

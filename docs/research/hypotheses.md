@@ -4,6 +4,8 @@ The [original study](../reviewer/README.md#statistical-analysis) asks whether ra
 
 ## Decisions with a small number of labels
 
+- The [Stanford prediction](local-information/plan.md) distinguished a finite advantage over local counts from stability under resampling and a practical advantage over competing procedures. [Finite direction supported](local-information/results/finite.csv). [Stability](local-information/sensitivity/joint.csv) and [practical criteria](local-information/results/comparisons.csv) failed. The [mathematical examples](local-information/bound.md) were derived after the results.
+
 - On [HELM](committee/plan.md) the predicted opposite movements of estimated and actual gains were observed. The model assumptions failed a feasibility check. A [later prediction](committee/audit-plan.md) that knowing mean accuracy would leave an unresolved sign failed.
 - [RewardBench Safety](reward/plan.md) supported the joint prediction of improvement over random and loss against ranking. [Anthropic preferences](audit-transfer/plan.md) left the main conservative switching advantage unresolved.
 - The [three-member task](dissent/plan.md) supported the predicted loss from allowing multiple exceptions after 25 labels. The [five-member task](monotone/plan.md) supported the predicted direction against unrestricted and equal-size scrambled rules. The vote failed its preselected practical test against simpler alternatives.

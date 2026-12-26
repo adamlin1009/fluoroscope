@@ -4,6 +4,8 @@
 
 [Decision protocol](plan.md) · [Results](results) · [Offline vote explorer](figures/explorer.html) · [Reproduce](../audits.md) · [Three-judge precursor](../dissent/README.md)
 
+**Subsequent check.** On [Stanford preferences](../local-information/README.md), the same finite comparison held after removing the prior ordering from the fitted vote. Its stability criterion failed. [The five-vote structure](../local-information/bound.md) also explains why accepting an unseen or tied minority in this fit means one member controls the whole decision.
+
 ## The decision in one example
 
 Judges 1 and 2 pick A. Judges 3, 4 and 5 pick B. The rule must decide whether this particular pair of dissenters should beat the majority. If 1 and 2 are enough to make A win, switching judge 3 to A should keep A ahead. A rule that would now follow the remaining pair 4 and 5 violates **monotonicity**. No extra support for an answer should turn its victory into a defeat.

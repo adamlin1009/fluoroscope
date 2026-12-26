@@ -12,7 +12,10 @@ These claims concern agreement with public references. They do not extend the or
 | Extra freedom to follow dissenters can hurt at 25 labels. | [Trio estimates](dissent/results/intervals.csv) and [five-judge estimates](monotone/results/intervals.csv) | Supported on the two specified archives. Different teams and audit designs. |
 | Part of the gain survives scrambling the same number of rules. | [Class comparison](monotone/README.md#planned-comparison) | Positive but small. The scramble changes which pairs can win together. |
 | A local count rule cannot reproduce the trained performance on this finite portfolio. | [Exact information limits](monotone/limits-plan.md) and [estimates](monotone/limits/limits.csv) | Exploratory. Limited to one shared function of counts and minority size. Ranks or other information can change the conclusion. |
-| The learned vote merits extra judgments over selecting one member. | [Paired costs](monotone/cost/intervals.csv) and [joint sensitivity](monotone/sensitivity/joint.csv) | Practical criterion failed. No validated economic or safety benefit. |
+| A rank-neutral weighted vote exceeds the best shared function of local counts and size on Stanford. | [Finite comparison](local-information/results/finite.csv) and [recount](local-information/provenance/summary.csv) | Supported on the specified fixed data. [Stability](local-information/sensitivity/joint.csv) failed. |
+| Learning across patterns implies a need to consult several judges. | [Two counterexamples](local-information/bound.md) · [Enumerator](../../scripts/info_theory.py) | False as a general implication. Single selection also learns across patterns. |
+| A ranking from the three earlier tasks reliably transfers to Stanford. | [Historical controls](local-information/results/comparisons.csv) and [individual scores](local-information/provenance/models.csv) | This specific ranking transferred poorly. Its training domains overlap those listed for the top member. |
+| The learned vote merits extra judgments over selecting one member. | [Paired costs](monotone/cost/intervals.csv) and [joint sensitivity](monotone/sensitivity/joint.csv), [Stanford comparisons](local-information/README.md#comparisons-a-team-could-actually-run) | Practical criterion failed. No validated economic or safety benefit. |
 
 ## Model training and verification
 

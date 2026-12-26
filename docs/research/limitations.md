@@ -2,6 +2,9 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Stanford labels](local-information/README.md#what-the-labels-mean) | A later reply has higher community score. Timing, exposure, subject, style and selection criteria limit interpretation. The reference is a proxy. |
+| [Stanford stability](local-information/results/sensitivity.csv) | Two namespace removals reverse the finite sign. Few teams survive. Reoptimizing a hindsight mapping can capitalize on resample noise. The simulation bound covers only the finite calculation. |
+| [Historical rank](local-information/provenance/models.csv) | Some earlier tasks appear in the top model's documented training sources. Without exact model histories we cannot separate task familiarity from distribution shift. |
 | [Reference judgments](audits.md) | A benchmark, a recorded preference and a real safety outcome are different targets. Models may have encountered the same tasks. Score files can share training and implementation errors. |
 | [Sampling pilots and teams](monotone/plan.md) | The 462 teams overlap. Repeated draws integrate over label choices. Only independent prompt groups enter the conditional bootstrap. The joint sensitivity also varies pilot groups, still fixing the roster. |
 | [Interpreting structural gains](monotone/limits-plan.md) | Shared local-count rules exclude ranks, per-team priors, task features and unlabeled pattern frequencies. The reported ceiling is conditional on that information and the fixed problem distribution. |

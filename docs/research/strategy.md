@@ -1,6 +1,6 @@
 # What should Fluoroscope investigate next?
 
-**Current priority, 26 December UTC.** The [judge audits](audits.md) shifted the question toward decisions after a small amount of trusted supervision. Read the [latest decision](decisions.md#after-the-five-judge-study) first. The earlier model-learning proposal below remains a record of the reasoning behind the draft study.
+**Current priority, 26 December UTC.** The [judge audits](audits.md) shifted the question toward decisions after a small amount of trusted supervision. The [latest decision](decisions.md#after-the-stanford-transfer-test) prioritizes independent assessment over additional archive tests. See the [review packet](reviews/selection/README.md) and [research assessment](assessment.md). The earlier model-learning proposal below remains a record of the reasoning behind the draft study.
 
 **Update after the pilots.** The [draft study](drafts/results.md) failed its learning check. Defer the proposed gradient intervention. The [placement test](placement/results.md) was inconclusive. See the [current decision](decisions.md#after-the-draft-and-placement-studies) for the next discriminating test. The proposal below records the earlier reasoning.
 

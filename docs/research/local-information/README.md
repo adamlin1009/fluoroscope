@@ -36,7 +36,7 @@ The [calculation](bound.md) gives every shared local mapping its best possible e
 | Counts of labels and wins in this pattern | 77.986% | +0.543 | [−0.136, +0.820] |
 | Counts and minority size, primary | 78.179% | +0.349 | [−0.216, +0.493] |
 | Counts and historical ranks of the dissenters in their team | 79.665% | −1.137 | [−2.224, −0.620] |
-| Full team and minority identities | 81.483% | −2.954 | [−4.406, −2.666] |
+| Full team and minority identities | 81.483% | −2.954 | [−4.406, −2.609] |
 
 **Primary prediction supported on the specified archive.** The two-sided 99% bound for simulation error alone gives [+0.292, +0.407] pp for the gap. Computing the ceiling directly on the sampled audits gives +0.350 pp. For independent exceptions, the [simulated and exact means](results/summary.csv) differ by −0.0018 pp.
 

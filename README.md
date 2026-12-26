@@ -2,17 +2,17 @@
 
 **When should an AI reviewer overrule a recommendation?** Fluoroscope studies this decision through controlled model training and reanalysis of public judge predictions. The two lines of evidence address different questions.
 
-## Can 25 labels tell us which judges to trust?
+## Should five judges vote or use 25 labels to pick one member?
 
-[Research overview](docs/research/audits.md) · [Five judges](docs/research/monotone/README.md) · [Three judges](docs/research/dissent/README.md) · [Explore the votes offline](docs/research/monotone/figures/explorer.html)
+[Research assessment](docs/research/assessment.md) · [Research overview](docs/research/audits.md) · [RewardBench 2](docs/research/monotone/README.md) · [Stanford preferences](docs/research/local-information/README.md) · [Exact examples](docs/research/local-information/bound.md) · [Offline vote explorer](docs/research/monotone/figures/explorer.html)
 
-On [RewardBench 2](docs/research/monotone/README.md#planned-comparison), we tested every five-member team from 11 archived reward models. Training a vote that never penalizes an answer for gaining a supporter improved agreement by **0.766 percentage points** over fitting separate exceptions for every minority [95% interval +0.686, +0.844]. The improvement over an equally large scrambled class was only **0.099 points**. Both comparisons used the same 25 labeled disagreements per team.
+Give each team 25 labeled disagreements. A weighted vote improved agreement with the reference over ordinary majority by **1.94 percentage points** on RewardBench 2 and **2.54 points** on Stanford preferences. Spend those same labels selecting one member and the comparison changes. The weighted vote trailed the selected judge by **0.32 and 0.61 points**, respectively, and used more than two judgments per new pair. The first deficit was uncertain when both pilot and evaluation prompts varied.
 
-**The practical test failed.** Selecting a single judge using those labels reached 88.07% agreement versus 87.74% for the constrained vote. A sensitivity check varying both input pools left the difference unresolved. The measured advantage over ordinary majority alone would have given an incomplete picture.
+![The weighted vote beats majority and separately learned exceptions but trails selecting one judge on both archives.](docs/research/local-information/figures/decisions.png)
 
-![Paired differences in pairwise and four-way agreement against eight alternatives. Selecting one judge remains competitive.](docs/research/monotone/figures/comparison.png)
+A narrower finding concerns which evidence helps. The weighted vote beat even the best hindsight rule confined to the counts for today's dissenters and the size of that minority on both fixed archives. The [planned transfer check](docs/research/local-information/README.md#finite-limit-and-sensitivity) found a small advantage sensitive to the posts and the judge pool. [Two exact examples](docs/research/local-information/bound.md) explain why using information from other disagreements and needing several judges at decision time are distinct questions.
 
-After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce the five archived studies, nine figure pairs and the interactive explorer on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
+After `uv sync --locked`, run `UV_OFFLINE=1 bash scripts/replay_audits.sh` to reproduce all six archived studies, eleven figure pairs and the interactive explorer on CPU. See [data provenance and source replay](docs/research/audits.md#sources-and-terms). These are research records. Agreement with archived labels cannot establish deployment safety.
 
 ## Can correct labels train a biased reviewer?
 

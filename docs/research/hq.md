@@ -20,6 +20,8 @@ The local layout presets are listed by `cmux layout list`. If only a panel is mi
 
 ## Replay recent development comparisons
 
+The [six judge audits](audits.md) rebuild with `UV_OFFLINE=1 bash scripts/replay_audits.sh` after syncing. See the [research assessment](assessment.md) and [pending review](reviews/selection/README.md) before launching new work.
+
 Run `bash scripts/replay_panel.sh` for the training-sentence crossover, wording, column-order, averaging, wording transfer, two-name reversal and evidence swap studies. It checks the public arithmetic and produces fresh plots without model access. [Verification limits](ensemble/README.md#public-replay)
 
 ## Run a job

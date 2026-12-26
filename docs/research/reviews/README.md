@@ -1,5 +1,7 @@
 # Reviewing a scientific decision
 
+The [selection study packet](selection/README.md) is prepared for independent scrutiny. No reviewers have been consulted on that packet.
+
 The [research reset](../reset.md#how-to-use-roundtable) proposes when to use a panel and when ordinary verification suffices. See the [historical accounting](history.md) and [paper choice review](paper-choice.md). The [procedure review](procedure/README.md) records the four independent positions, corrections and checks on saved outputs.
 
 The investigator owns the research question and consequential decisions. Lead Codex maintains continuity, records the plan, checks evidence and integrates changes. Reviewers advise independently. Start a reviewer only when requested. No scheduled panel runs.

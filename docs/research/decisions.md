@@ -1,5 +1,13 @@
 # Research decisions
 
+## After the Stanford transfer test
+
+**26 December 2026 UTC.** Conclude the sequence of [six archive studies](audits.md) at the [specified stopping point](local-information/plan.md#sensitivity-and-stopping). Preserve the practical failure alongside the finite information result. The same labels that train a vote can select a single judge. Treat selection as the necessary baseline for any proposal that uses more calls.
+
+**What changed.** [Stanford](local-information/README.md) confirmed the finite direction of the exploratory RewardBench 2 result after removing prior rank from the learner. Both resampling ranges for the gap included zero. Taking one top judge from earlier datasets transferred poorly. Ranks could still help given a different source, as the hindsight ceiling shows. The [logical examples](local-information/bound.md) establish that beating a rule restricted to one pattern cannot by itself justify multiple judgments. No claim that this reveals an internal model mechanism.
+
+**Next decision.** Obtain a fresh methodological and numerical audit using [the review packet](reviews/selection/README.md). Test the comparison against the closest prior work, the local feature restriction and a realistic single-judge policy. If these withstand review, the priority is a new source of independently adjudicated decisions with explicit costs and a fresh judge roster. If they do not, narrow the claim or correct the design before any new spending. Avoid searching the remaining public partitions for a stronger result. Keep model training closed and defer the paper. No findings about hiring, admission or real-world safety follow from these data.
+
 ## After the five-judge study
 
 **26 December 2026 UTC.** Keep the [three-judge](dissent/README.md) and [five-judge](monotone/README.md) studies together. They concern whether 25 trusted labels are enough to learn when to follow a minority. The [earlier work](audits.md) explains the decision context. The Qwen experiments and original held-out outcome remain separate.
