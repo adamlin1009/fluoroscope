@@ -1,5 +1,6 @@
 """Examples for five-member aggregation and the independent public score replay."""
 
+import functools
 from itertools import permutations
 from pathlib import Path
 
@@ -306,3 +307,98 @@ def test_joint_refit_matches_all_when_observed(source):
     assert {sum(2**j * int(x) for j, x in enumerate(v)) for v in p[:, 0]} <= set(
         MONOTONE
     )
+
+
+def test_exact_query_policy_and_lower_bounds(source):
+    import mono_query as q
+    from mono_rules import IDENTITY, MONOTONE
+
+    rng = np.random.default_rng(312)
+    words = np.array([[0] * 41, [31] * 41, rng.integers(0, 32, size=41)])
+    freq = q.counts(words)
+    value, table, plan = q.orders(freq)
+    assert plan.shape == (3, 81, 243)
+    assert (value[0, 0] == 3 * 82) and (value[1, 0] == 3 * 82)
+    delegation = np.isin(MONOTONE, IDENTITY)
+    for call in table.values():
+        assert np.all(call[:, delegation, :] == 1)
+        assert (call >= table["certificate"]).all()
+    assert (table["rank"][:, 0, 0] == 3).all()
+    assert (table["certificate"][:, 0] == 3).all()
+    assert np.all(value <= (table["fixed"] * freq[:, None]).sum(axis=2))
+    assert np.array_equal(q.ORDERS[0], np.arange(5))
+    assert q.fixed().shape == (120, len(MONOTONE), 32)
+    with pytest.raises(ValueError):
+        q.simulate(np.full_like(plan, q.TERMINAL))
+
+
+def test_query_against_recursion_without_pruning(source):
+    import mono_query as q
+    from mono_rules import MONOTONE
+
+    hist = np.random.default_rng(401).integers(0, 11, size=(1, 32))
+    exact, _, _ = q.policy(hist)
+    for i in (0, 1, 3, 35, 70, 80):
+        ans = q.truth(MONOTONE)[i]
+
+        @functools.cache
+        def best(words, ans=ans):
+            if len({ans[w] for w in words}) == 1:
+                return 0
+            costs = []
+            for k in range(5):
+                left = tuple(w for w in words if not w & (1 << k))
+                right = tuple(w for w in words if w & (1 << k))
+                if left and right:
+                    costs.append(best(left) + best(right))
+            return sum(hist[0, w] for w in words) + min(costs)
+
+        assert best(tuple(range(32))) == exact[0, i]
+
+
+def test_cost_ties_and_matched_cardinality(source):
+    from mono_cost import choose, matched
+    from mono_query import counts, orders
+    from mono_rules import IDENTITY, MONOTONE, empirical, indicators, placebos, shuffled
+
+    rng = np.random.default_rng(54)
+    cost = orders(counts(rng.integers(0, 32, size=(1, 50))))[0][0]
+    margins = rng.integers(-2, 3, size=(128, 15)).astype(float)
+    margins[0] = 0
+    masks = np.zeros((6, len(margins)), dtype=int)
+    masks[0] = empirical(margins, MONOTONE)
+    masks[4] = IDENTITY[1]
+    fits, num = choose(margins, cost, masks)
+    assert num[0] == 81 and MONOTONE[fits[0, 0]] == 0
+    assert MONOTONE[fits[1, 0]] == MONOTONE[fits[2, 0]] == IDENTITY[0]
+    _, perm = placebos()
+    direct, conditional = matched(margins, perm, fits[0])
+    assert np.array_equal(direct, shuffled(margins, perm))
+    for j, row in enumerate(margins):
+        pool = perm[j % 64]
+        k = int(masks[0, j]).bit_count()
+        filtered = [x for x in pool if int(x).bit_count() == k]
+        assert conditional[j] == max(
+            filtered, key=lambda x, row=row: indicators(x) @ row
+        )
+        fit = indicators(MONOTONE) @ row
+        assert fit[fits[1, j]] == fit.max()
+        assert cost[fits[1, j]] == cost[fit == fit.max()].min()
+    masks[0, 0] = 1
+    with pytest.raises(ValueError):
+        choose(margins, cost, masks)
+
+
+def test_query_cost_symmetry_and_pair_contributions(source):
+    from mono_cost import grouping, per_item
+
+    rng = np.random.default_rng(100)
+    ballots = rng.integers(0, 32, size=(18, 3))
+    costs = rng.uniform(1, 5, size=(7, 32))
+    assert np.allclose(per_item(costs, ballots), per_item(costs, 31 - ballots))
+    delta = np.array([-1, 1, -2, 3, 0, 1])
+    parts = grouping(
+        delta, np.array([True, False] * 3), np.array([True] * 3 + [False] * 3)
+    )
+    assert parts[:, 0].sum() == 6 and parts[:, 1].sum() == 3 and parts[:, 2].sum() == 2
+    assert parts[:, 3:].sum() == delta.sum()
