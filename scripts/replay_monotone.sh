@@ -46,3 +46,6 @@ if [[ "${1:-}" == "--raw" ]]; then
   check provenance --numbers
 fi
 "$py" scripts/plot_monotone.py "$out" "$out/figures"
+"$py" scripts/mono_viewer.py "$out" "$out/masks" "$out/figures/explorer.html"
+cmp "$src/figures/explorer.html" "$out/figures/explorer.html"
+echo "Verified offline vote explorer"

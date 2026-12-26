@@ -515,3 +515,17 @@ def test_direct_tallies_in_original_candidate_order(source):
     assert np.allclose(p[1], 100 * order[:, 3, 0] / 3)
     assert np.allclose(q[1], 100 * (order[:, 3, 0] == 3))
     assert np.array_equal(table[:, ::-1], 1 - table)
+
+
+def test_example_trees_preserve_cost_and_answer(source):
+    from mono_query import counts, policy, truth
+    from mono_rules import MONOTONE
+    from mono_viewer import tree, validate
+
+    hist = counts(np.array([[1, 2, 5, 9, 0, 2, 2]]))
+    _, cost, plans = policy(hist)
+    decisions = truth(MONOTONE)
+    for i in range(len(MONOTONE)):
+        validate(tree(plans[0, i], i), decisions[i], cost[0, i])
+    with pytest.raises(ValueError):
+        validate([0, [0, 1, 1], 1], decisions[0], cost[0, 0])

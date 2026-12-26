@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Five votes · Fluoroscope</title>
+<style>
+:root{--ink:#142f45;--blue:#00698a;--rust:#a84219;--weak:#486279;--bg:#f6f7f5;--line:#ccd9de;--tint:#e6f4f6;--light:#ffefe3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:0 auto;padding:0 32px 60px}
+header, .flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--weak)}
+header b{color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.05em}
+h1{font:normal clamp(30px,4vw,47px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:30px 0 10px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.03em;margin:0 0 10px}
+p{margin:0 0 12px;color:var(--weak)}.lead{max-width:780px;font-size:17px}
+label,.label{font-size:12px;font-weight:700;color:var(--weak);letter-spacing:.04em}
+button,select{font:inherit;font-size:15px;border:1px solid #9fb5c0;border-radius:7px;padding:7px 10px;color:var(--ink);background:white;cursor:pointer;min-height:40px}
+button:hover,select:hover{border-color:var(--blue);background:var(--tint)}:focus-visible{outline:3px solid #c76a33;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1.42fr .72fr 1fr;gap:18px;margin:24px 0 20px}.controls>*{min-width:0}.controls select{width:100%;margin-top:5px;font-weight:500}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:16px}.grid>*{min-width:0}
+.box,details{background:white;border:1px solid var(--line);padding:22px;border-radius:13px}
+.voter{display:grid;grid-template-columns:36px minmax(0,1fr) 79px 84px;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #dde6e9}
+.voter:last-child{border-bottom:0;padding-bottom:0}.rank{background:var(--tint);font-size:13px;border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:730;width:34px;height:34px}
+.small,.person{font-size:14px}.person{overflow-wrap:anywhere;line-height:1.4;font-weight:610}.person span{display:block;font-size:12px;color:var(--weak);font-weight:440}
+.votes{display:flex}.votes button{min-width:41px;font-weight:700;border-radius:0}
+.votes button:first-child{border-radius:7px 0 0 7px}
+.votes button:last-child{border-radius:0 7px 7px 0;margin-left:-1px}
+.votes [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.call{font-size:13px;color:var(--blue);font-weight:600;text-align:center}
+.skip .call{color:var(--weak);font-weight:400}.skip .rank{background:#eef1f1;color:var(--weak)}
+.link{color:var(--blue);border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:5px;background:transparent;white-space:nowrap}
+#result{background:var(--ink);border-color:var(--ink);display:flex;flex-direction:column;color:#fff}
+#result p,#result .label{color:#cee1ea}#outcome{font:normal 47px/1.16 Georgia,serif}
+#trace{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0}
+#trace b{font-size:14px;background:#294960;padding:7px 10px;border-radius:6px}
+#trace span{color:#b3cedc}
+#result hr{width:100%;height:1px;background:#466074;border:0;margin:6px 0 17px}
+#reason {margin:7px 0 0;color:#fff}#queryCount{font-size:20px;font-weight:650}
+#guarantee{font-size:14px}.stats{margin:24px 0 16px}.stats h2{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:9px 10px}
+th{font-size:12px;font-weight:650;color:var(--weak)}th:first-child,td:first-child{text-align:left}
+td{border-top:1px solid #dce5e9}tr.chosen{background:var(--tint)}
+.mini{width:24%}meter{display:block;width:100%;height:12px;accent-color:var(--blue)}meter::-webkit-meter-optimum-value{background:var(--blue)}meter::-webkit-meter-bar{background:#d9e6ea;border:0}
+summary{cursor:pointer;font-weight:640;line-height:1.45}details{margin-top:14px}details p{font-size:14px;margin:10px 0}footer{margin:24px 0 0;font-size:13px;color:var(--weak)}
+td button{font-size:13px;padding:5px 10px;min-height:34px}.ex{color:var(--rust);font-weight:600}
+#overall{margin-top:16px}#fitInfo{margin-top:12px;margin-bottom:0}#stats td:nth-child(1){font-weight:550}
+@media(max-width:880px){.grid{grid-template-columns:1fr}main{padding:0 20px 40px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:span 2}header{font-size:12px}}
+@media(max-width:540px){main{padding:0 12px 32px}.box,details{padding:15px 13px}.voter{grid-template-columns:32px minmax(0,1fr) 80px;gap:4px 9px}.rank{grid-area:1/1/3/2;width:31px;height:31px;font-size:12px}.person{grid-area:1/2;font-size:13px}.votes{grid-area:1/3/3/4;align-self:center}.call{grid-area:2/2;text-align:left;font-size:12px}.votes button{min-width:39px;padding:6px}.mini{display:none}th,td{padding:7px 3px;line-height:1.32}td{font-size:13px}th{font-size:11px}td button{font-size:12px;min-height:38px;padding:4px 6px}.lead{font-size:15px}.controls{gap:9px;grid-template-columns:.77fr 1.23fr}.controls select{font-size:14px;padding:6px}h1{margin-top:22px}header span{text-align:right;max-width:48%}#outcome{font-size:36px}#queryCount{font-size:16px}.link{font-size:13px}.label,label{font-size:11px}.flex{gap:6px}h2{font-size:19px}.stats th:first-child{width:45%}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Fluoroscope</b><span>Research tool &nbsp; / &nbsp; RewardBench 2</span></header>
+<h1>Which judges can change the verdict?</h1>
+<p class="lead">Try a hypothetical vote on two answers. Compare rules fitted on the same 25 labeled disagreements and see when the remaining votes stop mattering.</p>
+<noscript>Enable JavaScript to explore the saved audit. No internet connection is required.</noscript>
+<section class="controls" aria-label="Pilot settings">
+<label>Team and prior ranks<select id="team"></select></label>
+<label>Pilot draw<select id="draw"></select></label>
+<label>Decision rule<select id="rule"></select></label>
+</section>
+<section class="grid">
+<div class="box">
+<div class="flex"><h2>Set the five votes</h2><button class="link" id="swap">Swap A and B</button></div>
+<p class="small">Each number is a rank from a previous benchmark. A and B stand for any two answers.</p>
+<div id="panel"></div>
+</div>
+<div class="box" id="result" role="status" aria-live="polite">
+<div class="label">Final answer</div>
+<div class="flex"><strong id="outcome"></strong><span id="queryCount"></span></div>
+<div id="trace" aria-label="Query order"></div>
+<p id="guarantee"></p>
+<hr>
+<div class="label">Why this decision?</div>
+<p id="reason"></p>
+<p id="fitInfo" class="small"></p>
+</div>
+</section>
+<section class="stats box">
+<h2>Same team across 4,096 pilot draws</h2>
+<p class="small">Averages on 1,143 evaluation rows, each with three comparisons to the preferred answer. Changing the example votes or the displayed draw leaves these averages fixed.</p>
+<table>
+<thead><tr><th>Decision rule</th><th>Reference agreement</th><th class="mini">Mean calls out of five</th><th>Calls per pair</th></tr></thead>
+<tbody id="stats"></tbody>
+</table>
+<p id="overall" class="small"></p>
+<p id="screen" class="small"></p>
+</section>
+<details id="cases"><summary>Explore all 15 ways the minority can form</summary>
+<p>Choose a row to make those ranks vote A and all others B. “Wins” counts labels in the chosen pilot draw that favored the minority. For an unseen pattern the rule can still choose the minority.</p>
+<table><thead><tr><th>Minority ranks</th><th>Labels</th><th>Wins</th><th>Rule follows</th></tr></thead><tbody id="patterns"></tbody></table>
+</details>
+<details><summary>Reading this experiment</summary>
+<p><b>Monotone.</b> If A wins, one more vote for A cannot make it lose. We test all 81 monotone rules that respect unanimous decisions and treat answer names symmetrically. Pick the one with most correct pilot choices. Break ties by fewer minority exceptions, then the smaller pattern mask in prior-rank order.</p>
+<p><b>Cheapest in ties.</b> Among rules with the same best pilot accuracy, prefer the one requiring the fewest calls on the 588 pilot vote patterns. Keep the original priority for further ties. This variant is exploratory.</p>
+<p><b>Pick one judge.</b> Use the judge most often correct on those 25 cases, with ties going to the higher prior rank. <b>Majority.</b> Use whichever answer gets at least three votes, with no labels needed.</p>
+<p><b>Query order.</b> All four procedures stop only when every possible completion agrees. The order minimizes calls on the unlabeled pilot distribution with both answer orientations weighted equally. Skipped votes can be edited. Effects on the illustrated minority pattern can change even when the returned answer stays fixed.</p>
+<p><b>Source.</b> Fluoroscope reanalysis of AllenAI’s RewardBench 2 data and scores. The menu includes every five-member team from 11 judges and the first 12 draws per team. Only the displayed votes are hypothetical. All reported averages use archived comparisons. Agreement is specific to these references. Deployment safety remains a separate question. See the adjacent study README for methods, uncertainty and dataset attribution.</p>
+</details>
+<footer>Runs entirely offline. No model calls, telemetry or stored responses. Each team shares judges and prompts with other teams.</footer>
+</main>
+<script type="application/json" id="archive">@@ARCHIVE@@</script>
+<script>
+"use strict";
+const archive = JSON.parse(document.getElementById("archive").textContent);
+const get = id => document.getElementById(id);
+const policies = ["Monotone", "Cheapest in ties", "Pick one judge", "Majority"];
+const add = (el,tag,txt,cl) => {
+  const a = document.createElement(tag);
+  if(txt !== undefined) a.textContent=txt;
+  if(cl) a.className=cl;
+  el.appendChild(a); return a;
+};
+let votes = [1,1,0,0,0];
+const answer = x => x ? "A" : "B";
+const current = () => archive.teams[get("team").selectedIndex];
+const showing = () => current().draws[get("draw").selectedIndex];
+const rule = () => get("rule").selectedIndex;
+archive.teams.forEach((t,i)=>add(get("team"),"option",String(i+1).padStart(3,"0")+" / 462   ·   "+t.r.join("   ")));
+archive.teams[0].draws.forEach((_,i)=>add(get("draw"),"option",String(i+1)+" of 12"));
+policies.forEach(s=>add(get("rule"),"option",s));
+function setTeam(){
+  const t=current();
+  get("panel").replaceChildren();
+  t.r.forEach((rank,i)=>{
+     const row=add(get("panel"),"div",undefined,"voter");
+     add(row,"div",rank,"rank");
+     const [source,name]=archive.names[rank].split("/");
+     const person=add(row,"div",name,"person");
+     add(person,"span",source);
+     add(row,"div",undefined,"call");
+     const box=add(row,"div",undefined,"votes");
+     [1,0].forEach(value=>{
+       const b=add(box,"button",answer(value));
+       b.setAttribute("aria-label","Rank "+rank+" votes for "+answer(value));
+       b.onclick=()=>{votes[i]=value;render()};
+     });
+  });
+  get("patterns").replaceChildren();
+  archive.patterns.forEach((seats,k)=>{
+    const tr=add(get("patterns"),"tr");
+    const b=add(add(tr,"td"),"button",seats.map(i=>t.r[i]).join(" + "));
+    b.onclick=()=>{votes=t.r.map((_,i)=>Number(seats.includes(i)));render()};
+    for(let j=0;j<3;j++) add(tr,"td");
+  });
+  get("stats").replaceChildren();
+  t.stats.forEach(([p,calls],k)=>{
+    const tr=add(get("stats"),"tr");
+    add(tr,"td",policies[k]);
+    add(tr,"td",p.toFixed(2)+"%");
+    const m=add(add(tr,"td",undefined,"mini"),"meter");
+    m.max=5; m.value=calls; m.setAttribute("aria-label","Calls out of five");
+    add(tr,"td",calls.toFixed(2));
+  });
+  get("screen").textContent="To find "+t.splits+" disagreements in this pilot, the audit screened 588 pairs with all five judges. That one-time cost of 2,940 judgments is separate from the calls per new pair.";
+  render();
+}
+function traverse(node,v){
+  const list=[];
+  while(Array.isArray(node)){
+    const k=node[0]; list.push(k); node=node[v[k]+1];
+  }
+  return [node,list];
+}
+function render(){
+  const t=current(), [n,w,masks,ties]=showing(), method=rule(), mask=masks[method];
+  const [result,asked]=traverse(t.trees[mask],votes);
+  const total=votes.reduce((s,v)=>s+v,0), major=Number(total>=3);
+  const k=archive.patterns.findIndex(seats=>seats.length===Math.min(total,5-total)&&seats.every(i=>votes[i]!==major));
+  get("trace").replaceChildren();
+  asked.forEach((i,j)=>{
+    if(j)add(get("trace"),"span","→");
+    add(get("trace"),"b","#"+t.r[i]+"  "+answer(votes[i]));
+  });
+  [...get("panel").children].forEach((el,i)=>{
+    const j=asked.indexOf(i);
+    el.classList.toggle("skip",j<0);
+    el.querySelector(".call").textContent=j<0?"Skipped":"Call "+(j+1);
+    [...el.querySelectorAll("button")].forEach((b,z)=>b.setAttribute("aria-pressed", String(votes[i]===1-z)));
+  });
+  get("outcome").textContent=answer(result);
+  get("queryCount").textContent=asked.length+" of 5 queried";
+  get("guarantee").textContent=asked.length===5?"All five votes were needed in this order.":asked.length===4?"Either vote from the remaining judge gives the same answer.":"All "+(2**(5-asked.length))+" ways to fill in the skipped votes give the same answer.";
+  let text="All five judges agree. Every rule keeps the unanimous answer.";
+  if(k!==-1){
+    const ranks=archive.patterns[k].map(i=>"#"+t.r[i]).join(" and ");
+    const observed=n[k]===1?"The minority "+(w[k]?"won":"lost")+" its only pilot case with this split.":n[k]?"The minority won "+w[k]+" of "+n[k]+" pilot cases with this split.":"This split never occurred in the 25 labeled cases.";
+    text="The rule follows the "+(result===major?"majority":"minority")+". "+ranks+(archive.patterns[k].length===1?" dissents. ":" dissent. ")+observed;
+  }
+  get("reason").textContent=text;
+  get("fitInfo").textContent=method<2 ? (ties===1?"One monotone rule scored best on the pilot.":ties+" of 81 monotone rules tied for best on the pilot.") :
+    method===2?"One member decides every case after the pilot.":"The majority rule needs no pilot labels.";
+  [...get("stats").children].forEach((tr,i)=>tr.classList.toggle("chosen",i===method));
+  [...get("patterns").children].forEach((tr,i)=>{
+    const accept=Boolean(mask & (1<<i));
+    tr.classList.toggle("chosen",k===i);
+    tr.cells[1].textContent=n[i];tr.cells[2].textContent=w[i];tr.cells[3].textContent=accept?"Minority":"Majority";
+    tr.cells[3].className=accept?"ex":"";
+  });
+}
+get("team").onchange=setTeam;
+const mean=k=>archive.teams.reduce((s,t)=>s+t.stats[k][0],0)/archive.teams.length;
+get("overall").textContent="Across all 462 teams the monotone rule reached "+mean(0).toFixed(2)+"% and selecting one judge reached "+mean(2).toFixed(2)+"%. Individual teams can reverse this comparison.";
+get("draw").onchange=get("rule").onchange=render;
+get("swap").onclick=()=>{votes=votes.map(v=>1-v);render()};
+setTeam();
+</script>
+</body>
+</html>
