@@ -218,11 +218,10 @@ def intervals(part, data, out, index, sources, overall):
                             ),
                         )
                     )
-        if part == "test":
-            draws = pd.DataFrame({key: val.ravel() for key, val in sums.items()})
-            draws.insert(0, "budget", np.tile(k_values, count))
-            draws.insert(0, "rep", np.repeat(np.arange(count), len(k_values)))
-            save(draws, out, method + "_draws", compress=True)
+        draws = pd.DataFrame({key: val.ravel() for key, val in sums.items()})
+        draws.insert(0, "budget", np.tile(k_values, count))
+        draws.insert(0, "rep", np.repeat(np.arange(count), len(k_values)))
+        save(draws, out, method + "_draws", compress=True)
     summary = pd.DataFrame(rows)
     save(summary, out, "sensitivity", compress=True)
     save(pd.DataFrame(changes), out, "changes")

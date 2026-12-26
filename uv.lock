@@ -808,7 +808,9 @@ dependencies = [
     { name = "peft" },
     { name = "pyarrow" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "seaborn" },
+    { name = "threadpoolctl" },
     { name = "torch" },
     { name = "transformers" },
 ]
@@ -836,7 +838,9 @@ requires-dist = [
     { name = "peft", specifier = ">=0.22.0" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "threadpoolctl", specifier = ">=3.8.0" },
     { name = "torch", specifier = ">=2.15.0" },
     { name = "transformers", specifier = ">=5.27.1" },
 ]

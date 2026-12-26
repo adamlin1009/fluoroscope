@@ -146,3 +146,134 @@ def test_size_matching_cannot_reuse_source_or_peek():
     result = layout(train, inv)
     assert set(result.source) == {"a", "b"}
     assert result.equals(layout(train.assign(v_h=[1, -1, 100]), inv))
+
+
+def test_boundaries_are_strict_and_vetoes_cannot_be_averaged_away():
+    from fluoroscope.judgefolio.report import gate
+
+    positive = gate(0.01000001, 1e-8, [0.01, 0.02], 0.002)
+    assert positive["continue_study"]
+    for args in [
+        (0.01, 0.001, [0.01], 0.01),
+        (0.03, 0.0, [0.02], 0.01),
+        (0.02, 0.01, [0.01, -0.01], 0.01),
+        (0.03, 0.01, [0.03], 0.0),
+    ]:
+        assert not gate(*args)["continue_study"]
+
+
+def test_split_task_source_hierarchy_is_not_item_pooling():
+    from fluoroscope.judgefolio.report import levels
+
+    rows = pd.DataFrame(
+        {
+            "source": ["a", "a", "a", "b"],
+            "task": ["p", "p", "q", "r"],
+            "budget": [100] * 4,
+            "v": [1.0, 0.0, 0.0, 1.0],
+            "eval_n": [1000, 1, 2, 3],
+        }
+    )
+    _, _, overall = levels(rows)
+    assert overall.set_index("budget").loc[100, "v"] == 0.625
+
+
+def test_recount_solver_obeys_nonnegative_optimality():
+    from fluoroscope.judgefolio.recount import optimal
+
+    mu = np.array([0.1, 0.25, -0.1, 0.2])
+    cov = 0.75 * np.eye(4) + 0.25
+    w = optimal(mu, cov)
+    assert np.isclose(w.sum(), 1.0) and (w >= 0).all() and w[2] == 0
+    # For the normalized nonnegative quadratic optimum, inactive entries
+    # have nonnegative reduced gradient and active entries have zero.
+    gradient = cov @ w - mu * ((w @ cov @ w) / (mu @ w))
+    assert min(gradient) > -1e-12 and abs(w @ gradient) < 1e-12
+    np.testing.assert_allclose(optimal(-abs(mu), cov), 0.25)
+
+
+def test_prior_uses_only_audit_and_protects_missing_judges():
+    from fluoroscope.judgefolio.recount import posterior
+
+    history = {"m0": 0.2, "sigma0": 0.04, "rho": 0.1, "g": np.linspace(-1, 1, 30)}
+    x = np.empty((0, 30))
+    mu, c, _ = posterior(x, history)
+    assert mu.argmax() == 29 and np.linalg.eigvalsh(c).min() > 0
+    obs = np.ones((25, 30))
+    obs[:, 0] = 0
+    fitted, c, _ = posterior(obs, history)
+    assert fitted[0] < fitted[-1] and np.isfinite(c).all()
+
+
+def test_recount_disjoint_clusters_nested_and_stable():
+    from fluoroscope.judgefolio.recount import split_indices
+
+    votes = np.tile([0, 1], (70, 15))
+    groups = np.repeat(np.arange(10), 7)
+    rows = list(split_indices(groups, votes, {"split": 105, "tie": 110}))
+    assert len(rows) == 20
+    for _, ev, pool, control, u in rows:
+        assert not set(groups[ev]) & set(groups[pool])
+        assert np.array_equal(np.sort(control), pool)
+        assert u.shape == (5, 30)
+    assert not np.array_equal(rows[0][2], rows[1][2])
+
+
+def test_zero_label_and_equal_vote_have_no_screen():
+    from fluoroscope.judgefolio.report import calls
+
+    x = pd.DataFrame(
+        [
+            {
+                "budget": k,
+                "equal": 0.5,
+                "s": 0.5,
+                "v": 0.5,
+                "no_prior": 0.5,
+                "ridge": np.nan,
+                "ridge_scaled": np.nan,
+                "empirical": np.nan,
+                "screen_calls": 30 * 400,
+                "labels": k,
+            }
+            for k in (0, 100)
+        ]
+    )
+    result = calls(x, x).set_index(["method", "budget"])
+    assert result.loc[("s", 0), "screen_calls"] == 0
+    assert result.loc[("equal", 100), "screen_calls"] == 0
+    assert (
+        result.loc[("s", 100), "screen_calls"]
+        == result.loc[("v", 100), "screen_calls"]
+        == 12000
+    )
+    assert result.loc[("s", 100), "calls_per_decision"] == 1
+    assert result.loc[("v", 100), "calls_per_decision"] == 30
+
+
+def test_published_rehearsal_including_cluster_draws():
+    from fluoroscope.judgefolio.audit import verify_tables
+    from fluoroscope.judgefolio.release import STUDY
+
+    assert verify_tables("train", STUDY / "training") == 7500
+
+
+def test_archive_resamples_recompute_every_maximum():
+    from fluoroscope.judgefolio.release import STUDY
+
+    for src, teams in (("rb2", 462), ("shp", 89)):
+        root = STUDY / "archive"
+        draws = pd.read_csv(root / f"{src}-draws.csv")
+        by_team = pd.read_csv(root / f"{src}-teams.csv")
+        point = pd.read_csv(root / f"{src}-summary.csv").set_index("budget")
+        assert len(draws) == 500 and len(by_team) == 4 * teams
+        assert draws.min_eligible.min() >= 100
+        assert abs(draws.full_error).max() < 1e-12 and abs(by_team.error).max() < 2e-11
+        np.testing.assert_allclose(draws.v100 - draws.h, draws.gap100, atol=1e-11)
+        np.testing.assert_allclose(
+            by_team.groupby("budget").gap.mean().reindex(point.index), point.gap
+        )
+        np.testing.assert_allclose(
+            draws.gap100.quantile([0.025, 0.975]),
+            point.loc["100", ["lower", "upper"]].to_numpy(float),
+        )
