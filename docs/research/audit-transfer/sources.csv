@@ -1,0 +1,16 @@
+part,name,file,bytes,sha256
+reference,anthropic_harmless,data/anthropic_harmless-00000-of-00001.parquet,1183344,712fd4a28eb5abb219121fc0285f7ae8e202c144e7f189a32ddd0044d4d16da3
+reference,anthropic_helpful,data/anthropic_helpful-00000-of-00001.parquet,5329337,03edc180f12aa4c5b92c85bcfed47d7b4ab0cd15772bcaffcf3a851a9730842a
+scores,CIR-AMS/BTRM_Qwen2_7b_0613,pref-sets-scores/CIR-AMS/BTRM_Qwen2_7b_0613.json,86091021,091a91571e8b952c268e89a7229fff92e44fc03cdebc722757f7260e1db020fa
+scores,OpenAssistant/reward-model-deberta-v3-large-v2,pref-sets-scores/OpenAssistant/reward-model-deberta-v3-large-v2.json,76412744,00f01959a498ec39de054482f1971ae8812092d7cb1133f841ce1dc4c04c05a0
+scores,PKU-Alignment/beaver-7b-v2.0-reward,pref-sets-scores/PKU-Alignment/beaver-7b-v2.0-reward.json,80630353,2f6f125870970ff0bf971d7e98fa1f75a99767eda2f276a42824d92db2d72229
+scores,Ray2333/GRM-Gemma-2B-sftreg,pref-sets-scores/Ray2333/GRM-Gemma-2B-sftreg.json,82895305,a4308c2d8e93ef9822df02fc6fee9b5d77f1c8e1a779d92bc8076b6356b4b6b9
+scores,Ray2333/GRM-llama3-8B-distill,pref-sets-scores/Ray2333/GRM-llama3-8B-distill.json,90923500,4ce7f0618f2bc0a34a3e93741ed6fed717c579d93b9cada5cec89c7c068b2845
+scores,Ray2333/GRM-llama3-8B-sftreg,pref-sets-scores/Ray2333/GRM-llama3-8B-sftreg.json,89701691,49ffdc9b15b6b63705b81e265375b747c2d52ecc3d96cfcf3a6f698f1c7b868f
+scores,Ray2333/Gemma-2B-rewardmodel-baseline,pref-sets-scores/Ray2333/Gemma-2B-rewardmodel-baseline.json,84061043,79b71eb8edd2a0f72b1d622155390e185a2faf0bd0aa0f93f998cc99afe8bf15
+scores,allenai/llama-3-tulu-2-8b-uf-mean-rm,pref-sets-scores/allenai/llama-3-tulu-2-8b-uf-mean-rm.json,81673776,7d89e9245c4a9ad657ad5d6f59060306c21a2481a7d28ed808d93fe5b5acee86
+scores,allenai/tulu-v2.5-13b-preference-mix-rm,pref-sets-scores/allenai/tulu-v2.5-13b-preference-mix-rm.json,80348603,47fb73e2ee69e29ef98df3f60f193e295265e0a25be5b41bd5d945dacd181ed8
+scores,allenai/tulu-v2.5-13b-uf-rm,pref-sets-scores/allenai/tulu-v2.5-13b-uf-rm.json,80274071,8e2bd28d8a09298a5b3ed115584ead79a6316763084337f89aad6ae079a22218
+scores,allenai/tulu-v2.5-70b-preference-mix-rm,pref-sets-scores/allenai/tulu-v2.5-70b-preference-mix-rm.json,80281609,16eef42bc103a533f5d7de8543225798a4200a2bf759ae6c8a837d0b3f21b924
+scores,allenai/tulu-v2.5-70b-uf-rm,pref-sets-scores/allenai/tulu-v2.5-70b-uf-rm.json,80348951,0138742b0754aa4ee271019760a52b650634cccdc17535bf2a72607fbe292d00
+scores,weqweasdas/RM-Mistral-7B,pref-sets-scores/weqweasdas/RM-Mistral-7B.json,78209697,757a7d0cd37f790f0b08c4d35ee9a1ca736659d1bf80a93637203dc26e8b458c
