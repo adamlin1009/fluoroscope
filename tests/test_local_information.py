@@ -1,0 +1,94 @@
+"""Check that the local comparator can access exactly its stated information."""
+
+from itertools import combinations, product
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture(scope="module")
+def lib():
+    with pytest.MonkeyPatch.context() as patch:
+        patch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+        import info_math
+
+        yield info_math
+
+
+def test_all_votes_with_independent_ties(lib):
+    from mono_rules import GROUPS
+
+    x = np.array(list(product((0, 0.5, 1), repeat=5)))
+    y = np.ones(len(x))
+    keys, base, gain = lib.outcomes(x, y, np.arange(5)[None, :])
+    assert len(np.unique(keys)) == 243
+    for i, row in enumerate(x):
+        choices = list(product(*[(0, 1) if b == 0.5 else (int(b),) for b in row]))
+        changes = np.zeros(15)
+        score = 0
+        for votes in choices:
+            winner = int(sum(votes) >= 3)
+            score += winner
+            dissent = tuple(j for j, b in enumerate(votes) if b != winner)
+            if dissent:
+                changes[GROUPS.index(dissent)] += 1 - 2 * winner
+        assert base[i, 0] == 100 * score / len(choices)
+        np.testing.assert_allclose(gain[i, 0], 100 * changes / len(choices))
+    with pytest.raises(ValueError):
+        lib.design(x, y, np.arange(5)[None, :])
+
+
+def test_design_and_sampling(lib):
+    rng = np.random.default_rng(501)
+    y = rng.integers(2, size=101)
+    x = rng.integers(2, size=(len(y), 7))
+    teams = np.array(list(combinations(range(7), 5)))
+    codes, signs = lib.design(x, y, teams)
+    n, w = lib.totals(codes, signs)
+    _, _, gain = lib.outcomes(x, y, teams)
+    np.testing.assert_allclose((2 * w - n) * 100, gain.sum(axis=0))
+    assert np.array_equal((codes == 0).sum(axis=1), len(y) - n.sum(axis=1))
+    q = lib.law(n, w, len(y))
+    np.testing.assert_allclose(q @ lib.N, 25 * n / n.sum(axis=1, keepdims=True))
+    np.testing.assert_allclose(q @ lib.W, 25 * w / n.sum(axis=1, keepdims=True))
+    from mono_limits import distribution
+
+    for i, v in enumerate(q[0]):
+        np.testing.assert_allclose(
+            v, distribution(int(n[0].sum()), int(n[0, i]), int(w[0, i])), atol=1e-13
+        )
+    with pytest.raises(ValueError):
+        lib.law(n[:1] * 0, w[:1] * 0, len(y))
+
+
+def test_shared_oracle_maximizes_only_once_per_cell(lib):
+    q = np.zeros((2, 15, 351))
+    q[:, :, 0] = 1
+    g = np.zeros((2, 15))
+    g[0, [0, 1, 5]] = [5, -4, 3]
+    g[1, [0, 1, 5]] = [-1, 1, -5]
+    levels = lib.ceilings(g, q)
+    assert levels == {
+        "counts": 0,
+        "counts_size": 0.5,
+        "counts_ranks": 2,
+        "team_pattern": 4.5,
+    }
+    for k, v in lib.ceilings(np.stack([g] * 3), q).items():
+        assert np.array_equal(v, [levels[k]] * 3)
+    decisions = lib.local_actions(
+        q, np.zeros((15, 351)), np.stack([np.ones(351), np.zeros(351)])
+    )
+    assert not decisions["unrestricted"].any()
+    assert decisions["transfer_counts"][:, :5].all()
+    assert not decisions["transfer_counts"][:, 5:].any()
+    assert not decisions["transfer_rank"].any()
+
+
+def test_namespaces_and_priority_are_distinct(lib):
+    names = ["a/r", "a/z", "b/r", "c/r", "d/r", "e/r"]
+    choices = lib.teams(names, names[::-1])
+    np.testing.assert_array_equal(choices, [[5, 4, 3, 2, 0], [5, 4, 3, 2, 1]])
+    with pytest.raises(ValueError):
+        lib.teams(names, names[:-1])
