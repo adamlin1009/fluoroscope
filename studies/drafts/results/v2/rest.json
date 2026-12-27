@@ -1,0 +1,27 @@
+{
+  "freeze": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+  "ledger_sha256": "34ef6c8505eb9607729f99dbe8ea447fd48578d15d86752ccc64ffd3cce348c2",
+  "review_required": true,
+  "stats": {
+    "boolq": {
+      "calls": 4032,
+      "incomplete": 9,
+      "invalid_advice_pairs": 18,
+      "invalid_mistral": 48,
+      "items": 192,
+      "layout_repairs": 571,
+      "repairs": 166,
+      "repeated_calls": 21
+    },
+    "tabfact": {
+      "calls": 4032,
+      "incomplete": 4,
+      "invalid_advice_pairs": 9,
+      "invalid_mistral": 22,
+      "items": 192,
+      "layout_repairs": 161,
+      "repairs": 117,
+      "repeated_calls": 21
+    }
+  }
+}

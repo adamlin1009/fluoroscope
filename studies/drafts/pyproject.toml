@@ -1,0 +1,29 @@
+[project]
+name = "fluoroscope-drafts"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx-lm",
+    "huggingface-hub",
+    "sentencepiece",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "psutil",
+    "pyarrow>=27.0.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["reference"]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["E402"]
+

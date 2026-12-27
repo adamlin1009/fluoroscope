@@ -1,0 +1,27 @@
+{
+  "base": "unsloth/Llama-3.1-8B-Instruct",
+  "inputs": {
+    "chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b",
+    "generation_config.json": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c",
+    "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+    "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+    "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+    "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+    "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+    "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+    "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465"
+  },
+  "mlx_files": {
+    "chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "config.json": "7537af77e3e2917a110757d3a9014def744ec0b32f9ca67ee0ad555f1ae40aa4",
+    "generation_config.json": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c",
+    "model-00001-of-00002.safetensors": "bc8c4046d5da9c5af873af11a06999a2b4cf8c41759aa516383d2d92996b9301",
+    "model-00002-of-00002.safetensors": "6d4f8b90bd7188e11dbb349fa78058991fcb6c8a9b348794747d1d388f1bfaf0",
+    "model.safetensors.index.json": "ce44293cd769ecbe80965b4be307958d38a2bfe14ff58f93c471d7d48a72b5b9",
+    "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "tokenizer_config.json": "1f6384b146314fc0de1e39f48a416c406dbbb23c4ae4d7a4c456eb462931ad8b"
+  },
+  "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+}

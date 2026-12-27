@@ -1,0 +1,105 @@
+{
+  "canonical_order_at": "2026-12-27T01:05:47.758543+00:00",
+  "changed": false,
+  "conclusion": "retain_all_as_deferrals",
+  "diagnosis": "All 16 non-deliveries were from Mistral. Six were natural reviews spanning four groups. Six were unaided and four involved bare advice. Tokenizer hashes, message IDs, full source contexts, retries from the first response only, token stops, raw decoding and the strict final line parser all verified. Each call stopped normally twice. For the six natural failures, the initial responses had three missing markers, two unanchored terminal markers and one multiple-marker response. The retries produced five nonconforming final lines and one missing marker. A further layout correction after a model retry would exceed the frozen budget. These are protocol-defined response failures. Retain every case unchanged and collect the rest of pilot-1 only.",
+  "failures": [
+    {
+      "model": "mistral",
+      "rank": 6,
+      "raw_digest": "7b5678c1c667820198dce0035801d1f7835aea3943c21e9eac0ba3c12cbe3a67",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        17
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 6,
+      "raw_digest": "d4b4aa9589dbe245fdad3281a771a5061f956e0ee96c5bac590a912df171bf8b",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        17
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 15,
+      "raw_digest": "da896de8297aeb0e643ad526131a5a17d8ec7e3a3c9507c2d7467e9884cb1227",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        16,
+        16
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 15,
+      "raw_digest": "2d2adc40806fbbf1013595ef9b00e97ac8107eb82ca8c80742b654001b2d24f6",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        16,
+        16
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 12,
+      "raw_digest": "95b3273e587f2a760fa4f06cdbce6b97dbc65da3b8f365b5e4ca8c5c55d0445d",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        15,
+        28
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 13,
+      "raw_digest": "5e4f4cf08e90747205ef6502ff9ae5996fc1898be6eea1dcf38e8fc237e92860",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        41,
+        16
+      ]
+    }
+  ],
+  "format_check_sha256": "c0dd303859f02797a6f45454afca78cc70fe4105f965003157e401da4c4f281d",
+  "implementation_fault": false,
+  "original_receipt": "ffdaa12d489e7e184b66cc79fd6f5d05cdaede7cf86e213d73486c0446fb3321",
+  "reviewed_at": "2026-12-27T01:05:24.839144+00:00",
+  "reviewer": "Lead Codex, local review of masked structure and token checks",
+  "risk": "Each task has two of 24 affected groups. Decisions to defer could depend on the task, draft and latent correctness. Report complete-grid denominators, deferrals and worst-case completions. Do not extrapolate the complete-grid estimand to every source without a missingness analysis.",
+  "stage_sha256": "3e252eabab2d8279184a25ad72bd9a54a5563ea7adc1ec7eb161ae8d7a00bbd9"
+}

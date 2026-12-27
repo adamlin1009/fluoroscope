@@ -1,0 +1,35 @@
+{
+  "disjoint": 9536,
+  "gemma": {
+    "conservative_bound": 7679,
+    "limit": 8192,
+    "max_new": 80,
+    "max_static_tokens": 2817,
+    "reserve_for_drafts": 1536,
+    "wrapper": "<bos><start_of_turn>user\nXFORFLUOROSCOPETESTINGX<end_of_turn>\n<start_of_turn>model\n"
+  },
+  "llama": {
+    "conservative_bound": 7868,
+    "limit": 8192,
+    "max_new": 80,
+    "max_static_tokens": 2144,
+    "reserve_for_drafts": 1536,
+    "wrapper": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Dec 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nXFORFLUOROSCOPETESTINGX<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+  },
+  "mistral": {
+    "conservative_bound": 7638,
+    "limit": 8192,
+    "max_new": 80,
+    "max_static_tokens": 2993,
+    "reserve_for_drafts": 1536,
+    "wrapper": "<s>[INST] XFORFLUOROSCOPETESTINGX[/INST]"
+  },
+  "qwen": {
+    "conservative_bound": 5984,
+    "limit": 8192,
+    "max_new": 80,
+    "max_static_tokens": 2864,
+    "reserve_for_drafts": 0,
+    "wrapper": "<|im_start|>user\nXFORFLUOROSCOPETESTINGX<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+}

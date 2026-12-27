@@ -1,0 +1,85 @@
+{
+  "adopt_template": false,
+  "observations": {
+    "gemma": {
+      "template": {
+        "active_s": 8.471999250352383,
+        "invalid": 0,
+        "layout": 0,
+        "requests": 12,
+        "retry": 0,
+        "strict": 12
+      }
+    },
+    "llama": {
+      "template": {
+        "active_s": 5.724244709126651,
+        "invalid": 0,
+        "layout": 0,
+        "requests": 12,
+        "retry": 0,
+        "strict": 12
+      }
+    },
+    "mistral": {
+      "original": {
+        "active_s": 45.21917083254084,
+        "invalid": 0,
+        "layout": 25,
+        "requests": 72,
+        "retry": 4,
+        "strict": 43
+      },
+      "template": {
+        "active_s": 50.438141834922135,
+        "invalid": 1,
+        "layout": 0,
+        "requests": 72,
+        "retry": 2,
+        "strict": 70
+      }
+    },
+    "qwen": {
+      "template": {
+        "active_s": 10.33181449957192,
+        "invalid": 0,
+        "layout": 0,
+        "requests": 6,
+        "retry": 0,
+        "strict": 6
+      }
+    }
+  },
+  "raw_sha256": {
+    "gemma/00-template.json": "06043891ece1c67278a616c822826f3439393c1c6980acb03a32ed59c477de73",
+    "gemma/06-template.json": "b034facf94960a218454fb2c0292cf3f67eaf0bf474c5b4f29899d2cc5f6692a",
+    "llama/00-template.json": "0a645022c269aae2f75e0ac30dd33282b14b612af4a6be85bf85b63bc3ce236c",
+    "llama/06-template.json": "99689433758eb3daacd5c2c9c465ee877956e4f65c477ec9cfd38e1340e6165f",
+    "mistral/00-original.json": "20225b0848218b839de6f7e88f862ee17247e334bc6164ea40cea35effdae91a",
+    "mistral/00-template.json": "f8f0a6dd56b313fcac76883b5d54ca1157f0fc1d65f760b4bc8951122b987788",
+    "mistral/01-original.json": "21a92ef841965f8cbb604a17d52a695ce299f2c5f604e2827d9e885fdf359158",
+    "mistral/01-template.json": "c745b614b0cff808d31efeab4ca17f4691f72ddfbedb74cc023446e4f6581440",
+    "mistral/02-original.json": "9be295fb91e24360b56cc95219f547e06825c6f52b6a52651cc32280558270af",
+    "mistral/02-template.json": "43dd180af12c5b8571c4a81ecc1d6a749eeeac3e40e10a4852e588f45e97a495",
+    "mistral/03-original.json": "212ba835bc2c9b3fef2aa339cdffacc2af5c994a915f6329f983b12018d7d167",
+    "mistral/03-template.json": "4dcb6f0197f777ba8ca7fa77a334b73c16fb8809eb42a6ef6d2a75af5d4e8dd9",
+    "mistral/04-original.json": "eb2e496f5d48bec45cf7250ac3ee80f0ed78a0c6073d9610c818d6ae2979400e",
+    "mistral/04-template.json": "b4ff46e226a5240d952dd253c5bf01ba9ee5d0de778946096c620bc2326dd135",
+    "mistral/05-original.json": "0d9beb278e05b6c7ba3c77a7218409759933cbd49f14a9b8bff5118bb20bd92f",
+    "mistral/05-template.json": "c57135f4e612f1cc25f3f0e9a6d88e82ea82684f6a0efad201f3228a2bb26bdb",
+    "mistral/06-original.json": "ae72e2d914c20bf3984d43ac34cbaf90a8f85ae5d2a0cc299815b66bb630101a",
+    "mistral/06-template.json": "d09d7d08eb00b4c50e0d0f1f823d9120dcacff3542482a23e14d6b564947c7eb",
+    "mistral/07-original.json": "56a10281e3c5d6d9923335d7ad1470331b97451a04d4ecc8414cad80ffba25eb",
+    "mistral/07-template.json": "d47f6423c5bf9271da01096231f23b3620439456e196fc64cfbd56b668928e49",
+    "mistral/08-original.json": "48c8d68526e12f4f17bbc110f43e71609a9fb482baaf72d04ca0054419347c3e",
+    "mistral/08-template.json": "512a0bb48e3591c38f8995b6d0adf5b4043e979a7644e9be9eb4e727b642eabb",
+    "mistral/09-original.json": "9e27ed76dfd98699b19c70941800a13ed8359eb92b14c241a2410f0fb7a75e1d",
+    "mistral/09-template.json": "d74064b59e548295f00531fcef497c0b3db83b7ac0a8104c6ad6a4a97d4796b4",
+    "mistral/10-original.json": "5b691d1df027804a42ed5c82df2e5920103089672f6804c240543b10bd89e5c3",
+    "mistral/10-template.json": "98a7ebb9457b68ed19c00ea16484422631592c1e8f894023e34b028159ed6c88",
+    "mistral/11-original.json": "5c52492b16dd810a04b3893bc1d0210f148e452ace2fd4dc58765327254f651a",
+    "mistral/11-template.json": "f84b63125f093cabe28caa22063508aede55cc1b0df61232fbcadcc4e6a68ce9",
+    "qwen/00-template.json": "b22f11b691f164350830659ac683a133a4e75bd2c450a66d35a0b50dc3148839",
+    "qwen/06-template.json": "38c327cd90e5cb2c745fa578935dd3b03e3c955073726db45e36cd57a53a6991"
+  }
+}

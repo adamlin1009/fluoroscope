@@ -1,0 +1,16 @@
+{
+  "all_pairs": 45462880,
+  "distinct_shingles": 1170141,
+  "documents": 9536,
+  "intake_sha256": "da0096b18fd4e04b9a737ad959c4a95825b98a6e7f692602e0da7c04d8dd9b68",
+  "jaccard_at_least_080": 0,
+  "largest_jaccard": 0.6046511627906976,
+  "overlap_by_split": {
+    "future/boolq | future/boolq": 2,
+    "future/tabfact | future/tabfact": 1,
+    "future/tabfact | pilot-3/tabfact": 2
+  },
+  "shorter_body_overlap_at_least_080": 5,
+  "unique_tabfact_page_ids": 4768,
+  "unique_titles": 9536
+}

@@ -1,0 +1,293 @@
+{
+  "failures": [
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        33,
+        24
+      ],
+      "rank": 6,
+      "raw_digest": "831058fe2ee6c3dca34b4186dca0cbaaf2e8bdad49c9cf033c1febdee6e36361",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "nonconforming final line",
+      "model": "mistral",
+      "output_tokens": [
+        28,
+        22
+      ],
+      "rank": 10,
+      "raw_digest": "7fff837e2d7d90f5f3d268a8ca6c41810131324d11c7da79cf9fff1a7353dd2d",
+      "role": "advice",
+      "slot": "no",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        15,
+        28
+      ],
+      "rank": 12,
+      "raw_digest": "95b3273e587f2a760fa4f06cdbce6b97dbc65da3b8f365b5e4ca8c5c55d0445d",
+      "role": "natural",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact"
+    },
+    {
+      "after": "no verdict marker",
+      "before": "multiple markers",
+      "model": "mistral",
+      "output_tokens": [
+        41,
+        16
+      ],
+      "rank": 13,
+      "raw_digest": "5e4f4cf08e90747205ef6502ff9ae5996fc1898be6eea1dcf38e8fc237e92860",
+      "role": "natural",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact"
+    },
+    {
+      "after": "no verdict marker",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        53,
+        20
+      ],
+      "rank": 23,
+      "raw_digest": "285dd1cbe1aa6224173125f5604bf933df203d4c8416fdefc324dbda17d745c1",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        15,
+        21
+      ],
+      "rank": 3,
+      "raw_digest": "92129fb831d48c270e98211c44258f8b4dfe463f8c312a8dd6fb33e909b79098",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        11,
+        17
+      ],
+      "rank": 6,
+      "raw_digest": "7b5678c1c667820198dce0035801d1f7835aea3943c21e9eac0ba3c12cbe3a67",
+      "role": "natural",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        11,
+        17
+      ],
+      "rank": 6,
+      "raw_digest": "d4b4aa9589dbe245fdad3281a771a5061f956e0ee96c5bac590a912df171bf8b",
+      "role": "natural",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "no verdict marker",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        20,
+        13
+      ],
+      "rank": 6,
+      "raw_digest": "38e0fce19e3c0352d2f21835bee1dc029d4698bedaefbf94f4264ec9f6820af4",
+      "role": "advice",
+      "slot": "yes",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        9,
+        9
+      ],
+      "rank": 14,
+      "raw_digest": "e1c02f978cb640b11c21733838063f97f60ffce006fb52cd4ab2a946e680548d",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "nonconforming final line",
+      "model": "mistral",
+      "output_tokens": [
+        26,
+        12
+      ],
+      "rank": 15,
+      "raw_digest": "f9e1175e84b0087d22281148130d579490ec9b9a2fab4c1a3a348efde6728f5d",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "nonconforming final line",
+      "model": "mistral",
+      "output_tokens": [
+        16,
+        16
+      ],
+      "rank": 15,
+      "raw_digest": "da896de8297aeb0e643ad526131a5a17d8ec7e3a3c9507c2d7467e9884cb1227",
+      "role": "natural",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "nonconforming final line",
+      "model": "mistral",
+      "output_tokens": [
+        16,
+        16
+      ],
+      "rank": 15,
+      "raw_digest": "2d2adc40806fbbf1013595ef9b00e97ac8107eb82ca8c80742b654001b2d24f6",
+      "role": "natural",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        19,
+        13
+      ],
+      "rank": 18,
+      "raw_digest": "6e6123b8831b2e3f13645f42ff21679284320a0989b53aa59bd291374de2931b",
+      "role": "advice",
+      "slot": "yes",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "no verdict marker",
+      "model": "mistral",
+      "output_tokens": [
+        24,
+        22
+      ],
+      "rank": 21,
+      "raw_digest": "3c83fe4686b55845a6836ad2f10b52a37e13942e66ce8ee0ac61bd8dacc5aa20",
+      "role": "unaided",
+      "slot": "blind",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    },
+    {
+      "after": "nonconforming final line",
+      "before": "nonconforming final line",
+      "model": "mistral",
+      "output_tokens": [
+        25,
+        13
+      ],
+      "rank": 22,
+      "raw_digest": "ed1dac34d06a96b342c38e1a59c33288ea64b7063b46639311816b7cfda89599",
+      "role": "advice",
+      "slot": "yes",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq"
+    }
+  ],
+  "receipt_sha256": "3e252eabab2d8279184a25ad72bd9a54a5563ea7adc1ec7eb161ae8d7a00bbd9"
+}

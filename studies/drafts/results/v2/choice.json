@@ -1,0 +1,28 @@
+{
+  "access_receipt": "03d2f80b1877d1a4ccd76b2e0cc2e3b6c22eb4dd6736483c257aca1fc88ba6c4",
+  "counts": {
+    "boolq": [
+      162,
+      176,
+      150
+    ],
+    "tabfact": [
+      121,
+      142,
+      119
+    ]
+  },
+  "equal_mean": [
+    0.7369791666666667,
+    0.828125,
+    0.7005208333333333
+  ],
+  "roster": [
+    "llama",
+    "gemma",
+    "mistral"
+  ],
+  "selected": "gemma",
+  "selected_at": "2026-12-27T03:02:08.580237+00:00",
+  "sizes_sha256": "38e33d0d62766f44c579ab16ebd5c39206276870ab3532a5177e6bc836424546"
+}

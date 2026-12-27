@@ -1,0 +1,18 @@
+{
+  "qwen": [
+    "Qwen/Qwen3-8B",
+    "b968826d9c46dd6066d109eabc6255188de91218"
+  ],
+  "llama": [
+    "unsloth/Llama-3.1-8B-Instruct",
+    "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+  ],
+  "gemma": [
+    "unsloth/gemma-2-9b-it",
+    "fc7d4737cda11c3a19af2b722319e846670b4d89"
+  ],
+  "mistral": [
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  ]
+}

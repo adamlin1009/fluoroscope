@@ -1,0 +1,3 @@
+# Routing ballots and per-call traces stay in the private replay kit.
+results/*/*.blind.jsonl
+results/*/call_trace.csv

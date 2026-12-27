@@ -1,0 +1,27 @@
+{
+  "base": "unsloth/gemma-2-9b-it",
+  "inputs": {
+    "config.json": "7b881c1a317cc0ff34d36efdbd3668c10a2e7e6d5acae600a07f62bdd74d2cf8",
+    "generation_config.json": "4ebdb5448f194666939265b988d4e8f6437d970dcb271e6f3133ccb70df22798",
+    "model-00001-of-00004.safetensors": "a0d4eb4fcbddfe01b0dc7a58386a3980826ededaf0ecd67d1ef38995b89615ba",
+    "model-00002-of-00004.safetensors": "712a589c333f49f7b6f3870838a9e0ab4b3c0260abd5130e8c54316e6c99640b",
+    "model-00003-of-00004.safetensors": "5a9f84eb9846840802200c6502ccaaebf0a146ee89dcb8822fab795c392dd667",
+    "model-00004-of-00004.safetensors": "3349b4960bbc0bf7e47a624e5c520881adb06e2da4bda6ed14b51c7f647fe26c",
+    "model.safetensors.index.json": "c38b39b80b2d7aa422464a9b816af4c30d2177e471b89e5325df1336a23ad284",
+    "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+    "tokenizer.json": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922",
+    "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+    "tokenizer_config.json": "e5ac0f1cfb5f450763d368edacbb2448a3c02c8d8f7f98d963a820751fb0ddc3"
+  },
+  "mlx_files": {
+    "chat_template.jinja": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+    "config.json": "138e20ef80a1efbede8c9a3ea41e6894d30667a6161b4d6da200ba2e3cf425b5",
+    "generation_config.json": "4ebdb5448f194666939265b988d4e8f6437d970dcb271e6f3133ccb70df22798",
+    "model-00001-of-00002.safetensors": "e77a627978abe321600a4bf90904408c24bba5797ef1bdc4c68a78a1d7119af8",
+    "model-00002-of-00002.safetensors": "63ae3ef3692403b8a30657bbd36714d1933c6db9ffdb9955c4eb7daf146a1427",
+    "model.safetensors.index.json": "eb09228f16e5b093cd6a5f4b17da0120939cc652ac245a8af36ef2b526c77db2",
+    "tokenizer.json": "487cee8724215dcd2dde8888539e8b1bf844ceb5dbbe27f7845abda69eeb060f",
+    "tokenizer_config.json": "574aa7a1cb2d859534e54c1e9cdcff027a694aadddec85001fe8bf9f070a281a"
+  },
+  "revision": "fc7d4737cda11c3a19af2b722319e846670b4d89"
+}

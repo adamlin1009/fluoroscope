@@ -1,0 +1,47 @@
+[
+  {
+    "intersection": 52,
+    "left": "16e1fd0dcdc7c79c0de74309922a88c853cc61cee866698511f588c7d5e40e55",
+    "left_split": "future/tabfact",
+    "right": "9f18fde67b29eb51f5cd527b1c504765f82c9055323571970a26ef02d6cb67cb",
+    "right_split": "pilot-3/tabfact",
+    "smaller": 52,
+    "union": 368
+  },
+  {
+    "intersection": 23,
+    "left": "578b93514222ccbdbe9a10158c0e00a6655fb4a9fb72fe85f7cd99f83cb5fa6a",
+    "left_split": "future/boolq",
+    "right": "2abc89d15b95421cd1a657f1e2069fa5a4fac4eb6f29bf0435d0f5ec41ca1296",
+    "right_split": "future/boolq",
+    "smaller": 26,
+    "union": 47
+  },
+  {
+    "intersection": 19,
+    "left": "bd2032aa0fead21db564e9b9727fc67c8f747423337eec31ff4a826e75c80e6c",
+    "left_split": "future/boolq",
+    "right": "b29791f7985d83a7caaea2759eae4a5294d5d4ca8227cca159009b5890e1d1be",
+    "right_split": "future/boolq",
+    "smaller": 19,
+    "union": 109
+  },
+  {
+    "intersection": 81,
+    "left": "bd20a78b2d455ded2a11d7808eb3231f30a8c838b362e8572fc2437e1550d216",
+    "left_split": "future/tabfact",
+    "right": "ee75918bf48d6608092722d08b51dfaf3765c53ac7aa8b44231496fd0b83b784",
+    "right_split": "future/tabfact",
+    "smaller": 91,
+    "union": 234
+  },
+  {
+    "intersection": 42,
+    "left": "d034fea91260925ca427d88fe0f32602e973e581a5c5778031bf7d61a4788a1b",
+    "left_split": "future/tabfact",
+    "right": "9f18fde67b29eb51f5cd527b1c504765f82c9055323571970a26ef02d6cb67cb",
+    "right_split": "pilot-3/tabfact",
+    "smaller": 46,
+    "union": 372
+  }
+]

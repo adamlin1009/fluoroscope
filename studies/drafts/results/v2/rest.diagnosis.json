@@ -1,0 +1,403 @@
+{
+  "changed": false,
+  "conclusion": "retain_all_as_deferrals",
+  "diagnosis": "All 70 invalid calls were Mistral responses. The 26 missing natural reviews affected four TabFact and nine BoolQ groups. Another 17 unaided calls and 27 verdict-only calls were invalid. Both attempts in every failed call reached normal stop tokens. Reconstructed message IDs matched the recorded hashes, source contexts were complete and token decodes matched. For natural failures the final retry had 19 nonconforming final lines, six missing markers and one marker before the final line. All exhausted their allowed retry. Accept the resulting deferrals under the existing rule.",
+  "failures": [
+    {
+      "model": "mistral",
+      "rank": 6,
+      "raw_digest": "7b5678c1c667820198dce0035801d1f7835aea3943c21e9eac0ba3c12cbe3a67",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        17
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 6,
+      "raw_digest": "d4b4aa9589dbe245fdad3281a771a5061f956e0ee96c5bac590a912df171bf8b",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        17
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 15,
+      "raw_digest": "da896de8297aeb0e643ad526131a5a17d8ec7e3a3c9507c2d7467e9884cb1227",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        16,
+        16
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 15,
+      "raw_digest": "2d2adc40806fbbf1013595ef9b00e97ac8107eb82ca8c80742b654001b2d24f6",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        16,
+        16
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 24,
+      "raw_digest": "4ad8abbf7281e5d7f7a3bb605f9f69b0feb333f839cfe8c8278159f750106b4d",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        15
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 24,
+      "raw_digest": "3931af04d711ee9555cc53c774755efdeea7c56331c34c810d558b1cb65be33a",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        11,
+        15
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 31,
+      "raw_digest": "1df6967144b6fc6bc39df7347e61cf842f5aa50e1d40c03a81b77b0f55257043",
+      "slot": "d0",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        29,
+        22
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 31,
+      "raw_digest": "1910dba9c4e37600aebd3a75e015d78040bc864d4c5ad9744acb0ebc115878d8",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        29,
+        22
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 31,
+      "raw_digest": "dae5d0a39bece0e2c85abe294fb14bc03bab1775905c4b5551f3b81ebee83376",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        29,
+        22
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 48,
+      "raw_digest": "f930d71c774d9cacc52b7ccc43b7a3510fea81fabe417de98ef4050eb29bce65",
+      "slot": "d0",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        7,
+        10
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 48,
+      "raw_digest": "d7aa517246e9eed232ff80b0b98c105453982bb8ed81eb421865f894888d3e86",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        7,
+        11
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 48,
+      "raw_digest": "607bb9418bd93712a89db621f6b8ee4efabb0501178377aaa1bf29e0c27de663",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        7,
+        10
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 85,
+      "raw_digest": "8da0b4cf0cd5d396b418fab3597afaf5983494ddc25b5aa34d93bccfacccff0e",
+      "slot": "d0",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        12
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 85,
+      "raw_digest": "b1a71ec9e60e2bae3dac46c396430b8086a160ecff27e7da6f1d4a46b429d5f8",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        12
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 85,
+      "raw_digest": "af0c3a2e4e1934139269274218d7013faa85b9697b5a6a5ec8b3de74a10c9479",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        12
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 88,
+      "raw_digest": "255f00934dbf02612f0a5268e2fdb031f17498f6d63350ec01368b25c61db828",
+      "slot": "d0",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        15
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 88,
+      "raw_digest": "e888268d66000e253b28e35d65c6fec664e9b3bb0105edf66f2bd7241d8f5c0f",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        15
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 88,
+      "raw_digest": "bd8689a9983c0a85e3de393c0261f8585588efee8789cbcede8bc83c11dba73d",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        6,
+        15
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 128,
+      "raw_digest": "f69fa89ca4be604d951601b070f9ce53c62aa0e81ebc13f8332ac4e54e974736",
+      "slot": "d0",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        38,
+        21
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 128,
+      "raw_digest": "6653b69bb507d09643f41a4b074300e7cf4d031ddae6bbb34445bb8ccd16d20a",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        38,
+        21
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 156,
+      "raw_digest": "5b77be8b5c5cd99f533ebbd0b6e81bc9d1c4920c45f8028a34d00423172a2006",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "boolq",
+      "tokens": [
+        14,
+        17
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 12,
+      "raw_digest": "95b3273e587f2a760fa4f06cdbce6b97dbc65da3b8f365b5e4ca8c5c55d0445d",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        15,
+        28
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 13,
+      "raw_digest": "5e4f4cf08e90747205ef6502ff9ae5996fc1898be6eea1dcf38e8fc237e92860",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        41,
+        16
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 78,
+      "raw_digest": "81ffee791dd4ea9db3bcf61420b36eeff0a7c51ef2e946565e9599b2e23f0bf4",
+      "slot": "d1",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        23,
+        21
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 78,
+      "raw_digest": "22ad7171246983e03bfaad2e1d46ff248b66f3c898e3e17861187f366387d48a",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        23,
+        21
+      ]
+    },
+    {
+      "model": "mistral",
+      "rank": 169,
+      "raw_digest": "62ea2402245b214b310610a846ca05ad00dee2df89436c803e99f3e96374a509",
+      "slot": "d2",
+      "stop": [
+        true,
+        true
+      ],
+      "task": "tabfact",
+      "tokens": [
+        17,
+        14
+      ]
+    }
+  ],
+  "format_check_sha256": "833a01ef8b59b0fd145a0ea6d5b47488c9d3c461e7a43c14c8dcd62d899bfd5c",
+  "implementation_fault": false,
+  "reviewed_at": "2026-12-27T03:01:57.070772+00:00",
+  "reviewer": "Lead Codex, local review of masked structure and token checks",
+  "risk": "The rate of incomplete grids differs across tasks. Excluding difficult responses could change the mix of cases. Report the realized complete counts and missing-vote bounds. Apply the existing rule that an invalid unaided response is wrong for reader selection. Preserve the gap between planned and usable cases. No additional retries.",
+  "stage_sha256": "941eccfa3399998d8b2485edd1815a512047fb393e27be922d251fb58a100b72"
+}

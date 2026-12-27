@@ -1,0 +1,57 @@
+{
+  "freeze": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+  "recorded_before_label_access": "2026-12-27T03:01:59.245717+00:00",
+  "results": {
+    "boolq": {
+      "ballots_checksum": "0998afe1002e367d4a80d41e37a03a5ccbc514b0851439367c61d19838d721c1",
+      "plan": {
+        "approx_mde_pp_at_pilot_completeness": 0.8447802098837361,
+        "approx_mde_pp_at_plan": 0.8244725931576966,
+        "at_least_two": 0,
+        "capped": false,
+        "complete": 183,
+        "groups": 192,
+        "nonzero_complete": 0,
+        "pilot_absolute_effect_ceiling_pp": 0.1736111111111111,
+        "pilot_rms_upper": 0.10194431435207642,
+        "planned_after_cap": 1200,
+        "requested_fresh_groups": 1200,
+        "varying_readers": [
+          163,
+          20,
+          0,
+          0
+        ]
+      },
+      "reference_checksum": "465ddab08aa2c7a92ebb280b74dfd1a486a48ebd46d8575d0a79d7fc35a6cd99",
+      "roster_checksum": "13d5cd3fee140b3663f5e4d31ac4ee3eac0e5f5727574e70ed01f5d020182dc2",
+      "size": 1200
+    },
+    "tabfact": {
+      "ballots_checksum": "2355812c137bd5ae6ca87d261661eb9b2a68c3bc6a023b6714c41ad1ff925708",
+      "plan": {
+        "approx_mde_pp_at_pilot_completeness": 0.9872815811897365,
+        "approx_mde_pp_at_plan": 0.9767720752277481,
+        "at_least_two": 20,
+        "capped": false,
+        "complete": 188,
+        "groups": 192,
+        "nonzero_complete": 18,
+        "pilot_absolute_effect_ceiling_pp": 3.3854166666666665,
+        "pilot_rms_upper": 0.14375198770610342,
+        "planned_after_cap": 1700,
+        "requested_fresh_groups": 1700,
+        "varying_readers": [
+          138,
+          30,
+          15,
+          5
+        ]
+      },
+      "reference_checksum": "86edef990c2baaf61541ef0d8a465cab4211119248cbe4e347cbd81addf51473",
+      "roster_checksum": "e9b2a654a86c3d513c9d97815632bcef500514fdba02c0de17988d0e812e3ba8",
+      "size": 1700
+    }
+  },
+  "stage": "941eccfa3399998d8b2485edd1815a512047fb393e27be922d251fb58a100b72"
+}

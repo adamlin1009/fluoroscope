@@ -1,0 +1,13 @@
+{
+  "criteria": "72 per arm on invented Mistral items. Require >=10 percentage points strict improvement, no greater retry or invalid count, and no invalid calls for the other roles on invented items 0 and 6.",
+  "files": {
+    "engine.py": "8a7065f30999c5620e4374954c43d0ce18b1602d6d1cdea7eb8faa20f731ee0f",
+    "format_trial.py": "dfaf0d4278e5b8de7f129b1bfca52f2fc7bc311d5b170bf7f55f48078485de50",
+    "formatting.py": "6988c87d31ec39e0d7196f9a55e0142b36d1bd8bb59e2898e6c2881d47057c02",
+    "models.json": "d5e72f247d058af430bc9d03699b96acd5ab1421e55c497c8110cd7feb8ac9c6",
+    "prompts.py": "6b8bcb66f4849cdfc06da086508f4a8f3107689823d1b3ed2f0bdfdef33412a9"
+  },
+  "original": "Use exactly two lines. Give one short reason in at most 12 words on the first line. On the last line write exactly VERDICT YES or VERDICT NO. No other text.",
+  "template": "Use exactly two lines. Replace {reason} with at most 12 words and {answer} with YES or NO. No other text.\nReason: {reason}\nVERDICT {answer}",
+  "timestamp": "2026-12-27T00:19:36.969117+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "archive": "0468a0b23f456e83e2c22370375e0fc4d5d9e15a9de83804cd12758119e318ff",
+  "batches": "be64d1163029a62908da2313eba5e1ae85b1267d24a3d13c23ec335cb92e140d",
+  "count": 200,
+  "formats": {
+    "gemma": {
+      "invalid": 0,
+      "model_retries": 0,
+      "requests": 285
+    },
+    "llama": {
+      "invalid": 0,
+      "model_retries": 0,
+      "requests": 285
+    },
+    "mistral": {
+      "first_marker_first": 21,
+      "first_one_line": 87,
+      "first_other": 8,
+      "invalid": 32,
+      "model_retries": 116,
+      "requests": 285,
+      "retry_one_line": 26,
+      "retry_other": 6
+    },
+    "qwen": {
+      "first_marker_first": 10,
+      "first_one_line": 1,
+      "invalid": 3,
+      "model_retries": 11,
+      "requests": 144,
+      "retry_one_line": 3
+    }
+  },
+  "repeated": {
+    "avg_seconds_per_case": 6.456013880146202,
+    "calls_per_second": 0.9100042393135245,
+    "capped": 0,
+    "case_s": 51.648111041169614,
+    "cases": 8,
+    "failed": 3,
+    "generated": 939,
+    "layout_only": 0,
+    "logical_input": 23552,
+    "maximum_live_swap_gib": 1.84490966796875,
+    "maximum_prompt_tokens": 883,
+    "median_seconds_per_case": 5.434775353875011,
+    "metal_peak_gib": 13.683649640530348,
+    "output_tokens_per_second": 18.18072299394467,
+    "p95_seconds_per_case": 11.866231709253043,
+    "padded": 155,
+    "prefill_s": 11.697834706865251,
+    "process_peak_rss_sampled_gib": 7.6816558837890625,
+    "repairs": 5,
+    "requests": 42,
+    "unique_input": 6796
+  },
+  "seal": "8fe37952b8a207588cfabf5157c5d0cf0876d7eb5f0cb85add64d1b5ee48053f",
+  "technical": "f4fc62d7747ba6e14699ad948c990e61b1328ba1e90cc97ec45c73a1f560fe7e",
+  "timing": "f5bc193f75de9bafaad52adab9336b4405764975748ef25e8ca77b5a2fcc85c6"
+}

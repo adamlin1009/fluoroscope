@@ -1,0 +1,112 @@
+{
+  "origin": {
+    "boolq_training_sha256": "cc7a79d44479867e8323a7b0c5c1d82edf516ca34912201f9384c3a3d098d8db",
+    "google_parquet_sha256": "4f028e992c0bd4df30b9f056f4946b64f5c23028034ff0ed5ea467d8538cc623",
+    "training_blob_count": 13184,
+    "training_blob_ids_sha256": "954196a0891bc6f7e45c41ea5858e9499df66ddc2857ece75c1eb7552f0330c3",
+    "urls": {
+      "boolq.jsonl": "https://raw.githubusercontent.com/byeongkeonLee/boolq_dataset/484f0c423449b85a0453cbe5226b7a4081441f74/train.jsonl",
+      "boolq.parquet": "https://huggingface.co/datasets/google/boolq/resolve/35b264d03638db9f4ce671b711558bf7ff0f80d5/data/train-00000-of-00001.parquet",
+      "checksums.tsv": "https://raw.githubusercontent.com/tensorflow/datasets/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/bool_q/checksums.tsv",
+      "tabfact.zip": "https://codeload.github.com/wenhuchen/Table-Fact-Checking/zip/2ab782ba42b5808076ac91fec846473aa5315a79",
+      "tree.json": "https://api.github.com/repos/wenhuchen/Table-Fact-Checking/git/trees/2ab782ba42b5808076ac91fec846473aa5315a79?recursive=1"
+    }
+  },
+  "report": {
+    "corpora": {
+      "boolq": {
+        "cross_task_excluded": 51,
+        "eligible_groups": 6572,
+        "eligible_items": 9375,
+        "groups_with_no_eligible_item": 1,
+        "items": 9427,
+        "length_or_control_excluded": 1,
+        "max_task_weighted_bytes": 5118,
+        "sources_before_grouping": 9427
+      },
+      "tabfact": {
+        "cross_task_excluded": 403,
+        "duplicate_task_excluded": 227,
+        "eligible_groups": 8152,
+        "eligible_items": 86761,
+        "groups_with_no_eligible_item": 34,
+        "items": 87717,
+        "length_or_control_excluded": 326,
+        "max_task_weighted_bytes": 5552,
+        "sources_before_grouping": 12390
+      }
+    },
+    "groups": 14794,
+    "merges": {
+      "body": 30,
+      "near": 13,
+      "title": 6980
+    },
+    "mixed_groups": 35,
+    "shared_normalized_titles_before_filter": 35,
+    "tabfact_missing_caption_items": 4566,
+    "tabfact_missing_caption_tables": 792
+  },
+  "splits": {
+    "future/boolq.jsonl": {
+      "inputs_sha256": "452c924a8503575694930c2ea43083ecfff82c8ead64249067920d04b94de2dc",
+      "items": 4000,
+      "keys_sha256": "0ae11f51f6a006a0fc8f19ba2af2937d995f099eb2334b7404349eb6c4b4cadb",
+      "roster_sha256": "38e19d7fdce59ab2082e27705667bd7b970a1189cc228092b124db762536ffda"
+    },
+    "future/tabfact.jsonl": {
+      "inputs_sha256": "3fa8cb32e8f3cee9e38fe2948eff9422d6ce64101ee07130918403b7175ee9f0",
+      "items": 4000,
+      "keys_sha256": "794e846008e95b8bd44897632c1ddd348ba223bf3e26046fca783cff61dd7d48",
+      "roster_sha256": "8d3f02de593b7a4b8c44bc02ce7e47d4040a98bf3ddd76b706031c2684b18ae4"
+    },
+    "pilot-0/boolq.jsonl": {
+      "inputs_sha256": "7fff756fc0136be9ebf070c440512b8061b45eab84694900fe951b042045f55d",
+      "items": 192,
+      "keys_sha256": "80ba942c0982c312c2b7d1356048d898ea604470c9348375bb6d90cd07315f81",
+      "roster_sha256": "4f03924bdb36f9aafb9f1e072bb5a4d4234d656f99c33eb35e5a5b2db057e37a"
+    },
+    "pilot-0/tabfact.jsonl": {
+      "inputs_sha256": "ad8f7a9629e43fbeeeaf6e6c591de55e3f4c1c42c0a4b84b6abb98f34cc6f82a",
+      "items": 192,
+      "keys_sha256": "c04e9978b5542b5c7c01814d034f5d18e5a9b2a1f0396716fdc81edb48e6f39f",
+      "roster_sha256": "dbb0b5c23ebf5e95e044f1ca5e36e1e02fdc3427d7864b6f6d7363b8bed1d2b3"
+    },
+    "pilot-1/boolq.jsonl": {
+      "inputs_sha256": "2372496a9c16656f20ed2ea7121c4c7dff5cd8bf037b4abf30eb4083f627b006",
+      "items": 192,
+      "keys_sha256": "0514cbbeb9323c436ebc2c5292a8acc5587efc7aeab3a84913b2c1cb47c77102",
+      "roster_sha256": "de9c11d893b8145adbe86f3be24a141526e1dc50bccf709a9cd21342d52bc320"
+    },
+    "pilot-1/tabfact.jsonl": {
+      "inputs_sha256": "19f6ee88c844e573c4261ef4737359413eb01c4bd76e2745bd8678fa4ed17ac0",
+      "items": 192,
+      "keys_sha256": "d774d0474cb1480d96cb6c9205f49eb93db1079e8dd27f117146f35fdd0eb3d3",
+      "roster_sha256": "5c5e673bac33ed36cca28af21ec1801fc6541c630f08686b3b81388514363111"
+    },
+    "pilot-2/boolq.jsonl": {
+      "inputs_sha256": "b9929ad819cc9150bf131a406f9d1fbae938dfa2a87f946238dae876270ffce7",
+      "items": 192,
+      "keys_sha256": "1480755b7bc1011fdb8319156768fcc0b292b1c69b9007b51fad84cb10a4e5d9",
+      "roster_sha256": "f123b04879db3ce050a04a4d86e63f1660aa4237ce22d82f81e92351cecb7fad"
+    },
+    "pilot-2/tabfact.jsonl": {
+      "inputs_sha256": "ab2a6b53223dd1310e79e434d62b99534b0c774d2d140b5c3d2e44a945b9fd9c",
+      "items": 192,
+      "keys_sha256": "777633e8dd6432a9a257c3ac4316477757ec8d51a60e756068a80917ddfe340c",
+      "roster_sha256": "5ec908746a902516c860d6c236d5daeddbdfa498cf893bbfbe1e0b00a0070957"
+    },
+    "pilot-3/boolq.jsonl": {
+      "inputs_sha256": "0a782809aa2cf910817fd99c91e54711bbd60d7841b95722f352fd5c15d49d5e",
+      "items": 192,
+      "keys_sha256": "6dfad05c6aef1f360a7a7c7eeb5d74ea4df6ecea7c36bd7b347741d2b89ea7bc",
+      "roster_sha256": "b9ee45414afcfe3f03e25a41c3c485c61d775298abd4ddd72b7a1d2bdf0e07c8"
+    },
+    "pilot-3/tabfact.jsonl": {
+      "inputs_sha256": "8d3c9fa970d41f405a4dfa2607d26e63ed07e45c662fe28bd47c731d53c2cc94",
+      "items": 192,
+      "keys_sha256": "ecad2c19c211d16c529e9ad247242bc7ec029b1159ea7661543a933b78e30284",
+      "roster_sha256": "a1431a692af0037ac1e826ad499f5014c4717e8798190d5e5a739cb363d718ba"
+    }
+  }
+}

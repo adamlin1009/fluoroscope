@@ -1,0 +1,11 @@
+{
+  "approx_mde_pp_at_plan": 0.9767720752277481,
+  "capped": false,
+  "complete": 188,
+  "groups": 192,
+  "pilot_absolute_effect_ceiling_pp": 3.3854166666666665,
+  "pilot_rms_upper": 0.14375198770610342,
+  "planned_after_cap": 1700,
+  "qualification": "Planning only. Check eligible groups and actual compute. Do not extrapolate the finite ceiling.",
+  "requested_fresh_groups": 1700
+}
