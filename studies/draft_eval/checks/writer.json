@@ -1,0 +1,28 @@
+{
+  "blocks": 47,
+  "checks": {
+    "attempts": 8707,
+    "env": "72cb04818bfe692dd84a0a9792bbe7006dc1c2365f45f838a1d8992b85db3baf",
+    "input_sha256": "e3e641c0fde5e17ce5191d5fd0c2b6de32ffe5a1b3cda65040507cf874bcf519",
+    "items": 2900,
+    "job": "e2eddff1b523434c9fe089e3e1add8d3bd7bbbafa47c5a9a824c35099fd2a25c",
+    "run": "44dc8a8875dc2d0bed86e784f6a183bb5731a5c82208161d515145f52fa10546"
+  },
+  "elapsed_s": 349.176313481,
+  "finished": "2026-12-27T04:00:03.478883+00:00",
+  "freeze": "3a2d497f743c3245b2ee5d8932c19d056ba03f4f298459be829b509eb87a5d1f",
+  "summary": {
+    "attempts": 8707,
+    "cached": 2422592,
+    "clocks": {
+      "service": 8707
+    },
+    "generated": 199936,
+    "input": 3917013,
+    "invalid": 3,
+    "layouts": 454,
+    "requests": 8700,
+    "retries": 7
+  },
+  "verified": "0d3cf823399eed35015ca10b828190241429c49241f8bd196c3ae127dd90e4f9"
+}
