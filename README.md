@@ -2,6 +2,14 @@
 
 Fluoroscope studies when AI reviewers improve a decision, when they propagate mistakes and what extra review costs. The studies below separate spending more on a question, assigning evidence to readers and choosing who votes.
 
+## When should language models distrust their own consensus?
+
+[Review or resample](studies/review_or_resample/README.md) · [Predicting review value](studies/review_value/README.md) · [Research log](studies/review_or_resample/log.md) · [Closest competing studies](studies/review_or_resample/publication/precedents.md) · [Run the audit on your own data](studies/review_or_resample/publication/external.md)
+
+If three drafts disagree, should the system buy three more samples or consult other models? If only one question in ten can receive review, should we look for likely mistakes or decisions that reviewers can improve? The latter question includes mistakes made with unanimous agreement.
+
+We [committed both tests](studies/review_or_resample/manifests/commitment.json) before generation on 7,647 published-task questions and 800 three-way synthetic groups. The earlier 2,900 scored cases serve as development data. Reader acquisition is under way. The [routing forecast receipt](studies/review_or_resample/predictions/forecasts.json) predates every reader job. No prospective result is available yet.
+
 ## When three reviewers read the same draft
 
 [Research report](studies/draft_eval/report/study.pdf) · [Results and decision](studies/draft_eval/assessment.md) · [Offline explorer](studies/draft_eval/report/explorer.html) · [Protocol](studies/draft_eval/preregistration.md) · [Independent checks](studies/draft_eval/review.md) · [Reproduce](studies/draft_eval/files.md)
