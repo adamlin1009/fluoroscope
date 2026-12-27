@@ -300,12 +300,33 @@ def routing_tables(e, t):
                 if not isinstance(vals, dict):
                     continue
                 t["calibration"].append(dict(**base, estimator=name, **metric_row(vals)))
-                for j, n, pred, obs in vals.get("bins", []):
+                for first, last, n, pred, obs in vals.get("interval_bins", []):
                     t["reliability"].append(
                         dict(
-                            **base, estimator=name, bin_index=j, n=n, prediction=pred, observed=obs
+                            **base,
+                            estimator=name,
+                            partition="width",
+                            first=first,
+                            last=last,
+                            mass=n,
+                            prediction=pred,
+                            observed=obs,
                         )
                     )
+                for j, (pred, obs) in enumerate(vals.get("deciles", [])):
+                    if r["valid"] >= 100:
+                        t["reliability"].append(
+                            dict(
+                                **base,
+                                estimator=name,
+                                partition="rank",
+                                first=j,
+                                last=j,
+                                mass=r["valid"] / 10,
+                                prediction=pred,
+                                observed=obs,
+                            )
+                        )
             for group, vals in r["strata"].items():
                 if not vals:
                     continue
