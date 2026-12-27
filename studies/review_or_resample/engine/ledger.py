@@ -58,9 +58,15 @@ def calc(ledger, report):
         if "estimate" not in r:
             pending += r["max"]
         ceiling_by_app[r.get("app", r["id"])] += r.get("estimate", r["max"])
+    known = 0.0
     for k, v in report.get("apps", {}).items():
-        ceiling_by_app[k] = max(ceiling_by_app[k], v)
-    return HOLD + max(START + sum(ceiling_by_app.values()), report["gross"] + pending)
+        if k in ceiling_by_app:
+            known += v
+            ceiling_by_app[k] = max(ceiling_by_app[k], v)
+    # Meter and application report may update asynchronously. Preserve any gross
+    # outside these known app IDs, including concurrent jobs and storage.
+    other = max(START, report["gross"] - known)
+    return HOLD + max(other + sum(ceiling_by_app.values()), report["gross"] + pending)
 
 
 def latest():

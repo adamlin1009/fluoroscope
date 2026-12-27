@@ -136,3 +136,15 @@ def public_specs():
 
 if __name__ == "__main__":
     public_specs()
+
+
+def mounts():
+    return (
+        [ENGINE / k for k in ("slot_wire.py", "exp_device.py", "expand_jobs.py")]
+        + [OLD / k for k in ("cuda_nucleus.py", "nucleus.py")]
+        + [PILOT / k for k in ("common.py", "formatting.py", "prompts.py")]
+    )
+
+
+def deployed():
+    return {f.name: digest(f) for f in mounts()}

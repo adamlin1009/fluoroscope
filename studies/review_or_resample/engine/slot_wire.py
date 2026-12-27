@@ -265,7 +265,7 @@ def audit(rows, model, part, tok, records, waves):
             math.isfinite(a["seconds"]) and a["seconds"] > 0 and a["clock"] in {"service", "wave"},
             "clock failure",
         )
-        require(0 <= a["cached"] <= a["input_tokens"], "cache counter")
+        require(type(a["cached"]) is int and 0 <= a["cached"] <= a["input_tokens"], "cache counter")
         if q["sample"]:
             require(
                 len(a["logp"]) == a["output_tokens"]
@@ -310,6 +310,13 @@ def audit(rows, model, part, tok, records, waves):
                 and c["second"] == (restore(tok, prefix) if prefix else c["vote"]),
                 "wrong recovery",
             )
+    require(
+        all(
+            type(w["count"]) is int and math.isfinite(w["seconds"]) and w["seconds"] > 0
+            for w in waves
+        ),
+        "Invalid timing",
+    )
     require(
         [(k, n) for k, n in counts.items() if n] == [(w["kind"], w["count"]) for w in waves],
         "wave size",

@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "boolq": 2000,
+    "ruletaker": 2000,
+    "scitail": 1227,
+    "semtab": 420,
+    "stints": 800,
+    "tabfact": 2000
+  },
+  "inputs": 10047,
+  "linked_edges": 30,
+  "links": "9df4717219b6586da7d59f1195bf854d5af2660946188920ad20fda6d3e54236",
+  "phi": {
+    "boolq": 500,
+    "ruletaker": 500,
+    "scitail": 307,
+    "semtab": 105,
+    "stints": 200,
+    "tabfact": 500
+  },
+  "public": "41f5d1536432b5447ac78bda7681feb44a3b9b4310ec4d2dc0d6325c68a89345",
+  "routes": "aa439ffb5f1b6600dde4086a05c7c5168664ed9b0fc806b08ba028a497959d66",
+  "screen": "06cf69ae5bdb6152193bbcb58ddec5dd6b1e88c62b54a36c1ab70a61d3926520",
+  "seed": 730109,
+  "selected": "f30fb0993adad29d5852d6ee3256fc278a47baa42686ec03c6c957ce2b62a818",
+  "tier": 100
+}

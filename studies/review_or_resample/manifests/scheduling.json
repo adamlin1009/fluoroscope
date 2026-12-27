@@ -1,0 +1,30 @@
+{
+  "model_order": {
+    "gemma": "e36cb438f2b56386972b115da116a3467ad961ff2b0bded2a84ff79545b680f6",
+    "llama": "fa6ca1470a322d98d90cb8a5d9c9527b3c12748ca24b5ce06fbaf3ce8ee1996d",
+    "mistral": "ba8caaf3ad8e22c177c52dde340e420021df814b6d6045556a37a3b072c61721",
+    "olmo": "3e3ff7600fc08ca2e3bb6bd97d547b72e2fcc11ffd9473b8e3d651f529ec1cc8",
+    "phi": "513058307e46b2c0f03f420b7b22883918a6fa04a65ebb36d798bf6c47e3eb6d",
+    "qwen": "bf55a518500f2afb625cbe5d3e3ec2b12edd4b2fe01feccad7f51ff3892cca3a"
+  },
+  "reader_slots": {
+    "gemma": "c68a8c8781e6ab5c77515e1ade6d8c6b2ae64adc09b3e97f435ac281adf8c455",
+    "llama": "df644d74221a633b14c1888c0b9aeac5151b69a9d70cb4065f57f14ea38d9555",
+    "mistral": "5f4d988379aa6c42ae43bb83c9787dc9f87c8326e2c75014c87ad160c4b4b8b0",
+    "phi": "db277d0d9ffda609f0c0a4aa8d6aedf3941e53a880e0e1dea90f431ff230e71f"
+  },
+  "rehashed": {
+    "gemma": 0,
+    "llama": 0,
+    "mistral": 0,
+    "olmo": 1,
+    "phi": 0,
+    "qwen": 1
+  },
+  "seeds": 120564,
+  "version": 2,
+  "writer_inputs": {
+    "olmo": "76fee2ad2f50e120f5d41078c914699065613d6166d6ee51415a8b50c076f053",
+    "qwen": "e54c6063bca6fd41fd556d628e1eddf21920e3dc076d85299f4212322a867707"
+  }
+}
