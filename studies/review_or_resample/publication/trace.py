@@ -132,7 +132,7 @@ def trace(e, source, reading, table):
     if not rows:
         raise ValueError("No traceable measurements")
     with (table / "reported_numbers.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return rendered

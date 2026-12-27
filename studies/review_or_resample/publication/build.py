@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import zipfile
 
-from . import counts, figures, loss, tables, trace, web
+from . import counts, figures, loss, tables, technical, trace, web
 from .evidence import HERE, V, Evidence, load, load_file
 from .manuscript import manuscript
 
@@ -85,7 +85,6 @@ def materials(e: Evidence, folder: Path, copy, *, compiler=None, offline=False, 
         if file.suffix in (".tex", ".bib"):
             shutil.copyfile(file, draft / file.name)
     shutil.copyfile(V / "references.bib", draft / "references.bib")
-    shutil.copyfile(V / "whitebox/results/replay.pdf", draft / "figures/replay.pdf")
     manuscript(e, draft, table)
     copy = trace.trace(e, draft, copy, table)
     inputs = {
@@ -99,7 +98,7 @@ def materials(e: Evidence, folder: Path, copy, *, compiler=None, offline=False, 
         shutil.copyfile(pdf, out / "figures" / pdf.name)
     for entry in inputs.values():
         verify_no_links(entry.read_bytes())
-    web.render(e, out / "index.html", copy)
+    web.render(e, out / "index.html", copy, include_paper=bool(compiler))
     verify_no_links((out / "index.html").read_bytes())
     shutil.copyfile(table / "reported_numbers.csv", out / "reported_numbers.csv")
     (out / "tables.zip").write_bytes(archive({x.name: x for x in table.iterdir()}))
@@ -137,6 +136,7 @@ def main():
         args.out = Path(tempfile.mkdtemp(prefix="review-", dir=base))
     if args.out.exists() and any(args.out.iterdir()):
         parser.error("Choose a new output directory to preserve an existing build.")
+    technical.verify()
     e = load()
     counts.verify(e)
     loss.validate(e, load_file(loss.OUT))

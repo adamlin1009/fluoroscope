@@ -4,6 +4,11 @@ With the same penalty and raw scores for both objectives the difference was [[sa
 \term{Calibration and selection}
 The mean prediction minus observed target was [[eb]] points for risk and [[vb]] for value on valid transfer inputs. Sorting within task can tolerate a common offset. Changes in the relative order of cases matter more. Holding fixed the average correction probability on writer errors and average loss probability on correct answers within a task, changes in how many mistakes reach review explain [[captured]] points of the difference. The remaining within-outcome contribution is [[within]] points. These are arithmetic decompositions, with no assumption of independent mistakes.
 
+\input{allocation}
+
+\term{Targeted mistakes and panel failures}
+The same contrast can be read directly from the outcomes on the selected cases. Count how many writer mistakes each rule sends for review. Subtract all wrong and deferred review decisions, including new mistakes on originally correct cases. Table~\ref{tab:allocation} differences these quantities between policies, retaining unreviewed cases in the denominator. The two rules send almost the same number of mistakes on average. On RuleTaker the value rule sends fewer mistakes but also receives fewer wrong answers. On SciTail it sends more mistakes and receives more wrong answers. These patterns are exploratory.
+
 \term{Transfer and robustness}
 The writer change alone on the two original tasks gave [[orig]] points for value minus risk. With Qwen on the three new tasks the result was [[qnew]]. In the joint transfer setting, even the larger datasets gave intervals crossing zero, [[rule]] on RuleTaker and [[sci]] on SciTail. Extra source links yielded [[vlink]] points on the full transfer suite. Refilling quotas within complete grids gave [[vfull]] points. Substituting Phi for each reader in turn on the smaller paired subset left the ranking differences unresolved.
 

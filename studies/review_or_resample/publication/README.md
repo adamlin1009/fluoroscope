@@ -42,10 +42,10 @@ The second program reconciles all eight production jobs. It verifies scheduled o
 After installing [Tectonic](https://tectonic-typesetting.github.io/) for the paper, this command renders the PDF, vector figures, offline website and table exports to a fresh directory. Use `TECTONIC=/path/to/tectonic` if needed. Version 0.17.0 was used for development. Tectonic may fetch TeX packages on first use. Use `--cached` with populated caches and `UV_OFFLINE=1` to avoid network access. Without Tectonic, pass `--without-paper` to regenerate the analyses and typesetting sources while omitting the manuscript PDF.
 
 ```bash
-bash studies/review_or_resample/publication/reproduce.sh
+bash studies/review_or_resample/publication/reproduce.sh --png
 ```
 
-Optional flags are `--out path/to/fresh-directory` and `--png` for additional 300-dpi raster graphics. Open `index.html` directly in the output directory. The comparison tables work offline. Copying only the HTML file preserves the interactive charts but breaks local file links. Verify the delivered directory from inside it with `shasum -a 256 -c SHA256SUMS`.
+This includes 300-dpi raster copies of the vector plots. Omit `--png` for vectors only. Use `--out path/to/fresh-directory` to choose the destination and `--cached` to require a populated TeX cache. With `--without-paper` the builder skips Tectonic, leaves out the PDF links and still supplies the typesetting source. Open `index.html` directly in the output directory. The comparison tables work offline. Copying only the HTML file preserves the interactive charts but breaks local file links. Verify the delivered directory from inside it with `shasum -a 256 -c SHA256SUMS`.
 
 ## Tracing a result
 

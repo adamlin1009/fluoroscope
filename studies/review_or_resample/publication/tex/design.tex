@@ -13,7 +13,7 @@ Both policies defer on invalid starts, stop on unanimous ones, and continue on a
  D_{\mathrm{calls}}=100\langle T(R-S)\rangle
  =100\langle T(R-B)\rangle+100\langle T(B-S)\rangle .
 \end{equation}
-Only valid splits contribute. The first term compares reading conditions. The second includes changes in model identity, decoding and aggregation. Equal numbers of initial requests can require different numbers of tokens and retries. A cheaper writer can stop as soon as three votes agree. On complete banks this rule has the same yield as $S$ when averaged over starts and unused-slot orders. On a 3--3 bank both outcomes have equal probability by symmetry. Otherwise every five votes have the same majority. Failures or a fixed starting triple can break the equivalence.
+Only valid splits contribute. The first term compares reading conditions. The second includes changes in model identity, decoding and aggregation. Equal numbers of initial requests can require different numbers of tokens and retries. Stopping as soon as three votes agree costs fewer calls. On complete banks its yield equals that of $S$ after averaging over starts and unused-slot orders (Appendix~\ref{app:proof}).
 
 \term{Decision 2. Which questions merit review?}
 Now fix the first three slots, including unanimous cases. A policy reviews a valid case with probability $a_i$ and otherwise keeps the writer verdict. It defers on invalid starts and sets $a_i=0$ there. Write $\Delta_i=R_i-W_i$ on valid triples. Within each task, each rule fills 10\% of valid triples in expectation, spreading residual mass uniformly at the cutoff. Let $h_i=a^{\mathrm{value}}_i-a^{\mathrm{risk}}_i$. Our second registered difference uses OLMo on the three new tasks $\mathcal N$. Denominators $n_c$ count \emph{all} inputs in task $c$.
@@ -21,7 +21,7 @@ Now fix the first three slots, including unanimous cases. A policy reviews a val
  D_{\mathrm{route}}=\frac{100}{3}\sum_{c\in\mathcal N}
  \frac{1}{n_c}\sum_{i\in c,\,\mathrm{valid}}h_i\Delta_i .
 \end{equation}
-This is a batch allocation with a fixed panel. It asks whether learning the benefit of review leads to better decisions than learning writer risk. We separately compare both with stopping. Neither score chooses between panel review and resampling.
+This batch allocation holds the panel fixed. We compare both rankings with stopping. Neither score chooses between panel review and resampling.
 
 \subsection{Error risk, correction and net gain}
 \label{sec:theory}
@@ -30,6 +30,3 @@ Condition on pre-review information $x$. Let $r(x)$ denote writer error probabil
  g(x)=\E[\Delta\mid x]=r(x)c(x)-(1-r(x))b(x)=r(x)-\Pr(\text{panel wrong or deferred}\mid x).
 \end{equation}
 The second equality partitions on writer error. The last subtracts failure probabilities. At equal per-item cost and fixed volume, transferring review mass from lower $g$ to higher $g$ improves expected yield by that mass times the difference in $g$. Thus sorting by gain is optimal if the conditional values are known. With a ceiling alone one should leave negative-value cases unreviewed. With one variable expected cost and fractional allocation, sort by gain per unit cost (Appendix~\ref{app:proof}). Risk orders cases correctly if $c$ and $b$ are constant and $c+b>0$. Dependence between reader and writer errors can reverse the ordering.
-
-\term{A diagnostic for consensus}
-Among reviewed unanimous cases, let $C$ and $H$ be expected counts of corrections and newly wrong decisions, and let $L$ be the loss of correct decisions to deferral. There are $F=C+H$ issued flips because answers are binary. Correct yield increases exactly when $2C>F+L$. Even if most errors occur among unanimous triples, deciding to review them requires knowing how often the panel spoils a good answer.

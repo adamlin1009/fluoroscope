@@ -2,6 +2,7 @@
 
 from io import StringIO
 import json
+import re
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
@@ -17,6 +18,10 @@ def draw(e, name):
     fig.savefig(text, format="svg", metadata={"Date": None, "Creator": "Research report"})
     plt.close(fig)
     raw = text.getvalue().split("<svg", 1)[1]
+    # Inline SVGs share the enclosing document's identifier namespace.
+    prefix = "plot-" + name + "-"
+    raw = re.sub(r'(\bid="|(?:xlink:)?href="#|url\(#)', lambda m: m.group() + prefix, raw)
+    raw = "\n".join(line.rstrip() for line in raw.splitlines())
     return Markup('<svg aria-hidden="true" focusable="false"' + raw)
 
 
@@ -107,7 +112,7 @@ def quota(e):
     return group
 
 
-def render(e, path, copy):
+def render(e, path, copy, *, include_paper=True):
     payload = json.dumps(
         {"decisions": history(e), "transfer": quota(e)}, allow_nan=False, separators=(",", ":")
     )
@@ -123,6 +128,7 @@ def render(e, path, copy):
     style()
     data = env.get_template("article.html").render(
         copy=copy,
+        include_paper=include_paper,
         tasks=TASK,
         svg=lambda name: draw(e, name),
         x=interval(e.x1()),

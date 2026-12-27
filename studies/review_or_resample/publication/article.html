@@ -122,14 +122,14 @@ sup{font-size:.65em}
 <body>
 <header id="top">
 <div class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 30"><path d="M0 5h17l8 10h15M0 15h40M0 25h17l8-10" stroke="#00705e" fill="none" stroke-width="2.4"/><circle cx="36" cy="15" r="4" fill="#112e42"/></svg>Fluoroscope</div>
-<nav aria-label="Contents"><a href="#calls">Three calls</a><a href="#route">Routing</a><a href="#controls">Controls</a><a href="#limits">Limits</a><a href="paper.pdf">Read the PDF ↗</a></nav></div>
+<nav aria-label="Contents"><a href="#calls">Three calls</a><a href="#route">Routing</a><a href="#controls">Controls</a><a href="#limits">Limits</a>{% if include_paper %}<a href="paper.pdf">Read the PDF ↗</a>{% endif %}</nav></div>
 <div class="hero"><div>
 <span class="eyebrow">Research report &nbsp; / &nbsp; December 2026</span>
 <h1>When should language models distrust <em>their own consensus?</em></h1>
 <p class="dek">{{ copy.intro }}</p></div>
 <div class="scores">
-<div class="score"><h3>Review minus resampling</h3><span>{{ x }} pp</span><p>Five tasks, two writers. Review only on a split. Both branches buy three more calls.</p></div>
-<div class="score"><h3>Review value minus error risk</h3><span>{{ v }} pp</span><p>OLMo on three new tasks. Use the panel for 10% of valid starting triples.</p></div>
+<div class="score"><h3>Review minus resampling</h3><span>{{ x }} pp</span><p>Correct decisions per 100 inputs, including cases without a split. Five tasks and two writers.</p></div>
+<div class="score"><h3>Review value minus error risk</h3><span>{{ v }} pp</span><p>Correct decisions per 100 inputs. Review 10% of valid OLMo triples on three new tasks.</p></div>
 </div></div>
 <div class="scale"><span><strong>7,647</strong> published items</span><span><strong>800</strong> edited groups</span><span><strong>6</strong> language models</span><span><strong>{{ calls }}</strong> executed attempts</span></div></header>
 <main>
@@ -211,6 +211,7 @@ sup{font-size:.65em}
 <h2>What happens when the evidence changes?</h2><p>{{copy.swaps}}</p>
 {{ graph('swaps','We kept the same initial Qwen draft on three versions of each synthetic question. One edit changes the correct answer and the other preserves it. An incomplete three-world comparison contributes no changes. Recovery permits a constrained verdict after an unsuccessful natural response and its retry.') }}
 <h3>What was visible inside the writer?</h3><p>{{copy.whitebox}}</p>
+{{ graph('replay','Qwen development replay. The upper panels compare drafts just before the verdict. The lower panel uses held-out unanimous cases. A positive reduction means a better prediction of writer error. This experiment did not test routing.') }}
 </section></article>
 <article id="limits"><div class="index"><b>04</b> Reading the evidence</div><section>
 <h2>What the study supports</h2>
@@ -224,7 +225,7 @@ sup{font-size:.65em}
 <p>Codex and additional AI reviewers assisted with design, software, execution, analysis and writing under the investigator’s direction. They share limitations. External readers have not replicated the experiment. The report includes references and methods, and the repository contains code, public receipts, aggregate estimates with sparse cells protected and a rebuild command. Model outputs and per-question labels stay private.</p></details>
 </section></article>
 </main>
-<footer><a href="paper.pdf">Manuscript &amp; appendix</a><a href="tables.zip" download>Download CSV tables</a><a href="https://github.com/adamlin1009/fluoroscope/tree/main/studies/review_or_resample">Protocols &amp; code ↗</a><span><a href="#top">Back to top ↑</a></span></footer>
+<footer>{% if include_paper %}<a href="paper.pdf">Manuscript &amp; appendix</a>{% endif %}<a href="tables.zip" download>Download CSV tables</a><a href="https://github.com/adamlin1009/fluoroscope/tree/main/studies/review_or_resample">Protocols &amp; code ↗</a><span><a href="#top">Back to top ↑</a></span></footer>
 <script>
 const dataset={{payload}};
 {% include "reader.js" %}

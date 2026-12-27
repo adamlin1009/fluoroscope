@@ -81,8 +81,8 @@ outputs, per-item predictions and labels, older private experiments, survey
 materials and the cloud execution environment. The exercise reproduces calculations on
 the published aggregates.
 Generation, verification from source-level records, complete label joins and
-exact resampling need the private archive. The internal-state figure is a
-fixed development exhibit. Per-case recovery and alternative reference analyses
+exact resampling need the private archive. The internal-state figure uses the
+frozen development summaries. Per-case recovery and alternative reference analyses
 are sensitivity checks conditional on the observed banks.
 
 The virtual package name, article branding and document links were adjusted
@@ -116,7 +116,7 @@ def files():
         "evaluation/bank.py evaluation/ranking.py evaluation/resampling.py evaluation/schema.py "
         "evaluation/tables.py predictor/__init__.py predictor/archive.py predictor/fit.py "
         "predictor/report.py predictor/features.py predictor/runtime.py predictor/train.py "
-        "predictor/coefficients.json predictor/projection.npz whitebox/results/replay.pdf "
+        "predictor/coefficients.json predictor/projection.npz whitebox/results/layers.csv "
         "whitebox/results/gain.csv"
     ).split():
         yield V / name
@@ -128,7 +128,7 @@ def files():
         "__init__.py build.py tables.py web.py manuscript.py figures.py checks.py "
         "replication.py earlier.json reading.json dictionary.md evidence.py reproduce.sh article.html reader.js "
         "measures.txt trace.py technical.py external.py external.md cautions.py "
-        "loss.md loss.py test_loss.py counts.py "
+        "loss.md loss.py test_loss.py counts.py test_evidence_links.py "
         "validation/__init__.py validation/assignments.py validation/interface.py validation/quotas.py "
         "test_external.py test_cautions.py test_trace.py test_diagnostics.py diagnostics.py "
         "example/starts.ndjson example/observations.ndjson example/references.ndjson"

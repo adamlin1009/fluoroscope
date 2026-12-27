@@ -1,9 +1,14 @@
 """Audit the public, label-free resource and availability summaries with no bank access."""
 
 from collections import Counter
+from datetime import datetime
+from hashlib import sha256
+import json
 from pathlib import Path
 
-from .evidence import close, digest, load_file, X
+from .evidence import close, digest, load_file, X, V
+
+STUDY = "c1e45c5a68ee0a9f2597385ecf7fafcac986d0451c98acf479276057ab35e32d"
 
 SIZE = dict(tabfact=2000, boolq=2000, semtab=420, scitail=1227, ruletaker=2000, stints=2400)
 QUARTER = dict(tabfact=500, boolq=500, semtab=105, scitail=307, ruletaker=500, stints=600)
@@ -121,6 +126,50 @@ def reconcile(data, size=SIZE, fraction=QUARTER):
     return by_model, grand, warnings
 
 
+def lineage(forecast, bank, manifest, technical, predictor=V / "predictor"):
+    """Check the links observable in the reviewer packet without access to Git."""
+    release = manifest["join"]
+    require(forecast["study"] == bank["study"] == release["study"] == STUDY, "Study mismatch")
+    encoded = json.dumps(
+        bank, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    ).encode()
+    require(sha256(encoded).hexdigest() == release["predictions"], "Joint bank mismatch")
+    require((manifest["seed"], manifest["resamples"]) == (730109, 10_000), "Resampling mismatch")
+    require(
+        release["items"] == sum(SIZE.values()) and release["writer_inputs"] == 2 * release["items"],
+        "Release size",
+    )
+    times = [
+        datetime.fromisoformat(d) for d in (forecast["created"], bank["created"], release["opened"])
+    ]
+    require(all(t.tzinfo for t in times) and times[0] < times[1] < times[2], "Receipt order")
+    require(forecast["slots"] == ["w0", "w1", "w2"], "Different starting slots")
+    require(
+        set(forecast["writer_receipts"]) == set(WRITERS) == set(forecast["predictions"]),
+        "Writer roster",
+    )
+    for writer in WRITERS:
+        rows = forecast["predictions"][writer]
+        covered = sum(technical["coverage"][f"{c}/{writer}"]["eligible"] for c in SIZE)
+        require(
+            rows["records"] == release["items"]
+            and rows["valid"] == covered
+            and rows["reordered_exact"] is True,
+            "Forecast coverage",
+        )
+        require(
+            forecast["writer_receipts"][writer] == bank["trace"]["evaluation_" + writer]["files"],
+            "Writer receipt",
+        )
+    require(
+        set(forecast["frozen"])
+        == {"projection.npz", "coefficients.json", "features.py", "runtime.py"},
+        "Missing predictor",
+    )
+    for name, expected in forecast["frozen"].items():
+        require(digest(predictor / name) == expected, "Changed predictor " + name)
+
+
 def verify(folder: Path = X / "predictions"):
     tech = folder / "technical.json"
     seal = load_file(folder / "joint.json")
@@ -130,6 +179,12 @@ def verify(folder: Path = X / "predictions"):
         "Changed technical report",
     )
     data = load_file(tech)
+    lineage(
+        load_file(folder / "forecasts.json"),
+        seal,
+        load_file(folder.parent / "results/manifest.json"),
+        data,
+    )
     jobs, grand, warnings = reconcile(data)
     require(set(seal["trace"]) == set(jobs), "Job set differs")
     for k, job in seal["trace"].items():

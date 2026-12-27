@@ -1,6 +1,7 @@
 """Vector art for the joint report. All data arguments are aggregate-only."""
 
 from pathlib import Path
+import csv
 
 import matplotlib as mpl
 import numpy as np
@@ -10,7 +11,7 @@ from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator, ScalarFormatter
 
-from .evidence import NEW, FIVE, TASK, RATES, interval, scale
+from .evidence import NEW, FIVE, TASK, RATES, V, digest, interval, scale
 
 INK = "#112E42"
 MUTED = "#476071"
@@ -719,7 +720,104 @@ def design(_e):
     return fig
 
 
+def replay(_):
+    """Redraw the prior development control at the same scale as the current exhibits."""
+
+    def records(name, expected, keys):
+        path = V / "whitebox" / "results" / f"{name}.csv"
+        if digest(path) != expected:
+            raise ValueError(f"Changed development summary {name}")
+        with path.open(encoding="utf-8", newline="") as stream:
+            return {tuple(row[k] for k in keys): row for row in csv.DictReader(stream)}
+
+    layer = records(
+        "layers",
+        "c177b0375efdc4a90a08f672088750e8256b0695f9c4df63cf9df8eb8599c517",
+        ("corpus", "stratum", "layer"),
+    )
+    gain = records(
+        "gain",
+        "9e70a9be2f2c7b3de265eb8abd417fa68e4d224a3cb5191d31dacbaf4cc06393",
+        ("corpus", "stratum", "contrast"),
+    )
+    fig = plt.figure(figsize=(WIDTH, 4.94))
+    series = [("tabfact", GREEN, "o"), ("boolq", ORANGE, "^"), ("mean", INK, "D")]
+    for j, (key, text) in enumerate(
+        [
+            ("cosine_1", "A   Residual cosine similarity"),
+            ("conflict", "B   Opposing verdict margins (%)"),
+        ]
+    ):
+        ax = fig.add_axes((0.082 + j * 0.49, 0.594, 0.393, 0.283))
+        header(ax, text, x=-0.105, y=1.08, size=9.6)
+        for task, color, marker in series[:2]:
+            for group, ls in [("varying_text", "-"), ("split", (0, (3, 2)))]:
+                x = np.arange(1, 37)
+                y = [float(layer[task, group, str(k)][key]) * (100 if j else 1) for k in x]
+                ax.plot(
+                    x,
+                    y,
+                    marker=marker,
+                    markevery=[4, 12, 20, 28, 35],
+                    ms=4,
+                    lw=1.38,
+                    color=color,
+                    ls=ls,
+                    clip_on=False,
+                )
+        ax.set(xlim=(1, 36), xticks=[1, 6, 12, 18, 24, 30, 36], xlabel="Decoder block")
+        ax.set(
+            ylim=((-1, 101) if j else (0.875, 1.002)),
+            yticks=([0, 25, 50, 75, 100] if j else [0.88, 0.91, 0.94, 0.97, 1.0]),
+        )
+        ax.tick_params(labelsize=8.7)
+        ax.grid(axis="y")
+    ax = fig.add_axes((0.312, 0.106, 0.654, 0.301))
+    header(ax, "C   Predicting unanimous errors", x=-0.412, y=1.07, size=9.6)
+    items = [
+        ("final_vs_confidence", "Final vs. confidence"),
+        ("final_vs_midpoint", "Final vs. middle layer"),
+        ("final_vs_prompt", "Final vs. prompt"),
+        ("geometry_vs_confidence", "Variation vs. confidence"),
+    ]
+    for j, (key, _) in enumerate(items):
+        if j % 2:
+            ax.axhspan(j - 0.5, j + 0.5, color=PALE, zorder=0)
+        for (task, color, marker), offset in zip(series, (-0.234, 0, 0.234), strict=True):
+            item = gain[task, "unanimous", key]
+            values = [1000 * float(item[b]) for b in ("mean", "low", "high")]
+            dot(ax, j + offset, values, color, marker, 4.6)
+    ax.axvline(0, color=MUTED, lw=0.8)
+    ax.set_yticks(range(len(items)), labels=[a for key, a in items])
+    ax.set(
+        ylim=(len(items) - 0.51, -0.48),
+        xlabel="Brier loss reduction × 1,000",
+        xticks=np.arange(-1, 7),
+    )
+    ax.tick_params(labelsize=8.7)
+    ax.grid(axis="x")
+    fig.legend(
+        handles=[
+            Line2D([], [], color=color, marker=m, linestyle="none", ms=5, label=label)
+            for (_, color, m), label in zip(series, ["TabFact", "BoolQ", "Equal mean"], strict=True)
+        ]
+        + [
+            Line2D([], [], color=MUTED, ls=ls, label=t)
+            for ls, t in (("-", "Unanimous, varied text"), ("--", "Split"))
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.50, 1.011),
+        ncols=5,
+        fontsize=8.4,
+        handletextpad=0.38,
+        columnspacing=1.55,
+        handlelength=1.6,
+    )
+    return fig
+
+
 ART = dict(
+    replay=replay,
     design=design,
     panel=panel,
     shifts=shifts,

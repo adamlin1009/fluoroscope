@@ -5,7 +5,7 @@ Review gave [[rc]] correct decisions per 100 inputs and six-sample voting gave [
 
 \art[ht]{panel}{Review minus six-sample voting per original input. We average all starting triples. Horizontal bars give paired 95\% source intervals. The writers differ in both exposure to the intervention and performance after exposure.}
 
-\term{The cross-writer prediction fails}
+\term{Replication across writers remains unestablished}
 For Qwen, [[qsplit]]\% of starts split and the advantage was [[xq]] points. For OLMo, [[osplit]]\% split and the advantage was [[xo]]. Thus the test supports the registered mixture. With Qwen as the only writer the evidence would be inconclusive. Decoding diversity, ability, calibration and adherence to the interface all differ between the writers. The comparison does not identify an effect of architecture.
 
 \term{Readers need no draft to achieve a gain}
@@ -16,6 +16,7 @@ On the very same splits, three unaided readers also improved on additional sampl
 \term{Why advice may be costly}
 On splits where the assigned draft was wrong, the assigned reader agreed with it [[show]]\% of the time versus [[hide]]\% for the same reader answering unaided. The paired increase was [[echo]] points. With a correct draft it was [[trueecho]] points. We compare issued pairs only, covering [[match]]\% for wrong drafts. The verdict, reason and framing change together. The pattern is consistent with readers following erroneous advice. It could also arise from new and sometimes misleading evidence in the reason, changed emphasis or the added instructions. Correct and wrong drafts occur on different cases. This comparison does not separate copying from reasoning.
 
+\newpage
 \term{Quantity of inference}
 The two primary policies each required [[wtry]] initial requests on average. Including retries, the review and sampling policies used [[rtry]] and [[stry]] attempts, [[rtok]] and [[stok]] tokens, and [[rtime]] and [[stime]] seconds of modeled latency. At recorded batch utilization the estimated cost of review was USD [[price]] per million inputs, a difference of USD [[change]] per million from resampling. Hardware, caching and batching determine this comparison. A writer that stops once three votes agree uses fewer calls. Review still gained [[stop]] points against it.
 

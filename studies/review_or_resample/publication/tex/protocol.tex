@@ -1,7 +1,7 @@
 \section{Data, training and statistical commitments}
 \label{sec:protocol}
 \term{Fresh groups and crossed writers}
-We selected 7,647 published-task inputs from distinct source groups under the main grouping, plus 800 synthetic groups with three linked worlds each. Table~\ref{tab:tasks} specifies the frame. The original tasks use new groups from the same two benchmarks as development. The transfer tasks never entered router training. Our definition of new concerns project exposure. Public training sets may occur in model pretraining. We filtered overlaps with earlier records, constructed source components before selecting a question and screened complete prompts against all six context limits. For published tasks, eligibility was independent of model outcomes. Synthetic groups deliberately balance anchor truth and allow both edit types. Appendix~\ref{app:data} documents exclusions.
+We selected one input per source group on five published tasks, plus three linked worlds for each of 800 synthetic groups (Table~\ref{tab:tasks}). The original tasks use fresh groups from the two development benchmarks. The transfer tasks never entered router training. Public sources may occur in pretraining. We removed overlaps with earlier records, formed source groups before selecting questions and checked all six context limits before inference. Synthetic groups balance anchor truth and allow both edits (Appendix~\ref{app:data}).
 
 \begin{table}[ht]\centering
 \caption{Largest feasible tier. The two writers see identical questions. Only the last row has multiple inputs per group. The fourth-reader subset keeps all siblings.}\label{tab:tasks}

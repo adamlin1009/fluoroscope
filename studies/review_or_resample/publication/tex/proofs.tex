@@ -14,6 +14,12 @@ Let $a^*$ be the proposed rule and $\tau$ a threshold, zero when the cap is slac
 \]
 Each product in the first sum is nonnegative by construction. The second sum vanishes at equal cost and is nonnegative under the cap by complementary slackness. A tie can receive any fractions with the required total cost. At a constant $k_i$ the rule reduces to ranking by gain. This proof does not cover integer knapsack, interacting costs, or uncertainty about $g_i$. In this study no routing rule sees realized future service times. We compare fixed policies at matched modeled spend after acquisition.
 
+\term{Stopping after agreement}
+For six complete votes, an early rule stops as soon as a label reaches three votes. This takes at most five calls. Whenever one label appears at least four times, every set of five has the same majority. On a 3--3 bank, complete random order gives both answers equal probability by symmetry. Thus early stopping, voting on five draws and voting on six with a fair tie have the same expected yield when we average all starts and unused-slot orders. Failures or a fixed starting triple can break the equivalence.
+
+\term{Counting corrections}
+Among reviewed cases let $C$ and $H$ count corrections and newly wrong decisions in expectation. Let $L$ count correct decisions lost to deferral. Binary answers imply $F=C+H$ issued flips. Correct yield increases exactly when $2C>F+L$. This condition holds separately on unanimous and split starts.
+
 \term{Utility}
 Suppose a correct decision earns one, a wrong decision costs $w\geq0$, and a deferral costs $d\geq0$. Let $B_0$ count wrong decisions changed to deferral. Review then changes total utility by $(1+w)(C-H)-(1+d)L+(w-d)B_0$ before paying for work. Our registered outcome uses $w=d=0$. The separate error and deferral accounts let readers consider other consequences without refitting the policies.
 
@@ -27,6 +33,14 @@ Let $s$ index split and unanimous valid triples, with average gain $\mu_s$. For 
   \sum_{s}\sum_{i\in s}h_i(\Delta_i-\mu_s).
 \]
 The first term holds the stratum mean fixed and changes the number reviewed. The second tests targeting within strata. Neither estimates what the policy would learn with more data. A parallel decomposition conditions on writer error instead. Allocating the same quota leaves $\sum_i h_i=0$. Writing $M=\sum_i(h_i)_+$, at most $2M$ additional correct decisions are possible because each gain lies in $[-1,1]$. A large fraction of shared choices can limit the comparison even when review has substantial benefits on some cases.
+
+\term{When a risk ranking leaves little room for improvement}
+A useful refinement follows directly from the same exchange argument. Let $\widehat r_i$ be the fitted risk and $f_i$ the conditional failure probability of the panel, including deferrals. Since the risk policy maximizes the sum of selected $\widehat r_i$ at this quota, $\sum h_i\widehat r_i\leq0$. Put $u_i=r_i-\widehat r_i-f_i$. Let $A$ index cases with $h_i>0$ and $B$ those with $h_i<0$. For $M>0$ the expected advantage in counts satisfies
+\[
+ \sum_i h_i g_i \leq \sum_i h_i u_i
+ \leq M\big(\max_{i\in A}u_i-\min_{i\in B}u_i\big).
+\]
+The second inequality bounds two averages with common mass $M$. If $M=0$ both policies coincide. With exact risk scores the upper bound depends only on how much less often the panel fails on the cases entering review than on those leaving. A constant panel failure probability would leave no advantage. With imperfect scores, a gain could also come from correcting the risk fit. This elementary bound is about conditional expectations. The observed outcomes in Table~\ref{tab:allocation} cannot identify those expectations case by case.
 
 \term{Expected quota and ties}
 A score block of size $b$ with $k$ cases strictly above it gets probability $(q n_{\rm valid}-k)/b$ per member at an interior quota. Averaging over uniform permutations within ties implements this rule \citep[Appendix~A.2]{yadlowsky2025evaluating}. $\sum_i \min(a_i,a'_i)$ upper-bounds expected overlap and is attained with common item uniforms for expected quotas. Exact-size correlated subset lotteries need not attain the bound. Suppose one selects A plus one of B and C while the other selects two uniformly from B, C, D, E. The marginal bound is one. The latter lottery selects D and E one sixth of the time, so even the best compatible coupling has overlap at most $5/6$. All reported mean differences depend on the marginals only.

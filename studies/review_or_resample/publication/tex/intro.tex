@@ -7,4 +7,8 @@ We study two decisions on the same bank of responses (Fig.~\ref{fig:design}). Fi
 
 Our contribution is a prospective comparison under specified model, task and cost constraints. We scheduled all three main readers for every available draft, retained failures and integrated over the possible assignments. Keeping errors and deferrals separate lets us ask if a change in yield reflects changed decisions or more frequent issuance. Nested development tests, a controlled evidence edit and a separate hidden-state replay probe alternative explanations. We release the fitted scores as executable functions, aggregate results and a tool for repeating the comparisons on new data.
 
-\art[ht]{design}{Two prospective comparisons. Numbers denote samples from one writer, letters denote readers. At left we illustrate one assignment. We average over all six assignments for every start. At right the rows show the two rankings in descending order. Each shaded block at the left buys review for a tenth of valid cases in expectation. The identities of these cases may differ. An invalid starting triple defers under all four primary policies.}
+\term{Scope}
+We use benchmark agreement as the outcome. Correct answers count once and every input stays in the denominator, even if a failed response prevents any decision. Source resampling addresses uncertainty on these tasks. We do not assume these cases represent future writers, other reviewer teams or real deployments.
+
+\clearpage
+\art[ht]{design}{Numbers denote samples from one writer, letters denote readers. The left shows one of six assignments per start. On the right each ranking spends the same quota on its own top tenth of valid cases. All four primary policies defer on an invalid start.}

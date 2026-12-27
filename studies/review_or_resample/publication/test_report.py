@@ -79,6 +79,10 @@ def test_figures_and_article(dummy, tmp_path):
     assert "&lt;only&gt;" in html and "<only>" not in html
     assert "fake-" not in html
     assert "file://" not in html
+    assert html.count('href="paper.pdf"') == 2
+    fallback = tmp_path / "no-paper.html"
+    web.render(dummy, fallback, copy, include_paper=False)
+    assert 'href="paper.pdf"' not in fallback.read_text()
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
@@ -97,6 +101,18 @@ def check_browser(file: Path, browser):
     page.on("pageerror", lambda err: messages.append(str(err)))
     page.on("request", lambda r: external.append(r.url) if r.url.startswith("http") else None)
     page.goto(file.resolve().as_uri())
+    assert page.evaluate("""() => {
+        const ids = Array.from(document.querySelectorAll('[id]'), n => n.id);
+        return new Set(ids).size === ids.length;
+    }""")
+    assert page.evaluate("""() => Array.from(document.querySelectorAll('.chart svg')).every(svg => {
+        const ids = new Set(Array.from(svg.querySelectorAll('[id]'), n => n.id));
+        const refs = Array.from(svg.querySelectorAll('use'), n => n.href.baseVal.slice(1));
+        for (const node of svg.querySelectorAll('[clip-path]')) {
+            refs.push(node.getAttribute('clip-path').slice(5,-1));
+        }
+        return refs.every(id => ids.has(id));
+    })""")
     assert page.locator("#apolicies tr").count() == 13
     page.select_option("#aref", "gemma_alone")
     assert "gemma alone" in page.locator("#asummary").inner_text().lower()

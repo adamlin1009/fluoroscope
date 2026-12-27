@@ -233,7 +233,46 @@ def actions(e, path):
     )
 
 
+def allocation_table(e, path):
+    """Express the same primary contrast in two ways for every transfer task."""
+    from .evidence import close
+
+    rows = []
+    for task in (*NEW, "new"):
+        if task == "new":
+            rows.append(None)
+        cell_data = e.route(task)
+        metrics = cell_data["operating_10"]["value_minus_risk"]
+        columns = ["detected", "panel_wrong", "panel_defer", "net"]
+        captured, wrong, deferred, gain = (point(metrics[k]) for k in columns)
+        close(captured - wrong - deferred, gain, "Difference of targeted failures")
+        close(
+            gain * 100, cell_data["contrasts_pp"]["10"]["value_minus_risk"][0], "Allocation units"
+        )
+        close(
+            gain,
+            point(metrics["corrected"]) - point(metrics["spoiled"]) - point(metrics["lost"]),
+            "Transitions",
+        )
+        rows.append(
+            [
+                TASK.get(task, "Equal mean"),
+                *[interval(scale(metrics[k], 1000), 2) for k in columns],
+            ]
+        )
+    table(
+        path,
+        "allocation",
+        r"Value minus risk at the 10\% quota per 1,000 original OLMo inputs. Writer errors are those sent to review. Subtract the differences in wrong and deferred panel answers to obtain the net difference in correct yield.",
+        ["Task", "Writer errors", "Panel wrong", "Panel defers", "Net correct"],
+        rows,
+        size="footnotesize",
+        note=r"All entries are signed counts per 1,000, including their paired 95\% limits. Only point estimates add, up to rounding. A rule can send more errors to review but also incur more review failures.",
+    )
+
+
 def rankers(e, path):
+    allocation_table(e, path)
     r = e.route()
     rows = []
     for label, meth in [
@@ -253,12 +292,19 @@ def rankers(e, path):
                 interval(r["normalized_area_gain_pp"][meth]),
             ]
         )
+    value = r["operating_10"]["value"]
+    base = value["defer"][0] - value["panel_defer"][0]
     table(
         path,
         "quota",
         r"OLMo on the three new tasks. The middle columns count decisions per 1,000 inputs at 10\% review. Gain compares with stopping at that capacity. Area is mean gain over the common modeled dollar span. Both use percentage points.",
         ["Ranking", "Correct", "Wrong", "Defer", "Gain", "USD/1k", "Area"],
         rows,
+        note=(
+            "All rates weight tasks equally. Counts in the text pool cases. "
+            f"Of 1,000 inputs, {base * 1000:.2f} defer immediately. "
+            f"Value ranking adds {value['panel_defer'][0] * 1000:.2f} through missing reader votes."
+        ),
         size="footnotesize",
     )
     rows = []

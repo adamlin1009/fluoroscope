@@ -10,12 +10,11 @@ import json
 import subprocess
 
 from .evidence import ROOT, X, digest, load_file
-from .technical import SIZE, QUARTER, WRITERS, require
+from .technical import SIZE, QUARTER, WRITERS, STUDY, require
 
 LOCK = X / "manifests/commitment.json"
 P = X / "predictions"
 CODE = "2c1665c173513890ee64ffa86fbe232e7da9ecca"
-STUDY = "c1e45c5a68ee0a9f2597385ecf7fafcac986d0451c98acf479276057ab35e32d"
 
 
 def identify(data):
