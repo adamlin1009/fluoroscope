@@ -1,0 +1,41 @@
+{
+  "checks": "31adf77b94117e5462b3d28e5dc6e840823d7787cf3d40345a0532cb4942e8d6",
+  "roles": {
+    "gemma": {
+      "blocks": 47,
+      "bytes": 2062263,
+      "finished": "2026-12-27T04:11:40.536397+00:00",
+      "receipt": "4ced3333d63b7eb9ac1e2eecc3dc006afe4075c07777db823980b2c755a2ee4b",
+      "response": "2ad80dbd84829607df1d1f97a254621faaddbd7a44ecbc21636b64917bb2ac77",
+      "transfer": "direct",
+      "worker_s": 663.3359489769999
+    },
+    "llama": {
+      "blocks": 47,
+      "bytes": 1987862,
+      "finished": "2026-12-27T04:08:24.532434+00:00",
+      "receipt": "7c68c30cd7ea45e92cc90d424cf68188f782e6d72c657fd2abe75d4267c42c00",
+      "response": "da1ab1cf646b967b564165b5916e7b1b5134bfb11621358b81e6332105af887c",
+      "transfer": "direct",
+      "worker_s": 466.979799687
+    },
+    "mistral": {
+      "blocks": 47,
+      "bytes": 2311393,
+      "finished": "2026-12-27T04:09:55.626834+00:00",
+      "receipt": "ab6e0cc6d1f635d3484a6adcb1d20571ce7784f8e045191cf65085f404f861dc",
+      "response": "419897dee4137d55f8c6e27475cbee68e73c5cce9c5237fd5b87f6e3e65c5a71",
+      "transfer": "volume read after client return failure",
+      "worker_s": 557.9813009540001
+    },
+    "qwen": {
+      "blocks": 47,
+      "bytes": 846287,
+      "finished": "2026-12-27T04:00:03.478883+00:00",
+      "receipt": "4887221c4b56a0d0652f41e418bee6b8cb4319becb2a2a3438a0257aed8ed9f2",
+      "response": "e23fd7d27c42fc4f706dbbae99ebb3642a3c8575d0ff964189b4bb56d76db2e7",
+      "transfer": "direct",
+      "worker_s": 349.176313481
+    }
+  }
+}

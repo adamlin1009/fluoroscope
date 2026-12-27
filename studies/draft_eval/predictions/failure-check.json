@@ -1,0 +1,17 @@
+{
+  "checked": 65656,
+  "endings": {
+    "both stops": 461,
+    "one or more length limits": 2
+  },
+  "failure_bank": "8b77400600401259b3dcf14b81af44d6bbefc83e681852f745fc6b6c9397f276",
+  "reason": {
+    "mistral / early marker": 12,
+    "mistral / embedded marker": 269,
+    "mistral / no marker": 56,
+    "mistral / other noncanonical": 15,
+    "mistral / trailing content": 108,
+    "qwen / no writer rationale": 3
+  },
+  "rejected": 463
+}

@@ -1,0 +1,38 @@
+{
+  "checks": "31adf77b94117e5462b3d28e5dc6e840823d7787cf3d40345a0532cb4942e8d6",
+  "formats": "afb8c77d72ffd08626dc39279bd7faae19a350a0f3cfd5362f7a2085011bf819",
+  "freeze": "3a2d497f743c3245b2ee5d8932c19d056ba03f4f298459be829b509eb87a5d1f",
+  "parent": "4ccac2fa414cb5ec49aa141c6c3171bad07c2270",
+  "predictions": {
+    "boolq": {
+      "ballots": "3882a85b13c3796edbd4a3585c70a6d9f82bb371ce125275cf2b207d775d62ca",
+      "categories": {
+        "different_verdicts": 35,
+        "identical": 379,
+        "missing_writer": 1,
+        "same_verdict": 785
+      },
+      "complete": 1157,
+      "n": 1200,
+      "work": "820512d0e7293a03e469f53a1e79237e936d8ccec386bac862840a9340ded33c"
+    },
+    "tabfact": {
+      "ballots": "c5fc1b05907d62c9110113cc68338d46c30982c9d84170c216134595207a024a",
+      "categories": {
+        "different_verdicts": 165,
+        "identical": 527,
+        "missing_writer": 2,
+        "same_verdict": 1006
+      },
+      "complete": 1647,
+      "n": 1700,
+      "work": "1f623210a3b0c90af8a82d5b0f71305c7d934ed4be4ad45e2bc8564d28023d58"
+    }
+  },
+  "review": "dea40b64b0c54b123ea3e03a343bf13418b50ea5890fc530cb2b19725f6309dc",
+  "rosters": {
+    "boolq": "13d5cd3fee140b3663f5e4d31ac4ee3eac0e5f5727574e70ed01f5d020182dc2",
+    "tabfact": "e9b2a654a86c3d513c9d97815632bcef500514fdba02c0de17988d0e812e3ba8"
+  },
+  "sealed_at": "2026-12-27T04:14:09.950528+00:00"
+}

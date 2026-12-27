@@ -1,0 +1,9 @@
+{
+  "decision": "preserve_all_deferrals",
+  "diagnosis": "All 188 blocks rechecked against the Volume. Frozen replay and a second syntax audit agreed across 65656 attempts. Of 463 rejected requests after retry, 460 Mistral responses failed terminal syntax and 3 Qwen responses lacked the required rationale. Both attempts ended with stops on 461 rejections. No prompt, repeat or infrastructure omission detected.",
+  "failed_calls": "8b77400600401259b3dcf14b81af44d6bbefc83e681852f745fc6b6c9397f276",
+  "reviewed_at": "2026-12-27T04:14:09.934891+00:00",
+  "reviewed_stage": "31adf77b94117e5462b3d28e5dc6e840823d7787cf3d40345a0532cb4942e8d6",
+  "reviewer": "Lead Codex",
+  "risk": "Incomplete grids on 53 TabFact and 43 BoolQ groups may be selective. Preserve all missing probability mass, the complete-grid endpoint and prespecified sensitivity analyses."
+}
