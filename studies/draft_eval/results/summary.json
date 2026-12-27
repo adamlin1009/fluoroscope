@@ -1,0 +1,33 @@
+{
+  "access": {
+    "log": {
+      "checkpoint": "da27ee1e09328d64db84a91e5e383b81e5d8991d",
+      "frozen": "3a2d497f743c3245b2ee5d8932c19d056ba03f4f298459be829b509eb87a5d1f",
+      "opened": "2026-12-27T04:14:27.252084+00:00",
+      "predictions": "25354c6cf2f80b00b597d2123da38b6875e31dd18536721acd58af413e52ea3d"
+    },
+    "signed": {
+      "boolq": "eeb242b5c886c90ab50f3fb796c29eaa2466d9b51eefe20e7635c3fb0089f689",
+      "tabfact": "3ab3823ab8ddeb638945ddb35a817f4ba99a5f22f6e5c62ca0123e5b97967738"
+    }
+  },
+  "composition": {
+    "at_least_two": {
+      "mix": 0.03895475835986831,
+      "tabfact_minus_boolq": 0.05968107331157617,
+      "unmatched": 0.0,
+      "within": 0.020726314951707858
+    },
+    "sensitive": {
+      "mix": 0.03255121851767281,
+      "tabfact_minus_boolq": 0.05255935335139608,
+      "unmatched": 0.0,
+      "within": 0.02000813483372327
+    }
+  },
+  "preregistered_replication": false,
+  "tasks": {
+    "boolq": "64624d91bafce9e8ca2c536c9bcccb41d41185cae057b223780a70a524dd10f3",
+    "tabfact": "1893d3a14c4866246371166199bd8756bd635dfe66e6e3175534a10510f10672"
+  }
+}

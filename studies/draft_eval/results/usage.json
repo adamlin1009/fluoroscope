@@ -1,0 +1,236 @@
+{
+  "apps": 8,
+  "apps_with_usage": 8,
+  "as_of": "2026-12-27T04:15:17.278967+00:00",
+  "ceiling": 25.0,
+  "provider_by_phase": {
+    "bridge": 0.29805696,
+    "evaluation": 1.31167531,
+    "preparation": 0.02303038
+  },
+  "provider_resources": {
+    "CPU": 0.08468471,
+    "L40S": 1.4070839,
+    "Memory": 0.13863461,
+    "Network Egress": 0.00235942
+  },
+  "provider_usd": 1.63276265,
+  "reservations_usd": 5.69608031804102,
+  "schedule": [
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 11.775789292063564,
+      "estimate_usd": 0.012621054789116458,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "preparation",
+      "started": "2026-12-27T03:31:36.203629+00:00"
+    },
+    {
+      "allowance_s": 1450,
+      "elapsed_s": 92.00200741691515,
+      "estimate_usd": 0.008673234543209177,
+      "full_reservation": false,
+      "kind": "prepare",
+      "phase": "preparation",
+      "started": "2026-12-27T03:31:48.020950+00:00"
+    },
+    {
+      "allowance_s": 1450,
+      "elapsed_s": 110.66207837499678,
+      "estimate_usd": 0.009737978192077315,
+      "full_reservation": false,
+      "kind": "prepare",
+      "phase": "preparation",
+      "started": "2026-12-27T03:31:48.038224+00:00"
+    },
+    {
+      "allowance_s": 1450,
+      "elapsed_s": 94.91829170798883,
+      "estimate_usd": 0.008839637724857843,
+      "full_reservation": false,
+      "kind": "prepare",
+      "phase": "preparation",
+      "started": "2026-12-27T03:33:20.061807+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 121.41524833394215,
+      "estimate_usd": 0.031900057267040385,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "preparation",
+      "started": "2026-12-27T03:33:21.003716+00:00"
+    },
+    {
+      "allowance_s": 1450,
+      "elapsed_s": 92.63985104113817,
+      "estimate_usd": 0.008709629900407344,
+      "full_reservation": false,
+      "kind": "prepare",
+      "phase": "preparation",
+      "started": "2026-12-27T03:33:38.739767+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.2104477500542998,
+      "estimate_usd": 0.010763245132369549,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "bridge",
+      "started": "2026-12-27T03:35:39.120767+00:00"
+    },
+    {
+      "allowance_s": 860,
+      "elapsed_s": null,
+      "estimate_usd": 0.6550032,
+      "full_reservation": true,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:35:40.366597+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.2772621661424637,
+      "estimate_usd": 0.01077499377929449,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "bridge",
+      "started": "2026-12-27T03:35:59.476515+00:00"
+    },
+    {
+      "allowance_s": 860,
+      "elapsed_s": 82.69973616721109,
+      "estimate_usd": 0.1015965041616076,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:36:00.809428+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.3680473752319813,
+      "estimate_usd": 0.010790957450460792,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "bridge",
+      "started": "2026-12-27T03:38:05.866495+00:00"
+    },
+    {
+      "allowance_s": 860,
+      "elapsed_s": 84.68265133304521,
+      "estimate_usd": 0.10300826044307487,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:38:07.285093+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.2894088751636446,
+      "estimate_usd": 0.010777129656608776,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "bridge",
+      "started": "2026-12-27T03:39:47.213239+00:00"
+    },
+    {
+      "allowance_s": 1010,
+      "elapsed_s": 89.52828612504527,
+      "estimate_usd": 0.10645815858958722,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:39:48.605337+00:00"
+    },
+    {
+      "allowance_s": 1010,
+      "elapsed_s": 104.47669245814905,
+      "estimate_usd": 0.11710082596250379,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:39:48.609366+00:00"
+    },
+    {
+      "allowance_s": 1010,
+      "elapsed_s": 112.73997116694227,
+      "estimate_usd": 0.12298394987201622,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "bridge",
+      "started": "2026-12-27T03:39:48.614129+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.2408128334209323,
+      "estimate_usd": 0.010768584528628736,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "evaluation",
+      "started": "2026-12-27T03:54:09.218978+00:00"
+    },
+    {
+      "allowance_s": 1760,
+      "elapsed_s": 354.19389579212293,
+      "estimate_usd": 0.29488948604815984,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "evaluation",
+      "started": "2026-12-27T03:54:10.753338+00:00"
+    },
+    {
+      "allowance_s": 2400,
+      "elapsed_s": 1.4100062912330031,
+      "estimate_usd": 0.01079833550625041,
+      "full_reservation": false,
+      "kind": "build",
+      "phase": "evaluation",
+      "started": "2026-12-27T04:00:31.048775+00:00"
+    },
+    {
+      "allowance_s": 2360,
+      "elapsed_s": 668.9585814578459,
+      "estimate_usd": 0.5189893516547279,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "evaluation",
+      "started": "2026-12-27T04:00:33.093090+00:00"
+    },
+    {
+      "allowance_s": 2360,
+      "elapsed_s": null,
+      "estimate_usd": 1.7229432,
+      "full_reservation": true,
+      "kind": "L40S",
+      "phase": "evaluation",
+      "started": "2026-12-27T04:00:33.136295+00:00"
+    },
+    {
+      "allowance_s": 2360,
+      "elapsed_s": 473.4569164579734,
+      "estimate_usd": 0.37979998624141875,
+      "full_reservation": false,
+      "kind": "L40S",
+      "phase": "evaluation",
+      "started": "2026-12-27T04:00:33.142315+00:00"
+    }
+  ],
+  "separate_allowance": 1.25,
+  "time_estimate_by_phase": {
+    "bridge": 1.2492572250475233,
+    "evaluation": 2.9381889439791857,
+    "preparation": 0.08048159241670852
+  },
+  "verified_predictions": "25354c6cf2f80b00b597d2123da38b6875e31dd18536721acd58af413e52ea3d",
+  "volumes": {
+    "fluoroscope-draft-predictions-v1": {
+      "bytes": 7477529,
+      "entries": 226
+    },
+    "fluoroscope-draft-review-bf16-v1": {
+      "bytes": 65546703382,
+      "entries": 203
+    }
+  }
+}
