@@ -1,0 +1,30 @@
+{
+  "comparisons": {
+    "production_interval_pp": 3105,
+    "production_point": 1428,
+    "production_point_pct": 16500,
+    "reference_interval_pp": 693,
+    "reference_mean": 726,
+    "reference_row": 964512
+  },
+  "five_task_review_minus_sample6_pp": [
+    1.6446629264175128,
+    1.3703351976365112,
+    1.9258753753589881
+  ],
+  "groups": 8447,
+  "locked_roster_checked": true,
+  "maximum_absolute_difference": {
+    "production_interval_pp": 1.2589929099249275e-12,
+    "production_point": 5.027089855502709e-13,
+    "production_point_pct": 9.627854069549358e-13,
+    "reference_interval_pp": 1.7763568394002505e-13,
+    "reference_mean": 1.9984014443252818e-15,
+    "reference_row": 4.440892098500626e-16
+  },
+  "production_checked": true,
+  "reps": 10000,
+  "seed": 730109,
+  "source_links_checked": true,
+  "writer_inputs": 20094
+}

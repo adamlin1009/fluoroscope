@@ -1,0 +1,50 @@
+{
+  "disclosure": {
+    "min_count": 10,
+    "published_bins": 1123,
+    "series": 252
+  },
+  "join": {
+    "audit": "c605c376104b697bbc5a798c6c2f9df7f7ce5e4cbda553e624cb294f5b8f1067",
+    "files": {
+      "decisions": "ed93b76b454a0f12e2a49407eaae089ab10aa0ed1d7ba50ec3233019583726c0",
+      "stints_pairs": "b5326207a191725d56221a6389c23b05f14dc6cec388002d39c2e0df7ed359d5"
+    },
+    "items": 10047,
+    "opened": "2026-12-27T06:39:56.775883+00:00",
+    "predictions": "920e153c4e6b17bc82da631911928afa16d3abc5198fd45437398a35767a906f",
+    "study": "c1e45c5a68ee0a9f2597385ecf7fafcac986d0451c98acf479276057ab35e32d",
+    "writer_inputs": 20094
+  },
+  "private_manifest_sha256": "ca61d48380e5f16b65f47a82c33cddcfdc273309674321f11d8d3147639ffdff",
+  "reports": {
+    "audit_cost": "14460c8a2ad7ce29febd20d4b21f7594db4ae9732f3c8f7e9e6f61d8ea57ed65",
+    "audit_explanation": "5c4b4c8bbe705eb54f9c9874bd7c357340f25c01c587f4aa8d1734defe5ab59b",
+    "audit_independent_stream": "f1481d2af49132076730b5b2d72e9a871b37252e43ccfa0054c08c80921460ac",
+    "audit_main": "1a4c15f2a89b7c64d571e37aa61e56575feda4a2e220cedcc9ac1751a5cc6805",
+    "audit_panel": "aa590760dab34e4464801a3c3440a44310652288dace4066fcabaabaa5ab93b1",
+    "audit_routing": "7c902c15fe0a73b05df81a1c814065994a68c00c0f2b870e8ddd5e4e5a38b58e",
+    "cost": "4af3c5b8b9ff76d3a00a4ad64a35af0dc1b404207e450bb5e9313ab7628ba848",
+    "explanation": "0bcc101c0b19fac39aca284d94675ad8a641150864b7993daa33b03118ad313a",
+    "panel": "408286cc77d9e17d0b104a215a5f0b970c977b82868ea3ce43cd443127373dce",
+    "reference": "572c657eed2fa81dc4914153628c972642fad040e7b988e30593ade3334da4ff",
+    "references": "115935f7c310a9a14b43703038b28ae69aefdfa945325dcfa278196d9373dd30",
+    "routing": "30fab61f962770a54193bb6480178a008acaa9a599a1a493aca51b649bfcfa1f",
+    "sensitivity": "6457bcfba00eb73def930209f7de0e06b6bda10195efb9f3fb4a614a211351df",
+    "swaps": "28385a6892dfbc3ea3e5ba3b8d52652102164e9418f2b664698dd411ff20f1e0"
+  },
+  "resamples": 10000,
+  "seed": 730109,
+  "signed_intervals": {
+    "panel_correct_pp": [
+      1.644662926418,
+      1.370335197637,
+      1.925875375359
+    ],
+    "transfer_correct_pp": [
+      0.17918060568427344,
+      -0.2560921131356646,
+      0.5568786302893879
+    ]
+  }
+}

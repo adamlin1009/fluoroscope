@@ -1,0 +1,17 @@
+{
+  "advised_calls": 391778,
+  "blocks": 640,
+  "control_rows": 9600,
+  "forecasted_starts": 19177,
+  "invalid_starts": 917,
+  "items": 10047,
+  "jobs": 8,
+  "missing_drafts": 2141,
+  "perturbations": 20094,
+  "reader_deferrals": 3731,
+  "risk_and_value_scores": 38354,
+  "skipped_advice": 7258,
+  "unaided_calls": 40188,
+  "writer_rows": 20094,
+  "writer_slots": 120564
+}

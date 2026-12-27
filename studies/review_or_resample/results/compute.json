@@ -1,0 +1,62 @@
+{
+  "application_detail_utc": "2026-12-27T06:41:38.285369+00:00",
+  "billed_meter_usd": 0.0,
+  "by_resource_usd": {
+    "CPU": 0.40525316,
+    "L40S": 8.35820708,
+    "Memory": 0.80856664,
+    "Network Egress": 0.0060709
+  },
+  "by_stage": {
+    "perturbation": {
+      "applications": 1,
+      "gpu_workers": 2,
+      "metered_usd": 0.93872888,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 1473.0502931730002
+    },
+    "prepare": {
+      "applications": 1,
+      "gpu_workers": 0,
+      "metered_usd": 0.01614088,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 0.0
+    },
+    "replay": {
+      "applications": 1,
+      "gpu_workers": 1,
+      "metered_usd": 0.18971649,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 296.84373687799996
+    },
+    "reviewer": {
+      "applications": 1,
+      "gpu_workers": 4,
+      "metered_usd": 5.89374742,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 9300.538394861
+    },
+    "technical": {
+      "applications": 4,
+      "gpu_workers": 12,
+      "metered_usd": 0.89301746,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 1346.645302254
+    },
+    "writer": {
+      "applications": 1,
+      "gpu_workers": 2,
+      "metered_usd": 1.64674668,
+      "pending_or_unavailable": 0,
+      "reported_worker_s": 2596.929320121
+    }
+  },
+  "gross_meter_usd": 19.59978569,
+  "guard_with_reserves_usd": 24.395672579381966,
+  "interpretation": "Point-in-time provider metering before credits. Application detail can lag the workspace meter. GPU worker seconds include startup but omit application setup. Per-policy costs use separate recorded batch proxies.",
+  "metered_applications_usd": 9.578097810000001,
+  "missing_applications": 0,
+  "period_meter_utc": "2026-12-27T06:41:38.005255+00:00",
+  "project_cap_usd": 42.5,
+  "starting_meter_usd": 9.88371479
+}
