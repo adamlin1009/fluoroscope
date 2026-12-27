@@ -4,11 +4,30 @@ Fluoroscope studies when AI reviewers improve a decision, when they propagate mi
 
 ## When should language models distrust their own consensus?
 
-[Review or resample](studies/review_or_resample/README.md) · [Predicting review value](studies/review_value/README.md) · [Research log](studies/review_or_resample/log.md) · [Closest competing studies](studies/review_or_resample/publication/precedents.md) · [Run the audit on your own data](studies/review_or_resample/publication/external.md)
+[Read the paper and appendix](studies/review_or_resample/report/paper.pdf) · [Interactive article](studies/review_or_resample/report/index.html) · [Tables](studies/review_or_resample/report/tables.zip) · [Methods and reproduction](studies/review_or_resample/publication/README.md) · [Adversarial review](studies/review_or_resample/publication/review.md)
 
-If three drafts disagree, should the system buy three more samples or consult other models? If only one question in ten can receive review, should we look for likely mistakes or decisions that reviewers can improve? The latter question includes mistakes made with unanimous agreement.
+**If three drafts disagree, try asking the other models without showing them the drafts.** We compared buying three more writer samples with sending one draft each to Llama, Gemma and Mistral. The panel produced more correct decisions on average. We found no clear improvement over the same three models answering independently with only the source and question. Giving them drafts increased wrong decisions and reduced deferrals.
 
-We [committed both tests](studies/review_or_resample/manifests/commitment.json) before generation on 7,647 published-task questions and 800 three-way synthetic groups. The earlier 2,900 scored cases serve as development data. Reader acquisition is under way. The [routing forecast receipt](studies/review_or_resample/predictions/forecasts.json) predates every reader job. No prospective result is available yet.
+| Paired comparison | Change in correct decisions per 100 inputs | 95% source interval |
+|---|---:|---:|
+| [Review vs three more samples](studies/review_or_resample/assessment.md) | +1.645 | +1.370 to +1.926 |
+| Same panel without drafts vs three more samples | +1.691 | +1.274 to +2.116 |
+| Review vs same panel without drafts | −0.046 | −0.339 to +0.245 |
+| [Selecting by predicted review value vs writer error risk](studies/review_value/assessment.md) | +0.179 | −0.256 to +0.557 |
+
+The first three comparisons continue only after a 2–1 split. They average over Qwen and OLMo on 7,647 inputs with equal task weights. The review gain over resampling was clear for OLMo and uncertain for Qwen. Both actions used 3.545 nominal requests per input on average. [Token counts, retries and service time](studies/review_or_resample/costs.md) differed.
+
+![Per-task changes in correct yield when providing drafts and when switching from additional samples to an unaided panel.](studies/review_or_resample/report/figures/shifts.png)
+
+**Can we predict which questions deserve review?** The last row is a separate transfer test on OLMo and three tasks absent from fitting. Each policy had capacity for 10% of valid starts. Neither selected a unanimous answer, although 671 of 1,178 valid majority mistakes were unanimous. The advantage of predicting net review value remains unresolved.
+
+We [committed the designs](studies/review_or_resample/manifests/commitment.json) before acquisition and [both rankings](studies/review_or_resample/predictions/forecasts.json) before reader inference. The earlier 2,900 cases served as development data. The [log](studies/review_or_resample/log.md) covers failed runs, the separate 800-group evidence-edit test, [white-box checks](studies/review_value/whitebox/assessment.md) and the limits of the [contribution](studies/review_or_resample/publication/precedents.md).
+
+Rebuild the PDF, 11 figures, tables, numerical citations and interactive article from public aggregates with Python 3.12, uv and Tectonic. Open the resulting `index.html` locally. Use `--without-paper` if Tectonic is unavailable. [Evaluate a new set of observations](studies/review_or_resample/publication/external.md) with the same tools. Raw predictions, keys and reference records remain private.
+
+```sh
+bash studies/review_or_resample/publication/reproduce.sh --png
+```
 
 ## When three reviewers read the same draft
 

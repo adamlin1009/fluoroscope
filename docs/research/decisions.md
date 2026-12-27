@@ -1,5 +1,11 @@
 # Research decisions
 
+## 27 December 2026 · Test the alternative before training another router
+
+Close the full registered [action](../../studies/review_or_resample/assessment.md) and [allocation](../../studies/review_value/assessment.md) comparisons. Keep the positive mixture effect, the failed cross-writer criterion and the unresolved transfer difference together. The same three readers supplied no clear incremental correct yield from drafts. Keep the natural failures, the forced interface sensitivity and the exploratory [loss analysis](../../studies/review_or_resample/publication/loss.md) separate. The [internal-state screen](../../studies/review_value/whitebox/assessment.md) stopped before intervention.
+
+An independent reference set and a direct comparison with a fixed unaided alternative would change the practical conclusion more than tuning another predictor on these outcomes. Do not claim a general routing advantage. The proposed follow-up remains unrun.
+
 ## Draft review outcome
 
 **27 December 2026 UTC.** Close the [two-roster evaluation](../../studies/draft_eval/assessment.md) with its original negative result. Retain the [prospective adaptive comparison](../../studies/draft_eval/preregistration.md#adaptive-decision-and-matched-controls) as secondary. The practical question is whether correcting disputed cases beats a writer, a single reader and random review at matched expected frequency. Scoring only the assignment contrast misses some corrections. Scoring only correct mass misses errors and deferrals.

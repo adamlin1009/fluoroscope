@@ -1,5 +1,7 @@
 # When should language models distrust their own consensus?
 
+[Manuscript and appendix](../review_or_resample/report/paper.pdf) · [Assessment](assessment.md) · [Rate curves](../review_or_resample/report/value_or_risk.csv) · [Independent checks](../review_or_resample/publication/review.md) · [Rebuild](../review_or_resample/publication/README.md)
+
 [Preregistration](preregistration.md) · [Theory and proof](theory.md) · [Development fit](development.md) · [Validation plan](estimands.md) · [Shared acquisition](../review_or_resample/README.md)
 
 A question can be difficult for both the writer and the panel. High writer error risk alone need not identify questions where review will help. This study compares two ways to allocate the same review capacity. The question is which ranking gives more correct decisions, irrespective of the relative difficulty of predicting these two different targets.

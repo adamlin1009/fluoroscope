@@ -1,5 +1,13 @@
 # Development checkpoint
 
+**27 December 2026 UTC · Both prospective studies complete.** [Paper and appendix](../../studies/review_or_resample/report/paper.pdf) · [Action decision](../../studies/review_or_resample/assessment.md) · [Routing decision](../../studies/review_value/assessment.md) · [Reproduction](../../studies/review_or_resample/publication/README.md)
+
+The strongest evidence favors asking a capable alternative over drawing more samples from OLMo after a split. The draft itself has no established benefit. The Qwen estimate and the learned routing comparison remain inconclusive. For an independent follow-up, choose the alternative on development data and compare it with and without a draft on independently judged sources. Include stop and continuation controls. Define the relative cost of errors and deferrals first.
+
+All eight evaluation jobs have finished. The [meter snapshot](../../studies/review_or_resample/results/compute.json) recorded USD 19.60 gross across the project period, USD 9.58 attributed to the expansion jobs and zero billed after credits. These are overlapping totals. Private records, development labels and the unscored technical pilot remain separate. Human review and the additional API protocol have no outcomes.
+
+## Previous checkpoint
+
 **27 December 2026 UTC · Draft review complete.** [Evidence and decision](../../studies/draft_eval/assessment.md) · [22-page report](../../studies/draft_eval/report/study.pdf) · [Rebuild](../../studies/draft_eval/files.md). Both rosters were sealed before either label join. All GPU jobs stopped. The [original pilot](../../studies/drafts/results/v2/PILOT.md) remains blind for natural drafts and controlled advice. No follow-up inference is pending.
 
 The one-point prediction failed. Selective review helped tables compared with writer majority, but the advantage over full review depends on deferrals. The most valuable replication would use fresh adjudicated cases and another panel, keep all unanimous cases, and prospectively compare the original format with a constrained verdict that permits abstention. Retain the current failures and freeze any new design separately.

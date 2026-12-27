@@ -1,5 +1,17 @@
 # Claims and evidence
 
+## More samples, different models or draft review
+
+[Commitments](../../studies/review_or_resample/manifests/commitment.json) · [Paper](../../studies/review_or_resample/report/paper.pdf) · [Audit](../../studies/review_or_resample/publication/review.md)
+
+| Claim | Evidence | Scope and status |
+|---|---|---|
+| Consulting other models with drafts beats three further writer samples on this mixture. | [Registered estimates](../../studies/review_or_resample/results/audit_main.json) give +1.645 correct per 100 original inputs [1.370, 1.926]. | Supported for equal task and writer weights. Positive for OLMo. The Qwen interval includes zero. Uncertainty is conditional on the sampled responses. |
+| Showing drafts improves the same readers' yield. | [Control](../../studies/review_or_resample/assessment.md) gives −0.046 [−0.339, +0.245] per 100. More errors and fewer deferrals. | Unresolved. The instructions change along with the draft. No equivalence or copying claim. |
+| Forecasting gain beats forecasting error on an unseen writer and domains. | [Paired routing recount](../../studies/review_value/results/audit_routing.json) gives +0.179 [−0.256, +0.557] at 10% capacity. | Inconclusive. Both rankings spent the full primary budget on disputed starts. |
+| The frequency of unanimous errors implies that reviewing unanimous cases pays. | [Counts](../../studies/review_or_resample/results/denominators.json) and [separate unanimous quota](../../studies/review_value/assessment.md). | Unsupported. Correct answers can also be spoiled or deferred. |
+| A final hidden state reveals a distinct causal error signal. | [Prompt control](../../studies/review_value/whitebox/assessment.md) and [numerical check](../../studies/review_value/whitebox/numerical.md). | Unsupported. Better prediction than text and confidence alone on a development subset. No intervention. |
+
 ## Three drafts and three reviewers
 
 [Design and hypotheses](../../studies/draft_eval/preregistration.md) · [Report](../../studies/draft_eval/report/study.pdf) · [Critical review](../../studies/draft_eval/review.md). TabFact then BoolQ. Correctness is agreement with the released reference. Effects are percentage points (pp). Intervals use 5,000 paired source-group resamples. Secondary intervals are pointwise.

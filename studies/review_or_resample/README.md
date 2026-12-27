@@ -1,5 +1,7 @@
 # When drafts disagree, who gets the next three calls?
 
+[Manuscript and appendix](report/paper.pdf) · [Assessment](assessment.md) · [Offline article](report/index.html) · [Tables](report/tables.zip) · [Rebuild](publication/README.md) · [Review and limitations](publication/review.md)
+
 [Preregistration](preregistration.md) · [Log](log.md) · [Study 2](../review_value/README.md) · [Content lock](manifests/commitment.json) · [Reviewer objections](protocol/review.md) · [Transfer tool](publication/external.md)
 
 The two investigations share one prospective collection. We observe the outcomes of asking for help and of spending additional calls on the same writer. We separate gains in correct answers from the effects of changes in coverage. The earlier [draft review study](../draft_eval/assessment.md) used a different evaluation set.

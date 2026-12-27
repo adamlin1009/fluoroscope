@@ -4,6 +4,9 @@ Retain failed predictions, inconclusive measurements and interrupted attempts se
 
 | Record | Finding | What remains open |
 | --- | --- | --- |
+| [Two writers](../../studies/review_or_resample/assessment.md) | Superiority over more samples did not replicate clearly for Qwen. Providing drafts raised errors and reduced deferrals with no clear improvement in correct yield. | Fixed models, prompts and failure handling may account for the difference. |
+| [Targeting review](../../studies/review_value/assessment.md) | Net-value versus error-risk transfer at 10% was inconclusive. Both passed over every unanimous start. | Greater reviewer competence or a more discriminating feature could change this. |
+| [Development states](../../studies/review_value/whitebox/numerical.md) | Two numerical sensitivity fits also left the comparison with a prompt readout inconclusive. | No causal mechanism established. |
 | [Draft assignment](../../studies/draft_eval/report/tables/original.csv) | The predicted one-point TabFact gain failed. The two complete-grid intervals include zero and lie wholly inside ±1 percentage point. | Different prompts, source distributions and reviewers could change the frequency of responsive panels. |
 | [Targeted review on BoolQ](../../studies/draft_eval/report/tables/adaptive.csv) | The interval versus writer majority spans zero. The random-control lower endpoint is [numerically fragile](../../studies/draft_eval/report/diagnostics.json). | Only 35 valid disputes. The case for paying for extra review on this task is unresolved. |
 | [Missing verdicts and interruptions](../../studies/draft_eval/review.md) | The failed initial bridge launch yielded no observations. The completed Mistral run transferred on recovery. All 152 unparseable natural reviews remained invalid. | Fixing the transfer preserved data. A different verdict format could change the decisions and requires prospective validation. |

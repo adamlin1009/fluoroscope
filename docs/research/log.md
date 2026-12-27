@@ -1,6 +1,6 @@
 # Research log
 
-**Phase** — Development. Keep the original step-50 author test endpoint, held-out data and pilot findings separate. The [draft-review research report](../../studies/draft_eval/assessment.md) is complete. No final manuscript is in preparation. [Protocol](../reviewer/README.md) · [Pilot](../reviewer/difficulty.md) · [Reading notes](literature.md) · [Decision record](checkpoint.md)
+**Current phase** — The [two prospective comparisons](../../studies/review_or_resample/assessment.md) are complete. See the [manuscript and appendix](../../studies/review_or_resample/report/paper.pdf), [full experimental log](../../studies/review_or_resample/log.md) and [earlier draft-review report](../../studies/draft_eval/assessment.md). Keep the original step-50 author test endpoint, held-out data and pilot findings separate. [Protocol](../reviewer/README.md) · [Pilot](../reviewer/difficulty.md) · [Reading notes](literature.md) · [Decision record](checkpoint.md)
 
 ## How to maintain this log
 
@@ -1659,3 +1659,13 @@ The [independent recount](../../studies/draft_eval/results/independent.json) agr
 [Live record](../../studies/review_or_resample/log.md) · [Assignment registration](../../studies/review_or_resample/preregistration.md) · [Allocation registration](../../studies/review_value/preregistration.md) · [Independent objections](../../studies/review_or_resample/protocol/review.md)
 
 The earlier 2,900 scored examples now support development only. The controlled internal-state replay did not establish specificity against a matched prompt control. We stopped before intervention. The registration, production analysis and separate recounts preceded generation on the largest eligible tier. The writer bank was used to freeze the forecasts by hash before starting the four reader and two perturbation jobs. The detailed record distinguishes failures in private transfer, empty or invalid answers and planned sensitivity analyses. A second original-paper review identified related same-penalty comparisons, limiting prospective claims.
+
+## 27 December 2026 · Additional samples and the value of review
+
+The [execution log](../../studies/review_or_resample/log.md) records the proposal, protocol challenges, rehearsals, failed attempts, recovery, decisions and resources. The [release chain](../../studies/review_or_resample/publication/README.md) links 154 frozen files, forecasts, technical checks and the joint prediction seal. Use the 2,900 scored cases from the earlier study solely for development here. No pilot scoring.
+
+At the full tier, both writers received 7,647 published inputs and three versions of 800 synthetic groups. The [acquisition audit](../../studies/review_or_resample/predictions/audit.md) covers 595,901 attempts and all high-missingness cells before scoring. [Usage](../../studies/review_or_resample/results/compute.json) was USD 9.58 for the expansion applications within USD 19.60 gross on the project meter at the recorded checkpoint. No further validation purchases.
+
+- [Three more calls](../../studies/review_or_resample/assessment.md) gave +1.645 correct per 100 inputs [1.370, 1.926] for draft review over resampling. The gain was concentrated in OLMo. Giving the same panel drafts versus having them answer the question alone changed yield by −0.046 [−0.339, +0.245] and increased errors.
+- [Allocation](../../studies/review_value/assessment.md) at 10% expected capacity yielded +0.179 points [−0.256, +0.557] for net benefit versus risk on unseen OLMo tasks. Both rules reviewed only disagreements. The [white-box control](../../studies/review_value/whitebox/assessment.md) failed its intervention screen.
+- [Independent checks](../../studies/review_or_resample/publication/review.md) include separate recounts, fresh builds and a record of unresolved objections. The [decision](decisions.md) prioritizes validation of an alternative without advice on independently judged sources. No such validation is claimed.

@@ -2,6 +2,9 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Cross-model review](../../studies/review_or_resample/publication/review.md) | Equal nominal calls mask differences in token costs, reliability, decoding and capability. Source resampling conditions on the recorded calls and available references. A public benchmark can be in pretraining. |
+| [Routing support](../../studies/review_value/assessment.md) | The primary rules differed on 254 inputs and only 136 contributed nonzero contrasts. Neither selected a unanimous start. A quota boundary can be unstable under resampling. |
+| [Access](../../studies/review_or_resample/publication/privacy.md) | Published summaries permit arithmetic checks. Independent verification of individual labels and resampling draws requires additional access. |
 | [Action comparison](../../studies/review_or_resample/estimands.md) | Three requests to other checkpoints change competence, decoding, formatting and the vote rule. Assisted versus unaided readers also see different instructions. A null-draft control would help isolate content. |
 | [Supervision and transfer](../../studies/review_value/preregistration.md) | Risk and value use identical inference inputs. Only value needs historical panel responses for supervision. One new writer on three tasks does not determine general policy performance across unseen families. |
 | [Selection precision](../../studies/review_or_resample/publication/cautions.md) | Source resampling preserves correlated decisions. It omits uncertainty about training, new generations and the task mix. Fractional boundaries avoid arbitrary tie breaks but do not ensure a regular population bootstrap. |
