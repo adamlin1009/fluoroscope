@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When should language models distrust their own consensus?</title>
+<style>
+:root{--ink:#112e42;--sub:#405b6c;--mute:#586f7b;--rule:#d1dbde;--paper:#fffefa;--green:#006855;--pale:#e9f4ef;--hot:#ad3d1c;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--serif:Iowan Old Style,Charter,Georgia,serif}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0;font:17px/1.58 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #166e97;outline-offset:4px}
+header,main,footer{width:min(1090px,92vw);margin:auto}
+.top{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:20px 0;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:740;letter-spacing:-.02em}
+.brand svg{width:36px}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a,footer a{font-size:.84rem;text-decoration:none;font-weight:600}
+nav a:hover,footer a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:2.05fr 1fr;gap:5%;padding:clamp(38px,6.5vw,84px) 0 48px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2{font:500 clamp(2.65rem,5vw,4.4rem)/1.015 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+em{font-weight:normal;color:var(--green)}
+.eyebrow{font:700 11.5px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.135em;display:block;color:var(--green);margin:0 0 19px}
+.dek{font:normal clamp(1.21rem,1.7vw,1.46rem)/1.43 var(--serif);margin-top:23px;max-width:630px}
+.score{padding:21px 0;border-top:1px solid var(--ink);font-variant-numeric:tabular-nums}
+.score:last-child{border-bottom:1px solid var(--ink)}
+.score h3{font-size:14px;font-weight:620}
+.score span{display:block;font:normal clamp(1.55rem,2.25vw,1.92rem)/1.36 var(--serif);margin:3px 0 2px;letter-spacing:-.014em}
+.score p,.small,figcaption{font-size:.87rem;line-height:1.53;color:var(--sub)}
+.scale{display:flex;align-items:baseline;justify-content:space-between;gap:9px 28px;border-top:1px solid var(--rule);padding:19px 0;flex-wrap:wrap;font-size:.83rem;color:var(--sub)}
+.scale strong{font-size:.99rem;font-weight:680;margin-right:5px;color:var(--ink);font-variant-numeric:tabular-nums}
+article{display:grid;grid-template-columns:minmax(0,184px) minmax(0,1fr);gap:40px;padding:58px 0;border-top:1px solid var(--ink);scroll-margin-top:5px}
+section{min-width:0}
+.index{font:500 1.03rem var(--serif);color:var(--sub);font-style:italic}
+.index b{font:650 .81rem/1.7 var(--sans);padding-right:6px;letter-spacing:.09em;color:var(--green)}
+h2{font-size:clamp(1.9rem,3.45vw,2.7rem);margin-bottom:23px;line-height:1.11}
+p+p{margin-top:14px}
+section>p{max-width:735px}
+.panel{margin:26px 0;padding:0 0 19px;background:white;border:1px solid var(--rule);box-shadow:0 3px 8px #193f4d06}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px 19px;background:#edf2f2}
+label,.tag{font:bold 11px/1.6 var(--sans);letter-spacing:.075em;text-transform:uppercase;color:var(--sub)}
+label{display:flex;flex-direction:column;gap:5px}
+select,button{color:var(--ink);font:500 14px/1.5 var(--sans);border:1px solid #a5b8be;cursor:pointer;border-radius:4px;background:white}
+select{height:36px;padding:4px 10px;min-width:122px;max-width:100%}
+button{font-size:13px;padding:5px 9px}
+button:hover,select:hover{border-color:var(--ink)}
+.controls button{margin-left:auto;min-height:36px}
+.result{padding:18px 20px 0;line-height:1.45;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.big{font:normal clamp(1.7rem,3.5vw,2.1rem)/1.45 var(--serif);color:var(--ink)}
+.result small{display:block;font-size:.85rem;color:var(--sub);max-width:680px}
+.panel .small{padding:10px 20px 0}
+.scroller{overflow-x:auto;scrollbar-width:thin;padding:12px 20px 2px}
+table{font-size:.86rem;line-height:1.44;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td,th{padding:8px 9px;border-bottom:1px solid #d9e3e4}
+th{font-size:.8rem;color:var(--sub);font-weight:550}
+tr th:first-child,tr td:first-child{text-align:left}
+tbody th{font-size:.86rem;color:var(--ink)}
+tr.focus{background:var(--pale)}
+.grids{margin:32px 0 20px}
+figure{margin:28px 0}
+figure:last-child{margin-bottom:0}
+.chart{background:white;overflow-x:auto;scrollbar-width:thin;border:1px solid var(--rule);padding:18px 8px 10px}
+.chart svg{width:100%;height:auto;display:block;min-width:600px}
+figcaption{margin-top:8px}
+h3{font-weight:670;font-size:1.15rem;line-height:1.4}
+section h3{margin:25px 0 12px}
+.explain{border-left:3px solid var(--green);padding:2px 0 1px 20px;margin:26px 0;font:1.22rem/1.46 var(--serif);max-width:730px}
+details{margin-top:21px}
+summary{cursor:pointer;color:var(--green);font-weight:600;font-size:.96rem}
+details[open] summary{margin-bottom:12px}
+details p{font-size:.94rem}
+footer{border-top:2px solid var(--ink);padding:25px 0 48px;display:flex;flex-wrap:wrap;gap:14px 28px}
+footer span{margin-left:auto}
+sup{font-size:.65em}
+@media(max-width:880px){
+ .hero{grid-template-columns:1fr;gap:26px;padding-bottom:30px}
+ .score{padding:16px 0}.scores{display:grid;grid-template-columns:1fr 1fr;gap:23px}.score:last-child{border-bottom:0}
+ article{grid-template-columns:minmax(0,1fr);gap:13px;padding:36px 0}
+ .top{flex-wrap:wrap;gap:10px}nav{gap:14px}
+}
+@media(max-width:560px){
+ .scores{display:block}.top{align-items:start}.scale{display:grid;grid-template-columns:1fr 1fr;gap:9px 6px}
+ .controls{padding:14px 12px}.controls button{margin:0}
+ .scroller,.panel .small,.result{padding-left:12px;padding-right:12px}
+ table{font-size:.82rem}th,td{padding:8px 7px}
+ body{font-size:16px}.score h3{font-size:.97rem}
+ .chart svg{width:630px}footer span{margin-left:0}
+}
+@media print{
+ .controls,.top nav,footer{display:none}.panel,figure{break-inside:avoid}.top,article{padding:18px 0}
+ .chart svg{min-width:0}.hero,article{display:block}body{font-size:11pt;background:#fff}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 30"><path d="M0 5h17l8 10h15M0 15h40M0 25h17l8-10" stroke="#00705e" fill="none" stroke-width="2.4"/><circle cx="36" cy="15" r="4" fill="#112e42"/></svg>Fluoroscope</div>
+<nav aria-label="Contents"><a href="#calls">Three calls</a><a href="#route">Routing</a><a href="#controls">Controls</a><a href="#limits">Limits</a><a href="paper.pdf">Read the PDF ↗</a></nav></div>
+<div class="hero"><div>
+<span class="eyebrow">Research report &nbsp; / &nbsp; December 2026</span>
+<h1>When should language models distrust <em>their own consensus?</em></h1>
+<p class="dek">{{ copy.intro }}</p></div>
+<div class="scores">
+<div class="score"><h3>Review minus resampling</h3><span>{{ x }} pp</span><p>Five tasks, two writers. Review only on a split. Both branches buy three more calls.</p></div>
+<div class="score"><h3>Review value minus error risk</h3><span>{{ v }} pp</span><p>OLMo on three new tasks. Use the panel for 10% of valid starting triples.</p></div>
+</div></div>
+<div class="scale"><span><strong>7,647</strong> published items</span><span><strong>800</strong> edited groups</span><span><strong>6</strong> language models</span><span><strong>{{ calls }}</strong> executed attempts</span></div></header>
+<main>
+<noscript>Interactive tables require JavaScript. Figures, text and the downloadable PDF work without it.</noscript>
+<article id="design"><div class="index"><b>00</b> Design</div><section>
+<h2>Three drafts, two different decisions</h2>
+<p>A language model reads a source and gives three independent answers. Each draft includes a reason and a binary verdict. If the votes split, should we ask this model again or consult three other models? And if we can afford to review just a few cases, which should we send?</p>
+<p>We sampled six drafts from each of Qwen and OLMo. Three isolated reviewers each saw every draft in a separate conversation with the original source. This gives us six possible ways to hand out any starting triple, one draft per reviewer. We average their outcomes exactly. No reader sees the other readers’ responses.</p>
+<p class="explain">A correct decision earns one. A wrong answer and a deferral both earn zero. We count them separately because a system can get more right and also make more mistakes.</p>
+<p class="small">The estimates above use percentage points (pp) per original input. Brackets give paired 95% source bootstrap intervals. They describe variation across recorded sources at fixed task weights. Each question contributes once regardless of how many answers we collected.</p>
+</section></article>
+{% macro selector(prefix,choices,weights,compare=false,rate=false) %}
+<div class="controls">
+<label>Task set<select id="{{ prefix }}task">
+{% for k,name in choices %}<option value="{{ k }}">{{ name }}</option>{% endfor %}
+<optgroup label="Individual tasks">{% for k,name in tasks.items() %}<option value="{{k}}">{{ name }}{{ " · synthetic" if k=="stints" else "" }}</option>{% endfor %}</optgroup></select></label>
+<label>Writer<select id="{{prefix}}writer">{% for k,name in weights %}<option value="{{k}}">{{name}}</option>{% endfor %}</select></label>
+{% if compare %}<label>Compare review with<select id="aref"><option value="sample6">Three more samples</option><option value="writer3">Stopping</option><option value="stop5">Early stopping</option><option value="fresh_panel">Unaided panel</option><option value="one_expert">Asking Phi</option><option value="always_review">Always reviewing</option><option value="random">Random review</option></select></label>{% endif %}
+{% if rate %}<label>Review capacity<select id="brate">{% for x in rates %}<option value="{{x}}" {% if x=="10" %}selected{% endif %}>{{ x }}%</option>{% endfor %}</select></label>{% endif %}
+<button type="button" id="{{prefix}}reset">Reset</button>
+</div>{% endmacro %}
+{% macro graph(name,cap) %}<figure><div class="chart" tabindex="0" aria-label="{{cap}}">{{svg(name)}}</div><figcaption>{{cap}}</figcaption></figure>{% endmacro %}
+<article id="calls"><div class="index"><b>01</b> What to buy</div><section>
+<h2>Who should get the next three calls?</h2>
+<p>{{copy.panel}}</p>
+<p>Here each of the twenty possible starting triples has the same weight. A valid unanimous triple stops. On a split the alternatives are a reviewer majority and six votes from the writer, tossing a fair coin at 3–3. An invalid start defers. A missing answer required by a policy keeps its original probability as a deferral.</p>
+<div class="panel">
+{{ selector('a',[('five_task','All five tasks'),('original_pair','Original tasks'),('new_three','New tasks')],[('equal_writers','Both equally'),('qwen','Qwen'),('olmo','OLMo')],true) }}
+<div class="result" id="asummary" aria-live="polite"></div>
+<div class="scroller" tabindex="0"><table aria-label="Decisions per 1,000 inputs and resource use"><thead><tr><th scope="col">Policy</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">Calls</th><th scope="col">Tokens</th><th scope="col">USD / 1k</th></tr></thead><tbody id="apolicies"></tbody></table></div>
+<p class="small">The first three columns show decisions per 1,000 inputs. Calls and tokens are per input, including retries. Prices use amortized measured batch times. The final three rows start from scratch. Scroll horizontally for all columns on smaller screens.</p></div>
+{{ graph('panel','Each task gets equal weight. Brackets are paired 95% intervals. Positive differences favor review over taking three more writer samples.') }}
+<h3>Do reviewers need to see the drafts?</h3><p>{{copy.panel_control}}</p>
+{{ graph('shifts','Break the review advantage into two steps. On the left the same readers see or do not see the drafts. On the right unaided readers replace additional writer samples. The two point estimates add to the total difference.') }}
+{{ graph('cost','Five tasks with equal writer weights. Diamonds and shaded rows mark the displayed policies for which no other displayed policy is at least as good on both axes and strictly better on one. This frontier uses point estimates and applies to the recorded serving mix.') }}
+</section></article>
+<article id="route"><div class="index"><b>02</b> Where to spend</div><section>
+<h2>Which cases deserve a second opinion?</h2>
+<p>{{copy.routing}}</p>
+<p>For this comparison we always start with the first three drafts. We trained two predictors on a previous study, using identical observable features. One predicts that the initial decision is wrong. The other predicts how many correct decisions review will add after allowing for harm. A third possibility is to review split votes first.</p>
+<div class="panel">
+{{ selector('b',[('new','New tasks'),('old','Original tasks'),('published','All five tasks')],[('olmo','OLMo'),('qwen','Qwen')],false,true) }}
+<div class="result" id="bsummary" aria-live="polite"></div>
+<div class="scroller" tabindex="0"><table aria-label="Routing results per 1,000 inputs"><thead><tr><th scope="col">Ranking</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">USD / 1k</th><th scope="col">Gain over stopping (pp)</th></tr></thead><tbody id="btable"></tbody></table></div>
+<p class="small">All rankings refer the same expected fraction of valid triples. Ties share the remaining places uniformly. The gain column uses paired 95% intervals. The three outcome columns count decisions per 1,000 original inputs. Rounding can affect totals.</p></div>
+{{ graph('routing','The main transfer comparison is OLMo on the three new tasks at 10%. The other cells help separate changes in writer and task. The first two rows use fresh groups from the original tasks.') }}
+{{ graph('budgets','OLMo on new tasks. Points are the six tested capacities on a logarithmic axis. Shading shows the paired 95% interval for the value versus risk comparison. At full review both policies select everyone eligible by construction.') }}
+<h3>When every draft agrees</h3><p>{{copy.unanimity}}</p>
+<div class="panel"><div class="result"><strong>Selected writer and tasks, fixed at 10% capacity</strong><small id="trace-title"></small></div>
+<div class="scroller" tabindex="0"><table aria-label="Corrections and harms per 1,000 original inputs"><thead><tr><th scope="col">Ranking and starting votes</th><th scope="col">Corrected</th><th scope="col">Spoiled</th><th scope="col">Lost to deferral</th><th scope="col">Net</th></tr></thead><tbody id="trace"></tbody></table></div><p class="small">All rows use 1,000 original inputs as the denominator. The unanimous rows show contributions within the same full-batch allocation.</p></div>
+{{ graph('transitions','OLMo at 10% review. A correction adds a right answer. Spoiling one or failing to return it removes one. The net is the difference from keeping the original majority.') }}
+</section></article>
+<article id="controls"><div class="index"><b>03</b> Controls</div><section>
+<h2>What happens when the evidence changes?</h2><p>{{copy.swaps}}</p>
+{{ graph('swaps','We kept the same initial Qwen draft on three versions of each synthetic question. One edit changes the correct answer and the other preserves it. An incomplete three-world comparison contributes no changes. Recovery permits a constrained verdict after an unsuccessful natural response and its retry.') }}
+<h3>What was visible inside the writer?</h3><p>{{copy.whitebox}}</p>
+</section></article>
+<article id="limits"><div class="index"><b>04</b> Reading the evidence</div><section>
+<h2>What the study supports</h2>
+<p>{{copy.verdict}}</p>
+<p>{{copy.limits}}</p>
+<details><summary>What was frozen, and what remains exploratory?</summary>
+<p>We committed the two protocols, scoring code, models, roster, predictor weights and decision rules before generating evaluation answers. We committed the routing forecast receipt before any reviewer ran. Both studies use one sealed acquisition. The assignment comparison and the allocation comparison were separate, and all other intervals are pointwise. The additional action-specificity check was specified during generation before the outcomes were seen.</p>
+<p>We resampled source groups together across arms and writers 10,000 times. The three edited questions in each synthetic group stayed together. We refilled quotas within every resample. These intervals do not include fitting uncertainty or generalization to new task collections. Very few contributing groups or an abrupt change near a tied cutoff can limit their interpretation.</p></details>
+<details><summary>Sources, oversight and reproducibility</summary>
+<p>TabFact and BoolQ provide the original tasks. SEM-TAB-FACTS, SciTail and RuleTaker provide the new tasks. RuleTaker is a published rule generator. The edited Stints cases form a separate stress test. The reference answers are dataset judgments. We have prepared a blinded human audit of the earlier table data, with no annotations yet.</p>
+<p>Codex and additional AI reviewers assisted with design, software, execution, analysis and writing under the investigator’s direction. They share limitations. External readers have not replicated the experiment. The report includes references and methods, and the repository contains code, public receipts, complete aggregate estimates and a rebuild command. Model outputs and per-question labels stay private.</p></details>
+</section></article>
+</main>
+<footer><a href="paper.pdf">Manuscript &amp; appendix</a><a href="tables.zip" download>Download CSV tables</a><a href="https://github.com/adamlin1009/fluoroscope/tree/main/studies/review_or_resample">Protocols &amp; code ↗</a><span><a href="#top">Back to top ↑</a></span></footer>
+<script>
+const dataset={{payload}};
+{% include "reader.js" %}
+</script></body></html>

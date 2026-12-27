@@ -1,0 +1,561 @@
+"""Vector art for the joint report. All data arguments are aggregate-only."""
+
+from pathlib import Path
+
+import matplotlib as mpl
+import numpy as np
+
+mpl.use("Agg")
+from matplotlib import pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator, ScalarFormatter
+
+from .evidence import NEW, FIVE, TASK, RATES, number, interval, scale
+
+INK = "#112E42"
+MUTED = "#476071"
+PALE = "#EEF3F5"
+RULE = "#CDDAE0"
+GREEN = "#00705E"
+ORANGE = "#B14320"
+BLUE = "#1766A5"
+VIOLET = "#725199"
+GOLD = "#C99021"
+FONT = "DejaVu Sans"
+WIDTH = 7.2
+
+
+def style():
+    mpl.rcdefaults()
+    mpl.rcParams.update(
+        {
+            "font.family": FONT,
+            "font.size": 8.0,
+            "axes.labelsize": 8.0,
+            "axes.titlesize": 9.0,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.spines.left": False,
+            "axes.spines.bottom": False,
+            "axes.axisbelow": True,
+            "axes.titleweight": "bold",
+            "text.color": INK,
+            "axes.labelcolor": MUTED,
+            "axes.titlecolor": INK,
+            "xtick.labelsize": 7.7,
+            "ytick.labelsize": 7.7,
+            "xtick.color": MUTED,
+            "ytick.color": MUTED,
+            "xtick.major.size": 0,
+            "ytick.major.size": 0,
+            "legend.fontsize": 7.7,
+            "legend.frameon": False,
+            "grid.color": RULE,
+            "grid.linewidth": 0.5,
+            "pdf.fonttype": 42,
+            "ps.fonttype": 42,
+            "pdf.compression": 9,
+            "svg.hashsalt": "review-study",
+            "svg.fonttype": "path",
+            "axes.unicode_minus": True,
+            "savefig.facecolor": "white",
+            "figure.facecolor": "white",
+        }
+    )
+
+
+def save(fig, folder, name, formats):
+    folder = Path(folder)
+    folder.mkdir(exist_ok=True, parents=True)
+    for kind in formats:
+        metadata = {"Title": name.replace("_", " ").title(), "Creator": "Research report"}
+        if kind == "pdf":
+            metadata.update(CreationDate=None, ModDate=None)
+        if kind == "svg":
+            metadata["Date"] = None
+        fig.savefig(folder / f"{name}.{kind}", dpi=300, metadata=metadata)
+    plt.close(fig)
+
+
+def header(ax, label, x=0, y=1.04, **kw):
+    ax.text(
+        x,
+        y,
+        label,
+        weight="bold",
+        ha="left",
+        va="bottom",
+        transform=ax.transAxes,
+        fontsize=kw.get("size", 9),
+        color=kw.get("color", INK),
+    )
+
+
+def span(values, pad=0.10):
+    vals = [x for item in values if item is not None for x in item if x is not None]
+    a = min([0, *vals])
+    b = max([0, *vals])
+    extra = pad * (b - a or 1)
+    return a - extra, b + extra
+
+
+def dot(ax, y, v, color=INK, shape="o", ms=4.7):
+    if v is None or v[0] is None:
+        return
+    if v[1] is not None and v[2] is not None:
+        ax.hlines(y, v[1], v[2], color=color, lw=1.35, zorder=2)
+        ax.plot(v[1:], [y, y], "|", color=color, ms=4, mew=0.8)
+    ax.plot(v[0], y, marker=shape, color=color, ms=ms, mec="white", mew=0.5, zorder=3)
+
+
+def labels(ax, entries, cols=None, loc=(0, 1.03)):
+    handles = [Line2D([0], [0], color=c, lw=1.3, marker=m, ms=4, label=n) for n, c, m in entries]
+    return ax.legend(
+        handles=handles,
+        loc="lower left",
+        bbox_to_anchor=loc,
+        borderaxespad=0,
+        ncol=cols or len(entries),
+        handlelength=1.6,
+        handletextpad=0.5,
+        columnspacing=1.2,
+    )
+
+
+def paired(fig, box, rows, fields, colors, heads, foot, fmt=interval, pad=0.13):
+    """Two side-by-side forests with aligned rows, identical scales and exact text columns."""
+    x, y, w, h = box
+    keys = [r[0] for r in rows]
+    n = len(keys)
+    lim = span([r[j] for r in rows for j in fields], pad)
+    for idx, (field, color, head) in enumerate(zip(fields, colors, heads, strict=True)):
+        ax = fig.add_axes((x + w * (0.19 + idx * 0.414), y, w * 0.197, h))
+        ax.set(xlim=lim, ylim=(n - 0.48, -0.63))
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4, min_n_ticks=3))
+        ax.grid(axis="x")
+        ax.axvline(0, lw=0.9, color=MUTED, zorder=1)
+        ax.set_yticks([])
+        ax.tick_params(axis="x", pad=4)
+        header(ax, head, 0, 1.015, color=color)
+        ax.text(
+            1.10,
+            1.022,
+            "pp  [95% interval]",
+            color=MUTED,
+            fontsize=7.4,
+            transform=ax.transAxes,
+            va="bottom",
+        )
+        for j, (label, *_) in enumerate(rows):
+            v = rows[j][field]
+            strong = label.startswith("*")
+            if strong:
+                ax.axhspan(j - 0.43, j + 0.43, color=PALE, zorder=0)
+            if not idx:
+                ax.text(
+                    -0.045,
+                    j,
+                    label.removeprefix("*"),
+                    ha="right",
+                    va="center",
+                    transform=ax.get_yaxis_transform(),
+                    weight="bold" if strong else "normal",
+                    fontsize=8,
+                )
+            dot(ax, j, v, color, "D" if strong else "o", 5.4 if strong else 4.9)
+            ax.text(
+                1.1,
+                j,
+                fmt(v),
+                transform=ax.get_yaxis_transform(),
+                va="center",
+                fontsize=7.45,
+                color=color if strong else INK,
+            )
+    fig.text(x + w * 0.59, 0.026, foot, fontsize=7.8, ha="center", va="bottom", color=MUTED)
+
+
+def panel(e):
+    fig = plt.figure(figsize=(WIDTH, 2.53))
+    rows = [(TASK[t], e.x1(t, "qwen"), e.x1(t, "olmo")) for t in FIVE]
+    rows.append(("*Five tasks", e.x1(writer="qwen"), e.x1(writer="olmo")))
+    paired(
+        fig,
+        (0.014, 0.192, 0.975, 0.694),
+        rows,
+        (1, 2),
+        (BLUE, VIOLET),
+        ("Qwen writer", "OLMo writer"),
+        "Difference in correct decisions per input     ·     positive favors review",
+    )
+    return fig
+
+
+def routing(e):
+    fig = plt.figure(figsize=(WIDTH, 2.85))
+    rows = [(TASK[t], e.v1(t, "qwen"), e.v1(t, "olmo")) for t in FIVE]
+    rows += [
+        ("*Original tasks", e.v1("old", "qwen"), e.v1("old", "olmo")),
+        ("*New tasks", e.v1("new", "qwen"), e.v1("new", "olmo")),
+    ]
+    paired(
+        fig,
+        (0.014, 0.175, 0.975, 0.72),
+        rows,
+        (1, 2),
+        (BLUE, VIOLET),
+        ("Qwen writer", "OLMo writer"),
+        "Difference at 10% review     ·     positive favors the value score",
+    )
+    return fig
+
+
+def shifts(e):
+    fig = plt.figure(figsize=(WIDTH, 2.69))
+    rows = []
+    for task in (*FIVE, "five_task"):
+        d = e.decomposition(task)
+        rows.append(
+            (
+                TASK.get(task, "*Five tasks"),
+                d["review_minus_fresh_panel"]["net"],
+                d["fresh_panel_minus_sample6"]["net"],
+            )
+        )
+    paired(
+        fig,
+        (0.014, 0.18, 0.975, 0.69),
+        rows,
+        (1, 2),
+        (GREEN, VIOLET),
+        ("Drafts − unaided", "Unaided − sample"),
+        "Same split trigger and natural verdicts     ·     equal weight for each writer",
+    )
+    return fig
+
+
+def plot_series(ax, v, axis, c, tag, m, ci=True):
+    x = np.asarray(axis)
+    y = np.array([[np.nan] * 3 if a is None else a for a in v], float)
+    if ci:
+        ax.fill_between(x, y[:, 1], y[:, 2], facecolor=c, alpha=0.115, linewidth=0)
+    ax.plot(x, y[:, 0], color=c, marker=m, label=tag, ms=4.6, mec="white", mew=0.5, lw=1.55)
+
+
+def budgets(e):
+    fig = plt.figure(figsize=(WIDTH, 2.82))
+    keys = [
+        ("value", "Review value", GREEN, "o"),
+        ("risk", "Error risk", ORANGE, "s"),
+        ("disagreement", "Split first", VIOLET, "D"),
+        ("random", "Random", MUTED, "^"),
+    ]
+    m = e.route()
+    xs = list(map(int, RATES))
+    for i in range(2):
+        ax = fig.add_axes((0.085 + i * 0.485, 0.205, 0.402, 0.545))
+        ax.axvline(10, color=RULE, ls="--", lw=1.15, zorder=0)
+        ax.axhline(0, color=MUTED, lw=0.85, zorder=0)
+        ax.grid(axis="y")
+        if not i:
+            header(ax, "A   Gain over stopping", y=1.088)
+            for k, tag, c, mk in reversed(keys):
+                plot_series(ax, [m["gain_pp"][b][k] for b in RATES], xs, c, tag, mk, False)
+            labels(ax, [v[1:] for v in keys], loc=(-0.02, 1.26))
+        else:
+            header(ax, "B   Review value minus error risk", y=1.088)
+            vals = [e.v1(budget=b) for b in RATES]
+            plot_series(ax, vals, xs, BLUE, "Difference", "o")
+            ax.set_ylim(*span(vals, 0.15))
+        ax.set_xscale("log")
+        ax.set_xticks(xs)
+        ax.xaxis.set_major_formatter(ScalarFormatter())
+        ax.minorticks_off()
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+        ax.set(xlim=(0.82, 123), xlabel="Valid triples reviewed (%)", ylabel="Correct yield (pp)")
+    return fig
+
+
+def swaps(e):
+    s = e.raw["swaps"]
+    fig = plt.figure(figsize=(WIDTH, 2.45))
+    rows = [
+        ("Anchor draft", "frozen"),
+        ("Unaided", "blind"),
+        ("Draft + recovery", "recovered"),
+        ("Unaided + recovery", "blind_recovered"),
+    ]
+    left = fig.add_axes((0.19, 0.20, 0.365, 0.575))
+    right = fig.add_axes((0.59, 0.20, 0.201, 0.575))
+    fields = [
+        ("flip_changes", "Truth reversed", GREEN, "o"),
+        ("sham_changes", "Truth preserved", ORANGE, "s"),
+    ]
+    for idx, ax in enumerate((left, right)):
+        ax.set(ylim=(len(rows) - 0.5, -0.5))
+        ax.set_yticks([])
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
+        ax.grid(axis="x")
+        ax.axvline(0, color=MUTED, lw=0.8)
+        ax.set_xlabel("Changed verdicts (%)" if idx == 0 else "Difference (pp)")
+    header(left, "A   Verdict changes", y=1.067)
+    header(right, "B   Reversed − preserved", y=1.067)
+    labels(left, [v[1:] for v in fields], loc=(0, 1.22))
+    left.set_xlim(-2, 102)
+    right.set_xlim(*span([scale(s[k]["difference"], 100) for _, k in rows], 0.13))
+    for i, (label, sec) in enumerate(rows):
+        left.text(
+            -0.04,
+            i,
+            label,
+            ha="right",
+            va="center",
+            transform=left.get_yaxis_transform(),
+            fontsize=8,
+        )
+        if i == 2:
+            for ax in (left, right):
+                ax.axhline(1.5, color=RULE, lw=0.8)
+        for j, (key, _, color, m) in enumerate(fields):
+            dot(left, i - 0.12 + j * 0.24, scale(s[sec][key], 100), color, m)
+        v = scale(s[sec]["difference"], 100)
+        dot(right, i, v, BLUE)
+        right.text(
+            1.07,
+            i,
+            interval(v, d=1),
+            va="center",
+            ha="left",
+            fontsize=7.7,
+            transform=right.get_yaxis_transform(),
+        )
+    return fig
+
+
+def frontier_items(e):
+    return [
+        ("writer3", "Keep three", MUTED),
+        ("stop5", "Stop early", ORANGE),
+        ("sample6", "Sample six", ORANGE),
+        ("fresh_panel", "Unaided panel", BLUE),
+        ("one_expert", "Ask Phi", BLUE),
+        ("review", "Review", GREEN),
+        ("always_review", "Always review", GREEN),
+        ("expert_alone", "Only Phi", VIOLET),
+        ("panel_alone", "Only panel", VIOLET),
+        ("writer1", "One sample", MUTED),
+    ]
+
+
+def cost(e):
+    fig = plt.figure(figsize=(WIDTH, 2.98))
+    ax = fig.add_axes((0.094, 0.18, 0.436, 0.765))
+    tab = fig.add_axes((0.572, 0.10, 0.414, 0.875))
+    rows = frontier_items(e)
+    work = e.work()["policies"]
+    scores = e.panel()["policies"]
+    points = [(work[k]["usd"] * 1000, scores[k]["correct"][0] * 10) for k, _, _ in rows]
+    efficient = {
+        i
+        for i, (x, y) in enumerate(points)
+        if not any(u <= x and v >= y and (u < x or v > y) for u, v in points)
+    }
+    sorted_front = sorted(points[i] for i in efficient)
+    xs, ys = zip(*sorted_front, strict=True)
+    ax.step(xs, ys, where="post", color=RULE, lw=1.6, zorder=1)
+    ax.set(xlabel="Amortized USD per 1,000 inputs", ylabel="Correct per 1,000 inputs")
+    ax.grid(True, ls=":", lw=0.6)
+    ax.margins(0.15, 0.17)
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
+    tab.axis("off")
+    tab.set_ylim(len(rows) - 0.45, -1.37)
+    tab.set_xlim(0, 1)
+    for x, t, a in ((0.0, "Policy", "left"), (0.71, "USD", "right"), (0.99, "Correct", "right")):
+        tab.text(x, -1.02, t, fontsize=7.8, weight="bold", ha=a, va="center")
+    tab.axhline(-0.58, color=RULE, lw=0.85)
+    for i, ((_k, tag, color), (u, v)) in enumerate(zip(rows, points, strict=True)):
+        if i in efficient:
+            tab.axhspan(i - 0.427, i + 0.427, color=PALE, zorder=0)
+        marker = "D" if i in efficient else "o"
+        ax.plot(u, v, marker, color=color, ms=5, mec="white", mew=0.5)
+        tab.text(0.0, i, chr(65 + i), color=color, weight="bold", fontsize=7.3, va="center")
+        tab.text(0.079, i, tag, fontsize=7.3, va="center")
+        tab.text(0.71, i, number(u, 3), ha="right", va="center", fontsize=7.35)
+        tab.text(0.99, i, number(v, 1), ha="right", va="center", fontsize=7.35)
+
+    # Keep letters clear of nearby points without moving the observations.
+    fig.canvas.draw()
+    centers = ax.transData.transform(points) * (72 / fig.dpi)
+    used = []
+    box = ax.get_window_extent().get_points() * (72 / fig.dpi)
+    for i, xy in enumerate(centers):
+        best = (-1, None)
+        for r in (8, 11, 15, 20, 28):
+            for a in (45, 135, 315, 225, 0, 180, 90, 270, 20, 160, 340, 200):
+                z = r * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+                new = xy + z
+                if np.any(new < box[0] + 5) or np.any(new > box[1] - 5):
+                    continue
+                d = min(
+                    [
+                        *np.linalg.norm(centers - new, axis=1),
+                        *(np.linalg.norm(y - new) for y in used),
+                    ]
+                )
+                score = min(10, d) - r * 0.115
+                if score > best[0]:
+                    best = (score, z)
+        v = best[1] if best[1] is not None else (0, 7)
+        used.append(xy + v)
+        ax.annotate(
+            chr(65 + i),
+            points[i],
+            xytext=v,
+            textcoords="offset points",
+            fontsize=7,
+            weight="bold",
+            color=rows[i][2],
+            va="center",
+            ha="center",
+            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.45, shrinkA=0, shrinkB=3)
+            if np.linalg.norm(v) > 12
+            else None,
+        )
+    return fig
+
+
+def transitions(e):
+    fig = plt.figure(figsize=(WIDTH, 2.75))
+    a = fig.add_axes((0.227, 0.18, 0.407, 0.618))
+    b = fig.add_axes((0.686, 0.18, 0.292, 0.618))
+    rows = []
+    for task in (*NEW, "new"):
+        for s in ("value", "risk"):
+            rows.append((task, s, e.route(task)["operating_10"][s]))
+    max_flow = (
+        max(max(m["corrected"][0], m["spoiled"][0] + m["lost"][0]) for _, _, m in rows) * 1110
+    )
+    max_flow = max(max_flow, 1.0)
+    for ax in (a, b):
+        ax.grid(axis="x")
+        ax.set_yticks([])
+        ax.axvline(0, color=MUTED, lw=0.7)
+        ax.set_ylim(len(rows) - 0.37, -0.62)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
+        for j in (1.5, 3.5, 5.5):
+            ax.axhline(j, color=RULE, lw=0.5)
+        ax.axhspan(5.53, 7.50, color=PALE, zorder=0)
+    a.set_xlim(-max_flow, max_flow)
+    b.set_xlim(*span([scale(m["net"], 1000) for _, _, m in rows], 0.15))
+    header(a, "A   Changes to the writer’s verdict", y=1.065)
+    header(b, "B   Net correct yield", y=1.065)
+    for i, (task, s, m) in enumerate(rows):
+        if i % 2:
+            a.text(
+                -0.194,
+                i - 0.5,
+                TASK.get(task, "Three tasks"),
+                transform=a.get_yaxis_transform(),
+                ha="right",
+                va="center",
+                fontsize=7.3,
+                weight="bold" if task == "new" else "normal",
+            )
+        a.text(
+            -0.035,
+            i,
+            "Value" if s == "value" else "Risk",
+            transform=a.get_yaxis_transform(),
+            ha="right",
+            va="center",
+            fontsize=7.3,
+        )
+        added, spoiled, lost = [m[k][0] * 1e3 for k in ("corrected", "spoiled", "lost")]
+        a.barh(i, added, height=0.58, color=GREEN)
+        a.barh(i, -spoiled, height=0.58, color=ORANGE)
+        a.barh(i, -lost, left=-spoiled, height=0.58, color=GOLD)
+        dot(
+            b,
+            i,
+            scale(m["net"], 1000),
+            INK if s == "value" else MUTED,
+            shape="D" if s == "value" else "o",
+            ms=4.6,
+        )
+    a.set_xlabel("Losses (−) and gains (+) per 1,000 inputs")
+    b.set_xlabel("Difference per 1,000")
+    labels(
+        a,
+        [
+            ("Correct to wrong", ORANGE, "s"),
+            ("Correct to deferred", GOLD, "s"),
+            ("Wrong to correct", GREEN, "s"),
+        ],
+        loc=(-0.16, 1.22),
+    )
+    return fig
+
+
+def calibration(e):
+    fig = plt.figure(figsize=(WIDTH, 2.48))
+    labels_and_colors = [
+        (TASK[t], c, m) for t, c, m in zip(NEW, (BLUE, VIOLET, GREEN), ("o", "s", "D"), strict=True)
+    ]
+    for i, name in enumerate(("risk", "value")):
+        ax = fig.add_axes((0.102 + i * 0.498, 0.217, 0.375, 0.515))
+        header(ax, ("A   Writer error", "B   Change in correct yield")[i], y=1.075)
+        pts = []
+        for t, (title, c, m) in zip(NEW, labels_and_colors, strict=True):
+            cells = e.route(t)["calibration"][name]["deciles"]
+            x, y = 100 * np.array(cells).T
+            pts.extend([x, y])
+            ax.plot(x, y, color=c, label=title, ls="none", mew=0.5, ms=4.8, marker=m, mec="white")
+        limits = span(pts, 0.07)
+        ax.plot(limits, limits, color=MUTED, ls="--", lw=0.8, zorder=1)
+        ax.set(
+            xlim=limits,
+            ylim=limits,
+            xlabel=("Predicted risk (%)", "Predicted change (pp)")[i],
+            ylabel=("Observed (%)", "Observed (pp)")[i],
+        )
+        ax.xaxis.set_major_locator(MaxNLocator(5))
+        ax.yaxis.set_major_locator(MaxNLocator(4))
+        ax.grid(True)
+        if not i:
+            handles = [
+                Line2D([0], [0], color=c, lw=0, marker=m, ms=4, label=n)
+                for n, c, m in labels_and_colors
+            ]
+            handles.append(
+                Line2D([0], [0], color=MUTED, lw=0.9, ls="--", label="Exact calibration")
+            )
+            ax.legend(
+                handles=handles,
+                loc="lower left",
+                bbox_to_anchor=(-0.04, 1.27),
+                ncol=4,
+                borderaxespad=0,
+                handlelength=1.1,
+                handletextpad=0.45,
+                columnspacing=1.5,
+            )
+    return fig
+
+
+ART = dict(
+    panel=panel,
+    shifts=shifts,
+    cost=cost,
+    routing=routing,
+    budgets=budgets,
+    swaps=swaps,
+    transitions=transitions,
+    calibration=calibration,
+)
+
+
+def render(e, folder, formats=("pdf", "png")):
+    style()
+    for name, fn in ART.items():
+        save(fn(e), folder, name, formats)
