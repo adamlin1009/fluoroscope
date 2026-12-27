@@ -1,0 +1,3146 @@
+{
+  "seed": 731203,
+  "draws": 20000,
+  "scenarios": {
+    "optimistic": [
+      0.12,
+      0.18,
+      0.04,
+      0.4,
+      0.35
+    ],
+    "rare": [
+      0.01,
+      0.03,
+      0.08,
+      0.4,
+      0.35
+    ],
+    "central": [
+      0.06,
+      0.14,
+      0.15,
+      0.4,
+      0.35
+    ],
+    "archive_like": [
+      0.0794,
+      0.2837,
+      0.292,
+      0.4,
+      0.35
+    ],
+    "high_dependence": [
+      0.1,
+      0.1,
+      0.15,
+      0.9,
+      0.9
+    ]
+  },
+  "lengths": {
+    "short": [
+      600,
+      256,
+      80
+    ],
+    "central": [
+      1200,
+      512,
+      160
+    ],
+    "long": [
+      2400,
+      1024,
+      320
+    ],
+    "output_cap": [
+      1200,
+      2048,
+      160
+    ]
+  },
+  "tiers": {
+    "pilot": {
+      "optimistic": {
+        "design": {
+          "design_effect": 1.1434496,
+          "half90": 0.06554952093612569,
+          "mde80": 0.11164675439807648,
+          "targets": {
+            "conditional": {
+              "min_splits": 980,
+              "sources": 3272,
+              "usd": 687.584512
+            },
+            "both_correct": {
+              "min_splits": 8814,
+              "sources": 29384,
+              "usd": 6173.611264
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 28.799999999999997,
+            "component_splits": 28.799999999999997,
+            "calls": 2054.7999999999997,
+            "input_tokens": 1322735.9999999998,
+            "output_tokens": 526028.7999999999,
+            "usd": 16.90592
+          },
+          "central": {
+            "splits": 28.799999999999997,
+            "component_splits": 28.799999999999997,
+            "calls": 2054.7999999999997,
+            "input_tokens": 2645471.9999999995,
+            "output_tokens": 1052057.5999999999,
+            "usd": 33.81184
+          },
+          "long": {
+            "splits": 28.799999999999997,
+            "component_splits": 28.799999999999997,
+            "calls": 2054.7999999999997,
+            "input_tokens": 5290943.999999999,
+            "output_tokens": 2104115.1999999997,
+            "usd": 67.62368
+          },
+          "output_cap": {
+            "splits": 28.799999999999997,
+            "component_splits": 28.799999999999997,
+            "calls": 2054.7999999999997,
+            "input_tokens": 2645471.9999999995,
+            "output_tokens": 4208230.399999999,
+            "usd": 100.916608
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 21.59056,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.9962,
+                "p95_usd": 43.18112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.0633,
+                "p95_usd": 86.36224,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0003,
+                "p95_usd": 128.79776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 21.59056,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.9962,
+                "p95_usd": 43.18112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.0659,
+                "p95_usd": 86.36224,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.00035,
+                "p95_usd": 128.79776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.04,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 21.59056,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.99625,
+                "p95_usd": 43.18112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.06435,
+                "p95_usd": 86.36224,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.00045,
+                "p95_usd": 128.79776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "rare": {
+        "design": {
+          "design_effect": 1.073276,
+          "half90": 0.2459587895799191,
+          "mde80": 0.4189275555352434,
+          "targets": {
+            "conditional": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            },
+            "both_correct": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 3.84,
+            "component_splits": 3.84,
+            "calls": 781.8399999999999,
+            "input_tokens": 481084.79999999993,
+            "output_tokens": 200151.03999999998,
+            "usd": 4.196288
+          },
+          "central": {
+            "splits": 3.84,
+            "component_splits": 3.84,
+            "calls": 781.8399999999999,
+            "input_tokens": 962169.5999999999,
+            "output_tokens": 400302.07999999996,
+            "usd": 8.392576
+          },
+          "long": {
+            "splits": 3.84,
+            "component_splits": 3.84,
+            "calls": 781.8399999999999,
+            "input_tokens": 1924339.1999999997,
+            "output_tokens": 800604.1599999999,
+            "usd": 16.785152
+          },
+          "output_cap": {
+            "splits": 3.84,
+            "component_splits": 3.84,
+            "calls": 781.8399999999999,
+            "input_tokens": 962169.5999999999,
+            "output_tokens": 1601208.3199999998,
+            "usd": 25.273830399999998
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 6.31456,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 12.62912,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 25.25824,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.9984,
+                "p95_usd": 37.88096,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 6.31456,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 12.62912,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 25.25824,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.99795,
+                "p95_usd": 37.88096,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 6.31456,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 12.62912,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 25.25824,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.9982,
+                "p95_usd": 37.88096,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "central": {
+        "design": {
+          "design_effect": 1.1023456,
+          "half90": 0.1526444992209963,
+          "mde80": 0.25999065548245076,
+          "targets": {
+            "conditional": {
+              "min_splits": 3541,
+              "sources": 17704,
+              "usd": 2746.111616
+            },
+            "both_correct": {
+              "min_splits": 14161,
+              "sources": 70808,
+              "usd": 10982.754432
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 999024.0000000001,
+            "output_tokens": 400691.20000000007,
+            "usd": 12.0176
+          },
+          "central": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 1998048.0000000002,
+            "output_tokens": 801382.4000000001,
+            "usd": 24.0352
+          },
+          "long": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 3996096.0000000005,
+            "output_tokens": 1602764.8000000003,
+            "usd": 48.0704
+          },
+          "output_cap": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 1998048.0000000002,
+            "output_tokens": 3205529.6000000006,
+            "usd": 71.823232
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 15.98936,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 31.97872,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.6275,
+                "p95_usd": 63.95744,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.03865,
+                "p95_usd": 95.4616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 15.98936,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 31.97872,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.62815,
+                "p95_usd": 63.95744,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0396,
+                "p95_usd": 95.4616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 15.98936,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 31.97872,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.62205,
+                "p95_usd": 63.95744,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.037,
+                "p95_usd": 95.4616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "archive_like": {
+        "design": {
+          "design_effect": 1.0883262481520242,
+          "half90": 0.15705417771568045,
+          "mde80": 0.2675014089531012,
+          "targets": {
+            "conditional": {
+              "min_splits": 6804,
+              "sources": 18744,
+              "usd": 4588.605724288
+            },
+            "both_correct": {
+              "min_splits": 89703,
+              "sources": 247048,
+              "usd": 60476.50074969599
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 34.8576,
+            "component_splits": 34.8576,
+            "calls": 2363.7376,
+            "input_tokens": 1526998.272,
+            "output_tokens": 605116.8256,
+            "usd": 19.99044992
+          },
+          "central": {
+            "splits": 34.8576,
+            "component_splits": 34.8576,
+            "calls": 2363.7376,
+            "input_tokens": 3053996.544,
+            "output_tokens": 1210233.6512,
+            "usd": 39.98089984
+          },
+          "long": {
+            "splits": 34.8576,
+            "component_splits": 34.8576,
+            "calls": 2363.7376,
+            "input_tokens": 6107993.088,
+            "output_tokens": 2420467.3024,
+            "usd": 79.96179968
+          },
+          "output_cap": {
+            "splits": 34.8576,
+            "component_splits": 34.8576,
+            "calls": 2363.7376,
+            "input_tokens": 3053996.544,
+            "output_tokens": 4840934.6048,
+            "usd": 119.27452825599998
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0003,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 24.64576,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0003,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.95735,
+                "p95_usd": 49.29152,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00025,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.00255,
+                "p95_usd": 98.58304,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 146.98112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0001,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 24.64576,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0001,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.95585,
+                "p95_usd": 49.29152,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0001,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.00255,
+                "p95_usd": 98.58304,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 146.98112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 24.64576,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.95655,
+                "p95_usd": 49.29152,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.0026,
+                "p95_usd": 98.58304,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 146.98112,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "high_dependence": {
+        "design": {
+          "design_effect": 1.81936,
+          "half90": 0.19610180588319084,
+          "mde80": 0.33400900335785016,
+          "targets": {
+            "conditional": {
+              "min_splits": 5843,
+              "sources": 29216,
+              "usd": 4531.668864000001
+            },
+            "both_correct": {
+              "min_splits": 23372,
+              "sources": 116856,
+              "usd": 18124.983424
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 999024.0000000001,
+            "output_tokens": 400691.20000000007,
+            "usd": 12.0176
+          },
+          "central": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 1998048.0000000002,
+            "output_tokens": 801382.4000000001,
+            "usd": 24.0352
+          },
+          "long": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 3996096.0000000005,
+            "output_tokens": 1602764.8000000003,
+            "usd": 48.0704
+          },
+          "output_cap": {
+            "splits": 19.200000000000003,
+            "component_splits": 19.200000000000003,
+            "calls": 1565.2000000000003,
+            "input_tokens": 1998048.0000000002,
+            "output_tokens": 3205529.6000000006,
+            "usd": 71.823232
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 17.00776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.99985,
+                "p95_usd": 34.01552,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.60015,
+                "p95_usd": 68.03104,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0797,
+                "p95_usd": 101.52272,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 17.00776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 0.9999,
+                "p95_usd": 34.01552,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.6026,
+                "p95_usd": 68.03104,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0763,
+                "p95_usd": 101.52272,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 17.00776,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 34.01552,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.6042,
+                "p95_usd": 68.03104,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.081,
+                "p95_usd": 101.52272,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "replication": {
+      "optimistic": {
+        "design": {
+          "design_effect": 1.1434496,
+          "half90": 0.02145611724699204,
+          "mde80": 0.03654497879466637,
+          "targets": {
+            "conditional": {
+              "min_splits": 980,
+              "sources": 3272,
+              "usd": 687.584512
+            },
+            "both_correct": {
+              "min_splits": 8814,
+              "sources": 29384,
+              "usd": 6173.611264
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 268.8,
+            "component_splits": 67.2,
+            "calls": 13046.8,
+            "input_tokens": 8231280.0,
+            "output_tokens": 3339980.8,
+            "usd": 94.198208
+          },
+          "central": {
+            "splits": 268.8,
+            "component_splits": 67.2,
+            "calls": 13046.8,
+            "input_tokens": 16462560.0,
+            "output_tokens": 6679961.6,
+            "usd": 188.396416
+          },
+          "long": {
+            "splits": 268.8,
+            "component_splits": 67.2,
+            "calls": 13046.8,
+            "input_tokens": 32925120.0,
+            "output_tokens": 13359923.2,
+            "usd": 376.792832
+          },
+          "output_cap": {
+            "splits": 268.8,
+            "component_splits": 67.2,
+            "calls": 13046.8,
+            "input_tokens": 16462560.0,
+            "output_tokens": 26719846.4,
+            "usd": 564.421504
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.4817,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 103.10984,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.4817,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 206.21968,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.4817,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 412.43936,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 617.484968,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0656,
+            "superior": 0.001,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 103.04184,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0656,
+                "harm_funded": 0.0,
+                "superior_funded": 0.001
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 206.08368,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0656,
+                "harm_funded": 0.0,
+                "superior_funded": 0.001
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 412.16736,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 617.13264,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.04,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 5e-05,
+            "superior": 0.05545,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 102.8924,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 5e-05,
+                "harm_funded": 0.0,
+                "superior_funded": 0.05545
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 205.7848,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 5e-05,
+                "harm_funded": 0.0,
+                "superior_funded": 0.05545
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 411.5696,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 616.2808,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "rare": {
+        "design": {
+          "design_effect": 1.073276,
+          "half90": 0.08050891222069248,
+          "mde80": 0.1371262309959335,
+          "targets": {
+            "conditional": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            },
+            "both_correct": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 35.84,
+            "component_splits": 8.96,
+            "calls": 6407.4400000000005,
+            "input_tokens": 3898224.0000000005,
+            "output_tokens": 1640304.6400000001,
+            "usd": 30.143526400000002
+          },
+          "central": {
+            "splits": 35.84,
+            "component_splits": 8.96,
+            "calls": 6407.4400000000005,
+            "input_tokens": 7796448.000000001,
+            "output_tokens": 3280609.2800000003,
+            "usd": 60.287052800000005
+          },
+          "long": {
+            "splits": 35.84,
+            "component_splits": 8.96,
+            "calls": 6407.4400000000005,
+            "input_tokens": 15592896.000000002,
+            "output_tokens": 6561218.5600000005,
+            "usd": 120.57410560000001
+          },
+          "output_cap": {
+            "splits": 35.84,
+            "component_splits": 8.96,
+            "calls": 6407.4400000000005,
+            "input_tokens": 7796448.000000001,
+            "output_tokens": 13122437.120000001,
+            "usd": 182.2552832
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 33.48704,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 66.97408,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 133.94816,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 202.20352,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 33.45304,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 66.90608,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 133.81216,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 202.028,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 33.55504,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 67.11008,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 134.22016,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 202.55456,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "central": {
+        "design": {
+          "design_effect": 1.1023456,
+          "half90": 0.049964640864203096,
+          "mde80": 0.08510191848067974,
+          "targets": {
+            "conditional": {
+              "min_splits": 3541,
+              "sources": 17704,
+              "usd": 2746.111616
+            },
+            "both_correct": {
+              "min_splits": 14161,
+              "sources": 70808,
+              "usd": 10982.754432
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 6564720.0,
+            "output_tokens": 2686259.2,
+            "usd": 69.561792
+          },
+          "central": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 13129440.0,
+            "output_tokens": 5372518.4,
+            "usd": 139.123584
+          },
+          "long": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 26258880.0,
+            "output_tokens": 10745036.8,
+            "usd": 278.247168
+          },
+          "output_cap": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 13129440.0,
+            "output_tokens": 21490073.6,
+            "usd": 417.434496
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0006,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.1108,
+            "superior": 0.00025,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 76.59824,
+                "eligible_funded": 0.0006,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1108,
+                "harm_funded": 0.00035,
+                "superior_funded": 0.00025
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 153.19648,
+                "eligible_funded": 0.0006,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1108,
+                "harm_funded": 0.00035,
+                "superior_funded": 0.00025
+              },
+              "long": {
+                "complete": 0.04285,
+                "p95_usd": 306.39296,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0033,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 459.32128,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.00065,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0295,
+            "superior": 0.0031,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 76.672916,
+                "eligible_funded": 0.00065,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0295,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0031
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 153.345832,
+                "eligible_funded": 0.00065,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0295,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0031
+              },
+              "long": {
+                "complete": 0.0468,
+                "p95_usd": 306.691664,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0011,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00015
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 459.82208,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.00015,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00185,
+            "superior": 0.0396,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 76.79512,
+                "eligible_funded": 0.00015,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00185,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0396
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 153.59024,
+                "eligible_funded": 0.00015,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00185,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0396
+              },
+              "long": {
+                "complete": 0.04615,
+                "p95_usd": 307.18048,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 5e-05,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00115
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 460.5045999999999,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "archive_like": {
+        "design": {
+          "design_effect": 1.0883262481520242,
+          "half90": 0.0514080469707966,
+          "mde80": 0.08756038964535175,
+          "targets": {
+            "conditional": {
+              "min_splits": 6804,
+              "sources": 18744,
+              "usd": 4588.605724288
+            },
+            "both_correct": {
+              "min_splits": 89703,
+              "sources": 247048,
+              "usd": 60476.50074969599
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 325.33759999999995,
+            "component_splits": 81.33439999999999,
+            "calls": 14658.121599999999,
+            "input_tokens": 9282879.36,
+            "output_tokens": 3752479.1295999996,
+            "usd": 109.743786496
+          },
+          "central": {
+            "splits": 325.33759999999995,
+            "component_splits": 81.33439999999999,
+            "calls": 14658.121599999999,
+            "input_tokens": 18565758.72,
+            "output_tokens": 7504958.259199999,
+            "usd": 219.487572992
+          },
+          "long": {
+            "splits": 325.33759999999995,
+            "component_splits": 81.33439999999999,
+            "calls": 14658.121599999999,
+            "input_tokens": 37131517.44,
+            "output_tokens": 15009916.518399999,
+            "usd": 438.975145984
+          },
+          "output_cap": {
+            "splits": 325.33759999999995,
+            "component_splits": 81.33439999999999,
+            "calls": 14658.121599999999,
+            "input_tokens": 18565758.72,
+            "output_tokens": 30019833.036799997,
+            "usd": 657.1703060479998
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 1.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.19275,
+            "superior": 0.00295,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 118.39216,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.19275,
+                "harm_funded": 0.0029,
+                "superior_funded": 0.00295
+              },
+              "central": {
+                "complete": 0.99795,
+                "p95_usd": 236.78432,
+                "eligible_funded": 0.99795,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.19235,
+                "harm_funded": 0.00285,
+                "superior_funded": 0.00295
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 473.56864,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 708.67424,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.99985,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.06665,
+            "superior": 0.01995,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 118.29016,
+                "eligible_funded": 0.99985,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.06665,
+                "harm_funded": 0.00045,
+                "superior_funded": 0.01995
+              },
+              "central": {
+                "complete": 0.9984,
+                "p95_usd": 236.58032,
+                "eligible_funded": 0.99825,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.06665,
+                "harm_funded": 0.00045,
+                "superior_funded": 0.01995
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 473.16064,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 708.14768,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.9985,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00865,
+            "superior": 0.1315,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 118.22928,
+                "eligible_funded": 0.9985,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00865,
+                "harm_funded": 0.0,
+                "superior_funded": 0.1315
+              },
+              "central": {
+                "complete": 0.99795,
+                "p95_usd": 236.45856,
+                "eligible_funded": 0.99645,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00865,
+                "harm_funded": 0.0,
+                "superior_funded": 0.1312
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 472.91712,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 707.79664,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "high_dependence": {
+        "design": {
+          "design_effect": 1.81936,
+          "half90": 0.06418938352694703,
+          "mde80": 0.10933011004886482,
+          "targets": {
+            "conditional": {
+              "min_splits": 5843,
+              "sources": 29216,
+              "usd": 4531.668864000001
+            },
+            "both_correct": {
+              "min_splits": 23372,
+              "sources": 116856,
+              "usd": 18124.983424
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 6564720.0,
+            "output_tokens": 2686259.2,
+            "usd": 69.561792
+          },
+          "central": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 13129440.0,
+            "output_tokens": 5372518.4,
+            "usd": 139.123584
+          },
+          "long": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 26258880.0,
+            "output_tokens": 10745036.8,
+            "usd": 278.247168
+          },
+          "output_cap": {
+            "splits": 179.20000000000002,
+            "component_splits": 44.800000000000004,
+            "calls": 10493.2,
+            "input_tokens": 13129440.0,
+            "output_tokens": 21490073.6,
+            "usd": 417.434496
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0973,
+            "superior": 0.00155,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 78.675716,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0973,
+                "harm_funded": 0.00135,
+                "superior_funded": 0.00155
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 157.351432,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0973,
+                "harm_funded": 0.00135,
+                "superior_funded": 0.00155
+              },
+              "long": {
+                "complete": 0.08965,
+                "p95_usd": 314.702864,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0061,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0002
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 471.7688,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0359,
+            "superior": 0.00645,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 78.5536,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0359,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.00645
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 157.1072,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0359,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.00645
+              },
+              "long": {
+                "complete": 0.0889,
+                "p95_usd": 314.2144,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00175,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0006
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 471.06672,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00515,
+            "superior": 0.04355,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 78.4856,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00515,
+                "harm_funded": 0.0,
+                "superior_funded": 0.04355
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 156.9712,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00515,
+                "harm_funded": 0.0,
+                "superior_funded": 0.04355
+              },
+              "long": {
+                "complete": 0.0882,
+                "p95_usd": 313.9424,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00025,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0027
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 470.59168,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "publication": {
+      "optimistic": {
+        "design": {
+          "design_effect": 1.1434496,
+          "half90": 0.01072805862349602,
+          "mde80": 0.018272489397333187,
+          "targets": {
+            "conditional": {
+              "min_splits": 980,
+              "sources": 3272,
+              "usd": 687.584512
+            },
+            "both_correct": {
+              "min_splits": 8814,
+              "sources": 29384,
+              "usd": 6173.611264
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 1075.2,
+            "component_splits": 268.8,
+            "calls": 52157.2,
+            "input_tokens": 32907120.0,
+            "output_tokens": 13352243.2,
+            "usd": 376.567232
+          },
+          "central": {
+            "splits": 1075.2,
+            "component_splits": 268.8,
+            "calls": 52157.2,
+            "input_tokens": 65814240.0,
+            "output_tokens": 26704486.4,
+            "usd": 753.134464
+          },
+          "long": {
+            "splits": 1075.2,
+            "component_splits": 268.8,
+            "calls": 52157.2,
+            "input_tokens": 131628480.0,
+            "output_tokens": 53408972.8,
+            "usd": 1506.268928
+          },
+          "output_cap": {
+            "splits": 1075.2,
+            "component_splits": 268.8,
+            "calls": 52157.2,
+            "input_tokens": 65814240.0,
+            "output_tokens": 106817945.6,
+            "usd": 2256.313216
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.2611,
+            "equivalent": 0.24005,
+            "both_correct": 0.0,
+            "exclude_large": 1.0,
+            "superior": 0.0016,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 393.924352,
+                "eligible_funded": 0.2611,
+                "equivalent_funded": 0.24005,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 1.0,
+                "harm_funded": 0.00145,
+                "superior_funded": 0.0016
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 787.848704,
+                "eligible_funded": 0.2611,
+                "equivalent_funded": 0.24005,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 1.0,
+                "harm_funded": 0.00145,
+                "superior_funded": 0.0016
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1575.697408,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2359.736808,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0028,
+            "equivalent": 0.0012,
+            "both_correct": 0.0,
+            "exclude_large": 0.9515,
+            "superior": 0.55765,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 394.147756,
+                "eligible_funded": 0.0028,
+                "equivalent_funded": 0.0012,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.9515,
+                "harm_funded": 0.0,
+                "superior_funded": 0.55765
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 788.295512,
+                "eligible_funded": 0.0028,
+                "equivalent_funded": 0.0012,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.9515,
+                "harm_funded": 0.0,
+                "superior_funded": 0.55765
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1576.591024,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2361.1152079999997,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.04,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.1451,
+            "superior": 1.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 394.11344,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1451,
+                "harm_funded": 0.0,
+                "superior_funded": 1.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 788.22688,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1451,
+                "harm_funded": 0.0,
+                "superior_funded": 1.0
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1576.45376,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2360.841448,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "rare": {
+        "design": {
+          "design_effect": 1.073276,
+          "half90": 0.04025445611034624,
+          "mde80": 0.06856311549796675,
+          "targets": {
+            "conditional": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            },
+            "both_correct": {
+              "min_splits": 1839,
+              "sources": 45960,
+              "usd": 3084.838528
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 143.36,
+            "component_splits": 35.84,
+            "calls": 25599.760000000002,
+            "input_tokens": 15574896.000000002,
+            "output_tokens": 6553538.5600000005,
+            "usd": 120.34850560000001
+          },
+          "central": {
+            "splits": 143.36,
+            "component_splits": 35.84,
+            "calls": 25599.760000000002,
+            "input_tokens": 31149792.000000004,
+            "output_tokens": 13107077.120000001,
+            "usd": 240.69701120000002
+          },
+          "long": {
+            "splits": 143.36,
+            "component_splits": 35.84,
+            "calls": 25599.760000000002,
+            "input_tokens": 62299584.00000001,
+            "output_tokens": 26214154.240000002,
+            "usd": 481.39402240000004
+          },
+          "output_cap": {
+            "splits": 143.36,
+            "component_splits": 35.84,
+            "calls": 25599.760000000002,
+            "input_tokens": 31149792.000000004,
+            "output_tokens": 52428308.480000004,
+            "usd": 727.6483328
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.034,
+            "superior": 0.0,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 126.99464,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.034,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 253.98928,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.034,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 507.97856,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.034,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 767.24368,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.034,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00435,
+            "superior": 5e-05,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 127.00808,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00435,
+                "harm_funded": 0.0,
+                "superior_funded": 5e-05
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 254.01616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00435,
+                "harm_funded": 0.0,
+                "superior_funded": 5e-05
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 508.03232,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00435,
+                "harm_funded": 0.0,
+                "superior_funded": 5e-05
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 767.39344,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00435,
+                "harm_funded": 0.0,
+                "superior_funded": 5e-05
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0,
+            "superior": 0.00425,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 127.00808,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00425
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 254.01616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00425
+              },
+              "long": {
+                "complete": 1.0,
+                "p95_usd": 508.03232,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00425
+              },
+              "output_cap": {
+                "complete": 1.0,
+                "p95_usd": 767.39344,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00425
+              }
+            }
+          }
+        ]
+      },
+      "central": {
+        "design": {
+          "design_effect": 1.1023456,
+          "half90": 0.024982320432101548,
+          "mde80": 0.04255095924033987,
+          "targets": {
+            "conditional": {
+              "min_splits": 3541,
+              "sources": 17704,
+              "usd": 2746.111616
+            },
+            "both_correct": {
+              "min_splits": 14161,
+              "sources": 70808,
+              "usd": 10982.754432
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 26240880.0,
+            "output_tokens": 10737356.8,
+            "usd": 278.021568
+          },
+          "central": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 52481760.0,
+            "output_tokens": 21474713.6,
+            "usd": 556.043136
+          },
+          "long": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 104963520.0,
+            "output_tokens": 42949427.2,
+            "usd": 1112.086272
+          },
+          "output_cap": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 52481760.0,
+            "output_tokens": 85898854.4,
+            "usd": 1668.365184
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 1.0,
+            "equivalent": 5e-05,
+            "both_correct": 0.0,
+            "exclude_large": 0.7798,
+            "superior": 0.00305,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 292.114076,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 5e-05,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.7798,
+                "harm_funded": 0.0031,
+                "superior_funded": 0.00305
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 584.228152,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 5e-05,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.7798,
+                "harm_funded": 0.0031,
+                "superior_funded": 0.00305
+              },
+              "long": {
+                "complete": 0.0005,
+                "p95_usd": 1168.456304,
+                "eligible_funded": 0.0005,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00045,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1752.334576,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 1.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.3012,
+            "superior": 0.0834,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 292.28296,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.3012,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0834
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 584.56592,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.3012,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0834
+              },
+              "long": {
+                "complete": 0.00045,
+                "p95_usd": 1169.13184,
+                "eligible_funded": 0.00045,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 5e-05,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1753.38512,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.9946,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.0071,
+            "superior": 0.7286,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 292.30352,
+                "eligible_funded": 0.9946,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0071,
+                "harm_funded": 0.0,
+                "superior_funded": 0.7286
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 584.60704,
+                "eligible_funded": 0.9946,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0071,
+                "harm_funded": 0.0,
+                "superior_funded": 0.7286
+              },
+              "long": {
+                "complete": 0.00035,
+                "p95_usd": 1169.21408,
+                "eligible_funded": 0.00035,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0003
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1753.43664,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "archive_like": {
+        "design": {
+          "design_effect": 1.0883262481520242,
+          "half90": 0.0257040234853983,
+          "mde80": 0.04378019482267587,
+          "targets": {
+            "conditional": {
+              "min_splits": 6804,
+              "sources": 18744,
+              "usd": 4588.605724288
+            },
+            "both_correct": {
+              "min_splits": 89703,
+              "sources": 247048,
+              "usd": 60476.50074969599
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 1301.3503999999998,
+            "component_splits": 325.33759999999995,
+            "calls": 58602.486399999994,
+            "input_tokens": 37113517.44,
+            "output_tokens": 15002236.518399999,
+            "usd": 438.74954598399995
+          },
+          "central": {
+            "splits": 1301.3503999999998,
+            "component_splits": 325.33759999999995,
+            "calls": 58602.486399999994,
+            "input_tokens": 74227034.88,
+            "output_tokens": 30004473.036799997,
+            "usd": 877.4990919679999
+          },
+          "long": {
+            "splits": 1301.3503999999998,
+            "component_splits": 325.33759999999995,
+            "calls": 58602.486399999994,
+            "input_tokens": 148454069.76,
+            "output_tokens": 60008946.073599994,
+            "usd": 1754.9981839359998
+          },
+          "output_cap": {
+            "splits": 1301.3503999999998,
+            "component_splits": 325.33759999999995,
+            "calls": 58602.486399999994,
+            "input_tokens": 74227034.88,
+            "output_tokens": 120017892.14719999,
+            "usd": 2627.3084241919996
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 1.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.5017,
+            "superior": 0.00045,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 455.8468,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.5017,
+                "harm_funded": 0.00035,
+                "superior_funded": 0.00045
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 911.6936,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.5017,
+                "harm_funded": 0.00035,
+                "superior_funded": 0.00045
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1823.3872,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2729.233288,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 1.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.1017,
+            "superior": 0.0194,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 455.73848,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1017,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0194
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 911.47696,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.1017,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0194
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1822.95392,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2728.45744,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 1.0,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00095,
+            "superior": 0.45845,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 455.75904,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00095,
+                "harm_funded": 0.0,
+                "superior_funded": 0.45845
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 911.51808,
+                "eligible_funded": 1.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00095,
+                "harm_funded": 0.0,
+                "superior_funded": 0.45845
+              },
+              "long": {
+                "complete": 0.0,
+                "p95_usd": 1823.03616,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 2728.7312,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "high_dependence": {
+        "design": {
+          "design_effect": 1.81936,
+          "half90": 0.032094691763473515,
+          "mde80": 0.05466505502443241,
+          "targets": {
+            "conditional": {
+              "min_splits": 5843,
+              "sources": 29216,
+              "usd": 4531.668864000001
+            },
+            "both_correct": {
+              "min_splits": 23372,
+              "sources": 116856,
+              "usd": 18124.983424
+            }
+          }
+        },
+        "resources": {
+          "short": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 26240880.0,
+            "output_tokens": 10737356.8,
+            "usd": 278.021568
+          },
+          "central": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 52481760.0,
+            "output_tokens": 21474713.6,
+            "usd": 556.043136
+          },
+          "long": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 104963520.0,
+            "output_tokens": 42949427.2,
+            "usd": 1112.086272
+          },
+          "output_cap": {
+            "splits": 716.8000000000001,
+            "component_splits": 179.20000000000002,
+            "calls": 41942.8,
+            "input_tokens": 52481760.0,
+            "output_tokens": 85898854.4,
+            "usd": 1668.365184
+          }
+        },
+        "tests": [
+          {
+            "delta": 0.0,
+            "adequate_events": 0.97665,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.4287,
+            "superior": 0.00225,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 296.00312,
+                "eligible_funded": 0.97665,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.4287,
+                "harm_funded": 0.0027,
+                "superior_funded": 0.00225
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 592.00624,
+                "eligible_funded": 0.97665,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.4287,
+                "harm_funded": 0.0027,
+                "superior_funded": 0.00225
+              },
+              "long": {
+                "complete": 0.00385,
+                "p95_usd": 1184.01248,
+                "eligible_funded": 0.0036,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00155,
+                "harm_funded": 0.0,
+                "superior_funded": 5e-05
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1775.627688,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.02,
+            "adequate_events": 0.9282,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.12075,
+            "superior": 0.0334,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 295.71136,
+                "eligible_funded": 0.9282,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.12075,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0334
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 591.42272,
+                "eligible_funded": 0.9282,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.12075,
+                "harm_funded": 5e-05,
+                "superior_funded": 0.0334
+              },
+              "long": {
+                "complete": 0.00385,
+                "p95_usd": 1182.84544,
+                "eligible_funded": 0.0027,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00025,
+                "harm_funded": 0.0,
+                "superior_funded": 0.00025
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1773.8012959999999,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          },
+          {
+            "delta": 0.05,
+            "adequate_events": 0.5956,
+            "equivalent": 0.0,
+            "both_correct": 0.0,
+            "exclude_large": 0.00455,
+            "superior": 0.4002,
+            "lengths": {
+              "short": {
+                "complete": 1.0,
+                "p95_usd": 295.712388,
+                "eligible_funded": 0.5956,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00455,
+                "harm_funded": 0.0,
+                "superior_funded": 0.4002
+              },
+              "central": {
+                "complete": 1.0,
+                "p95_usd": 591.424776,
+                "eligible_funded": 0.5956,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.00455,
+                "harm_funded": 0.0,
+                "superior_funded": 0.4002
+              },
+              "long": {
+                "complete": 0.00355,
+                "p95_usd": 1182.849552,
+                "eligible_funded": 0.0017,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 5e-05,
+                "harm_funded": 0.0,
+                "superior_funded": 0.001
+              },
+              "output_cap": {
+                "complete": 0.0,
+                "p95_usd": 1773.82448,
+                "eligible_funded": 0.0,
+                "equivalent_funded": 0.0,
+                "both_correct_funded": 0.0,
+                "exclude_large_funded": 0.0,
+                "harm_funded": 0.0,
+                "superior_funded": 0.0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

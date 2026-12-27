@@ -23,3 +23,14 @@ Same discussion, fresh summary. The packet proposed conditional D minus C with t
 - Codex pointed out that zero discordances in 100 trials still allow a 2.95% one-sided upper probability and advised testing the assumption of adequate precision before interpreting narrow intervals.
 
 Keep A–E as requested. Use fresh separate cohorts for feasibility and any definitive test. Estimate costs before recommending repeated calls at scale. A fixed service tolerance per escalation plus a separate population guardrail avoids moving a margin with the observed trigger rate. Report coverage and rare-event limits. Do not assume symmetry of paired differences, that repeated completions create independent questions, or that a blinded design resolves all label error.
+
+## What can these budgets decide? · 27 December
+
+Third independent packet in the same discussion. This was about the allocation of prospective research effort, after seeing the retrospective discordances. All four rejected an equivalence interpretation of a low-powered null.
+
+- Codex would ask whether a gain of five correct answers per 100 escalations can be excluded. That is a useful secondary question about a large benefit. The proposal assumed independent screens and used a Gaussian interval. The simulation keeps two writers on the same paper and checks a more conservative finite-sample rule.
+- Claude preferred a blinded feasibility check on the number of opportunities, re-answering noise and costs. Claude cautioned that the pilot could separate extremes only. A null comparison to the repeat rate alone cannot show inertness.
+- Gemini objected that fixed assignment repeats also capture reader-to-draft matching effects. That is correct for the claim about the response law averaged over assignments. It is a different valid target conditional on a fixed assignment. Estimate both. Gemini also recommended saving editing labor by commissioning edits only after eligibility is known.
+- Neon wanted neutral repeats, a paired error guard and a truth-changing evidence check, and floated dropping additional sampling and components if only the original error change mattered. We retain the requested comparisons. Repeat the neutral packet too. Audit cue leakage and human plausibility separately.
+
+The reviewers' estimates of the number of splits needed when q falls to 4–5% omit at least one of correlated writers, feasibility of the label budget and the separate per-input guard. We added an optimistic scenario to test that possibility. No selection of a cohort based on realized direction. No reroll of a panel if the same permutation is drawn twice. All three rounds used summary only, with Codex, Claude, Gemini and Neon returning independently.
