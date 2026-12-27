@@ -30,11 +30,12 @@ From the root with plain Python 3.12, verify the numerical inputs and outputs. T
 python3 -m studies.review_or_resample.publication.provenance
 python3 -m studies.review_or_resample.publication.technical
 python3 -m studies.review_or_resample.publication.checks
+python3 -m studies.review_or_resample.publication.replication
 ```
 
 The first program checks the 154 committed files against the pre-inference Git tree. It counts unique inputs, enforces that all three worlds of a synthetic group travel together, matches the fitted files and planned starting slots to the forecast receipt, and follows both writer receipts to the joint seal. It checks commit ancestry independently of any timestamps. This requires a full clone. For an archive with all the study files, add `--without-git` to verify the local digests and declared times only. Use `--stage forecasts` or `--stage joint` to stop at an earlier gate. None of these checks establishes the actual time a private file was first available.
 
-The second program reconciles all eight production jobs. It verifies scheduled opportunities including skipped requests and repeat checks, compares signatures on the public summaries, totals generation and price, and checks the completeness flags. It does not inspect the model outputs. The third checks both signed differences from arm totals and compares the primary intervals with independent recounts. None has the data needed to re-run the source bootstrap. See [what can be verified](privacy.md).
+The second program reconciles all eight production jobs. It verifies scheduled opportunities including skipped requests and repeat checks, compares signatures on the public summaries, totals generation and price, and checks the completeness flags. It does not inspect the model outputs. The third checks both signed differences from arm totals and compares the primary intervals with independent recounts. The last program checks the [four direct Qwen comparisons](earlier.json) against published tables from the earlier study. It requires the original aggregate CSVs in `studies/draft_eval/report/tables`. None has the data needed to re-run the source bootstrap. See [what can be verified](privacy.md).
 
 After installing [Tectonic](https://tectonic-typesetting.github.io/) for the paper, this command renders the PDF, vector figures, offline website and table exports to a fresh directory. Use `TECTONIC=/path/to/tectonic` if needed. Version 0.17.0 was used for development. Tectonic may fetch TeX packages on first use. Use `--cached` with populated caches and `UV_OFFLINE=1` to avoid network access. Without Tectonic, pass `--without-paper` to regenerate the analyses and typesetting sources while omitting the manuscript PDF.
 

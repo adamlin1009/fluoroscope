@@ -42,6 +42,7 @@ def test_numeric_packet(dummy, tmp_path):
     counts = tables.export(dummy, out)
     assert counts["review_or_resample"] == 27
     assert counts["value_or_risk"] == 108
+    assert counts["replication"] == 8
     assert counts["reliability"] > 0
     assert interval(None) == "—"
     assert point([0.0, None, None]) == 0

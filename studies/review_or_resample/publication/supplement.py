@@ -112,7 +112,7 @@ def files():
         yield V / "predictor/validation" / name
     for name in (
         "__init__.py build.py tables.py web.py manuscript.py figures.py checks.py "
-        "reading.json dictionary.md evidence.py reproduce.sh article.html reader.js "
+        "replication.py earlier.json reading.json dictionary.md evidence.py reproduce.sh article.html reader.js "
         "measures.txt trace.py technical.py external.py external.md cautions.py "
         "test_external.py test_cautions.py test_trace.py test_diagnostics.py diagnostics.py "
         "example/starts.ndjson example/observations.ndjson example/references.ndjson"

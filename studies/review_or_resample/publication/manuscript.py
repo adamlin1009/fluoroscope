@@ -45,6 +45,37 @@ def table(root, key, caption, heads, rows, note="", place="ht", align=None, size
 
 
 def actions(e, path):
+    from .replication import display
+
+    names = {
+        "writer3": "Splits $-$ keep three",
+        "random": "Splits $-$ random",
+        "always_review": "Splits $-$ always",
+        "distributed_minus_shared": "Distributed $-$ shared",
+    }
+    prior = []
+    for task, key, n, m, old, new in display(e):
+        if key == "writer3" and prior:
+            prior.append(None)
+        prior.append(
+            [
+                TASK[task] if key == "writer3" else "",
+                names[key],
+                f"{n:,}",
+                interval(old),
+                f"{m:,}",
+                interval(new),
+            ]
+        )
+    table(
+        path,
+        "replication",
+        r"Repeating the original Qwen comparisons. Change in correct yield (points) on two disjoint sets of groups. The new study uses slots 1--3 only. No pooling.",
+        ["Task", "Comparison", "Earlier $n$", "Development", "New $n$", "Replication"],
+        prior,
+        note=r"Splits means review on valid disagreement. The first three rows per task include all inputs. The last requires complete three-by-three grids. Earlier intervals use 5,000 paired source draws, new intervals 10,000. Input eligibility, batching and context constraints can differ.",
+        size="footnotesize",
+    )
     rows = []
     x = e.panel()
     for k, label in [

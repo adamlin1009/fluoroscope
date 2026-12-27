@@ -4,6 +4,7 @@ import csv
 from collections import defaultdict
 
 from .evidence import TASK, WRITER, RATES, point
+from .replication import display
 
 PANEL_SUITES = ("five_task", "original_pair", "new_three")
 ROUTE_SUITES = ("published", "old", "new")
@@ -379,6 +380,18 @@ def export(e, out):
     tables = defaultdict(list)
     panel_tables(e, tables)
     routing_tables(e, tables)
+    for task, key, n, m, old, new in display(e):
+        tables["replication"].append(
+            dict(
+                task=task,
+                writer="qwen",
+                comparison=key,
+                earlier_n=n,
+                first_three_n=m,
+                **interval("earlier_pp", old),
+                **interval("first_three_pp", new),
+            )
+        )
     out.mkdir(exist_ok=True, parents=True)
     for name, records in tables.items():
         write_csv(out / f"{name}.csv", records)
