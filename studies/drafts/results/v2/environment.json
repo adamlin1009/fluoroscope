@@ -1,0 +1,90 @@
+{
+  "gemma": {
+    "device": {
+      "architecture": "applegpu_g15s",
+      "device_name": "Apple M3 Pro",
+      "max_buffer_length": 22613000192,
+      "max_recommended_working_set_size": 30150672384,
+      "memory_size": 38654705664,
+      "resource_limit": 499000
+    },
+    "libs": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "stop": [
+      1,
+      107
+    ],
+    "system": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "llama": {
+    "device": {
+      "architecture": "applegpu_g15s",
+      "device_name": "Apple M3 Pro",
+      "max_buffer_length": 22613000192,
+      "max_recommended_working_set_size": 30150672384,
+      "memory_size": 38654705664,
+      "resource_limit": 499000
+    },
+    "libs": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "stop": [
+      128001,
+      128008,
+      128009
+    ],
+    "system": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "mistral": {
+    "device": {
+      "architecture": "applegpu_g15s",
+      "device_name": "Apple M3 Pro",
+      "max_buffer_length": 22613000192,
+      "max_recommended_working_set_size": 30150672384,
+      "memory_size": 38654705664,
+      "resource_limit": 499000
+    },
+    "libs": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "stop": [
+      2
+    ],
+    "system": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "qwen": {
+    "device": {
+      "architecture": "applegpu_g15s",
+      "device_name": "Apple M3 Pro",
+      "max_buffer_length": 22613000192,
+      "max_recommended_working_set_size": 30150672384,
+      "memory_size": 38654705664,
+      "resource_limit": 499000
+    },
+    "libs": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "stop": [
+      151643,
+      151645
+    ],
+    "system": "macOS-27.2.1-arm64-arm-64bit"
+  }
+}

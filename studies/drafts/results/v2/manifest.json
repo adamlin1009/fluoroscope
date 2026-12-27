@@ -1,0 +1,75 @@
+{
+  "both_required": true,
+  "choice_sha256": "ae77b4744e7f4b2d29d1d84b2a730aa1cf22111a282a1c56553d3a35247a9aa6",
+  "cohort": "pilot-1",
+  "dependencies_sha256": "fc38f5a7040a5b06fd04d25e2b4de6b16f603814154f6c904d339904550c5b94",
+  "eligible_label_use": "unaided pilot selection only",
+  "model_files_sha256": {
+    "gemma": "95f4e556263e7921a0f991217b863be6c1b4b9627555cb1599b4a5946db254e2",
+    "llama": "0424c46a9268c50ab25975bd195d90966b053381864ebb1e0b9fafbc0acf4684",
+    "mistral": "f9fa04fb9a00b58e2e998370d67d443a718f22a695c1584e1bc26bfbc38b4d10",
+    "qwen": "91833dd8536cc19fe8a679e87a040bcbfb8ee2f0adc9040e3c3a4fde3134e5d9"
+  },
+  "model_revisions_sha256": "d5e72f247d058af430bc9d03699b96acd5ab1421e55c497c8110cd7feb8ac9c6",
+  "pooled_reader": "gemma",
+  "primary": "tabfact",
+  "protocol_sha256": "e4f2b03b6e42d603a1fecebbd303046fda2fcbca7f839b9e50b972b5075914b5",
+  "roster_locked_at": "2026-12-27T03:01:59.245717+00:00",
+  "seal": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+  "seed": 20261226,
+  "selection_opened_at": "2026-12-27T03:02:08.578292+00:00",
+  "selection_saved_at": "2026-12-27T03:02:08.580237+00:00",
+  "sizes_sha256": "38e33d0d62766f44c579ab16ebd5c39206276870ab3532a5177e6bc836424546",
+  "source_sha256": "da0096b18fd4e04b9a737ad959c4a95825b98a6e7f692602e0da7c04d8dd9b68",
+  "status": "proposed only, no evaluation inference",
+  "tasks": {
+    "boolq": {
+      "containment_sensitivity_links": [],
+      "file": "boolq.proposed.jsonl",
+      "groups": 1200,
+      "order": "use entire file in given order",
+      "pilot_ballots_sha256": "0998afe1002e367d4a80d41e37a03a5ccbc514b0851439367c61d19838d721c1",
+      "reserve_sha256": "38e19d7fdce59ab2082e27705667bd7b970a1189cc228092b124db762536ffda",
+      "sha256": "13d5cd3fee140b3663f5e4d31ac4ee3eac0e5f5727574e70ed01f5d020182dc2"
+    },
+    "tabfact": {
+      "containment_sensitivity_links": [
+        {
+          "intersection": 81,
+          "left": "bd20a78b2d455ded2a11d7808eb3231f30a8c838b362e8572fc2437e1550d216",
+          "left_split": "future/tabfact",
+          "right": "ee75918bf48d6608092722d08b51dfaf3765c53ac7aa8b44231496fd0b83b784",
+          "right_split": "future/tabfact",
+          "smaller": 91,
+          "union": 234
+        }
+      ],
+      "file": "tabfact.proposed.jsonl",
+      "groups": 1700,
+      "order": "use entire file in given order",
+      "pilot_ballots_sha256": "2355812c137bd5ae6ca87d261661eb9b2a68c3bc6a023b6714c41ad1ff925708",
+      "reserve_sha256": "8d3f02de593b7a4b8c44bc02ce7e47d4040a98bf3ddd76b706031c2684b18ae4",
+      "sha256": "e9b2a654a86c3d513c9d97815632bcef500514fdba02c0de17988d0e812e3ba8"
+    }
+  },
+  "technical_reviews": {
+    "rest": {
+      "diagnosis": "All 70 invalid calls were Mistral responses. The 26 missing natural reviews affected four TabFact and nine BoolQ groups. Another 17 unaided calls and 27 verdict-only calls were invalid. Both attempts in every failed call reached normal stop tokens. Reconstructed message IDs matched the recorded hashes, source contexts were complete and token decodes matched. For natural failures the final retry had 19 nonconforming final lines, six missing markers and one marker before the final line. All exhausted their allowed retry. Accept the resulting deferrals under the existing rule.",
+      "file": "rest.diagnosis.json",
+      "invalid_attempt_pairs": 70,
+      "invalid_natural": 26,
+      "risk": "The rate of incomplete grids differs across tasks. Excluding difficult responses could change the mix of cases. Report the realized complete counts and missing-vote bounds. Apply the existing rule that an invalid unaided response is wrong for reader selection. Preserve the gap between planned and usable cases. No additional retries.",
+      "sha256": "9e5fef21440ba64ba41f546ca66b0708aa6e07a1e5c7c6ae0d94d8f7bf885ec7"
+    },
+    "tiny": {
+      "diagnosis": "All 16 non-deliveries were from Mistral. Six were natural reviews spanning four groups. Six were unaided and four involved bare advice. Tokenizer hashes, message IDs, full source contexts, retries from the first response only, token stops, raw decoding and the strict final line parser all verified. Each call stopped normally twice. For the six natural failures, the initial responses had three missing markers, two unanchored terminal markers and one multiple-marker response. The retries produced five nonconforming final lines and one missing marker. A further layout correction after a model retry would exceed the frozen budget. These are protocol-defined response failures. Retain every case unchanged and collect the rest of pilot-1 only.",
+      "file": "tiny.diagnosis.json",
+      "invalid_attempt_pairs": 16,
+      "invalid_natural": 6,
+      "risk": "Each task has two of 24 affected groups. Decisions to defer could depend on the task, draft and latent correctness. Report complete-grid denominators, deferrals and worst-case completions. Do not extrapolate the complete-grid estimand to every source without a missingness analysis.",
+      "sha256": "85970f6cf4d697f5793b01dddc80ad0038efbae5a7bbbd36d13b717be6d83836"
+    }
+  },
+  "transfer": "boolq",
+  "version": "v2"
+}

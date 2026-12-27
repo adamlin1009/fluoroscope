@@ -4,13 +4,24 @@ This is the local Fluoroscope pilot. All paths below start at the repository roo
 
 [Read the review brief](review.md) · [Blind feasibility and sizes](results/v2/sizes.json) · [Protocol](protocol.md) · [Log](log.md)
 
-The final pooled-reader control is in progress. The report and full timing tables follow once the control and offline checks are complete.
+**Completed local pilot.** See the [four-page vector summary](results/v2/pilot.pdf), [full report](results/v2/PILOT.md), [proposed manifests](results/v2/manifest.json), [workflows](results/v2/workflows.csv) and [independent recount](results/v2/independent.json). Across 384 questions and 8,777 model executions, assignment could change the majority probability on 18 of 188 complete TabFact grids and 0 of 183 BoolQ grids. This does not reveal which policy is more accurate. The projected 19.90 hours applies to this Mac and 8-bit MLX only. A separately authorized BF16 evaluation has its own protocol and software outside this pilot.
 
-**Stop after the pilot.** This runner cannot generate on the future bank. The only permitted use of labels after intake is to choose the pooled reader from unaided pilot decisions, after both blind plans and both proposed rosters are recorded. Never pass the pilot files to the reference scorer’s scoring mode. No signed natural-draft or controlled-advice effect belongs in this report.
+**This implementation stops after the pilot.** This runner cannot generate on the future bank. The only permitted use of labels after intake is to choose the pooled reader from unaided pilot decisions, after both blind plans and both proposed rosters are recorded. Never pass the pilot files to the reference scorer’s scoring mode. No signed natural-draft or controlled-advice effect belongs in this report.
 
 ## Verify the public checkpoint
 
-From the repository root run `python3 studies/drafts/seal.py` to verify the 53 sealed assets. The public checkpoint provides code, aggregate measurements and hashed group rosters. Private pilot responses, per-question ballots and raw traces are excluded. Replaying the full computation needs the local cache.
+The [public checker](public_review.py) uses the Python 3.12 standard library. It checks the 53 sealed assets, the v1 archive, disjoint rosters, chronology of size and selection receipts, reader choice from aggregate counts, pilot bounds, nominal sizes, rare-event caps, measured call counts and runtime estimates. The optional rendering step rebuilds the four-page vector report and its 300 dpi PNGs in a new folder using only the published aggregates and Matplotlib. Other renderer versions can produce different bytes.
+
+```bash
+python3 studies/drafts/public_review.py
+report_dir=$(mktemp -d)
+uv run --no-project --python 3.12 --with matplotlib==3.11.2 python studies/drafts/public_review.py --render "$report_dir"
+echo "$report_dir"
+```
+
+[Anonymous counts](results/v2/anonymous_counts.json) give the number of grids of each type per corpus. Read a key in three rows of three characters. `x` is a missing review. The other two symbols are interchangeable. For each case, [the encoder](recount.py) stores the lexicographically smallest pattern under all permutations of readers, all common permutations of columns and a simultaneous swap of 0 and 1. These transformations preserve the absolute change, the number of varying readers and the width over all missing-value completions. The public checker enumerates the three shared and six distributed assignments on every possible fill of each pattern. It can recover the unsigned planning calculations without the original vote polarity, question order or labels.
+
+These checks establish consistency of the published evidence. Verifying that the counts match the original model responses requires the private cache. The hash commitment is local and precedes the GitHub snapshot. No external certification of the timing is implied.
 
 ## Local replay without generation or reference labels
 
@@ -33,7 +44,17 @@ bash studies/drafts/run.sh verify
 "$UV_PROJECT_ENVIRONMENT/bin/python" studies/drafts/audits/rehearse.py
 ```
 
-The final command performs a full 384-item rehearsal with a fake backend and invented data in temporary storage. It checks the sequence of label access and runs two complete reporting passes. The real pilot remains separate.
+The final command performs a full 384-item rehearsal with a fake backend and invented data in temporary storage. It checks the sequence of label access, runs two complete reporting passes and checks the resulting anonymous counts and cost tables. The real pilot remains separate.
+
+## Packaging for review
+
+For an outside reviewer, use the GitHub link or the **public** archive from a clean committed version. Open `studies/drafts/review.md` first. The public checker works after extraction. The two earlier studies linked as background are available in the repository.
+
+```bash
+git archive --format=zip --output="/tmp/fluoroscope-public-$(git rev-parse --short HEAD).zip" HEAD studies/drafts
+```
+
+For the investigator only, `artifacts/reviewer/drafts/venv/bin/python studies/drafts/bundle.py` builds a separate **private** replay kit from the local cache. It contains raw model text, pilot prompts, per-question votes and traces, including the failed technical run. Keep this archive local. It excludes answer keys, future inputs, weight files and the virtual environment. The kit refuses to replace an existing archive.
 
 The reference checks can also run directly. Each `.blind.jsonl` contains exactly the identifier, group and 3 × 3 ballot matrix. Never append the references.
 

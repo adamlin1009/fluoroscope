@@ -204,10 +204,15 @@ def child():
     # Replay with neither reference keys nor any model.
     replay.replay()
     assert not (BASE / "keys").exists()
+    from public_review import verify_compute, verify_task
+
+    for task in TASKS:
+        verify_task(task)
+    verify_compute(json_read(PUBLIC / "technical.json"))
     assert json_read(PUBLIC / "technical.json")["all"]["failed"] == 2
     assert len(json_read(PUBLIC / "outputs.sha256.json")) == 1930
     print(
-        "384 synthetic tasks, injected writer failures, early label-open guard, 1930 batch hashes, two label-free replays including graphics"
+        "384 synthetic tasks, injected writer failures, early label-open guard, 1930 batch hashes, two label-free replays including graphics, public recount and cost checks"
     )
 
 

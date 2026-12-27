@@ -1,0 +1,21 @@
+{
+  "freeze": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+  "ledger_sha256": "e6f4eeaf8a3f7b58bab66f6eaa193ba1bc7d673a33a58b36dacbe3c53cb2a798",
+  "review_required": false,
+  "stats": {
+    "boolq": {
+      "calls": 192,
+      "items": 192,
+      "layout_repairs": 0,
+      "repairs": 0,
+      "repeated_calls": 1
+    },
+    "tabfact": {
+      "calls": 192,
+      "items": 192,
+      "layout_repairs": 0,
+      "repairs": 0,
+      "repeated_calls": 1
+    }
+  }
+}

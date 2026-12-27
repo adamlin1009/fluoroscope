@@ -76,7 +76,7 @@ def build():
     items = collect()
     root = BASE / "deliverables"
     root.mkdir(exist_ok=True)
-    target = root / ("fluoroscope-draft-pilot-" + VERSION + ".zip")
+    target = root / ("fluoroscope-draft-pilot-private-" + VERSION + ".zip")
     if target.exists():
         raise FileExistsError(target)
     explanation = (
@@ -110,12 +110,15 @@ Corpus-wide intake tests require the separate local cache. Do not run setup for 
             hashes.append(hashlib.sha256(blob).hexdigest() + "  " + key + "\n")
 
         add("START.txt", explanation.encode("utf-8"))
+        add("artifacts/.gitignore", b"*\n")
+        add("studies/drafts/.gitignore", (HERE / ".gitignore").read_bytes())
         for key, f in sorted(items.items()):
             add(key, f.read_bytes())
         add("SHA256SUMS", "".join(hashes).encode("utf-8"))
+    target.chmod(0o600)
     with ZipFile(target) as z:
-        assert not z.testzip() and len(z.namelist()) == len(set(z.namelist())) == len(items) + 2
-    print(len(items) + 2, "files", target.stat().st_size, "bytes", digest(target))
+        assert not z.testzip() and len(z.namelist()) == len(set(z.namelist())) == len(items) + 4
+    print(len(items) + 4, "files", target.stat().st_size, "bytes", digest(target))
 
 
 if __name__ == "__main__":

@@ -4,8 +4,6 @@ from collections import Counter
 from itertools import combinations
 from math import isclose
 
-from scipy.stats import beta
-
 from common import READERS, TASKS, json_read, put
 from metrics import cases_for
 from recount import absolute
@@ -18,6 +16,8 @@ LEVELS = range(3)
 
 def upper(n, k):
     """If an event is necessary for change, |population contrast| <= Pr(event)/3."""
+    from scipy.stats import beta
+
     if not (0 <= k <= n and n > 0):
         raise ValueError("Invalid counts")
     exact = 1.0 if k == n else float(beta.ppf(0.95, k + 1, n - k))

@@ -1,0 +1,49 @@
+{
+  "batches": {
+    "predictions": 1920,
+    "repeat": 10
+  },
+  "counts": {
+    "failed": 70,
+    "generated": 171633,
+    "greedy_calls": 7579,
+    "layout_only": 732,
+    "logical_input": 3891014,
+    "repairs": 283,
+    "requests": 8448
+  },
+  "differing_greedy_input_groups": 0,
+  "repeated": {
+    "failed": 0,
+    "generated": 927,
+    "layout_only": 4,
+    "logical_input": 18239,
+    "repairs": 2,
+    "requests": 44
+  },
+  "repeated_greedy_inputs": 1345,
+  "sources": {
+    "boolq": {
+      "absolute_ceiling_pp_exact": "25/144",
+      "cases": 192,
+      "complete": 183,
+      "nonzero": 0,
+      "sixths": 2,
+      "squared_sixths": 4,
+      "varying_0": 163,
+      "varying_1": 20
+    },
+    "tabfact": {
+      "absolute_ceiling_pp_exact": "325/96",
+      "cases": 192,
+      "complete": 188,
+      "nonzero": 18,
+      "sixths": 39,
+      "squared_sixths": 75,
+      "varying_0": 138,
+      "varying_1": 30,
+      "varying_2": 15,
+      "varying_3": 5
+    }
+  }
+}

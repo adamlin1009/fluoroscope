@@ -61,6 +61,24 @@ def tally(grid, magnitude, missing, count):
         assert not magnitude
 
 
+def anonymous_pattern(grid):
+    """Forget reader names, draft order and which bit means YES, separately per grid.
+
+    For each of six common column permutations and both polarities, sorting
+    the three rows minimizes the row-major string over all reader permutations.
+    No reference, group, run order or reader identity is retained.
+    """
+
+    def cell(x, flip):
+        return "x" if x is None else str(x ^ flip)
+
+    return min(
+        "".join(sorted("".join(cell(r[j], flip) for j in cols) for r in grid))
+        for flip in (0, 1)
+        for cols in permutations(range(3))
+    )
+
+
 def run():
     p = HERE / "results" / VERSION
     root = BASE / "runs" / VERSION
@@ -104,12 +122,14 @@ def run():
         for field in ("requests", "failed", "layout_only", "repairs", "generated", "logical_input"):
             assert summary[name][field] == counts[field]
     results = {}
+    patterns = {}
     assert record_count == {"repeat": 10, "predictions": 1920}
     for task in ["tabfact", "boolq"]:
         stats = summary["tasks"][task]["planning"]
         rows = [json.loads(row) for row in (p / f"{task}.blind.jsonl").read_text().splitlines()]
         assert len(rows) == 192 and len({r["group"] for r in rows}) == 192
         total = Counter()
+        patterns[task] = Counter()
         for index, ballot in enumerate(rows):
             assert set(ballot) == {"id", "group", "votes"}
             panel = [raw(root / "predictions" / m / task / f"{index:03d}.json") for m in readers]
@@ -117,6 +137,7 @@ def run():
             grid = [[v["calls"].get("d" + str(j), {}).get("vote") for j in range(3)] for v in panel]
             assert ballot["votes"] == grid
             tally(grid, *absolute(grid), total)
+            patterns[task][anonymous_pattern(grid)] += 1
         assert total["complete"] == stats["complete"]
         assert total["nonzero"] == stats["nonzero_complete"]
         assert [total[f"varying_{j}"] for j in range(4)] == stats["varying_readers"]
@@ -132,6 +153,7 @@ def run():
         "differing_greedy_input_groups": sum(len(v) > 1 for v in originals.values()),
     }
     put(p / "independent.json", detail)
+    put(p / "anonymous_counts.json", patterns)
     print(
         "Direct recount agrees. Greedy collisions beyond first / different outputs",
         detail["repeated_greedy_inputs"],
