@@ -1,0 +1,161 @@
+{
+  "alternates": 1,
+  "links": "44eef5353e100d39355e4b5c23b95aeb9a76450bbc2896fe35fedae1a286fde4",
+  "overlap": {
+    "candidate_groups": {
+      "boolq": {
+        "mixed_corpora": 1,
+        "prior": 4,
+        "retained": 2705
+      },
+      "ruletaker": {
+        "retained": 4419
+      },
+      "scitail": {
+        "mixed_corpora": 1,
+        "retained": 1227
+      },
+      "semtab": {
+        "retained": 420
+      },
+      "stints": {
+        "retained": 800
+      },
+      "tabfact": {
+        "prior": 1,
+        "retained": 2294
+      }
+    },
+    "fields_compared": {
+      "query": 10573,
+      "source": 15603
+    },
+    "largest_retained_component": 9,
+    "matches": {
+      "adapter": 70,
+      "historical": 5,
+      "query_query_weak_jaccard": 4,
+      "source_source_containment": 6,
+      "source_source_weak_containment": 3
+    },
+    "prior_groups": {
+      "boolq": 2058,
+      "tabfact": 2473
+    },
+    "sensitivity_components_with_multiple_groups": 14,
+    "sensitivity_groups_in_these_components": 44
+  },
+  "tasks": {
+    "boolq": {
+      "by_reason": {
+        "control": 2
+      },
+      "cap": 2000,
+      "eligible": 2703,
+      "failed_render": 2,
+      "ranked": "4570e39ee866c29e5486e010a4a06ff385984b9243a94a8ee06f25b2ff8b4fdd",
+      "source": 2710,
+      "unique": 2705
+    },
+    "ruletaker": {
+      "by_reason": {},
+      "cap": 2000,
+      "eligible": 4419,
+      "failed_render": 0,
+      "ranked": "f486073bdc15e2a414b0a49e6f277ce93f9998b88eaa29b35c1bb46ebdab4d16",
+      "source": 4419,
+      "unique": 4419
+    },
+    "scitail": {
+      "by_reason": {},
+      "cap": 2000,
+      "eligible": 1227,
+      "failed_render": 0,
+      "ranked": "155f0ddbd1a5129de7b0df1b5f2a654e88190285fb5b7093b36a379a3cbeb857",
+      "source": 1228,
+      "unique": 1227
+    },
+    "semtab": {
+      "by_reason": {},
+      "cap": 800,
+      "eligible": 420,
+      "failed_render": 0,
+      "ranked": "ecb45461c4a5c4b315888d7b96cdbf5050bbc25720aab784f6564cb5eaeb9479",
+      "source": 420,
+      "unique": 420
+    },
+    "stints": {
+      "by_reason": {},
+      "cap": 800,
+      "eligible": 2400,
+      "failed_render": 0,
+      "ranked": "a5518ef0b93d0be65ceafe1875c9bfa52f9b1fef36926c7479bd56642996994a",
+      "source": 2400,
+      "unique": 2400
+    },
+    "tabfact": {
+      "by_reason": {},
+      "cap": 2000,
+      "eligible": 2294,
+      "failed_render": 0,
+      "ranked": "ac6950a44bb614982dbfbd6d815e8457a09a57f4794e5699b0aead43b7dd8754",
+      "source": 2295,
+      "unique": 2294
+    }
+  },
+  "tier_projections": {
+    "100": {
+      "groups": 8447,
+      "inputs": 10047,
+      "mean_prompt": {
+        "gemma": 327.948,
+        "llama": 339.294,
+        "mistral": 365.699,
+        "olmo": 303.808,
+        "phi": 311.808,
+        "qwen": 331.431
+      },
+      "phi": 2512
+    },
+    "25": {
+      "groups": 2400,
+      "inputs": 2800,
+      "mean_prompt": {
+        "gemma": 322.594,
+        "llama": 339.938,
+        "mistral": 365.5,
+        "olmo": 304.411,
+        "phi": 312.411,
+        "qwen": 330.728
+      },
+      "phi": 700
+    },
+    "50": {
+      "groups": 4800,
+      "inputs": 5600,
+      "mean_prompt": {
+        "gemma": 322.598,
+        "llama": 340.369,
+        "mistral": 366.181,
+        "olmo": 304.913,
+        "phi": 312.913,
+        "qwen": 331.057
+      },
+      "phi": 1400
+    },
+    "75": {
+      "groups": 6747,
+      "inputs": 7947,
+      "mean_prompt": {
+        "gemma": 322.554,
+        "llama": 336.777,
+        "mistral": 362.243,
+        "olmo": 301.296,
+        "phi": 309.296,
+        "qwen": 327.837
+      },
+      "phi": 1987
+    }
+  },
+  "token_digest": "edc74fd88235b0e86b0839456cf44ea0d681e7ea673ebf213696a4457004b94c"
+}
