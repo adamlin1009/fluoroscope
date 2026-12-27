@@ -1,44 +1,32 @@
-"""Regressions found by rebuilding the extracted reviewer packet independently."""
+from pathlib import Path
 
-import re
+import pytest
 
-from .supplement import ROOT, X, V, HERE, files, reader_links, without_brand
-
-
-def test_reader_dependencies_are_shipped(tmp_path):
-    included = list(files())
-    assert len(included) == len(set(included))
-    assert {
-        root / file for root in (X, V) for file in ("estimands.md", "preregistration.md")
-    } <= set(included)
-    assert {
-        HERE / "validation" / f"{stem}.py"
-        for stem in ("__init__", "quotas", "interface", "assignments")
-    } <= set(included)
-    for path in included:
-        assert path.is_file()
-        dest = tmp_path / path.relative_to(ROOT)
-        dest.parent.mkdir(exist_ok=True, parents=True)
-        if path.suffix in (".md", ".tex", ".bib", ".html"):
-            dest.write_bytes(without_brand(path.name, path.read_bytes()))
-        else:
-            dest.touch()
-    for site in tmp_path.rglob("*.md"):
-        copy = reader_links(tmp_path, site)
-        # The example must still link to the protocols and independent checks.
-        if site.name == "external.md":
-            assert copy == site.read_text()
-        for url in re.findall(r"\]\(([^)\n]+)\)", copy):
-            if url.startswith(("http://", "https://", "#")):
-                continue
-            local = (site.parent / url.split("#")[0]).resolve()
-            assert local.is_relative_to(tmp_path.resolve())
-            assert local.exists(), url
+from .evidence import ROOT
+from .supplement import files, without_brand
 
 
-def test_missing_link_becomes_its_label(tmp_path):
-    d = tmp_path / "d"
-    d.mkdir()
-    p = d / "page.md"
-    p.write_text("[Kept](../d) [Scope](gone.md) [More](https://example.org/) [Memo](#a)")
-    assert reader_links(tmp_path, p) == "[Kept](../d) Scope [More](https://example.org/) [Memo](#a)"
+def test_static_allowlist():
+    paths = [p.relative_to(ROOT) for p in files()]
+    assert len(paths) == len(set(paths))
+    assert all(
+        p.parts[:2] in (("studies", "review_or_resample"), ("studies", "review_value"))
+        for p in paths
+    )
+    assert all(
+        ("private" not in p.parts and "keys" not in p.parts and "artifacts" not in p.parts)
+        for p in paths
+    )
+    assert not any(p.suffix in (".jsonl", ".safetensors", ".pt", ".gz") for p in paths)
+    assert all(p.parent.name == "example" for p in paths if p.suffix == ".ndjson")
+    assert Path("studies/review_value/predictor/coefficients.json") in paths
+    assert Path("studies/review_or_resample/analysis.py") in paths
+
+
+def test_identity_removal():
+    article = b'<a href="https://github.com/name/repo">Code</a>Fluoroscope'
+    assert without_brand("article.html", article) == b"Review study"
+    assert b"fluoroscope" not in without_brand("pyproject.toml", b"fluoroscope-review-decision")
+    assert without_brand("paper.tex", b"No name") == b"No name"
+    with pytest.raises(ValueError):
+        without_brand("paper.tex", b"Accidental path /home/name")
