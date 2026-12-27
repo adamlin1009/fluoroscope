@@ -26,6 +26,24 @@ function row(body,title,fields,focus) {
   for(const v of fields)line(tr,"td",v);
 }
 function selection(prefix) {return $(prefix+"task").value+"/"+$(prefix+"writer").value}
+function price(id,left,right,a,b){
+  const percent=Number($(id+"loss").value), k=percent/100;
+  $(id+"pct").textContent=percent+"%";
+  $(id+"loss").setAttribute("aria-valuetext",percent+"% of one wrong decision");
+  const gain=b[1]-a[1]+k*(b[2]-a[2]);
+  const node=$(id+"impact");
+  node.replaceChildren();
+  line(node,"strong",names[left]+" compared with "+names[right].toLowerCase()+". ");
+  if(Math.abs(gain)<.005) {
+    line(node,"span","The difference is smaller than 0.005 loss units.");
+  } else {
+    line(node,"span",fixed(Math.abs(gain),2)+(gain>0?" fewer":" more")+" loss units.");
+  }
+  const zero=(a[1]-b[1])/(b[2]-a[2]);
+  if(zero>1e-8&&zero<1-1e-8) {
+    line(node,"span"," The preference reverses at "+fixed(zero*100,1)+"%.");
+  }
+}
 function decision(){
   const selected=selection("a");
   const view=dataset.decisions[selected];
@@ -36,6 +54,7 @@ function decision(){
   line(x,"div",fmt(view.arms[ref])+" pp","big");
   line(x,"small","Correct yield for review on splits minus "+names[ref].toLowerCase()+
        ". Of all starts, "+fixed(view.split)+"% split and "+fixed(100-view.valid)+"% lack a verdict.");
+  price("a","review",ref,view.raw.review,view.raw[ref]);
   const table=$("apolicies");
   table.replaceChildren();
   for(const [k,v] of Object.entries(view.raw)){
@@ -54,6 +73,7 @@ function allocation(){
   line(d,"small","Value minus risk on correct yield. At the corresponding matched spend, "
        +(r.equal===null?"estimates are unavailable.": "the paired difference is "+fmt(r.equal)+" pp.")+
        " An oracle that sees outcomes could gain "+fixed(r.oracle?.[0],2,true)+" pp over stopping.");
+  price("b","value","risk",r.out.value,r.out.risk);
   const table=$("btable");
   table.replaceChildren();
   for(const k of ["value","risk","disagreement","confidence","random"]){
@@ -73,7 +93,9 @@ function allocation(){
 }
 function attach(prefix, keys, fn){
   for(const key of Object.keys(keys))$(prefix+key).addEventListener("change",fn);
+  $(prefix+"loss").addEventListener("input",fn);
   $(prefix+"reset").addEventListener("click",()=>{
+    $(prefix+"loss").value="100";
     for(const [key,val] of Object.entries(keys))$(prefix+key).value=val;
     fn();
   });

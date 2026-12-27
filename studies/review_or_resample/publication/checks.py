@@ -6,6 +6,7 @@ private decisions and does not use the scoring, bootstrap or plotting modules.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from statistics import mean
@@ -83,9 +84,15 @@ def verify(e, expected=EXPECTED):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", action="store_true", help="Create a new receipt once")
+    record = parser.parse_args().record
     result = verify(load())
     audit = X / "results/primary_totals.json"
     data = json.dumps(result, sort_keys=True, allow_nan=False, indent=2) + "\n"
+    if record:
+        with audit.open("x", encoding="utf-8") as stream:
+            stream.write(data)
     if not audit.is_file():
         raise FileNotFoundError("Missing published cross-check")
     if audit.read_text() != data:

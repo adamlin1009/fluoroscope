@@ -54,6 +54,13 @@ button:hover,select:hover{border-color:var(--ink)}
 .big{font:normal clamp(1.7rem,3.5vw,2.1rem)/1.45 var(--serif);color:var(--ink)}
 .result small{display:block;font-size:.85rem;color:var(--sub);max-width:680px}
 .panel .small{padding:10px 20px 0}
+.policycalc{background:#f5f8f7;margin:18px 20px 0;padding:15px 17px;border-left:3px solid var(--green)}
+.policycalc summary{font-size:.94rem}
+.policycalc label{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+.policycalc input{display:block;accent-color:var(--green);width:100%;max-width:680px;margin:14px 0 8px}
+.policycalc output{color:var(--ink);font-weight:bold;letter-spacing:0}
+.policycalc .answer{font-size:.96rem;line-height:1.45;margin-top:15px;font-variant-numeric:tabular-nums}
+.policycalc .hint{font-size:.83rem;line-height:1.5;color:var(--sub);margin:12px 0 0}
 .scroller{overflow-x:auto;scrollbar-width:thin;padding:12px 20px 2px}
 table{font-size:.86rem;line-height:1.44;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 td,th{padding:8px 9px;border-bottom:1px solid #d9e3e4}
@@ -129,6 +136,16 @@ sup{font-size:.65em}
 {% if rate %}<label>Review capacity<select id="brate">{% for x in rates %}<option value="{{x}}" {% if x=="10" %}selected{% endif %}>{{ x }}%</option>{% endfor %}</select></label>{% endif %}
 <button type="button" id="{{prefix}}reset">Reset</button>
 </div>{% endmacro %}
+{% macro loss(id) %}
+<details class="policycalc">
+<summary>What if deferring is less costly than being wrong?</summary>
+<p class="hint">Give a wrong decision one unit of loss and a correct decision zero. Choose how much loss a deferral carries. The study counts deferrals like errors, at 100%.</p>
+<label for="{{id}}loss">Loss per deferral <output id="{{id}}pct" for="{{id}}loss">100%</output></label>
+<input type="range" min="0" max="100" step="1" value="100" id="{{id}}loss">
+<div class="answer" aria-live="polite" id="{{id}}impact"></div>
+<p class="hint">This illustration uses the selected rows before rounding. It shows the expected change per 1,000 inputs. It excludes inference prices and has no separate uncertainty calculation.</p>
+</details>
+{% endmacro %}
 {% macro graph(name,cap) %}<figure><div class="chart" tabindex="0" aria-label="{{cap}}">{{svg(name)}}</div><figcaption>{{cap}}</figcaption></figure>{% endmacro %}
 <article id="calls"><div class="index"><b>01</b> What to buy</div><section>
 <h2>Who should get the next three calls?</h2>
@@ -138,7 +155,7 @@ sup{font-size:.65em}
 {{ selector('a',[('five_task','All five tasks'),('original_pair','Original tasks'),('new_three','New tasks')],[('equal_writers','Both equally'),('qwen','Qwen'),('olmo','OLMo')],true) }}
 <div class="result" id="asummary" aria-live="polite"></div>
 <div class="scroller" tabindex="0"><table aria-label="Decisions per 1,000 inputs and resource use"><thead><tr><th scope="col">Policy</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">Calls</th><th scope="col">Tokens</th><th scope="col">USD / 1k</th></tr></thead><tbody id="apolicies"></tbody></table></div>
-<p class="small">The first three columns show decisions per 1,000 inputs. Calls and tokens are per input, including retries. Prices use amortized measured batch times. The final three rows start from scratch. Scroll horizontally for all columns on smaller screens.</p></div>
+<p class="small">The first three columns show decisions per 1,000 inputs. Calls and tokens are per input, including retries. Prices use amortized measured batch times. The final three rows start from scratch. Scroll horizontally for all columns on smaller screens.</p>{{ loss('a') }}</div>
 {{ graph('panel','Each task gets equal weight. Brackets are paired 95% intervals. Positive differences favor review over taking three more writer samples.') }}
 <h3>Do reviewers need to see the drafts?</h3><p>{{copy.panel_control}}</p>
 {{ graph('shifts','Break the review advantage into two steps. On the left the same readers see or do not see the drafts. On the right unaided readers replace additional writer samples. The two point estimates add to the total difference.') }}
@@ -152,7 +169,7 @@ sup{font-size:.65em}
 {{ selector('b',[('new','New tasks'),('old','Original tasks'),('published','All five tasks')],[('olmo','OLMo'),('qwen','Qwen')],false,true) }}
 <div class="result" id="bsummary" aria-live="polite"></div>
 <div class="scroller" tabindex="0"><table aria-label="Routing results per 1,000 inputs"><thead><tr><th scope="col">Ranking</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">USD / 1k</th><th scope="col">Gain over stopping (pp)</th></tr></thead><tbody id="btable"></tbody></table></div>
-<p class="small">All rankings refer the same expected fraction of valid triples. Ties share the remaining places uniformly. The gain column uses paired 95% intervals. The three outcome columns count decisions per 1,000 original inputs. Rounding can affect totals.</p></div>
+<p class="small">All rankings refer the same expected fraction of valid triples. Ties share the remaining places uniformly. The gain column uses paired 95% intervals. The three outcome columns count decisions per 1,000 original inputs. Rounding can affect totals.</p>{{ loss('b') }}</div>
 {{ graph('routing','The main transfer comparison is OLMo on the three new tasks at 10%. The other cells help separate changes in writer and task. The first two rows use fresh groups from the original tasks.') }}
 {{ graph('budgets','OLMo on new tasks. Points are the six tested capacities on a logarithmic axis. Shading shows the paired 95% interval for the value versus risk comparison. At full review both policies select everyone eligible by construction.') }}
 <h3>When every draft agrees</h3><p>{{copy.unanimity}}</p>
@@ -174,7 +191,7 @@ sup{font-size:.65em}
 <p>We resampled source groups together across arms and writers 10,000 times. The three edited questions in each synthetic group stayed together. We refilled quotas within every resample. These intervals do not include fitting uncertainty or generalization to new task collections. Very few contributing groups or an abrupt change near a tied cutoff can limit their interpretation.</p></details>
 <details><summary>Sources, oversight and reproducibility</summary>
 <p>TabFact and BoolQ provide the original tasks. SEM-TAB-FACTS, SciTail and RuleTaker provide the new tasks. RuleTaker is a published rule generator. The edited Stints cases form a separate stress test. The reference answers are dataset judgments. We have prepared a blinded human audit of the earlier table data, with no annotations yet.</p>
-<p>Codex and additional AI reviewers assisted with design, software, execution, analysis and writing under the investigator’s direction. They share limitations. External readers have not replicated the experiment. The report includes references and methods, and the repository contains code, public receipts, complete aggregate estimates and a rebuild command. Model outputs and per-question labels stay private.</p></details>
+<p>Codex and additional AI reviewers assisted with design, software, execution, analysis and writing under the investigator’s direction. They share limitations. External readers have not replicated the experiment. The report includes references and methods, and the repository contains code, public receipts, aggregate estimates with sparse cells protected and a rebuild command. Model outputs and per-question labels stay private.</p></details>
 </section></article>
 </main>
 <footer><a href="paper.pdf">Manuscript &amp; appendix</a><a href="tables.zip" download>Download CSV tables</a><a href="https://github.com/adamlin1009/fluoroscope/tree/main/studies/review_or_resample">Protocols &amp; code ↗</a><span><a href="#top">Back to top ↑</a></span></footer>

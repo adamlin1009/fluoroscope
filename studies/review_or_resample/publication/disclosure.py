@@ -55,6 +55,10 @@ def restrict(reports):
                     continue
                 cells = stats.pop("bins")
                 bins = coarsen(cells)
+                # Exact ECE combined with signed bias can invert a singleton
+                # residual even if its partition is withheld.
+                if stats.get("ece") is not None:
+                    stats["ece"] = round(stats["ece"], 3)
                 if sum(r[2] for r in bins) != row["valid"] and row["valid"] >= MIN_BIN:
                     raise ValueError("Incomplete reliability partition")
                 if "deciles" in stats:
@@ -65,7 +69,7 @@ def restrict(reports):
                         bins = []
                 stats["interval_bins"] = bins
                 counts["series"] += 1
-                counts["published_bins"] += len(bins)
+                counts["published_bins"] += len(bins) + len(stats.get("deciles", ()))
     if not counts["series"]:
         raise ValueError("No calibration tables")
     return out, counts

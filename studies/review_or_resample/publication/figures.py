@@ -507,10 +507,23 @@ def calibration(e):
         header(ax, ("A   Writer error", "B   Change in correct yield")[i], y=1.075)
         pts = []
         for t, (title, c, m) in zip(NEW, labels_and_colors, strict=True):
-            cells = e.route(t)["calibration"][name]["deciles"]
+            cells = e.route(t)["calibration"][name].get("deciles")
+            if not cells:
+                continue
             x, y = 100 * np.array(cells).T
             pts.extend([x, y])
             ax.plot(x, y, color=c, label=title, ls="none", mew=0.5, ms=4.8, marker=m, mec="white")
+        if not pts:
+            ax.axis("off")
+            ax.text(
+                0.5,
+                0.5,
+                "Too few eligible cases for deciles",
+                ha="center",
+                va="center",
+                color=MUTED,
+            )
+            continue
         limits = span(pts, 0.07)
         ax.plot(limits, limits, color=MUTED, ls="--", lw=0.8, zorder=1)
         ax.set(
@@ -525,7 +538,8 @@ def calibration(e):
         if not i:
             handles = [
                 Line2D([0], [0], color=c, lw=0, marker=m, ms=4, label=n)
-                for n, c, m in labels_and_colors
+                for t, (n, c, m) in zip(NEW, labels_and_colors, strict=True)
+                if e.route(t)["calibration"][name].get("deciles")
             ]
             handles.append(
                 Line2D([0], [0], color=MUTED, lw=0.9, ls="--", label="Exact calibration")

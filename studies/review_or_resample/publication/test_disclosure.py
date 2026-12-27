@@ -23,7 +23,7 @@ def test_originals_remain_private_and_unchanged():
         "valid": 100,
         "calibration": {
             "risk": {"bins": [[0, 1, 0.01, 1], [1, 99, 0.11, 0]], "deciles": [[0.3, 0.4]] * 10},
-            "harm": {"bins": [[0, 1, 0.01, 1], [1, 99, 0.11, 0]]},
+            "harm": {"ece": 0.12345678, "bins": [[0, 1, 0.01, 1], [1, 99, 0.11, 0]]},
         },
     }
     reports = {
@@ -34,10 +34,11 @@ def test_originals_remain_private_and_unchanged():
     limited, count = restrict(reports)
     vet(limited)
     assert before == reports
-    assert count["published_bins"] == 2
+    assert count["published_bins"] == 22
     values = limited["routing"]["by_task"]["task"]["olmo"]["calibration"]
     assert len(values["risk"]["deciles"]) == 10
     assert values["risk"]["interval_bins"] == []
+    assert values["harm"]["ece"] == 0.123
     assert values["harm"]["interval_bins"][0][:3] == [0, 1, 100]
     for bad in (
         before,
