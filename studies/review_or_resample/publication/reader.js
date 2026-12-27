@@ -9,6 +9,7 @@ const fixed = (v, d=1, sign=false) => {
 const fmt = r => r==null ? "—" : fixed(r[0],2,true)+" ["+fixed(r[1],2)+", "+fixed(r[2],2)+"]";
 const names = {
   review:"Review on splits",sample6:"Three more samples",writer3:"Keep three",stop5:"Stop at three matching",
+  fresh_gemma:"Ask Gemma on splits",gemma_alone:"Gemma alone",
   fresh_panel:"Unaided panel on splits",one_expert:"Ask Phi on splits",always_review:"Always review",
   random:"Random review",panel_alone:"Only panel",expert_alone:"Only Phi",writer1:"One writer sample",
   value:"Review value",risk:"Error risk",disagreement:"Split first",confidence:"Log confidence"

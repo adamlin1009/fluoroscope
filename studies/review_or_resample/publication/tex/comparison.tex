@@ -1,0 +1,51 @@
+\section{Prior work and comparison boundaries}
+\label{app:prior}
+Table~\ref{tab:novelty} separates established ideas from the particular transfer and control tests here.
+
+\begin{table}[ht]\centering
+\caption{What earlier experiments cover and which comparisons are possible with this acquisition. Published methods and recent preprints are distinguished in the references.}\label{tab:novelty}
+\footnotesize\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.205\linewidth}LL@{}}
+\toprule Precedent & Established comparison & What this study can test\\ \midrule
+Adaptive stopping \citep{aggarwal2023adaptive,alon2026repeat} &
+Stop after accumulating enough support for one answer. &
+A six-draw cap with a common three-sample start. A simpler first-to-three policy gives a transparent cost control.\\
+COMED \citep{alballa2026comed} and JuryProbe \citep{zhou2026juryprobe} &
+Consistency can guide collaboration, but confident agreement can hide errors and additional signals may require a call. &
+Count missing verdicts and charge the extra prompt. We do not have the same expert-routing internals or verification resources.\\
+UCRA \citep{liu2026ucra} and Lian \citep{lian2026debate} &
+Consult another source versus take more draws, or compare debate with matched private revision. &
+A common three-draw single-writer start, every one-to-one assignment, a common unaided panel, and continuation by the writer. No dependence weights or cross-reader communication.\\
+Diff-01 \citep{jitkrittum2023confidence} and LearnedGate \citep{xu2026repairability} &
+Regress on the difference in correct outcomes in a cascade or tool-selection system. &
+Target the assignment mean for a fallible panel. Compare direct linear fits with a common regularization control and training-only feature transforms.\\
+DIA \citep{shen2026dia} &
+Ask three different solvers or three fresh samples after within-trace disagreement. Compare two traces in a separate ablation. &
+Split across independent drafts, a single draft per reader, and a six-vote continuation retaining initial samples.\\
+Second pass \citep{ning2026revision,zhang2026review} &
+Compare with re-solving or the stronger model. A null draft controls for framing. &
+Integrate over all draft assignments and compare with the unaided panel. We lack a null-draft control.\\
+Return or Revise \citep{motlagh2026revise} &
+Predict repair, tie and harm with a softmax. Compare revision with a fresh answer on the same retrieved evidence. &
+Transfer one fit to a new writer and tasks. Integrate a three-reader action including failed assignments.\\
+Signed Rescue Routing \citep{wang2026srr} &
+Estimate rescue and loss separately to rank at a fixed capacity. &
+Use fractional outcomes and include lost coverage. Compare weighted heads with a joint model for six events.\\
+Supplier screening \citep{qi2026benefit} &
+Compare scalar ridge on gain and risk at the same penalty. A failed consultation counts against the budget but leaves the initial answer in place. &
+Register transfer before test predictions. A missing reader defers an assignment. Learn the mean benefit of a randomized panel.\\
+PhaseGuard+ \citep{liu2026phaseguard} &
+Compare action value with answer risk after a four-phase vote. The value fit uses a subset of the reliability data. &
+Use the same cases and features for both direct fits, at an additional historical labeling cost for value. Preserve all source evidence at review time.\\
+RouteLMT \citep{luo2026routelmt} and SkillDelta \citep{xu2026skill} &
+Quality versus gain under domain transfer, and between-group versus within-group allocation of a skill. &
+Separate marginal selection of disputes from targeting within consensus. Change the action under fixed scores without claiming an optimal action selector.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\term{Calibration and allocation}
+Calibrating the probability of an error \citep{guo2017calibration} is useful for communicating uncertainty. Even a calibrated error model can direct reviews to cases that readers cannot resolve. A good ranking can also give poor stopping decisions. We therefore report both calibration and policy returns.
+
+\term{What remains confounded}
+A vote of three different greedy models and a sample from one stochastic model differ in competence, training and decoding. Conditioning on common evidence does not isolate dependence from individual reliability \citep{zheng2026lineage}. Comparisons of allocations on the same complete review grid can preserve marginal reader accuracy, but the comparison with unaided readers changes each input. Without a matched null draft we cannot isolate prompt framing from content. The fixed-advice test changes evidence with one recommendation held fixed. It cannot recover the mechanism of an individual reader.

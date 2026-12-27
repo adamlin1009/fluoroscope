@@ -161,7 +161,7 @@ sup{font-size:.65em}
 {% for k,name in choices %}<option value="{{ k }}">{{ name }}</option>{% endfor %}
 <optgroup label="Individual tasks">{% for k,name in tasks.items() %}<option value="{{k}}">{{ name }}{{ " · synthetic" if k=="stints" else "" }}</option>{% endfor %}</optgroup></select></label>
 <label>Writer<select id="{{prefix}}writer">{% for k,name in weights %}<option value="{{k}}">{{name}}</option>{% endfor %}</select></label>
-{% if compare %}<label>Compare review with<select id="aref"><option value="sample6">Three more samples</option><option value="writer3">Stopping</option><option value="stop5">Early stopping</option><option value="fresh_panel">Unaided panel</option><option value="one_expert">Asking Phi</option><option value="always_review">Always reviewing</option><option value="random">Random review</option></select></label>{% endif %}
+{% if compare %}<label>Compare review with<select id="aref"><option value="sample6">Three more samples</option><option value="writer3">Stopping</option><option value="stop5">Early stopping</option><option value="fresh_panel">Unaided panel</option><option value="fresh_gemma">Gemma on splits</option><option value="one_expert">Phi on splits</option><option value="gemma_alone">Gemma alone</option><option value="expert_alone">Phi alone</option><option value="panel_alone">Panel alone</option><option value="writer1">One writer draw</option><option value="always_review">Always reviewing</option><option value="random">Random review</option></select></label>{% endif %}
 {% if rate %}<label>Review capacity<select id="brate">{% for x in rates %}<option value="{{x}}" {% if x=="10" %}selected{% endif %}>{{ x }}%</option>{% endfor %}</select></label>{% endif %}
 <button type="button" id="{{prefix}}reset">Reset</button>
 </div>{% endmacro %}
@@ -184,11 +184,11 @@ sup{font-size:.65em}
 {{ selector('a',[('five_task','All five tasks'),('original_pair','Original tasks'),('new_three','New tasks')],[('equal_writers','Both equally'),('qwen','Qwen'),('olmo','OLMo')],true) }}
 <div class="result" id="asummary" aria-live="polite"></div>
 <div class="scroller" tabindex="0"><table aria-label="Decisions per 1,000 inputs and resource use"><thead><tr><th scope="col">Policy</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">Calls</th><th scope="col">Tokens</th><th scope="col">USD / 1k</th></tr></thead><tbody id="apolicies"></tbody></table></div>
-<p class="small">The first three columns show decisions per 1,000 inputs. Calls and tokens are per input, including retries. Prices use amortized measured batch times. The final three rows start from scratch. Scroll horizontally for all columns on smaller screens.</p>{{ loss('a') }}</div>
+<p class="small">The first three columns show decisions per 1,000 inputs. Calls and tokens are per input, including retries. Prices use amortized measured batch times. The final four rows start from scratch. Scroll horizontally for all columns on smaller screens.</p>{{ loss('a') }}</div>
 {{ graph('panel','Each task gets equal weight. Brackets are paired 95% intervals. Positive differences favor review over taking three more writer samples.') }}
 <h3>Do reviewers need to see the drafts?</h3><p>{{copy.panel_control}}</p>
 {{ graph('shifts','Break the review advantage into two steps. On the left the same readers see or do not see the drafts. On the right unaided readers replace additional writer samples. The two point estimates add to the total difference.') }}
-{{ graph('cost','Five tasks with equal writer weights. Diamonds and shaded rows mark the displayed policies for which no other displayed policy is at least as good on both axes and strictly better on one. This frontier uses point estimates and applies to the recorded serving mix.') }}
+{{ graph('cost','At left, three drafts already exist and the prices cover extra work after a split. At right, the system can skip the writer entirely. Panel and named readers answer without drafts. Diamonds mark policies with no cheaper, equally accurate option or more accurate option at the same price among those shown. The axes differ. Prices depend on the recorded batch mix.') }}
 </section></article>
 <article id="route"><div class="index"><b>02</b> Where to spend</div><section>
 <h2>Which cases deserve a second opinion?</h2>

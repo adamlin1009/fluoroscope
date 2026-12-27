@@ -1,0 +1,43 @@
+{
+  "bank": {
+    "cached": 147362368,
+    "chains": 572624,
+    "complete_6": 16949,
+    "eligible": 19177,
+    "incomplete": 3145,
+    "input": 207899274,
+    "inputs": 20094,
+    "olmo_draws": 60282,
+    "olmo_layout": 52120,
+    "olmo_valid6": 8784,
+    "olmo_valid_all_distinct_6": 7077,
+    "olmo_valid_single_text_6": 4,
+    "output": 12341847,
+    "qwen_valid6": 9767,
+    "qwen_valid_all_distinct_6": 531,
+    "qwen_valid_single_text_6": 1555,
+    "reader_only_6": 1602,
+    "repeated": 113772,
+    "retry": 16057,
+    "skipped": 7258,
+    "writer_incomplete_6": 1543
+  },
+  "max_omit_pp": 1.899536210317,
+  "min_omit_pp": 1.340099491355,
+  "olmo_transfer": {
+    "different_inputs": 254,
+    "errors": 1178,
+    "expected_common": 206.2,
+    "inputs": 3647,
+    "invalid": 333,
+    "negative_groups": 69,
+    "net_nonzero_groups": 136,
+    "positive_groups": 67,
+    "review_mass": 331.4,
+    "risk_unanimous": 0.0,
+    "unanimous": 2207,
+    "unanimous_errors": 671,
+    "valid": 3314,
+    "value_unanimous": 0.0
+  }
+}

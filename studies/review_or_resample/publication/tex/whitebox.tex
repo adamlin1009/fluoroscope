@@ -1,0 +1,19 @@
+\section{A development test of hidden disagreement}
+\label{app:internal}
+\term{Scope}
+Does a unanimous answer hide evidence of a likely writer mistake? We investigated this separately on the earlier Qwen bank, where the aggregate task outcomes were already known. This is a development study. Its prediction target is writer error. It uses no new transfer answers and supplies no features to either registered router.
+
+\term{Replay and selection}
+We required three valid, directly comparable response paths. Three of 2,900 sources had invalid majorities and another 257 failed the prefix conditions. Layout repair affected 255 of those 257. The latter group had 41 majority errors, compared with 423 on the 2,640 retained sources. These superficially similar fractions cannot rule out selection. We reconstructed the exact generated prefixes through the token just before the final YES or NO word. We replayed 5,083 distinct prefixes in BF16 and restored their original multiplicities across 7,920 slots. We stored layerwise pairwise cosine and root-mean-square differences, projected the residual stream onto the two answer tokens via the final normalization and language model head, and computed logit margins, probability and entropy features.
+
+\term{Disagreement before the answer}
+An internal conflict here means strictly opposite signs of the YES minus NO logit gap across drafts. Among all 2,463 replayable unanimous sources, 874 had at least one such conflict in blocks 1--35 and eight in block 36. Of 177 split sources, 162 had a block-36 conflict. The 892 unanimous sources with identical draft texts never conflicted. The final-state mean cosine was .9924 on the 918 unanimous tables with varying texts and .9937 on the 653 analogous passages. Searching across 35 blocks offers many chances to cross zero. Applying the output head to an intermediate layer is an uncalibrated readout. Its sign alone cannot establish a hidden decision.
+
+\term{Held-out prediction}
+A seeded hash of linked sources gave 1,594 training and 1,046 held-out sources. The principal held-out subset comprised 974 unanimous cases. All readouts used least squares with intercept and ridge penalty eight on the sum-of-squares scale. Each feature block had unit mean squared row norm under training statistics. The baseline combined hashed text and scalar draft features with confidence. Add the mean of three unit-normalized 4,096-dimensional block-36 residuals just before the verdict. Match its dimension using the block-18 residuals at the same position, or block 36 at the last prompt token. Also evaluate within-triple geometry alone as an addition to the baseline. We paired whole sources within task, used 10,000 resamples and averaged tasks equally.
+
+\input{internals}
+\art[ht]{replay}{Development-only test on earlier Qwen cases. The layer profiles describe replayable triples. Held-out prediction and controls use the internal development split.}
+
+\term{Stopping rule}
+None of 256 training-label shuffles within task or 256 random-direction controls reached the measured final-state gain. The preregistered development screen also required strictly positive lower endpoints against the confidence baseline and both matched controls, positive gains on each task and positive gain for varying-text unanimities. The interval against the prompt control crossed zero ($-0.00008$ to $0.00366$). We therefore stopped before activation interventions. Difficulty detectable from the original evidence remains a plausible explanation. Variation across drafts contributed no resolved gain over confidence. A numerical replay check found that finite-precision YES plus NO probability exceeded one on 4,485 of 5,083 prefixes, by at most 1.83 parts per million. Sensitivity checks preserved this decision.

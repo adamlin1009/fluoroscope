@@ -1,0 +1,11 @@
+\term{Learning target and features}
+With the same penalty and raw scores for both objectives the difference was [[same]] points. The full value model relative to the votes-only risk fit gave [[simple]] points. Ballot features include the direction of the vote. A ballot-only fit can therefore separate different kinds of splits, unlike random tie-breaking among all splits. These comparisons give little reason here to incur the extra cost of acquiring panel outcomes solely to train a ranker.
+
+\term{Calibration and selection}
+The mean prediction minus observed target was [[eb]] points for risk and [[vb]] for value on valid transfer inputs. Sorting within task can tolerate a common offset. Changes in the relative order of cases matter more. Holding fixed the average correction probability on writer errors and average loss probability on correct answers within a task, changes in how many mistakes reach review explain [[captured]] points of the difference. The remaining within-outcome contribution is [[within]] points. These are arithmetic decompositions, with no assumption of independent mistakes.
+
+\term{Transfer and robustness}
+The writer change alone on the two original tasks gave [[orig]] points for value minus risk. With Qwen on the three new tasks the result was [[qnew]]. In the joint transfer setting, even the larger datasets gave intervals crossing zero, [[rule]] on RuleTaker and [[sci]] on SciTail. Extra source links yielded [[vlink]] points on the full transfer suite. Refilling quotas within complete grids gave [[vfull]] points. Substituting Phi for each reader in turn on the smaller paired subset left the ranking differences unresolved.
+
+\term{Is the ranking specific to the intervention?}
+Keep both allocations fixed and replace review by another continuation. Subtract that continuation's value-minus-risk contrast from the original one. The additional difference was [[vsample]] points for six draws and [[vblind]] for the unaided panel. These exploratory interactions fail to establish an advantage specific to review. The matched-dollar result for early stopping has no interval. In 200 of 10,000 draws the common target cost fell outside its reachable range in at least one task. We do not extrapolate or discard these draws.

@@ -97,7 +97,10 @@ def check_browser(file: Path, browser):
     page.on("pageerror", lambda err: messages.append(str(err)))
     page.on("request", lambda r: external.append(r.url) if r.url.startswith("http") else None)
     page.goto(file.resolve().as_uri())
-    assert page.locator("#apolicies tr").count() == 11
+    assert page.locator("#apolicies tr").count() == 13
+    page.select_option("#aref", "gemma_alone")
+    assert "gemma alone" in page.locator("#asummary").inner_text().lower()
+    page.select_option("#aref", "sample6")
     assert page.locator("#btable tr").count() == 5
     assert page.locator("#trace tr").count() == 4
     page.locator("#example summary").click()

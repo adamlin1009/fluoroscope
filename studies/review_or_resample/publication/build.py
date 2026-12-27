@@ -12,8 +12,8 @@ import subprocess
 import tempfile
 import zipfile
 
-from . import tables, web, figures, trace
-from .evidence import HERE, V, Evidence, load
+from . import counts, figures, loss, tables, trace, web
+from .evidence import HERE, V, Evidence, load, load_file
 from .manuscript import manuscript
 
 DATE = (2026, 12, 27, 0, 0, 0)
@@ -138,6 +138,8 @@ def main():
     if args.out.exists() and any(args.out.iterdir()):
         parser.error("Choose a new output directory to preserve an existing build.")
     e = load()
+    counts.verify(e)
+    loss.validate(e, load_file(loss.OUT))
     copy = json.loads((HERE / "reading.json").read_text())
     with tempfile.TemporaryDirectory(prefix="review-report-") as tmp:
         final = materials(e, Path(tmp), copy, compiler=compiler, offline=args.cached, png=args.png)

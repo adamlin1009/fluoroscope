@@ -1,0 +1,68 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.0in,top=1in,headheight=13pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage[tt=false]{libertine}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,xcolor,enumitem,caption}
+\usepackage{fancyhdr,sectsty,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{112E42}
+\definecolor{sub}{HTML}{42596B}
+\definecolor{accent}{HTML}{006957}
+\definecolor{linkblue}{HTML}{174D75}
+\hypersetup{pdftitle={When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review},
+ pdfauthor={Anonymous authors},pdfsubject={Empirical study of language model review and self-sampling},
+ pdfkeywords={review, self-consistency, routing, learning to defer},
+ linkcolor=linkblue,citecolor=accent,urlcolor=linkblue,bookmarksopen=false}
+\urlstyle{same}
+\sectionfont{\large\sffamily\bfseries\color{ink}}
+\subsectionfont{\normalsize\sffamily\bfseries\color{ink}}
+\paragraphfont{\normalsize\bfseries\color{ink}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.5pt minus 0.4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\textfloatsep}{10pt plus 1pt minus 2pt}
+\setlength{\floatsep}{9pt}
+\setlength{\intextsep}{8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4.3pt}
+\renewcommand{\arraystretch}{1.10}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.91}
+\renewcommand{\textfraction}{.07}
+\setlist{itemsep=2pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\captionsetup{font={small},labelfont={sf,bf,color=ink},justification=raggedright,
+ singlelinecheck=false,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\bibsep=3pt
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\color{sub}\sffamily\small Predicting the value of external review}
+\fancyhead[R]{\color{sub}\sffamily\small Anonymous manuscript}
+\fancyfoot[C]{\sffamily\small\thepage}
+\widowpenalty=9000\clubpenalty=9000
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\term}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\refstudy}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\note}[1]{\par{\footnotesize\color{sub}#1\par}}
+\newcommand{\art}[3][t]{\begin{figure}[#1]\centering
+ \includegraphics[width=\linewidth]{figures/#2.pdf}
+ \caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\makereporttitle}{
+\thispagestyle{plain}
+{\color{ink}\hrule height 1.4pt}
+\vspace{8pt}
+{\centering
+{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}
+When Should Language Models Distrust\\Their Own Consensus?\par}
+\vspace{2pt}
+{\sffamily\fontsize{13.3}{17}\selectfont\color{accent}Predicting the Value of External Review\par}
+\vspace{6pt}
+{\normalsize Anonymous authors\par}}
+\vspace{5pt}
+{\color{ink}\hrule height 0.6pt}
+}

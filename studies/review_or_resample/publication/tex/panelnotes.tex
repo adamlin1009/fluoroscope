@@ -1,0 +1,23 @@
+\term{What changes against stopping}
+Relative to keeping three answers, review on splits added [[overallr]] points. Taking six writer votes changed yield by [[overalls]]. Review added [[ordinary]] points over allocating the same expected number of reviews at random within each task and writer. On earlier Qwen comparisons (Table~\ref{tab:replication}), the split rule's advantage over stopping diminished on both benchmarks. Differences between these two studies may reflect sampling, sources and serving conditions. We do not pool them.
+
+\term{Operational deferral and hypothetical completion}
+Using the first start alone gave [[slot0]] points for review over sampling. Constrained reader recovery gave [[recovery]]. On the primary comparison, both policies answering accounted for [[bothsample]] points. Even assigning any correct mass from zero to one to each unanswered continuation gave an observed range of [[lower]] to [[upper]] points with the original starts held fixed. Table~\ref{tab:interface} gives a different range. It fills every missing vote with a binary decision, taking opposite extremes for the two policies. If two readers agree and the third is missing, both completions force the same outcome but our operational rule defers. Thus the operational score can lie outside the completion range. Neither range is a confidence interval.
+
+\term{A change in the answer about unanimity}
+Compare review only on splits with review on every valid start. The difference in correct yield was [[always]] points, above the registered noninferiority threshold of $-0.5$. Wrong and deferred decisions changed by [[alwaysw]] and [[alwaysd]] points. Restricting to complete natural grids gave [[alwaysc]] points in correct yield. With reader recovery on all inputs it was [[alwaysr]]. Both latter intervals lie below the margin. Complete grids change the population. Recovery changes the interface. Neither replaces the operational result. Table~\ref{tab:flows} shows how correct decisions lost to deferral differ by writer.
+
+\term{Which split to use}
+When all six draws were available, the two complementary triggers selected different actions on [[conswitch]]\% of starts. The observed advantage of the original trigger, [[owneffect]] points, decomposes into [[conreader]] from the reader term and [[conwriter]] from the writer term in Appendix~\ref{app:proof}. The latter reflects which starting answers get displaced. One could see an advantage even with readers unable to evaluate the evidence.
+
+\term{Panel composition}
+On a matched quarter of sources, replacing Mistral with Phi changed the advised policy's correct yield by [[mistral]] points. It also changed exposure to an invalid response. The single-reader comparisons provide another way to probe whether the panel is necessary.
+
+\input{singles}
+
+\term{Exploratory loss sensitivity}
+After seeing the comparisons, we specified a joint sensitivity over all four single readers. Set the cost of a wrong answer to one, correct to zero and deferral to $\lambda\in[0,1]$. For reader $j$ relative to panel $P$, with error rate $e$ and correct rate $c$, loss reduction per 100 inputs is
+\[
+ (1-\lambda)\,100(e_P-e_j)+\lambda\,100(c_j-c_P).
+\]
+Its minimum lies at an endpoint. We re-enumerated 120 ordered starts per writer and input and calculated the 95th percentile of the largest absolute centered deviation over 48 endpoints in the original source resamples. These cover four readers, two interfaces, three writer summaries and both losses. Applying this approximate simultaneous half-width of [[width]] points at each endpoint covers the intervening line segments whenever the endpoints are covered. The pooled lower bound for Phi is positive throughout, as is OLMo's. Qwen's is not. This analysis ignores latency and asymmetric errors. It accounts only for the stated family and cannot undo the choice of analysis after seeing outcomes.

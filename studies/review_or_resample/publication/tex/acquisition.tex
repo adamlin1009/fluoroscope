@@ -1,0 +1,14 @@
+\term{What was observed}
+We scheduled all six writer positions and all paired reader calls, including those unused by the deployed policy. If a draft was missing we skipped the downstream requests requiring it. Table~\ref{tab:availability} separates failures at these two stages. There were [[anchorloss]] synthetic groups without an anchor draft, which also lost their two fixed-advice comparisons. We kept these groups in the analysis.
+
+\input{availability}
+
+\term{Response failures}
+Among all reader chains including controls and repeats, [[mfail]] Mistral, [[lmfail]] Llama and [[pfail]] Phi chains exhausted the natural interface. Gemma had no such failures. The constrained procedure returned a binary verdict in every case. Mistral required a second forced token on [[myes]] branches. Under its tokenizer only YES requires that step. This is a selected, strongly asymmetric set of replacement decisions. A change after recovery could reflect a changed response distribution as well as improved coverage. We cannot infer what a natural, valid response would have been.
+
+\input{waves}
+
+\term{Resource accounting}
+There were [[calls]] recorded generation attempts across the eight evaluation jobs. We allocate USD [[hot]] for batched generation, based on wave duration at requested minimum resources. This is an attribution model for comparing policies. Within a job and generation stage, each request receives a share proportional to its service time. Requests may overlap. The deployment scenarios add feature extraction and distinguish sequential from parallel service. They omit cold starts, queues, network delays and model residency constraints.
+
+Provider metering for the study applications was USD [[bill]] before credits at the measurement date. Its scope also includes setup, verification, the internal replay and activity outside the generation waves. Marginal costs and end-to-end latency can differ substantially at another batch size or utilization level. CPU analysis and previous development data collection fall outside this amount.

@@ -33,10 +33,12 @@ def history(e):
                 "sample6",
                 "stop5",
                 "fresh_panel",
+                "fresh_gemma",
                 "one_expert",
                 "always_review",
                 "random",
                 "panel_alone",
+                "gemma_alone",
                 "expert_alone",
                 "writer1",
             ):

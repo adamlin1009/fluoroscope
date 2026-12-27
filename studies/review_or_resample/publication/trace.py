@@ -13,6 +13,9 @@ SOURCES_EXTRA = {
     "technical": X / "predictions/technical.json",
     "primary_totals": X / "results/primary_totals.json",
     "receipt": X / "predictions/joint.json",
+    "counts": X / "results/denominators.json",
+    "workcheck": X / "results/raw_audit.json",
+    "loss": X / "results/loss.json",
 }
 FIELD = re.compile(r"\[\[([A-Za-z0-9_.-]+)\]\]")
 

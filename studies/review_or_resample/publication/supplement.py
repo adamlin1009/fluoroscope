@@ -114,6 +114,7 @@ def files():
         "__init__.py build.py tables.py web.py manuscript.py figures.py checks.py "
         "replication.py earlier.json reading.json dictionary.md evidence.py reproduce.sh article.html reader.js "
         "measures.txt trace.py technical.py external.py external.md cautions.py "
+        "loss.py test_loss.py counts.py "
         "test_external.py test_cautions.py test_trace.py test_diagnostics.py diagnostics.py "
         "example/starts.ndjson example/observations.ndjson example/references.ndjson"
     ).split():
@@ -130,7 +131,8 @@ def files():
         yield (X if loc == "x" else V) / "results" / (key + suffix)
     for name in (
         "results/manifest.json results/compute.json results/diagnostics.json "
-        "results/primary_totals.json predictions/technical.json predictions/forecasts.json predictions/joint.json"
+        "results/primary_totals.json results/denominators.json results/loss.json results/raw_audit.json "
+        "predictions/technical.json predictions/forecasts.json predictions/joint.json"
     ).split():
         yield X / name
 

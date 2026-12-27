@@ -1,0 +1,23 @@
+\section{Three more calls after a split}
+\label{sec:calls}
+\term{Review beats resampling in the task average}
+Review gave [[rc]] correct decisions per 100 inputs and six-sample voting gave [[sc]]. The difference of [[x1]] points met the registered criterion. Only [[trigger]]\% of starts sent work to either alternative. The difference per 100 such starts was [[conditional]]. This conditional estimate gives more weight to writers and tasks with more splits. Five of five equal-writer task means were positive. Omitting any one task left point estimates between [[nearquota]] and [[farquota]] points. Grouping extra linked sources gave [[linkx]] points.
+
+\art[ht]{panel}{Review minus six-sample voting per original input. We average all starting triples. Horizontal bars give paired 95\% source intervals. The writers differ in both exposure to the intervention and performance after exposure.}
+
+\term{The cross-writer prediction fails}
+For Qwen, [[qsplit]]\% of starts split and the advantage was [[xq]] points. For OLMo, [[osplit]]\% split and the advantage was [[xo]]. Thus the test supports the registered mixture. With Qwen as the only writer the evidence would be inconclusive. Decoding diversity, ability, calibration and adherence to the interface all differ between the writers. The comparison does not identify an effect of architecture.
+
+\term{Readers need no draft to achieve a gain}
+On the very same splits, three unaided readers also improved on additional sampling, by [[bs]] points. Giving each of these readers one draft changed correct yield by [[rb]] points (Fig.~\ref{fig:shifts}). This interval admits a modest gain or loss. It conceals a measurable difference in the type of failure. The change in wrong decisions was [[bwrong]] points. Deferrals changed by [[bdefer]] points. Jointly issued decisions contributed [[both]] points to the difference in correct yield. Issuance on one side alone offset much of this loss (Table~\ref{tab:issuance}). With constrained recovery of missing reader votes the difference between advised and unaided panels was [[br]] points.
+
+\art[ht]{shifts}{An additive accounting of the original contrast. The left panel measures the change from adding the draft and instructions. The right measures the change from consulting the unaided panel in place of more writer samples. The point estimates add. Each interval uses its own paired differences.}
+
+\term{Why advice may be costly}
+On splits where the assigned draft was wrong, the assigned reader agreed with it [[show]]\% of the time versus [[hide]]\% for the same reader answering unaided. The paired increase was [[echo]] points. With a correct draft it was [[trueecho]] points. We compare issued pairs only, covering [[match]]\% for wrong drafts. The verdict, reason and framing change together. The pattern is consistent with readers following erroneous advice. It could also arise from new and sometimes misleading evidence in the reason, changed emphasis or the added instructions. Correct and wrong drafts occur on different cases. This comparison does not separate copying from reasoning.
+
+\term{Quantity of inference}
+The two primary policies each required [[wtry]] initial requests on average. Including retries, the review and sampling policies used [[rtry]] and [[stry]] attempts, [[rtok]] and [[stok]] tokens, and [[rtime]] and [[stime]] seconds of modeled latency. At recorded batch utilization the estimated cost of review was USD [[price]] per million inputs, a difference of USD [[change]] per million from resampling. Hardware, caching and batching determine this comparison. A writer that stops once three votes agree uses fewer calls. Review still gained [[stop]] points against it.
+
+\term{One unaided alternative}
+Replacing the three-reader panel on splits with one call to Gemma or Phi was competitive at fewer requests. Review minus this alternative was [[rig]] points for Gemma and [[rip]] for Phi. From a standing start, asking only Gemma or only Phi on every input gave [[gc]] and [[pc]] correct answers per 100 inputs. Phi took longer per request. A latency constraint can change the choice (Fig.~\ref{fig:cost}). These are secondary comparisons among several actions and include differences in model strength. Appendix~\ref{app:panel} probes robustness to the cost assigned to a deferral.

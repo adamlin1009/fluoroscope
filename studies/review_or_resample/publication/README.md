@@ -2,7 +2,7 @@
 
 [Scientific protocol](../preregistration.md) · [Companion study](../../review_value/preregistration.md) · [How to use a new task](external.md) · [Prior art](precedents.md) · [Disclosure review](privacy.md)
 
-The tools in this directory are separate from the frozen experimental implementation. During acquisition, only the invented checks and the one-task example are available. The public rebuild needs the later release of the sealed aggregates, text and manuscript sources.
+The tools in this directory are separate from the frozen experimental implementation. The recorded outcomes are now sealed and scored. The [public aggregates](../results/) support a fresh build of the manuscript, figures, tables and offline article. You can also [score a new bank](external.md) or reproduce the invented checks without access to the private records.
 
 ## Test without outcome access
 
@@ -22,7 +22,7 @@ uv run --project "$d" --locked --python 3.12 --with torch==2.15.0 \
   python -m pytest -q "$d/tests" studies/review_value/tests "$d/publication"
 ```
 
-## Public verification after release
+## Verify the published evidence
 
 From the root with plain Python 3.12, verify the numerical inputs and outputs. There are no model calls.
 
@@ -31,6 +31,8 @@ python3 -m studies.review_or_resample.publication.provenance
 python3 -m studies.review_or_resample.publication.technical
 python3 -m studies.review_or_resample.publication.checks
 python3 -m studies.review_or_resample.publication.replication
+python3 -m studies.review_or_resample.publication.counts
+python3 -m studies.review_or_resample.publication.loss
 ```
 
 The first program checks the 154 committed files against the pre-inference Git tree. It counts unique inputs, enforces that all three worlds of a synthetic group travel together, matches the fitted files and planned starting slots to the forecast receipt, and follows both writer receipts to the joint seal. It checks commit ancestry independently of any timestamps. This requires a full clone. For an archive with all the study files, add `--without-git` to verify the local digests and declared times only. Use `--stage forecasts` or `--stage joint` to stop at an earlier gate. None of these checks establishes the actual time a private file was first available.
@@ -50,6 +52,7 @@ Optional flags are `--out path/to/fresh-directory` and `--png` for additional 30
 - [Evidence](evidence.py) checks hashes for the registered aggregate families. Sources live in the two studies' `results` directories. Read XZ files with `lzma.open(path,"rt")` followed by `json.load`. Aggregates preserve full denominators. Calibration cells and exact histograms have [disclosure limits](privacy.md).
 - [Measurements](measures.txt) maps numerical references in both result narratives to the same JSON fields. [Trace](trace.py) resolves these fields and emits `reported_numbers.csv` with the transformations and digests. [Manuscript](manuscript.py) creates additional data-driven tables. [Dictionary](dictionary.md) explains denominators and units. The paper and website show selected contrasts. Use the machine-readable reports for every prespecified arm.
 - [Implementation checks](validation) are an independent calculation on invented data for the portable tool. The principal analysis has a separate [integer replay](../recount.py), [quota recalculation](../../review_value/audit_routing.py) and [payment and request ledger](../policy_cost.py).
+- [Denominators](counts.py) verifies the unweighted counts used to describe support for the allocation contrast. [Loss sensitivity](loss.md) records a separate post-outcome analysis of the cost of deferrals. [Code](loss.py) verifies its endpoints against the original contrasts.
 - [Sensitivity](diagnostics.md) adds an exploratory contrast specified during generation. [Constructed counterexamples](cautions.md) document why neither observed overlap nor conditional resampling should be overinterpreted.
 
 Do not treat a hash match on summaries as independent verification of the labels. Private archives are required for exact replay, including the source-level draws. The [full execution record](../protocol/execution.md) explains the distinction between the frozen research run, freely reusable arithmetic and prospective work with new inputs. Do not use a new run to overwrite a missing or malformed response.

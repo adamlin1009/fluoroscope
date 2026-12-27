@@ -10,7 +10,7 @@ from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator, ScalarFormatter
 
-from .evidence import NEW, FIVE, TASK, RATES, number, interval, scale
+from .evidence import NEW, FIVE, TASK, RATES, interval, scale
 
 INK = "#112E42"
 MUTED = "#476071"
@@ -301,7 +301,8 @@ def swaps(e):
     header(left, "A   Verdict changes", y=1.067)
     header(right, "B   Reversed − preserved", y=1.067)
     labels(left, [v[1:] for v in fields], loc=(0, 1.22))
-    left.set_xlim(-2, 102)
+    upper = max(100 * s[name][metric][2] for _, name in rows for metric, *_ in fields)
+    left.set_xlim(-max(0.5, upper * 0.045), max(5, upper * 1.10))
     right.set_xlim(*span([scale(s[k]["difference"], 100) for _, k in rows], 0.13))
     for i, (label, sec) in enumerate(rows):
         left.text(
@@ -323,7 +324,7 @@ def swaps(e):
         right.text(
             1.07,
             i,
-            interval(v, d=1),
+            interval(v, d=2),
             va="center",
             ha="left",
             fontsize=7.7,
@@ -332,96 +333,78 @@ def swaps(e):
     return fig
 
 
-def frontier_items(e):
+def frontier_items(started):
+    # Each label anchors to the recorded observation. Offsets are display points.
+    if started:
+        return [
+            ("writer3", "Stop", MUTED, 7, 2),
+            ("fresh_llama", "Llama", BLUE, -9, 2),
+            ("fresh_gemma", "Gemma", BLUE, -6, 6),
+            ("fresh_mistral", "Mistral", BLUE, -7, 7),
+            ("one_expert", "Phi", BLUE, -6, 3),
+            ("stop5", "Stop early", ORANGE, 6, 6),
+            ("sample6", "Sample six", ORANGE, -8, -6),
+            ("review", "Review", GREEN, -8, -5),
+            ("fresh_panel", "Panel", BLUE, -8, 9),
+        ]
     return [
-        ("writer3", "Keep three", MUTED),
-        ("stop5", "Stop early", ORANGE),
-        ("sample6", "Sample six", ORANGE),
-        ("fresh_panel", "Unaided panel", BLUE),
-        ("one_expert", "Ask Phi", BLUE),
-        ("review", "Review", GREEN),
-        ("always_review", "Always review", GREEN),
-        ("expert_alone", "Only Phi", VIOLET),
-        ("panel_alone", "Only panel", VIOLET),
-        ("writer1", "One sample", MUTED),
+        ("llama_alone", "Llama", BLUE, 6, 9),
+        ("mistral_alone", "Mistral", BLUE, 7, 1),
+        ("writer1", "One sample", MUTED, 7, -3),
+        ("gemma_alone", "Gemma", BLUE, 7, 6),
+        ("expert_alone", "Phi", BLUE, -6, 5),
+        ("panel_alone", "Panel", BLUE, -7, -6),
+        ("review", "Review", GREEN, -6, 7),
     ]
 
 
-def cost(e):
-    fig = plt.figure(figsize=(WIDTH, 2.98))
-    ax = fig.add_axes((0.094, 0.18, 0.436, 0.765))
-    tab = fig.add_axes((0.572, 0.10, 0.414, 0.875))
-    rows = frontier_items(e)
-    work = e.work()["policies"]
-    scores = e.panel()["policies"]
-    points = [(work[k]["usd"] * 1000, scores[k]["correct"][0] * 10) for k, _, _ in rows]
-    efficient = {
+def skyline(points):
+    return {
         i
         for i, (x, y) in enumerate(points)
         if not any(u <= x and v >= y and (u < x or v > y) for u, v in points)
     }
-    sorted_front = sorted(points[i] for i in efficient)
-    xs, ys = zip(*sorted_front, strict=True)
-    ax.step(xs, ys, where="post", color=RULE, lw=1.6, zorder=1)
-    ax.set(xlabel="Amortized USD per 1,000 inputs", ylabel="Correct per 1,000 inputs")
-    ax.grid(True, ls=":", lw=0.6)
-    ax.margins(0.15, 0.17)
-    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
-    ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
-    tab.axis("off")
-    tab.set_ylim(len(rows) - 0.45, -1.37)
-    tab.set_xlim(0, 1)
-    for x, t, a in ((0.0, "Policy", "left"), (0.71, "USD", "right"), (0.99, "Correct", "right")):
-        tab.text(x, -1.02, t, fontsize=7.8, weight="bold", ha=a, va="center")
-    tab.axhline(-0.58, color=RULE, lw=0.85)
-    for i, ((_k, tag, color), (u, v)) in enumerate(zip(rows, points, strict=True)):
-        if i in efficient:
-            tab.axhspan(i - 0.427, i + 0.427, color=PALE, zorder=0)
-        marker = "D" if i in efficient else "o"
-        ax.plot(u, v, marker, color=color, ms=5, mec="white", mew=0.5)
-        tab.text(0.0, i, chr(65 + i), color=color, weight="bold", fontsize=7.3, va="center")
-        tab.text(0.079, i, tag, fontsize=7.3, va="center")
-        tab.text(0.71, i, number(u, 3), ha="right", va="center", fontsize=7.35)
-        tab.text(0.99, i, number(v, 1), ha="right", va="center", fontsize=7.35)
 
-    # Keep letters clear of nearby points without moving the observations.
-    fig.canvas.draw()
-    centers = ax.transData.transform(points) * (72 / fig.dpi)
-    used = []
-    box = ax.get_window_extent().get_points() * (72 / fig.dpi)
-    for i, xy in enumerate(centers):
-        best = (-1, None)
-        for r in (8, 11, 15, 20, 28):
-            for a in (45, 135, 315, 225, 0, 180, 90, 270, 20, 160, 340, 200):
-                z = r * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
-                new = xy + z
-                if np.any(new < box[0] + 5) or np.any(new > box[1] - 5):
-                    continue
-                d = min(
-                    [
-                        *np.linalg.norm(centers - new, axis=1),
-                        *(np.linalg.norm(y - new) for y in used),
-                    ]
-                )
-                score = min(10, d) - r * 0.115
-                if score > best[0]:
-                    best = (score, z)
-        v = best[1] if best[1] is not None else (0, 7)
-        used.append(xy + v)
-        ax.annotate(
-            chr(65 + i),
-            points[i],
-            xytext=v,
-            textcoords="offset points",
-            fontsize=7,
-            weight="bold",
-            color=rows[i][2],
-            va="center",
-            ha="center",
-            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.45, shrinkA=0, shrinkB=3)
-            if np.linalg.norm(v) > 12
-            else None,
+
+def cost(e):
+    fig = plt.figure(figsize=(WIDTH, 3.1))
+    work = e.work()["policies"]
+    scores = e.panel()["policies"]
+    for panel_idx, started in enumerate((True, False)):
+        ax = fig.add_axes((0.085 + 0.495 * panel_idx, 0.19, 0.39, 0.685))
+        rows = frontier_items(started)
+        baseline = work["writer3"]["usd"] if started else 0
+        points = [
+            ((work[k]["usd"] - baseline) * 1e6, scores[k]["correct"][0] * 10) for k, *_ in rows
+        ]
+        efficient = skyline(points)
+        xs, ys = zip(*sorted(points[i] for i in efficient), strict=True)
+        ax.step(xs, ys, where="post", color="#9bb3be", lw=1.35, zorder=1)
+        ax.set(
+            xlabel=("Additional" if started else "Total") + " USD per million inputs",
+            ylabel="Correct per 1,000 inputs",
         )
+        header(ax, "A   After three writer calls" if started else "B   From the start", y=1.06)
+        ax.grid(True, ls=":", lw=0.6)
+        ax.margins(0.11 if started else 0.18, 0.16)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
+        for i, ((_, tag, color, dx, dy), point) in enumerate(zip(rows, points, strict=True)):
+            marker = "D" if i in efficient else "o"
+            ax.plot(*point, marker, color=color, ms=5.5, mec="white", mew=0.45, zorder=4)
+            ax.annotate(
+                tag,
+                xy=point,
+                xytext=(dx, dy),
+                textcoords="offset points",
+                fontsize=7.85,
+                weight="bold" if i in efficient else "normal",
+                color=color,
+                va="center",
+                ha="left" if dx > 0 else "right",
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6, shrinkA=0, shrinkB=2.8),
+                bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.82),
+            )
     return fig
 
 

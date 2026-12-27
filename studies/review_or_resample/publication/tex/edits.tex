@@ -1,0 +1,11 @@
+\section{Changing the evidence and the instructions}
+\label{app:worlds}
+\term{Fixed advice}
+Each reader sees the same first Qwen recommendation across an original table and two edits. One edit changes the correct answer, while the other leaves it fixed. This intervention can change numbers, units of attention and the plausibility of the input. Only this anchor draft supplies advice. We count only issued majorities as changes and report completeness alongside them. After a truth reversal, flipping a binary verdict preserves its original correctness status. Failing to flip can spoil a correct answer or accidentally fix a mistake. The paired direction and the all-three-correct rate help interpret this contrast.
+\input{worlds}
+\art[ht]{swaps}{Paired edits to 800 synthetic groups. A reversal changes the reference answer. A preserving swap changes the table without changing the reference. Family-stratified resamples keep the two edits and anchor together.}
+\input{worldnotes}
+\term{Instruction order}
+In a separate extra call we exchanged the two sentences of the writer instruction with the original slot-zero seed. We retained the same evidence and parser. The probe receives no previous response. Reusing a seed does not constrain the generated text to be the same after a change in the prompt. Probe outputs cannot change the vote, repair original missing answers or act as reader advice. The gated policies charge every dispatched attempt.
+
+\input{probenotes}

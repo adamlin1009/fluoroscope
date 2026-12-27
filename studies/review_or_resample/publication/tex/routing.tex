@@ -1,0 +1,30 @@
+\section{Where to spend a fixed review budget}
+\label{sec:route}
+\term{Useful review, unresolved ranking advantage}
+The second experiment uses a single prospective start and holds the intervention fixed. On OLMo in the new domains, selecting for value improved yield over stopping by [[vg]] points. Selecting for risk improved it by [[rg]]. The paired difference was [[v1]] points. The data support neither the prediction of a positive difference nor equivalence.
+
+\input{quota}
+\art[ht]{routing}{Value ranking minus risk ranking. Only the lower right mean is the registered allocation test. The original tasks use fresh cases from the development benchmarks. Intervals refer to paired source resamples of each contrast.}
+
+\term{Where the two rules differ}
+Among [[inputs]] inputs, [[valid]] were valid and [[invalid]] deferred immediately. Each rule allocated [[mass]] expected reviews across the tasks. Summing the smaller of the two review probabilities on each input gives [[shared]] common reviews. The remaining differences affected [[diff]] inputs. Of these, [[effective]] contributed to the observed correct-yield contrast, [[pos]] favoring value and [[neg]] favoring risk. Magnitudes and task weights differ. Only 13 contributing inputs came from SEM-TAB-FACTS (Table~\ref{tab:boundaries}). These counts describe support for the observed contrast. Resampling changes the selected sets.
+
+\term{Beyond one quota}
+The gain over matched random allocation was [[vr]] points. Against a split-first rule with random ties it was [[va]]. At matched modeled dollars the difference from risk was [[vc]] points. Over the common cost span the normalized area difference was [[area]] points. Both rankings end at the same outcome when every eligible input receives review. At intermediate budgets the differences were small relative to uncertainty.
+
+\art[ht]{budgets}{OLMo on the three transfer tasks. Left, changes from keeping the writer. Right, the paired difference with a pointwise 95\% band. The horizontal axis shows the six registered rates, with spacing for readability. The dashed line marks the primary quota.}
+
+\term{Correcting and spoiling decisions}
+At 10\%, value-based review corrected [[vrepair]] decisions per 1,000 inputs. It also turned [[vspoil]] correct answers into wrong ones and lost [[vlost]] more to deferral. The difference gives its gain over stopping. Across tasks the mean improvement per 1,000 additional attempts was [[efficiency]] correct decisions. The relative weights of these transitions vary across the three domains (Fig.~\ref{fig:transitions}).
+
+\art[ht]{transitions}{Changes from keeping three OLMo votes at the 10\% quota. All rates use original inputs. A deferral on a writer mistake reduces wrong answers but leaves correct yield unchanged. The right panel shows net changes from stopping for each policy.}
+
+\subsection{The errors left behind}
+Among the [[errors]] errors on valid OLMo starts, [[uerrors]] occurred on unanimous votes. Seen from the deployment side, these were [[uerrors]] errors among [[unanimous]] unanimous starts. Neither ranker sent a single unanimous input to review in the primary comparison. Their entire observed difference arose from choosing among disputed cases. Consequently the result provides no direct evidence about whether to override a unanimous answer.
+
+We therefore examine a separate registered sensitivity. Refill a 10\% quota exclusively within unanimous cases, using these cases as the denominator. The value rule corrected [[cu]] answers per 100, spoiled [[hu]] and lost [[lu]] correct decisions to deferral. Its net gain was [[vu]] points. Risk gave [[ru]], and their paired difference was [[ud]]. On SciTail the change under value ranking was [[sciu]] points, while on RuleTaker the estimate was [[ruleu]]. These pointwise results motivate testing domain heterogeneity. They cannot support a post hoc rule that intervenes on just one task.
+
+\art[ht]{consensus}{Left, the share of majority errors that were unanimous and the error rate conditional on unanimity among valid starts. Right, gain from a separate quota within unanimous starts. Both panels use one fixed start per question.}
+
+\term{Changing the action instead of the ranking}
+Keep exactly the value rule's choices, but ask Phi for its unaided answer in place of the panel. Review minus Phi was [[solop]] points. With mixtures matching modeled spend it was [[soloc]] points. Phi uses more time per request. Ranking for review also failed to establish a larger advantage over risk specifically for review than for other actions (Appendix~\ref{app:routing}). We have evidence for an effective alternative on this bank, without a test of how to pick that alternative on future domains.

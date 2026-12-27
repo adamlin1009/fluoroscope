@@ -84,11 +84,13 @@ def actions(e, path):
         ("sample6", "Sample six"),
         ("stop5", "Early stopping"),
         ("fresh_panel", "Unaided on split"),
+        ("fresh_gemma", "Gemma on split"),
         ("one_expert", "Phi on split"),
         ("random", "Random review"),
         ("always_review", "Review all valid"),
         ("always_shared", "One shared draft"),
         ("panel_alone", "Panel alone"),
+        ("gemma_alone", "Gemma alone"),
         ("expert_alone", "Phi alone"),
         ("writer1", "One writer draw"),
     ]:
@@ -109,7 +111,7 @@ def actions(e, path):
     table(
         path,
         "actions",
-        r"Decisions per 1,000 inputs on five tasks. Correct, wrong and deferred use the full denominator. Acc.\ is percent correct among issued decisions. Work includes retries. The final three policies start from scratch.",
+        r"Decisions per 1,000 inputs on five tasks. Correct, wrong and deferred use the full denominator. Acc.\ is percent correct among issued decisions. Work includes retries. The final four policies start from scratch.",
         ["Policy", "Correct", "Wrong", "Defer", "Acc.", "Calls", "Tokens", "USD/1k"],
         rows,
         "Calls and tokens are means per input. Estimates weight writers and tasks equally. The dollar scenario uses amortized measured inference time. Rounding can affect sums.",
@@ -487,6 +489,38 @@ def science(e, path):
     )
 
 
+def loss_table(e, path):
+    from .evidence import load_file
+    from .loss import CHANNELS, ENDS, OUT, SINGLES, WRITERS, validate
+
+    report = validate(e, load_file(OUT))
+    rows = []
+    for channel, channel_label in zip(CHANNELS, ("Natural", "Recovery"), strict=True):
+        if rows:
+            rows.append(None)
+        for name in SINGLES:
+            cells = [
+                report["curves"][f"{writer}/{channel}/{name}/{end}"]["joint"]
+                for writer in WRITERS
+                for end in ENDS
+            ]
+            rows.append(
+                [channel_label, name.capitalize()]
+                + [pm(v) for v in cells]
+                + [pm(min(v[1] for v in cells[-2:]), 3)]
+            )
+    table(
+        path,
+        "singles",
+        r"Exploratory loss reduction per 100 inputs when one unaided reader replaces review on splits. Each pair reports errors avoided (E) and correct answers added (C). The last column is the smaller joint lower endpoint for the equal-writer mean.",
+        ["Channel", "Reader", "Qwen E", "C", "OLMo E", "C", "Mean E", "C", "Lower"],
+        rows,
+        r"Use E for a costless deferral, C when a deferral costs as much as an error, or interpolate for an intermediate cost. Positive values favor the single reader. Recovery changes how missing reader verdicts are handled.",
+        align="llrrrrrrr",
+        size="footnotesize",
+    )
+
+
 def manuscript(e, path, table_dir):
     from .technical import availability
 
@@ -517,3 +551,4 @@ def manuscript(e, path, table_dir):
     actions(e, path)
     rankers(e, path)
     science(e, path)
+    loss_table(e, path)
