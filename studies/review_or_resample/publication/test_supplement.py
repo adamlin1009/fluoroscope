@@ -9,8 +9,14 @@ from .supplement import files, without_brand
 def test_static_allowlist():
     paths = [p.relative_to(ROOT) for p in files()]
     assert len(paths) == len(set(paths))
+    legacy = {
+        Path("studies/draft_eval/report/tables") / f"{name}.csv"
+        for name in ("original", "adaptive", "policies")
+    }
+    assert legacy <= set(paths)
     assert all(
-        p.parts[:2] in (("studies", "review_or_resample"), ("studies", "review_value"))
+        p in legacy
+        or p.parts[:2] in (("studies", "review_or_resample"), ("studies", "review_value"))
         for p in paths
     )
     assert all(

@@ -26,17 +26,22 @@ cost of each before making a deployment decision.
 
 Use the root of this folder. Check the manifest with `shasum -a 256 -c SHA256SUMS`
 or `sha256sum -c SHA256SUMS`. Python 3.12 with the standard library is sufficient
-for these first two calculations.
+for these calculations.
 
 ```sh
 python3 -m studies.review_or_resample.publication.technical
 python3 -m studies.review_or_resample.publication.checks
+python3 -m studies.review_or_resample.publication.replication
+python3 -m studies.review_or_resample.publication.counts
+python3 -m studies.review_or_resample.publication.loss
 ```
 
 The first verifies opportunities, skipped calls, retries, verdict availability,
 costs and the reported forecast and technical digests. The second reconstructs
 the signed effects, verifies matched selection counts and checks the empirical
-bootstrap standard error for the first comparison. The input files with the
+bootstrap standard error for the first comparison. The remaining checks verify
+three earlier public summary tables by hash, check denominator counts and
+reconstruct the two endpoints of each loss comparison. The input files with the
 extension .xz are LZMA-compressed JSON.
 
 ## Rebuild
@@ -90,6 +95,8 @@ analysis, adversarial checks and writing. These are not independent human audits
 
 def files():
     """No globs for data or new code. Expand only audited study files."""
+    for table in ("original", "adaptive", "policies"):
+        yield ROOT / "studies/draft_eval/report/tables" / f"{table}.csv"
     for name in (
         "preregistration.md estimands.md costs.md explanation.md "
         "analysis.py policy_cost.py recount.py explanation.py public_check.py "
