@@ -1,0 +1,4 @@
+{"id":"a","group":"bus","task":"Read the note.\n\nThe bus leaves at noon.\n\nQuestion: Is the departure at noon?","drafts":[1,1,0],"texts":["It leaves at noon.\nVERDICT YES","Noon is stated.\nVERDICT YES","No time given.\nVERDICT NO"]}
+{"id":"b","group":"bus","task":"Read the note.\n\nThe bus leaves at noon.\n\nQuestion: Is the departure at midnight?","drafts":[1,1,1],"texts":["It leaves at twelve.\nVERDICT YES","Twelve.\nVERDICT YES","It leaves then.\nVERDICT YES"]}
+{"id":"c","group":"lift","task":"Read the note.\n\nLevel two is closed.\n\nQuestion: Is level two closed?","drafts":[1,1,1],"texts":["Closed.\nVERDICT YES","It is closed.\nVERDICT YES","Level two is closed.\nVERDICT YES"]}
+{"id":"d","group":"venue","task":"Read the note.\n\nThe venue holds eight.\n\nQuestion: Can nine fit?","drafts":[0,0,null],"texts":["Only eight.\nVERDICT NO","Nine is more than eight.\nVERDICT NO",null]}
