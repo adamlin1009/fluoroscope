@@ -1,0 +1,163 @@
+{
+  "checks": 315,
+  "earlier_release": "25354c6cf2f80b00b597d2123da38b6875e31dd18536721acd58af413e52ea3d",
+  "earlier_summary": "22ad681951966555f43f8fada9f18f318f8716d34f91bb449a61af2b052f6373",
+  "exclusive_holdout": true,
+  "features": {
+    "confidence": 51,
+    "final": 4096,
+    "geometry": 540,
+    "midpoint": 4096,
+    "prompt": 4096,
+    "scalar": 48,
+    "text": 4096
+  },
+  "implementation": {
+    "features.py": "8fddc335a9ab7241eea29207d48f0fd483564532f7645314ecb2d02ba7bf5f5b",
+    "prepare.py": "0f727dfbd427f03284584555767697c669b0f9d419a2968306294ac788f9abdb",
+    "probes.py": "f71c57c28eba79db901adcaf105a92c72b18c5ef8bb5fc60ba6e92286a055b73",
+    "score.py": "35d5ca05cefbee0a8108a15a0a3b8e0f4b3e6005c78027ee4a29077b2df20b7f",
+    "worker.py": "9a2a5bc078d7869ae4959b1c23066659a6a8a1549563547a3422e201f5c944d7"
+  },
+  "local": {
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2"
+  },
+  "penalty": 8.0,
+  "placebo_draws": 256,
+  "plan": "1749d296e60f81e5ca0bc0662a9b5a339495d7d684a5dd8074b421f6f41a1ac3",
+  "preflight": {
+    "blocks": 20,
+    "inputs": "96dd857968db1650041b6f1bb73740b6ba40f0e5f01e729737d92933d6841c01",
+    "job": "7d18922bf43b7cc6b57f75deb5c10251a42d8b43ad3d6467209fb11ad9171d1e",
+    "logical_prefixes": 7920,
+    "max_sequence": 2306,
+    "padded": 2483393,
+    "pairs": 3143,
+    "plan": "1749d296e60f81e5ca0bc0662a9b5a339495d7d684a5dd8074b421f6f41a1ac3",
+    "prompts": 2640,
+    "sources": 2900,
+    "strata": {
+      "boolq": {
+        "affected_groups": {
+          "invalid": 1,
+          "layout": 145,
+          "retry": 4
+        },
+        "matched": 1053,
+        "n": 1200,
+        "slots": {
+          "eligible": 3324,
+          "invalid": 1,
+          "layout": 271,
+          "retry": 4
+        }
+      },
+      "tabfact": {
+        "affected_groups": {
+          "invalid": 2,
+          "layout": 110,
+          "marker": 3
+        },
+        "matched": 1587,
+        "n": 1700,
+        "slots": {
+          "eligible": 4912,
+          "invalid": 2,
+          "layout": 183,
+          "marker": 3
+        }
+      }
+    },
+    "tensor_bytes": 109361100,
+    "tokens": 2456671,
+    "unique_prefixes": 5083,
+    "waves": 160,
+    "worker": "9a2a5bc078d7869ae4959b1c23066659a6a8a1549563547a3422e201f5c944d7"
+  },
+  "replay": "82b1892ad57b42e6448d46608b0289f925adc43703d07df2fcd3cca3bd4d8438",
+  "resamples": 10000,
+  "seed": 730109,
+  "source_links": "da6be73fdee598fdebdce30e86e2217ac67ab204beec554f694c734b6033118b",
+  "tables": {
+    "brier.csv": "739e3bd9a1ec8a3daa8f01581725cfe8dcdc42f164cd0dd3a5a69a33d61bc97d",
+    "confidence.csv": "d13197e9b3ffb03b9ee4fbc1d13795fef456868542d9829cccbb793d3f5b26b1",
+    "controls.json": "e499af82de7b3b4a73bac3a01b1898fe71d439f666a9c7f770d69a61ca87036b",
+    "gain.csv": "9e70a9be2f2c7b3de265eb8abd417fa68e4d224a3cb5191d31dacbaf4cc06393",
+    "heldout_conflict.csv": "b8cd173f873c56577470b1f5540748365b8e5ee3ff422216eab6deed30de9232",
+    "layers.csv": "c177b0375efdc4a90a08f672088750e8256b0695f9c4df63cf9df8eb8599c517",
+    "population.csv": "40160d57cad951f290457993583b8f9c9bdb8385daff652cad679a006f9cb656"
+  },
+  "validation": "c3e90ef51725951c4a8052a82a5e5ec730495fb334a90017b59f355281c8c5ee",
+  "verified": "3f20f839d86669910486f444f1715d09cc1ce09be265d60aea0ce87bf3394093",
+  "worker": {
+    "blocks": [
+      "3037e480fbf183c5b07d1ea124191f56425ce8e9311e61c246ee315c80db81b2",
+      "c383c7887926269b1fcdeda650d72fb998b005aa424a2bd5f64f1d388a82d536",
+      "48d601541526350fd75f923b63e853ad5180b32451f5e936cf9dd9d7cc27427e",
+      "69fbc36ab12d54e24c57579cbb90ecb1116281cf4513a863bd8d861fe634a4c4",
+      "e64017a2fcab6bbeac38e2a064d5f390d9bff9a0fbc23334389e6ac03c5e3068",
+      "5f957ec25a5d9761a2eb2b21a02e9748071e983e577215797b2905270baf0cdd",
+      "31edf1159acd071de94f34f3ac582712bcfd181eb6706d7f187713c6e1fb0d73",
+      "3b4f1ee08c16aa27f67addca0449bebbc7c14407c7d6f694d0363018707c26ee",
+      "4a2c837dc9b72fc6074c67d3984d22f2b354799bce02547a8a9d4f2863d85928",
+      "2e7a50a7dbaff84025222705e3a54790b46c2a79ef373c97eaa08f45bc4ff48e",
+      "4a643aaf053000dfccd0668184c598a80ec994a4013179b50895382c7891f046",
+      "3181243916d096f0a79eb293e0269a0cee7b272d2882d85086ca2a71ad4058ff",
+      "66e7afa439a28442a1ba8026ae2f50a0f8c154a7cdd993b57cc7bdc13c3d2156",
+      "ab393fdb327fd7cd27023605abac18babca7e28563b0b2ad47beadf8ed4a9db6",
+      "f4de89e43ac040f818abe9bc19f2e9eb50422de82b81cbb4a71faacc6c74a124",
+      "fe2f759eafaea231f0353d9ee46b8c48fc1453dee48a67d78aa884a886e84bfd",
+      "437999dbd40a8c2f1ec07d3bac87bf94c8b9e5d239a6f5026ca957908001a670",
+      "4ca99cbb17535d4056da23460a1de1c3f674eefbc06720004a146c3892f64fd1",
+      "76a5ee8a5d987b0b9391e62b45cb5d64ffbdea3c910b3aa3cadc92d00e654faa",
+      "befe796c7b05c0c2d8ba4d2a9f97a966e8e765ae533636be3d389b3d49329405"
+    ],
+    "bytes": 109398860,
+    "elapsed_s": 296.84373687799996,
+    "env": {
+      "attention": "sdpa",
+      "attestation": "6c031a9ef81bcf15befc96d8588945eaa8a27bdd1e82d9fc18509e680f0591bf",
+      "capability": [
+        8,
+        9
+      ],
+      "cuda": "13.0",
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "packages": {
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0",
+        "torch": "2.14.0",
+        "transformers": "5.27.1"
+      },
+      "python": "3.12.16",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    "finished": "2026-12-27T04:54:33.618501+00:00",
+    "fixture": {
+      "causal": true,
+      "content": "7c32487a4d8ad11ed7f2dc8d2b5386988b09c41446f9433e1709ebfec6ace7a3",
+      "head_error": 0.0,
+      "order": true,
+      "repeat": true
+    },
+    "gpu_peak": 18224619520,
+    "loaded_s": 7.396504984,
+    "startup_s": 22.170836719,
+    "totals": {
+      "elapsed_s": 246.75638126400003,
+      "g": 2640,
+      "n": 5083,
+      "p": 3143,
+      "padded": 2483393,
+      "tokens": 2456671,
+      "waves": 160
+    }
+  }
+}
