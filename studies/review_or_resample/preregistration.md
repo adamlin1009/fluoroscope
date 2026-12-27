@@ -1,0 +1,45 @@
+# Three more calls · prospective registration
+
+**Decision date 27 December 2026 UTC** · [Research log](log.md) · [Original proposal](reference/RUNBOOK.md) · [Study 2](../review_value/preregistration.md)
+
+The proposal came from the investigator's expansion package. No model in this study has yet answered a selected evaluation question. The earlier 2,900 scored cases informed the question and supplied development labels for Study 2 only. Both studies share an acquisition. Each has one primary comparison. The target populations and interventions differ. Report both estimates and all four possible patterns of support without conditioning either on the other. There is no combined “at least one win” test, no minimum improvement chosen after inspection and no secondary confirmatory family.
+
+## Question and alternatives
+
+On a valid 2–1 writer split, does consulting three other models yield more correct decisions than buying three more independent responses from that writer? Both start from the **same three slots**. The review policy assigns each to one of three isolated readers and takes a strict majority. The sampling policy combines the original and new votes with a fair coin at a valid 3–3 tie. Both stop at unanimity and both defer if a required response is unavailable. Wrong and deferred decisions count as zero correct. The [full decision table](estimands.md), including all denominator and resampling rules, is part of this registration.
+
+- **Prediction X1.** Review increases correct decisions per input. Use the difference in percentage points on the five published tasks. Average all 20 starting triples and six assignments within an input, average Qwen and OLMo equally within source, then take an equal mean of the five task means. A strictly positive lower two-sided 95% endpoint supports the predicted sign on this suite. A wholly negative interval contradicts it. Any interval containing zero leaves direction unresolved. Require positive lower endpoints on both writer means to describe replication across these two writers.
+- **What could explain a gain?** It may suffice to consult stronger readers without showing them the drafts. Compare review, the identical panel answering unaided and self-sampling under the same split trigger. [Separate the contributions](explanation.md) and show cases where only one arm issued a decision. A gain over sampling alone cannot establish any value from the advice. Neither a stronger reader nor using a greedy panel versus a stochastic writer uniquely identifies an effect of model diversity.
+- **Selective decision and coverage.** Report both rates of error and deferral, correct given coverage and the 0.5-point noninferiority sensitivity against always distributing to reviewers. Compare stopping at the third matching vote, fixed five and six draws, stopping after three, each unaided reader, blind majority, Phi and shared advice. Under complete binary voting the three continuation rules have equal all-start expected yield. More samples may still cost more or fail. Show natural, recovered and incomplete-grid bounds without replacing the operational answer.
+- **Which split matters?** Compare routing by the initial triple to using the complementary triple on the same six valid draws, still showing the original drafts. The latter comparator uses future information. The [independent proof](reviews/math.md) shows why a positive difference is possible even with an always-wrong reviewer. Report both signed terms and the switch rate. Neither term alone establishes reasoning or causal use of evidence.
+- **Perturb the evidence.** In 800 constructed groups, test whether a truth-reversing swap changes the panel verdict more often than a truth-preserving swap at identical advice. Keep the first Qwen anchor draft even when wrong. Retain the full unaided and recovery controls. Require direction, correctness on all worlds, coverage and paired intervals to interpret sensitivity. This test cannot identify real-world prevalence or a general fact-checking mechanism. See [Stints](sources/stints.md).
+
+All but X1 are pointwise secondary diagnostics. Report weak resolution, reversals, ties and losses. A failure to establish a benefit is not an equivalence result.
+
+## Population fixed without outcome screening
+
+[Full manifest](manifests/roster.ndjson) · [Counts and digests](manifests/selection.json) · [Source exclusions](checks/eligibility.json) · [Overlap audit](reviews/leakage.md)
+
+| Input source | Groups | Questions | Groups with fourth reader | Evidence |
+|---|---:|---:|---:|---|
+| [TabFact](sources/reserve.md) | 2,000 | 2,000 | 500 | Complete table and caption |
+| [BoolQ](sources/reserve.md) | 2,000 | 2,000 | 500 | Complete passage |
+| [SEM-TAB-FACTS](sources/semtab.md) | 420 | 420 | 105 | Manual training examples grouped by scientific paper |
+| [SciTail](sources/scitail.md) | 1,227 | 1,227 | 307 | Training components, neutral maps to NO for entailment |
+| [RuleTaker](sources/ruletaker.md) | 2,000 | 2,000 | 500 | Generated training theories from the published depth-3 split |
+| [Stints](sources/stints.md) | 800 | 2,400 | 200 | Synthetic paired edits, separate from the primary |
+| Total | 8,447 | 10,047 | 2,112 | 2,512 inputs on the fourth-reader subset |
+
+Select the largest feasible tier, 100%. Keep the supplied reserve order. Exclude the two specified linked ranks and further identified overlaps including prior screens. For new sources take the prespecified seeded ranking up to the cap subject to availability. One table used its next eligible claim after a control-character exclusion. During ingestion a dataset viewer displayed 22 SciTail examples to the isolated adapter reviewer. Exclude components touching the first 100 rows before ranking. The split and structurally unambiguous source rule for RuleTaker are specified in its adapter note. Context screening examined full native prompts for all six tokenizers with no truncation. The nearest whole group gets the quarter allocation per task. All three worlds stay together. An extra graph retains 30 edges for linked sensitivity. Published training sets can overlap model pretraining. Task transfer here concerns the routing fit and project archives, without a claim about model pretraining.
+
+## Sampling and uncertainty
+
+Use seed 730109 for paired whole-source bootstrap intervals with 10,000 replicates. Condition on recorded calls. Refitting a quota or matched random rate in each replicate is part of its estimand. Keep all response slots, panel variants and writers together. Stints uses a separate paired family-stratified intervention analysis. It also has descriptive all-bank rows under whole-group resampling. No start, assignment or reader is a new independent item. For each published task report effects by writer and the appropriate paired interval. Report absolute expected work by policy, including retries and skipped reviews, in addition to equal nominal continuing calls. See [costs](costs.md) and [execution](protocol/execution.md).
+
+[Blind precision](checks/precision.json) uses unlabeled response histograms on unrelated inventory tasks. Just one of 130 complete Qwen banks had differing votes. Only 110 OLMo banks were complete. The implied split rates of 0.38% and 39% are **fixture-specific**. With hypothetical paired second moment 0.35, the all-start equal-writer normal 80% design difference is about 0.60 percentage points with aligned shocks. The supplied sparse and maximal-dispute scenarios span other trigger assumptions. This calculation does not set the sample size or guarantee power. Report realized intervals and signed support. Include the [independent resampling sensitivity](public_check.md) with seed 730110 and reference-flip sensitivity for both primary points. Keep rare joint cells private if they present a disclosure risk.
+
+## Barriers and stopping rules
+
+Before acquisition commit the [execution protocol](protocol/execution.md), the two registrations, scoring and independent implementations, all training-derived parameters, test fixtures, model revisions, runtime identity, full manifest and scheduler. A separate immutable file hashes these inputs and is pushed before evaluating anything. Commit forecasts from the two sealed writer banks before dispatching any reader or paired prompt probe. Commit the joint prediction receipt, unlabelled quality tables and technical review before the local label join. The analysis must match the supplied reference and separate recounts. Keep raw material and keys local or in private storage as specified. No contact with annotators, no new API budget and no publication of third-party examples.
+
+Use the declared quotas or stop for a documented integrity or budget failure. Never increase the number of sources after examining behavior or replace malformed or difficult cases. No response regeneration for quality. Public protocol dates are Git checkpoints, not a third-party registration. Any analysis outside these commitments is exploratory.
