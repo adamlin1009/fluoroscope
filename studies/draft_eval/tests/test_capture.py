@@ -122,6 +122,9 @@ def test_resume_and_mutation(tmp_path):
             time.time() + 100,
         )
 
+    with pytest.raises(ValueError, match="failed repeat"):
+        checkpointed(job, rows, tmp_path / "changed", maker, lambda: None, time.time() + 100)
+
 
 def test_reservations(tmp_path, monkeypatch):
     assert not tmp_path.is_relative_to(WORK)
@@ -134,3 +137,16 @@ def test_reservations(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "CEILING", budget.total() + budget.quote("L40S", 100))
     with pytest.raises(ValueError, match="Insufficient"), budget.provision("L40S", "B", 200):
         pass
+
+
+def test_lagged_billing_cannot_absorb_new_reservations(tmp_path, monkeypatch):
+    monkeypatch.setattr(budget, "LEDGER", tmp_path)
+    budget.put(tmp_path / "old.provider.json", {"apps": {"previous": 19.90}})
+    with budget.provision("L40S", "first", 3860):
+        assert budget.total() > 23.90
+        with (
+            pytest.raises(ValueError, match="Insufficient"),
+            budget.provision("L40S", "second", 3860),
+        ):
+            pass
+    assert budget.total() > 21.15

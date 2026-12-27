@@ -41,7 +41,8 @@ if modal.is_local():
     from study import deployment_code
 
     for f in deployment_code():
-        image = image.add_local_file(f, "/root/" + f.name)
+        mount = "/root/" if f.name == "platform_jobs.py" else "/root/worker/"
+        image = image.add_local_file(f, mount + f.name)
 
 
 @app.function(
@@ -59,6 +60,9 @@ if modal.is_local():
     block_network=True,
 )
 def infer(payload, cutoff):
+    import sys
+
+    sys.path.insert(0, "/root/worker")
     import device
 
     return device.run(payload, cutoff, outputs.commit)

@@ -82,10 +82,26 @@ class Backend:
             )
             for q in requests
         ]
+        require(
+            all(
+                p.seed == q["seed"]
+                and p.max_tokens == 80
+                and p.top_p == 1.0
+                and p.temperature == (0.8 if q["sample"] else 0.0)
+                for q, p in zip(requests, params, strict=True)
+            ),
+            "Effective sampling changed",
+        )
+        if requests[0]["sample"]:
+            import cuda_nucleus
+
+            before = cuda_nucleus.PilotNucleus.applied
         inputs = [{"prompt_token_ids": q["ids"]} for q in requests]
         t = time.monotonic()
         results = self.llm.generate(inputs, sampling_params=params, use_tqdm=False)
         elapsed = time.monotonic() - t
+        if requests[0]["sample"]:
+            require(cuda_nucleus.PilotNucleus.applied > before, "Custom sampling step not executed")
         out = []
         for q, result in zip(requests, results, strict=True):
             require(
@@ -157,6 +173,7 @@ def checkpointed(job, rows, out, make, commit, cutoff):
     job_id = fingerprint(job)
     model = job["model"]
     out.mkdir(parents=True, exist_ok=True)
+    require(not any(out.glob("repeat-failure-*.json.gz")), "Existing failed repeat blocks recovery")
     blocks = []
     engine = None
     durations = []
@@ -213,9 +230,8 @@ def run(payload, cutoff, commit):
     verify_wire(rows, part, model)
     spec = job["spec"]
     for name, expected in job["software"].items():
-        require(
-            Path(name).name == name and digest(Path("/root") / name) == expected, "Worker changed"
-        )
+        root = Path("/root") if name == "platform_jobs.py" else Path("/root/worker")
+        require(Path(name).name == name and digest(root / name) == expected, "Worker changed")
     folder = Path("/cache") / model / spec["revision"]
     require(
         json_read(folder / "attestation.json") == spec and spec["stop"] == END[model],
@@ -230,6 +246,11 @@ def run(payload, cutoff, commit):
     if part == "evaluation":
         require(fingerprint(env) == job["environment"], "Changed CUDA environment")
     out = Path("/stored") / part / fingerprint(job)
+    out.mkdir(parents=True, exist_ok=True)
+    # Commit the environment before any checkpoint can be reused. A preempted
+    # VM may not mix different workers or dependency sets in its continuation.
+    save_once(out / "environment.json", encode(env).encode())
+    commit()
     notes = dict(startup_s=time.monotonic() - tic, env=env, loaded_s=0.0)
 
     def make():

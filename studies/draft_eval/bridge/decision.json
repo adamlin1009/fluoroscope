@@ -1,0 +1,21 @@
+{
+  "failed_calls": "7df34fa7a6c226f030d43ad6fe3664cab5dffbd8d2bd9921c54b65e1fe80d1ee",
+  "failure": "19 retries violate final-line grammar, 3 lack verdict marker",
+  "hardware": "L40S",
+  "inputs": {
+    "format-audit.json": "cf1c78dde9eba6bd89f74030e9fe31a0535168a5fac640069e22ebc035fb256b",
+    "summary.json": "865917dc7797ced61d105c0ac216b7097508f55246f6c891b77ff59295a0c219"
+  },
+  "phase": "bridge",
+  "receipts": {
+    "gemma": "decc25ecaa4e7eb92f558aa343e5f6789b26a15487889bc088c622e0ed791a4d",
+    "llama": "9a2095fb3b3a53ce205c22d8a992fc9f01088c1617c09e7e374dc2d92a77334d",
+    "mistral": "14e638417a6b6b94581a0caf814a2ff4abe87280ed526f2ebaa1b176fcad2003",
+    "qwen": "3212c62da17e98a30dc1c3230b19e82333c320dddc1611dc1784dedf3f846776"
+  },
+  "result": "preserve_deferrals",
+  "reviewed": "2026-12-27T03:44:29.071667+00:00",
+  "reviewer": "Lead Codex",
+  "risk": "Selective missingness can bias complete-grid estimates",
+  "software": "35e6e0c147cb78d4704d71d3d27fa92bf16770a04c3660d13a590b222ae5c76c"
+}

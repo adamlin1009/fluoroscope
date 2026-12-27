@@ -42,9 +42,20 @@ def rows():
 
 
 def total():
-    estimates = sum(r["accounted"] for r in rows())
-    billed = max((json_read(p)["billed"] for p in LEDGER.glob("*.provider.json")), default=0)
-    return HOLD + max(billed, estimates)
+    # Always reserve open attempts in full. Older provider readings must never
+    # absorb a new dispatch, even when they exceed the earlier estimate.
+    unclosed = HOLD
+    settled = {}
+    for r in rows():
+        if "estimate" not in r:
+            unclosed += r["max_usd"]
+        else:
+            app = r["metadata"].get("app", r["id"])
+            settled[app] = settled.get(app, 0) + r["estimate"]
+    for p in LEDGER.glob("*.provider.json"):
+        for app, amount in json_read(p)["apps"].items():
+            settled[app] = max(settled.get(app, 0), amount)
+    return unclosed + sum(settled.values())
 
 
 def quote(kind, seconds):
