@@ -1,0 +1,2 @@
+# Upstream files are preserved byte for byte.
+exclude = ["*.py"]
