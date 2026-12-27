@@ -4,7 +4,7 @@
 
 The two investigations share one prospective collection. We observe the outcomes of asking for help and of spending additional calls on the same writer. We separate gains in correct answers from the effects of changes in coverage. The earlier [draft review study](../draft_eval/assessment.md) used a different evaluation set.
 
-**Acquisition in progress.** The writer forecasts are sealed. Both evaluations remain closed until all generation and verification checks pass.
+**Evaluation complete.** On five tasks, review after a split gained 1.645 percentage points per original input over drawing three more responses (95% source interval 1.370 to 1.926). The OLMo estimate was positive. The Qwen interval crossed zero. Relative to the same panel answering without drafts, review changed yield by −0.046 points (−0.339 to 0.245). The [public estimates](results/manifest.json), [pre-join audit](predictions/audit.md) and [numerical checks](results/primary_totals.json) preserve both decisions.
 
 ## Decision 1 · Who should answer after a 2–1 split?
 

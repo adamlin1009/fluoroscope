@@ -4,7 +4,7 @@
 
 A question can be difficult for both the writer and the panel. High writer error risk alone need not identify questions where review will help. This study compares two ways to allocate the same review capacity. The question is which ranking gives more correct decisions, irrespective of the relative difficulty of predicting these two different targets.
 
-**Acquisition in progress.** Forecasts for both writers are [committed](../review_or_resample/predictions/forecasts.json) before any new reader verdicts. Only the earlier 2,900 scored Qwen examples serve as development data. The earlier technical pilot is outside the study.
+**Evaluation complete.** On OLMo and three unseen tasks, value minus risk at 10% review was +0.179 percentage points per original input (95% source interval −0.256 to +0.557). The sign remains unresolved. Both rules assigned the full quota to split votes. See the [paired evaluation](results/routing.json.xz), [independent recount](results/audit_routing.json) and [numerical checks](../review_or_resample/results/primary_totals.json). We [committed forecasts](../review_or_resample/predictions/forecasts.json) before acquiring reader judgments. The earlier 2,900 scored Qwen examples served as development data. The technical pilot remained outside the study.
 
 ## Decision 2 · Which cases should receive review?
 
