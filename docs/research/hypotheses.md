@@ -2,6 +2,12 @@
 
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
+## Draft assignment and directing review
+
+The [original prediction and adaptive addendum](../../studies/draft_eval/preregistration.md#questions-and-predictions) predate the fresh evaluation. Distribution should improve TabFact majority agreement by at least one percentage point and transfer positively to BoolQ. Conditional on the controlled response types, independent recommendation errors can help or hurt. The adaptive secondary prediction was a gain over writer majority and rate-matched random review. The noninferiority margin against full distributed review was 0.5 percentage point of correct decisions per input.
+
+**Outcome recorded after scoring.** [The primary prediction failed](../../studies/draft_eval/assessment.md). The gain over writer majority was clear only on tables. The operational noninferiority comparison passed for both tasks, with important [coverage qualifications](../../studies/draft_eval/review.md).
+
 ## Supervision and aggregation
 
 The [JudgeFolio protocol](judgefolio/protocol.md#predictions-exposed-to-possible-failure) sets one external screen before access to the 12 eligible test tasks. At 100 labels we predict a positive vote advantage over the history-matched single, with insufficient gain against the hindsight ceiling to pass. We expect the vote to improve from 25 to 100 labels, while the single improves faster from 0 to 100. These development-informed forecasts can fail separately. No minimum number of labels is assumed.

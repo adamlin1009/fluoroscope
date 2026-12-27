@@ -1,5 +1,9 @@
 # Reading notes for experiment design
 
+**27 December 2026 UTC.** [Draft review related work](../../studies/draft_eval/literature.md) covers shared advice, voting, error dependence, selective computation and the two source datasets. The [review](../../studies/draft_eval/review.md) narrows the contribution to measuring regrouping and review value together, with controls for copying and deferrals.
+
+## Earlier reading notes
+
 Working notes from a targeted search on 2026-12-18 UTC. This is an initial novelty check. The search used primary paper pages and abstracts for related work and the full benchmark write-up for the reference. The papers below vary in review status. Recheck full methods and versions before relying on them in a submission.
 
 ## What the reference changes

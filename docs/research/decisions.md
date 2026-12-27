@@ -1,5 +1,11 @@
 # Research decisions
 
+## Draft review outcome
+
+**27 December 2026 UTC.** Close the [two-roster evaluation](../../studies/draft_eval/assessment.md) with its original negative result. Retain the [prospective adaptive comparison](../../studies/draft_eval/preregistration.md#adaptive-decision-and-matched-controls) as secondary. The practical question is whether correcting disputed cases beats a writer, a single reader and random review at matched expected frequency. Scoring only the assignment contrast misses some corrections. Scoring only correct mass misses errors and deferrals.
+
+Preserve the [Mistral rejections](../../studies/draft_eval/results/mistral.json). Retrofitting a parser after observing outcomes could change both coverage and the interpretation. A new comparison would require a fresh roster and prospective interface rules. A focused methods report is justified now. A general deployment claim requires independent evidence.
+
 ## JudgeFolio outcome
 
 **26 December 2026 UTC.** Closed after the one [frozen evaluation](judgefolio/assessment.md). At 100 labels V − H was −0.994 pp and V − S +0.728 pp. [All four checks failed](judgefolio/results/screen.json). Preserve the result, the unadjusted maximum and the [numerical audit](judgefolio/files.md#verification-of-the-external-run). No prospective validation or additional month on this comparison. A useful gain over an available selector remains consistent with a loss to an optimistic retrospective winner.

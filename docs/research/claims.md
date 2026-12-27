@@ -1,5 +1,17 @@
 # Claims and evidence
 
+## Three drafts and three reviewers
+
+[Design and hypotheses](../../studies/draft_eval/preregistration.md) · [Report](../../studies/draft_eval/report/study.pdf) · [Critical review](../../studies/draft_eval/review.md). TabFact then BoolQ. Correctness is agreement with the released reference. Effects are percentage points (pp). Intervals use 5,000 paired source-group resamples. Secondary intervals are pointwise.
+
+| Claim | Evidence | Scope and status |
+|---|---|---|
+| Permuting draft slots preserves expected agreement for each reader on each complete grid. | [Uniform marginals](../../studies/draft_eval/preregistration.md#original-analyses-retained) and [recount](../../studies/draft_eval/report/recount.json) | Exact within the recorded bank. The set answered can change with deferrals. |
+| Distributing drafts would improve TabFact by at least one point and transfer in direction. | [Primary](../../studies/draft_eval/report/tables/original.csv) +0.142 [−0.263, +0.557] and −0.029 [−0.303, +0.230]. | Prediction failed. All-input [binary completions](../../studies/draft_eval/results/independent.json) also leave less than a point of upside on each observed roster. |
+| Independent bare recommendation errors at 25% can reduce majority agreement. | [Matched response curves](../../studies/draft_eval/report/tables/controlled.csv) −0.599 and −0.435. [Exact identity](../../studies/draft_eval/reporting/algebra.py) derived after scoring. | Supported under the stipulated mixture on these fixed responses. One reader accounted for most reversals. |
+| Reviewing disagreement adds value over writer majority. | [All-input comparison](../../studies/draft_eval/report/tables/adaptive.csv) +0.961 [+0.275, +1.686] and +0.444 [−0.042, +0.958]. | Prospective secondary. Supported on tables, inconclusive on passages. The [random control](../../studies/draft_eval/report/diagnostics.json) on passages is sensitive to simulation noise. |
+| Selective review preserved correct decisions per input within 0.5 pp while reducing calls. | [Policies](../../studies/draft_eval/report/tables/policies.csv) and [sensitivity](../../studies/draft_eval/report/tables/sensitivity.csv). Calls fell 45.48% and 49.33% relative to always distributing. | Met on the specified operational endpoint. Fewer deferrals explain much of the gain. A lower rate of wrong answers and lower financial cost remain unestablished. |
+
 ## External JudgeFolio comparison
 
 On the [frozen comparison](judgefolio/protocol.md) a vote V and a selected single S used the same information. H was the best fixed member in hindsight on each assessment split. Equal weights across 12 sources. All differences below are percentage points of reference agreement.

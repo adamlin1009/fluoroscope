@@ -1,5 +1,11 @@
 # Development checkpoint
 
+**27 December 2026 UTC · Draft review complete.** [Evidence and decision](../../studies/draft_eval/assessment.md) · [22-page report](../../studies/draft_eval/report/study.pdf) · [Rebuild](../../studies/draft_eval/files.md). Both rosters were sealed before either label join. All GPU jobs stopped. The [original pilot](../../studies/drafts/results/v2/PILOT.md) remains blind for natural drafts and controlled advice. No follow-up inference is pending.
+
+The one-point prediction failed. Selective review helped tables compared with writer majority, but the advantage over full review depends on deferrals. The most valuable replication would use fresh adjudicated cases and another panel, keep all unanimous cases, and prospectively compare the original format with a constrained verdict that permits abstention. Retain the current failures and freeze any new design separately.
+
+## Previous checkpoint
+
 **26 December 2026 UTC · JudgeFolio complete.** [Assessment](judgefolio/assessment.md) · [Tables and figures](judgefolio/README.md) · [Reproduction](judgefolio/files.md). At 100 labels the learned vote gained 0.728 pp over matched selection and lost 0.994 pp to the best fixed member in hindsight. All four [continuation checks](judgefolio/results/screen.json) failed. Close this protocol. The [sealed study](judgefolio/protocol.md) ran once and was independently recounted from saved votes. Use the aggregate replay for verification. No pending study, paid inference, prospective validation or paper draft.
 
 ## Earlier checkpoints

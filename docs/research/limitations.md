@@ -2,6 +2,9 @@
 
 | Source of uncertainty | Consequence for the [claims](claims.md) |
 | --- | --- |
+| [Repeated draft bank](../../studies/draft_eval/assessment.md) | All three readers see a shared original source. A permutation redistributes three recorded slots that can contain identical text. Results condition on these drafts, models and prompts. Public training splits may have appeared in pretraining. |
+| [Missing votes](../../studies/draft_eval/results/mistral.json) | Mistral accounts for all unresolved natural reader failures. Fewer deferrals help selective review on the correct-per-input endpoint. Compare [conditional accuracy and wrong answers](../../studies/draft_eval/report/tables/policies.csv) before recommending deployment. |
+| [Conditional spending](../../studies/draft_eval/report/tables/adaptive.csv) | The rate-matched control equalizes expected triggers. Actual retries and tokens can differ. Reconstructed latency assumes available replicas. Acquisition cost cannot establish deployment savings. |
 | [Maximizing over 30 members](judgefolio/assessment.md#why-the-observed-score-lies-outside-its-resampling-range) | H can overstate attainable performance. Choosing again within each draw gained H another 0.559 pp on average. Joint draws can also repeat pilot items. The percentiles are sensitivity ranges for these sources. |
 | [Shared supervision](judgefolio/protocol.md#inputs-and-deviations-from-judgefolio) | The historical pool uses only 75 released binary training tasks and retains three scalar constants calibrated by the authors. The no-prior control changes covariance treatment too. |
 | [Votes and reference labels](judgefolio/results/inventory.csv) | Of 367 incomplete items, 230 were from HarmBench. Labels vary in meaning. Source omissions preserve the aggregate signs but cannot certify an individual source or deployment. |

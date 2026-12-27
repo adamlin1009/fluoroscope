@@ -1,6 +1,24 @@
 # Fluoroscope
 
-**When should an AI reviewer overrule a recommendation?** Fluoroscope studies this decision through controlled model training and reanalysis of public judge predictions. The two lines of evidence address different questions.
+Fluoroscope studies when AI reviewers improve a decision, when they propagate mistakes and what extra review costs. The studies below separate spending more on a question, assigning evidence to readers and choosing who votes.
+
+## When three reviewers read the same draft
+
+[Research report](studies/draft_eval/report/study.pdf) · [Results and decision](studies/draft_eval/assessment.md) · [Offline explorer](studies/draft_eval/report/explorer.html) · [Protocol](studies/draft_eval/preregistration.md) · [Independent checks](studies/draft_eval/review.md) · [Reproduce](studies/draft_eval/files.md)
+
+**Which questions deserve review?** For 1,700 TabFact tables and 1,200 BoolQ passages, Qwen wrote three drafts per input. Llama, Gemma and Mistral each reviewed every available draft. We could then give all three readers the same draft or give them one each while holding every reader’s expected accuracy fixed on each complete question.
+
+The predicted one-point improvement on TabFact failed. Distributing drafts changed majority agreement by **+0.14 percentage points on tables and −0.03 on passages**. Both 95% intervals include zero. In a separate test with bare recommendations and a stipulated 25% error rate, independent errors actually lowered majority agreement on both tasks.
+
+![Paired effects on reference agreement for distributing drafts and directing review to disagreements.](studies/draft_eval/report/figures/contrasts.png)
+
+The more promising result came from a [prospective secondary test](studies/draft_eval/report/tables/adaptive.csv). Review only when the three drafts disagree. Compared with accepting their majority, this produced **9.6 more correct decisions per 1,000 tables** (95% interval 2.7 to 16.9). The corresponding gain on passages was inconclusive. Against always reviewing, the policy saved 45–49% of calls, but much of its advantage came from [fewer deferrals](studies/draft_eval/results/mistral.json). It did not reliably reduce errors. A single unaided Gemma had the best observed correct yield on passages.
+
+Rebuild the report, interactive results, six figures and tables from the public aggregate evidence with Python 3.12 and uv. Open the [HTML file](studies/draft_eval/report/explorer.html) locally next to the report. Raw responses and reference records stay private.
+
+```sh
+bash studies/draft_eval/reproduce.sh
+```
 
 ## When is a panel worth the extra judgments?
 
