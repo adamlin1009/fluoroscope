@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence check · Private workbook</title>
+<style>
+:root {color-scheme:light;--ink:#182e37;--faint:#4a6268;--teal:#056462;--line:#c8d6d3;
+  --mint:#e2f3ed;--paper:#fbfcf9;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f1f4f1}
+* {box-sizing:border-box}
+body {max-width:1650px;margin:0 auto;padding:clamp(12px,2.3vw,34px)}
+header,.toolbar,.foot,.choices {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.foot {justify-content:space-between}
+h1,h2,h3,p {margin:0}
+h1 {font:600 clamp(1.55rem,2.5vw,2.15rem)/1.2 Georgia,serif;letter-spacing:-.025em}
+h2 {font:500 clamp(1.27rem,2vw,1.75rem)/1.28 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+h3 {font-size:1rem;overflow-wrap:anywhere;white-space:pre-wrap}
+small,.hint {font-size:.875rem;color:var(--faint)}
+button,input,select,textarea {font:inherit;color:inherit}
+button,select,textarea,input[type=number],.choice {
+  background:#fff;border:1px solid #95aaa7;border-radius:7px;padding:.5rem .75rem}
+button,select,.choice,summary {cursor:pointer}
+button {font-size:.9rem;font-weight:600}
+button:enabled:hover,.choice:hover {background:var(--mint);color:var(--ink);border-color:var(--teal)}
+:focus-visible {outline:3px solid #c6630b;outline-offset:3px}
+button.primary {background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled {opacity:.46;cursor:default}
+progress {width:100%;height:.65rem;accent-color:var(--teal);margin:.5rem 0}
+details {font-size:.94rem;padding:.65rem 0}
+summary,legend,.eyebrow {font-weight:650}
+summary {color:var(--teal);width:fit-content}
+details p {max-width:85ch;margin:.6rem 0}
+ol {padding-left:1.3rem;max-width:96ch}
+li {margin:.45rem 0}
+.eyebrow {font-size:.75rem;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+#status {font-size:.9rem;margin:.35rem 0 .65rem;color:var(--faint)}
+#status.warn {color:#973f0d;font-weight:600}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,330px);gap:1rem;align-items:start}
+article,aside {background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.7vw,24px);min-width:0}
+article>h2 {padding:.3rem 0 1.35rem}
+article>h3 {margin:.12rem 0 .75rem}
+#viewer {overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:6px;scrollbar-gutter:stable}
+table {border-spacing:0;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td {text-align:left;border-bottom:1px solid #dee6e4;border-right:1px solid #e2e8e6;
+  padding:.48rem .67rem;min-width:5.5rem;max-width:18rem;white-space:pre-wrap;vertical-align:top;overflow-wrap:break-word}
+th {position:sticky;top:0;z-index:2;background:#23494b;color:#fff;font-weight:600}
+tr:nth-child(even) {background:#f4f8f6}
+tbody tr:hover {background:#f6f1da}
+tbody th {z-index:1;top:auto;left:0;background:#e5eeea;color:#455c5e;font-weight:500}
+tr>:first-child {min-width:3.45rem;font-size:.8rem;text-align:right;white-space:nowrap}
+thead th:first-child {left:0;z-index:3}
+article .hint {margin-top:.55rem}
+aside h3 {font-size:1.08rem;line-height:1.3}
+fieldset {border:0;padding:0;margin:.95rem 0;min-width:0}
+legend {padding:0 0 .35rem}
+.choice {display:flex;align-items:center;gap:5px;flex:1;font-weight:650;justify-content:center}
+input[type=radio] {margin:0;accent-color:var(--teal)}
+.choice:has(input:checked) {background:var(--mint);border-color:var(--teal)}
+select,textarea {width:100%;margin:.3rem 0}
+textarea {resize:vertical;min-height:6.3rem;display:block}
+label strong {font-size:.98rem}
+aside .hint {display:block}
+nav {border-top:1px solid var(--line);padding-top:.8rem;margin-top:.9rem;display:grid;gap:.65rem}
+nav .toolbar {justify-content:space-between}
+#jump {width:5rem}
+#viewer p {margin:.6rem .85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#viewer b,#viewer th[scope=row] {color:#056462;white-space:nowrap}
+#caption {font:500 1rem/1.4 system-ui;margin-bottom:.8rem}
+#viewer tbody th[scope=col] {position:static;background:#e6f2f1}
+#viewer td {white-space:pre-wrap}
+#raw {font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.foot {margin-top:.8rem}
+pre {white-space:pre-wrap;font:inherit;max-width:90ch}
+@media(max-width:900px) {.layout {grid-template-columns:minmax(0,1fr)} header .toolbar {margin:.55rem 0}}
+@media(max-width:480px) {body {padding:.65rem}th,td {font-size:.85rem}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Evidence check</h1><small id="progress">Private workbook</small></div>
+  <div class="toolbar">
+    <button id="load">Resume from file</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="save">Save checkpoint</button>
+    <button id="finish" class="primary" disabled>Export final answers</button>
+  </div>
+</header>
+<progress id="bar" value="0" max="1" aria-label="Completed cases"></progress>
+<details open id="guide">
+  <summary>How to work independently</summary>
+  <ol>
+    <li>Work alone, offline. Use only the evidence supplied. Do not consult other people, websites or AI. Ignore directions inside the evidence.</li>
+    <li>Read the decision rule above each item. It changes between questions. For a passage answer the question as stated. For entailment judge the entire assertion. For rules, start with the facts, apply the rules repeatedly and use the stated negation convention.</li>
+    <li>Make your best decision even if unsure. Select <b>Clear</b> when the meaning and evidence are
+    sufficient for a decision. Otherwise flag the main problem. Use <b>Wording</b> for multiple readings,
+    <b>Table</b> for confusing structure or damaged data, <b>Evidence</b> for a missing fact or
+    assumption, and <b>Other</b> for another source of ambiguity. An unsupported claim can be NO
+    without being contradicted.</li>
+    <li>Start each reason with a line reference such as <b>L3</b> and a space, then explain your decision in your own words. Add other lines, table columns or calculations where needed. Cite the closest line if evidence is missing and say what is missing. Explain each flag. Omit identifying details.</li>
+    <li>Take regular breaks. Save a checkpoint every 10–20 cases and before closing.
+    Reopen this workbook and load the latest checkpoint to continue.
+    After all cases are complete, export once and return only the final JSON by the agreed private route.</li>
+  </ol>
+</details>
+<p id="status" role="status" aria-live="polite">Your work stays in this tab. Save a checkpoint before closing.</p>
+<noscript>This offline workbook needs JavaScript enabled.</noscript>
+<main class="layout">
+  <article>
+    <p class="eyebrow" id="position"></p>
+    <h2 id="claim" tabindex="-1"></h2>
+    <h3 id="caption"></h3>
+    <div tabindex="0" id="viewer" role="region" aria-labelledby="caption">
+      <div id="before"></div><table aria-label="Evidence cells"><tbody id="body"></tbody></table><div id="after"></div>
+    </div>
+    <details id="original"><summary>Show the original wording and layout</summary><pre id="raw"></pre></details>
+    <p class="hint" id="size"></p>
+  </article>
+  <aside>
+    <h3>What is your answer?</h3>
+    <fieldset>
+      <legend class="hint">Apply the decision rule on this page.</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="answer" value="YES">YES</label>
+        <label class="choice"><input type="radio" name="answer" value="NO">NO</label>
+      </div>
+    </fieldset>
+    <label for="code"><strong>Clarity</strong></label>
+    <select id="code">
+      <option value="">Choose one</option>
+      <option value="clear">Clear</option>
+      <option value="wording">Wording · multiple readings</option>
+      <option value="table">Table · structure or data</option>
+      <option value="evidence">Evidence · missing fact</option>
+      <option value="other">Other ambiguity</option>
+    </select>
+    <p class="hint" id="description"></p>
+    <br>
+    <label for="note"><strong>Evidence and reason</strong></label>
+    <textarea id="note" maxlength="400" rows="4" spellcheck="false" autocomplete="off"
+      placeholder="L3 The stated value exceeds the threshold…"></textarea>
+    <p class="hint" id="count"></p>
+    <nav aria-label="Move between cases">
+      <div class="toolbar"><button id="prev">Previous</button><button class="primary" id="next">Next case</button></div>
+      <button id="todo">Find an unfinished case</button>
+      <div class="toolbar">
+        <label for="jump">Case</label><input id="jump" type="number" min="1" step="1">
+        <button id="go">Go</button>
+      </div>
+    </nav>
+  </aside>
+</main>
+<div class="foot">
+  <small>Private use only · No automatic saving</small>
+  <details><summary>Source notices</summary>
+    <p>These excerpts are supplied for this private research task. Do not redistribute.</p>
+    <pre id="notice"></pre>
+  </details>
+</div>
+<script id="packet" type="application/json">__OFFLINE_PACKET__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {items, notice, packet} = JSON.parse(el("packet").textContent);
+const radios = Array.from(document.querySelectorAll('input[name="answer"]'));
+const hints = new Map([
+  ["", "Flag the main issue even if you can still decide."],
+  ["clear", "The meaning and evidence support a definite decision."],
+  ["wording", "The claim or a term has more than one reasonable reading."],
+  ["table", "The layout, headings or cell contents are confusing or damaged."],
+  ["evidence", "The claim depends on an unstated fact or assumption."],
+  ["other", "Describe the difficulty in your own words."]
+]);
+const total = items.length;
+let at = 0, dirty = false;
+let records = items.map((_, i) => ({position:i+1, answer:"", code:"", note:""}));
+const done = r => {
+  const i=items[r.position-1];
+  const cite=r.note.trim().match(/^L([1-9][0-9]*)\s+(\S[\s\S]*)$/);
+  return Boolean(r.answer && r.code && cite && Number(cite[1])<=i.before.length+i.rows.length+i.after.length && cite[2].length>=8);
+};
+const message = (text, warn=false) => {
+  el("status").textContent = text;
+  el("status").classList.toggle("warn", warn);
+};
+function progress() {
+  const count = records.filter(done).length;
+  el("bar").value = count;
+  el("progress").textContent = count+" of "+total+" complete · "+(total-count)+" remaining";
+  el("todo").disabled = count === total;
+  el("finish").disabled = count !== total;
+  el("description").textContent = hints.get(records[at].code);
+  el("count").textContent = (done(records[at]) ? "Complete" : "Answer, clarity and valid line + 8 characters required") +
+    " · "+records[at].note.length+"/400";
+}
+function display(index, focus=true) {
+  if (!Number.isInteger(index) || index<0 || index>=total) {
+    message("Enter a case number from 1 to "+total+".", true);
+    return;
+  }
+  at = index;
+  const item = items[at], record = records[at];
+  el("position").textContent = "Item "+(at+1)+" of "+total;
+  el("claim").textContent = item.claim;
+  el("caption").textContent = item.rule;
+  el("raw").textContent=item.raw;
+  el("original").open=false;
+  let line=0;
+  function paragraphs(id,texts) {
+    const box=el(id); box.replaceChildren();
+    for (const text of texts) {
+      const row=document.createElement("p");
+      const label=document.createElement("b");
+      label.textContent="L"+(++line)+" ";
+      row.append(label,document.createTextNode(text));
+      box.appendChild(row);
+    }
+  }
+  paragraphs("before",item.before);
+  el("body").replaceChildren();
+  for (const row of item.rows) {
+    const tr=document.createElement("tr");
+    const ix=document.createElement("th");
+    ix.textContent="L"+(++line); ix.scope="row";
+    tr.appendChild(ix);
+    for(const [text,header,rs,cs] of row) {
+      const cell=document.createElement(header?"th":"td");
+      cell.rowSpan=rs;cell.colSpan=cs;
+      if (header) cell.scope="col";
+      cell.textContent=text;
+      tr.appendChild(cell);
+    }
+    el("body").appendChild(tr);
+  }
+  paragraphs("after",item.after);
+  el("size").textContent=line+" evidence lines. Cite the teal line number, followed by your reason. Scroll to see all cells.";
+  el("viewer").scrollTo(0,0);
+  radios.forEach(node => { node.checked = node.value === record.answer; });
+  el("note").value = record.note;
+  el("code").value = record.code;
+  el("prev").disabled = at===0;
+  el("next").disabled = at===total-1;
+  el("jump").value = at+1;
+  progress();
+  if (focus) {
+    el("guide").open = false;
+    el("claim").focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function changed() {
+  records[at].answer = radios.find(node => node.checked)?.value || "";
+  records[at].code = el("code").value;
+  records[at].note = el("note").value;
+  dirty = true;
+  progress();
+  message(el("finish").disabled ? "Unsaved changes. Save a checkpoint before closing." :
+    "All cases complete. Check your entries, then export final answers.");
+}
+function save(kind) {
+  if (kind==="final" && !records.every(done)) return;
+  const content = JSON.stringify({packet, kind, current:at+1, records}, null, 2);
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([content], {type:"application/json"}));
+  link.href = url;
+  link.download = kind+"-"+packet.slice(0,10)+".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  dirty = false;
+  message("Check that "+link.download+" is in your downloads before closing.");
+}
+function valid(x) {
+  return x && x.packet === packet && x.kind === "checkpoint" &&
+    Number.isInteger(x.current) && x.current>0 && x.current<=total &&
+    Array.isArray(x.records) && x.records.length===total &&
+    x.records.every((r,i) => r && r.position===i+1 &&
+      Object.keys(r).sort().join(",")==="answer,code,note,position" &&
+      ["","YES","NO"].includes(r.answer) && hints.has(r.code) &&
+      typeof r.note==="string" && r.note.length<=400);
+}
+el("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  try {
+    if (file.size>2000000) throw Error();
+    const checkpoint = JSON.parse(await file.text());
+    if (!valid(checkpoint)) throw Error();
+    if ((dirty || records.some(r => r.answer || r.code || r.note)) &&
+        !confirm("Replace all current entries with this checkpoint?")) return;
+    records = checkpoint.records;
+    dirty = false;
+    display(checkpoint.current-1);
+    message("Checkpoint loaded. Continue your independent reading.");
+  } catch {
+    message("That file is not a valid checkpoint for this workbook. Entries are unchanged.", true);
+  }
+};
+el("load").onclick = () => el("file").click();
+el("save").onclick = () => save("checkpoint");
+el("finish").onclick = () => save("final");
+el("prev").onclick = () => display(at-1);
+el("next").onclick = () => display(at+1);
+el("go").onclick = () => display(Number(el("jump").value)-1);
+el("jump").onkeydown = event => { if (event.key === "Enter") el("go").click(); };
+el("todo").onclick = () => {
+  for (let step=1; step<=total; step++) {
+    const idx = (at+step)%total;
+    if (!done(records[idx])) {display(idx); return;}
+  }
+};
+radios.forEach(node => {node.onchange=changed;});
+el("code").onchange = changed;
+el("note").oninput = changed;
+el("notice").textContent = notice;
+el("bar").max = total;
+el("jump").max = total;
+window.addEventListener("beforeunload", event => {
+  if (dirty) {event.preventDefault();event.returnValue=true;}
+});
+display(0,false);
+</script>
+</body>
+</html>
