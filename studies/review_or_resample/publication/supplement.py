@@ -65,18 +65,23 @@ invented four-input example and how to run a comparison on another task.
 
 ## Scope
 
+Both study folders contain reading copies of the preregistrations and decision
+rules. The comparison of costs for deferring in publication/loss.md was added
+after outcomes were available. It is exploratory. Cross-references outside the
+package are printed as text. These copies cannot establish commitment times.
+
 The package contains the public numerical evidence, source of the main
 estimators, tests and fitted decision rules. It omits raw prompts, real item
 outputs, per-item predictions and labels, older private experiments, survey
-materials and the cloud execution environment. The exercise replicates the
-analysis of the aggregates, not the original collection of responses.
+materials and the cloud execution environment. The exercise reproduces calculations on
+the published aggregates.
 Generation, verification from source-level records, complete label joins and
 exact resampling need the private archive. The internal-state figure is a
 fixed development exhibit. Per-case recovery and alternative reference analyses
 are sensitivity checks conditional on the observed banks.
 
-Only the virtual package name and article branding and links were changed for
-this review copy. Full Git history and the code for dispatch and label isolation
+The virtual package name, article branding and document links were adjusted
+for this review copy. Full Git history and the code for dispatch and label isolation
 remain in the public project. Source-level anonymity cannot be guaranteed.
 The investigator directed the research. AI systems assisted with development,
 analysis, adversarial checks and writing. These are not independent human audits.
@@ -86,6 +91,7 @@ analysis, adversarial checks and writing. These are not independent human audits
 def files():
     """No globs for data or new code. Expand only audited study files."""
     for name in (
+        "preregistration.md estimands.md costs.md explanation.md "
         "analysis.py policy_cost.py recount.py explanation.py public_check.py "
         "gold_sensitivity.py stint_analysis.py precision.py reference/six_draw.py "
         "reference/check_changes.py pyproject.toml uv.lock"
@@ -98,6 +104,7 @@ def files():
     ) in "audit_routing evaluation theory perturbations predictor predictor_training".split():
         yield V / "tests" / f"test_{stem}.py"
     for name in (
+        "preregistration.md estimands.md development.md theory.md perturbations.md "
         "audit_routing.py perturbations.py theory.py references.bib evaluation/__init__.py "
         "evaluation/bank.py evaluation/ranking.py evaluation/resampling.py evaluation/schema.py "
         "evaluation/tables.py predictor/__init__.py predictor/archive.py predictor/fit.py "
@@ -114,7 +121,8 @@ def files():
         "__init__.py build.py tables.py web.py manuscript.py figures.py checks.py "
         "replication.py earlier.json reading.json dictionary.md evidence.py reproduce.sh article.html reader.js "
         "measures.txt trace.py technical.py external.py external.md cautions.py "
-        "loss.py test_loss.py counts.py "
+        "loss.md loss.py test_loss.py counts.py "
+        "validation/__init__.py validation/assignments.py validation/interface.py validation/quotas.py "
         "test_external.py test_cautions.py test_trace.py test_diagnostics.py diagnostics.py "
         "example/starts.ndjson example/observations.ndjson example/references.ndjson"
     ).split():
@@ -153,6 +161,22 @@ def without_brand(name, data):
     return data
 
 
+def reader_links(root: Path, document: Path):
+    """Retain local links only when their target is actually packaged."""
+    base = root.resolve()
+
+    def keep(match):
+        title, url = match.groups()
+        if url.startswith(("https://", "http://", "#")):
+            return match.group()
+        file = (document.parent / url.split("#")[0]).resolve()
+        if file.is_relative_to(base) and file.exists():
+            return match.group()
+        return title
+
+    return re.sub(r"\[([^\]\n]+)\]\(([^)\n]+)\)", keep, document.read_text())
+
+
 def create(out: Path):
     from .build import archive
     from .provenance import audit
@@ -175,6 +199,9 @@ def create(out: Path):
         readme = root / "README.md"
         readme.write_text(README)
         indexed[readme.name] = readme
+        for dest in indexed.values():
+            if dest.suffix == ".md":
+                dest.write_text(reader_links(root, dest))
         digests = root / "SHA256SUMS"
         digests.write_text(
             "".join(
