@@ -20,5 +20,7 @@ def test_supplied(tmp_path):
     for job in (["stint_tables.py", str(data)], ["test_six.py"], ["test_changes.py"]):
         subprocess.run([sys.executable, *job], cwd=tmp_path, check=True)
         if job[0] == "stint_tables.py":
-            assert (data / "manifest.json").read_bytes() == (tmp_path / "manifest.json").read_bytes()
+            assert (data / "manifest.json").read_bytes() == (
+                tmp_path / "manifest.json"
+            ).read_bytes()
             shutil.copy(data / "tasks.jsonl", tmp_path / "tasks.jsonl")

@@ -100,15 +100,19 @@ Use Python 3.12 with NumPy and SciPy at the versions in [the timing record](pred
 ```python
 from studies.review_value.predictor import predict
 
-scores = predict([{
-    "task": "Use the note.\n\nThe bus departs at noon.\n\nQuestion: Is departure at noon?",
-    "texts": [
-        "Noon is stated.\nVERDICT YES",
-        "The bus leaves at noon.\nVERDICT YES",
-        "The time is unclear.\nVERDICT NO",
-    ],
-    "drafts": [1, 1, 0],
-}])
+scores = predict(
+    [
+        {
+            "task": "Use the note.\n\nThe bus departs at noon.\n\nQuestion: Is departure at noon?",
+            "texts": [
+                "Noon is stated.\nVERDICT YES",
+                "The bus leaves at noon.\nVERDICT YES",
+                "The time is unclear.\nVERDICT NO",
+            ],
+            "drafts": [1, 1, 0],
+        }
+    ]
+)
 ```
 
 Supply valid triples only. Take original delivered slots 0, 1 and 2 together. Keep invalid triples outside this API and assign deferral to them. The matching [writer parser](../drafts/prompts.py) requires an alphabetic reason before the final verdict. The feature helper strips the terminal verdict of multiline deliveries. It accepts bare one-line reason strings in fabricated fixtures. The task parser uses the final question, claim, statement or hypothesis marker. A trailing instruction after a synthetic claim remains part of the query. Cases use no batch statistics. The scorer orders the text and verdict pairs canonically, returns one score dictionary per input in input order and rounds every score to 12 decimal places before any ranking.
