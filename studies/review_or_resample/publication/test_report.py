@@ -99,6 +99,36 @@ def check_browser(file: Path, browser):
     assert page.locator("#apolicies tr").count() == 11
     assert page.locator("#btable tr").count() == 5
     assert page.locator("#trace tr").count() == 4
+    page.locator("#example summary").click()
+    assert "6/6 correct" in page.locator("#toyresult").text_content()
+    assert "2/3 correct" in page.locator("#toyresult").text_content()
+    page.locator("#rotate").click()
+    assert "5/6 correct" in page.locator("#toyresult").text_content()
+    assert "3/3 correct" in page.locator("#toyresult").text_content()
+    page.locator("#missing").click()
+    assert "2/6 deferred" in page.locator("#toyresult").text_content()
+    page.locator("#toyA1").click()
+    assert "6/6 correct" in page.locator("#toyresult").text_content()
+    from itertools import product, permutations
+    from hashlib import sha256
+
+    # Independent exhaustive check in the same order as the browser, including omissions.
+    def statuses():
+        for ballots in product((-1, 0, 1), repeat=9):
+            for order in (*permutations(range(3)), *((i, i, i) for i in range(3))):
+                trio = [ballots[3 * i + j] for i, j in enumerate(order)]
+                yield str(2 if min(trio) < 0 else int(trio.count(1) < 2))
+
+    result = page.evaluate("""()=>{
+      let ledger="";
+      for(let id=0;id<3**9;id++){
+        const g=Array.from({length:9},(_,j)=>Math.floor(id/3**(8-j))%3-1);
+        const r=assignments(g);
+        ledger+=r.review.concat(r.shared).map(s=>s.status).join("");
+      }
+      return ledger;
+    }""")
+    assert sha256(result.encode()).digest() == sha256("".join(statuses()).encode()).digest()
     for prefix in ("a", "b"):
         page.locator("#" + prefix + "loss").evaluate(
             "(x)=>{x.value=0;x.dispatchEvent(new Event('input'))}"

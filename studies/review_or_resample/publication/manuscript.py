@@ -3,7 +3,7 @@
 from collections import Counter
 import csv
 
-from .evidence import FIVE, NEW, TASK, V, point, number, interval, scale
+from .evidence import FIVE, NEW, TASK, V, WRITER, point, number, interval, scale
 
 
 def cell(value, d=2, mult=1, signed=False):
@@ -432,9 +432,11 @@ def science(e, path):
         total = sum(job["attempts"].values())
         if charges["calls"] != total:
             raise ValueError("Work count differs from phase totals")
+        model = name.split("_")[1]
         rows.append(
             [
-                name.split("_")[1].capitalize() + (" probe" if name.startswith("probe_") else ""),
+                WRITER.get(model, model.capitalize())
+                + (" probe" if name.startswith("probe_") else ""),
                 f"{job['attempts'].get('first', 0):,}",
                 f"{job['attempts'].get('retry', 0):,}",
                 f"{job['attempts'].get('forced0', 0) + job['attempts'].get('forced1', 0):,}",

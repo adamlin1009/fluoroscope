@@ -102,6 +102,21 @@ sup{font-size:.65em}
  .controls,.top nav,footer{display:none}.panel,figure{break-inside:avoid}.top,article{padding:18px 0}
  .chart svg{min-width:0}.hero,article{display:block}body{font-size:11pt;background:#fff}
 }
+.example{max-width:740px;padding:15px 18px;background:#f6f8f7;border:1px solid var(--rule)}
+.example p{font-size:.89rem;line-height:1.54}
+.example .trial{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start;margin:14px 0}
+.example .presets{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.example button{min-height:34px}
+.example .matrix button{width:100%;height:39px;padding:3px 4px;font-weight:640}
+.example .matrix th,.example .matrix td{border:0;vertical-align:middle}
+.example th,.example td{text-align:center;padding:4px 3px;font-size:.8rem}
+.example .matrix th:first-child{width:38px}
+.example .matrix tr th,.example thead th{font-weight:600}
+.example [data-value="1"]{background:#e1f2e8;border-color:#93bfae;color:#055b47}
+.example [data-value="0"]{background:#f9e9de;border-color:#dca786;color:#99300b}
+.example .summary{font-variant-numeric:tabular-nums;color:var(--ink);border-top:1px solid var(--rule);padding-top:14px;font-size:.96rem}
+.example .ev{color:var(--sub);font-size:.82rem}
+@media(max-width:880px){.example .trial{grid-template-columns:1fr}.example{max-width:100%;padding:13px}.example .matrix th:first-child{width:auto}}
 </style>
 </head>
 <body>
@@ -125,6 +140,19 @@ sup{font-size:.65em}
 <p>We sampled six drafts from each of Qwen and OLMo. Three isolated reviewers each saw every draft in a separate conversation with the original source. This gives us six possible ways to hand out any starting triple, one draft per reviewer. We average their outcomes exactly. No reader sees the other readers’ responses.</p>
 <p class="explain">A correct decision earns one. A wrong answer and a deferral both earn zero. We count them separately because a system can get more right and also make more mistakes.</p>
 <p class="small">The estimates above use percentage points (pp) per original input. Brackets give paired 95% source bootstrap intervals. They describe variation across recorded sources at fixed task weights. Each question contributes once regardless of how many answers we collected.</p>
+<details id="example" class="example" hidden>
+<summary>Try the six assignments on an invented example</summary>
+<p>Suppose the correct answer is Yes and the three drafts say Yes, Yes and No. Each cell shows how one reader votes after seeing a particular draft. Change any vote by clicking it. A missing vote defers that assignment, even if its other two votes match.</p>
+<div class="presets"><button id="copy" type="button">All copy the drafts</button><button id="rotate" type="button">Different mistakes</button><button id="missing" type="button">One missing vote</button></div>
+<div class="trial">
+<table class="matrix" aria-label="Invented reader votes. Activate to cycle Yes, No, Missing">
+<thead><tr><th scope="col">Reader</th>{% for j in "123" %}<th scope="col">Draft {{ j }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in "ABC" %}<tr><th scope="row">{{ r }}</th>{% for j in "123" %}<td><button type="button" id="toy{{r}}{{j}}"></button></td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<table aria-label="Draft assignments in reader order and majority outcome"><thead><tr><th scope="col">A · B · C</th><th scope="col">Votes</th><th scope="col">Outcome</th></tr></thead><tbody id="outcomes"></tbody></table>
+</div>
+<div id="toyresult" class="summary" aria-live="polite"></div>
+<p class="ev">Under shared review, all three see the same randomly chosen draft. Under either policy each reader sees each draft one third of the time. The first two presets give every reader two correct votes out of three. Compare the direction of the majority effect. These numbers are constructed for illustration.</p>
+</details>
 </section></article>
 {% macro selector(prefix,choices,weights,compare=false,rate=false) %}
 <div class="controls">

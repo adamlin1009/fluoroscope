@@ -103,3 +103,56 @@ function attach(prefix, keys, fn){
 }
 attach("a",{task:"five_task",writer:"equal_writers",ref:"sample6"},decision);
 attach("b",{task:"new",writer:"olmo",rate:"10"},allocation);
+
+function assignments(grid) {
+  const votes = (a,b,c) => {
+    const triple = [grid[a],grid[3+b],grid[6+c]];
+    const status = triple.includes(-1)?2:(triple[0]+triple[1]+triple[2] >= 2?0:1);
+    return {triple,status,order:[a+1,b+1,c+1]};
+  };
+  return {
+    review:[votes(0,1,2),votes(0,2,1),votes(1,0,2),votes(1,2,0),votes(2,0,1),votes(2,1,0)],
+    shared:[votes(0,0,0),votes(1,1,1),votes(2,2,2)]
+  };
+}
+function example(){
+  let grid = [];
+  const ids = Array.from("ABC").flatMap(r=>[1,2,3].map(j=>r+j));
+  const wording = ["Correct","Wrong","Defer"];
+  function fill(){
+    grid.forEach((v,i)=>{
+      const b=$("toy"+ids[i]);
+      b.textContent=["Missing","No","Yes"][v+1];
+      b.setAttribute("aria-label","Reader "+ids[i][0]+", draft "+ids[i][1]+", "+b.textContent+". Click to change.");
+      b.dataset.value=String(v);
+    });
+    const data = assignments(grid);
+    const list=$("outcomes");
+    list.replaceChildren();
+    for(const v of data.review){
+      row(list,v.order.join(" · "),[v.triple.map(z=>["–","N","Y"][z+1]).join(" "),wording[v.status]],false);
+    }
+    const out=$("toyresult");
+    out.replaceChildren();
+    for(const [name,ways] of [["Distributed",data.review],["Shared",data.shared]]) {
+      const totals = [0,0,0];
+      ways.forEach(x=>totals[x.status]++);
+      const para=line(out,"p","");
+      line(para,"strong",name+". ");
+      line(para,"span",totals[0]+"/"+ways.length+" correct, "+totals[1]+"/"+ways.length+
+           " wrong and "+totals[2]+"/"+ways.length+" deferred.");
+    }
+  }
+  function choose(next) {grid=next.slice();fill()}
+  const copy=[1,1,0,1,1,0,1,1,0];
+  ids.forEach((key,i)=>$("toy"+key).addEventListener("click",()=>{
+    grid[i] = grid[i]===1?0:grid[i]===0?-1:1;
+    fill();
+  }));
+  $("copy").addEventListener("click",()=>choose(copy));
+  $("rotate").addEventListener("click",()=>choose([1,1,0,1,0,1,0,1,1]));
+  $("missing").addEventListener("click",()=>choose([-1,...copy.slice(1)]));
+  choose(copy);
+  $("example").hidden=false;
+}
+example();
