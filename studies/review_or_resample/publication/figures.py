@@ -557,6 +557,76 @@ def calibration(e):
     return fig
 
 
+def consensus(e):
+    """A majority of errors can be unanimous even at low risk given unanimity."""
+    fig = plt.figure(figsize=(WIDTH, 3.55))
+    a = fig.add_axes((0.217, 0.155, 0.314, 0.639))
+    b = fig.add_axes((0.610, 0.155, 0.36, 0.639))
+    rows = [(c, w, e.consensus(c, w)) for c in FIVE for w in ("qwen", "olmo")]
+    for ax in (a, b):
+        ax.grid(axis="x")
+        ax.set_yticks([])
+        ax.set_ylim(len(rows) - 0.42, -0.6)
+        for j in (1.5, 3.5, 5.5, 7.5):
+            ax.axhline(j, color=RULE, lw=0.55)
+        for j in (2, 6):
+            ax.axhspan(j - 0.48, j + 1.48, color=PALE, zorder=0)
+    a.set(xlim=(-3, 103), xticks=range(0, 101, 25), xlabel="Share of cases (%)")
+    b.set_xlim(*span([v[k + "_gain_pp"] for _, _, v in rows for k in ("value", "risk")], 0.07))
+    b.axvline(0, color=MUTED, lw=0.72)
+    b.set_xlabel("Gain over keeping consensus (pp)")
+    b.xaxis.set_major_locator(MaxNLocator(nbins=5, min_n_ticks=3))
+    header(a, "A   Reversing the denominator", y=1.21, size=8.6)
+    header(b, "B   Review 10% of unanimous cases", y=1.21, size=8.6)
+    for i, (c, w, d) in enumerate(rows):
+        if i % 2 == 0:
+            a.text(
+                -0.205,
+                i + 0.5,
+                TASK[c],
+                ha="right",
+                va="center",
+                fontsize=7,
+                transform=a.get_yaxis_transform(),
+            )
+        a.text(
+            -0.03,
+            i,
+            ("Qwen" if w == "qwen" else "OLMo"),
+            ha="right",
+            va="center",
+            fontsize=7,
+            transform=a.get_yaxis_transform(),
+        )
+        for name, delta, shape, color in (
+            ("unanimous_given_error_pct", -0.12, "o", BLUE),
+            ("error_given_unanimous_pct", 0.12, "D", ORANGE),
+        ):
+            if d[name] is not None:
+                a.plot(d[name], i + delta, marker=shape, color=color, mec="white", mew=0.45, ms=4.9)
+        for key, delta, shape, color in (("value", -0.15, "D", GREEN), ("risk", 0.15, "o", VIOLET)):
+            dot(b, i + delta, d[key + "_gain_pp"], color, shape, 4.0)
+    for ax, entries in (
+        (a, [("Unanimous given error", BLUE, "o"), ("Error given unanimous", ORANGE, "D")]),
+        (b, [("Review value", GREEN, "D"), ("Error risk", VIOLET, "o")]),
+    ):
+        handles = [
+            Line2D([0], [0], marker=m, ms=4, color=c, lw=0 if ax is a else 1, label=s)
+            for s, c, m in entries
+        ]
+        ax.legend(
+            handles=handles,
+            loc="lower left",
+            bbox_to_anchor=(0, 1.014),
+            borderaxespad=0,
+            handlelength=1.25,
+            labelspacing=0.2,
+            handletextpad=0.45,
+            fontsize=7.25,
+        )
+    return fig
+
+
 ART = dict(
     panel=panel,
     shifts=shifts,
@@ -566,6 +636,7 @@ ART = dict(
     swaps=swaps,
     transitions=transitions,
     calibration=calibration,
+    consensus=consensus,
 )
 
 

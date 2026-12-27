@@ -1,0 +1,13 @@
+# key    aggregate/field/index...    conversion    display    decimals    unit
+x1   audit_main/panel_correct_pp 1 paired 2 pp
+v1   audit_main/transfer_correct_pp 1 paired 2 pp
+xq   panel/suites/five_task/qwen/all20/review_minus/sample6/correct 1 paired 2 pp
+xo   panel/suites/five_task/olmo/all20/review_minus/sample6/correct 1 paired 2 pp
+rb   explanation/five_task/equal_writers/review_minus_fresh_panel/net 1 paired 2 pp
+bs   explanation/five_task/equal_writers/fresh_panel_minus_sample6/net 1 paired 2 pp
+vg   routing/macro/new/olmo/gain_pp/10/value 1 paired 2 pp
+rg   routing/macro/new/olmo/gain_pp/10/risk 1 paired 2 pp
+vc   routing/macro/new/olmo/cost_matched_pp/10/value_minus_risk 1 paired 2 pp
+calls technical/totals/calls 1 integer 0 attempts
+bill compute/metered_applications_usd 1 plain 2 USD
+hot technical/totals/hot_usd 1 plain 2 USD

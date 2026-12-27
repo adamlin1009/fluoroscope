@@ -261,6 +261,11 @@ def routing_tables(e, t):
                 record(t["routing_sensitivities"], base, sec, r[sec])
             if c not in TASK:
                 continue
+            details = e.consensus(c, w)
+            for rule in ("value", "risk"):
+                key = rule + "_gain_pp"
+                details.update(interval(key, details.pop(key)))
+            t["consensus"].append({**base, **details})
             for name, values in r["curves"].items():
                 for b, point_est in values.items():
                     t["all_routers"].append(

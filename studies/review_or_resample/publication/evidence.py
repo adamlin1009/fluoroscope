@@ -143,6 +143,29 @@ class Evidence:
         t = self.raw["routing"]
         return t["by_task" if task in TASK else "macro"][task][writer]
 
+    def consensus(self, task, writer):
+        """Directions of conditioning, then results for a new within-stratum quota."""
+        r = self.route(task, writer)
+        u = r["strata"]["unanimous"] or {"n": 0, "errors": 0}
+        d = r["strata"]["split"] or {"n": 0, "errors": 0}
+        failures = u["errors"] + d["errors"]
+        close(u["n"] + d["n"], r["valid"], "All valid starts assigned")
+        close(failures, r["inputs"] * r["never"]["wrong"], "Writer errors")
+        out = dict(
+            valid=r["valid"],
+            unanimous=u["n"],
+            errors=failures,
+            unanimous_errors=u["errors"],
+            unanimous_given_error_pct=100 * u["errors"] / failures if failures else None,
+            error_given_unanimous_pct=100 * u["errors"] / u["n"] if u["n"] else None,
+        )
+        for rule in ("value", "risk"):
+            raw = r["sensitivity_10_pp"]["unanimous"].get(rule + "_net")
+            if u["n"]:
+                close(raw[0], 100 * u["fixed_10"][rule]["net"], "Within unanimity")
+            out[rule + "_gain_pp"] = raw
+        return out
+
     def x1(self, task="five_task", writer="equal_writers", bank="all20", ref="sample6"):
         return self.panel(task, writer, bank)["review_minus"][ref]["correct"]
 

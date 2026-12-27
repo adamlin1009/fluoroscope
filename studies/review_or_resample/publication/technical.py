@@ -1,0 +1,171 @@
+"""Audit the public, label-free resource and availability summaries with no bank access."""
+
+from collections import Counter
+from pathlib import Path
+
+from .evidence import close, digest, load_file, X
+
+SIZE = dict(tabfact=2000, boolq=2000, semtab=420, scitail=1227, ruletaker=2000, stints=2400)
+QUARTER = dict(tabfact=500, boolq=500, semtab=105, scitail=307, ruletaker=500, stints=600)
+WRITERS = ("qwen", "olmo")
+PANEL = ("llama", "gemma", "mistral")
+
+
+def plans(task, name, n, extra):
+    part, model = name.split("_")
+    if part == "probe":
+        return {"perturbed": n}
+    if model in WRITERS:
+        return {"writer": 6 * n}
+    reviews = extra if model == "phi" else n
+    roles = {"blind": n, **{"review_" + w: 6 * reviews for w in WRITERS}}
+    if model in PANEL and task == "stints":
+        roles.update(fixed=2 * (n // 3), technical_repeat=n // 3)
+    return roles
+
+
+def require(ok, text):
+    if not ok:
+        raise ValueError(text)
+
+
+def reconcile(data, size=SIZE, fraction=QUARTER):
+    work = data["work"]
+    expected = {"evaluation_" + m for m in (*PANEL, *WRITERS, "phi")} | {
+        "probe_" + m for m in WRITERS
+    }
+    require(set(work) == expected, "Incomplete work registry")
+    grand = Counter()
+    by_model = {}
+    warnings = []
+    for name, worker in work.items():
+        plan = {
+            c + "/" + s: n for c in size for s, n in plans(c, name, size[c], fraction[c]).items()
+        }
+        detail = worker["by_task"]
+        require(set(detail) == set(plan), "Missing strata for " + name)
+        total = Counter()
+        for k, n in sorted(plan.items()):
+            v = Counter(detail[k])
+            require(v["chains"] + v["skipped"] == n, "Planned opportunities " + name + "/" + k)
+            require(
+                v["calls"] == sum(v[a] for a in ("chains", "retry", "constrained", "step_two")),
+                "Unaccounted request",
+            )
+            require(0 <= v["cached"] <= v["input"] and v["output"] >= 0, "Invalid token count")
+            require(
+                0 <= v["recovered_invalid"] <= v["original_invalid"] <= v["chains"],
+                "Invalid repair counts",
+            )
+            if k.endswith(("blind", "writer", "perturbed")):
+                require(v["skipped"] == 0, "Missing independent input")
+            elif name != "evaluation_phi" and "/review_" in k:
+                corpus, model = k.split("/review_")
+                failures = work["evaluation_" + model]["by_task"][corpus + "/writer"][
+                    "original_invalid"
+                ]
+                require(failures == v["skipped"], "Skipped count and writer failure count disagree")
+            if k.startswith("stints/") and k.split("/")[1] in ("technical_repeat", "fixed"):
+                mult = 2 if k.endswith("/fixed") else 1
+                require(
+                    v["skipped"] == mult * worker["checks"].get("anchor_missing", 0),
+                    "Bad anchor count",
+                )
+            total.update(v)
+        book = worker["book"]
+        for field, entry in (
+            ("chains", "first"),
+            ("retry", "retry"),
+            ("constrained", "forced0"),
+            ("step_two", "forced1"),
+        ):
+            require(total[field] == book["attempts"].get(entry, 0), "Phase differs")
+        for key in ("calls", "input", "output", "cached", "usd"):
+            close(total[key], worker["totals"][key], key)
+        close(total["usd"], sum(book["elapsed"].values()) * 0.00063248, "Wave pricing")
+        repeat = worker["checks"].get("mismatches", 0)
+        if repeat:
+            warnings.append((name, repeat))
+        by_model[name] = total
+        grand.update(total)
+    close(grand["usd"], data["totals"]["hot_usd"], "All jobs")
+    require(grand["calls"] == data["totals"]["calls"], "Total dispatches")
+    flags = []
+    require(
+        set(data["coverage"]) == {t + "/" + w for t in size for w in WRITERS}, "Incomplete coverage"
+    )
+    for key, row in sorted(data["coverage"].items()):
+        n = size[key.split("/")[0]]
+        v = Counter(row)
+        require(
+            n == v["n"]
+            and v["valid_3"] == v["eligible"]
+            and 0 <= v["valid_6"] <= v["valid_3"] <= n,
+            "Eligibility differs",
+        )
+        for j in (3, 6):
+            require(
+                n - v[f"valid_{j}"]
+                <= v[f"incomplete_recovered_{j}"]
+                <= v[f"incomplete_reads_{j}"]
+                <= n,
+                "Impossible recovered coverage",
+            )
+            require(
+                sum(v[f"unique_{j}_{i}"] for i in range(1, j + 1)) == v[f"valid_{j}"],
+                "Unaccounted distinct texts",
+            )
+        if v["incomplete_reads_6"] * 100 > n:
+            flags.append(key)
+    require(flags == data["over_one_percent"], "Incomplete flag list")
+    return by_model, grand, warnings
+
+
+def verify(folder: Path = X / "predictions"):
+    tech = folder / "technical.json"
+    seal = load_file(folder / "joint.json")
+    require(
+        digest(tech) == seal["technical"]
+        and digest(folder / "forecasts.json") == seal["forecasts"],
+        "Changed technical report",
+    )
+    data = load_file(tech)
+    jobs, grand, warnings = reconcile(data)
+    require(set(seal["trace"]) == set(jobs), "Job set differs")
+    for k, job in seal["trace"].items():
+        require(
+            job["items"] == sum(SIZE.values()) and job["blocks"] == 80,
+            "Wrong number of inputs or blocks",
+        )
+        require(sum(job["event_count"].values()) == jobs[k]["calls"], "Seal event count")
+    require(grand["chains"] + grand["skipped"] == 579882, "Full plan does not reconcile")
+    return jobs, grand, warnings
+
+
+def main():
+    result, total, warnings = verify()
+    print(
+        "Opportunity, token, work and receipt verification passed. Inspect all flagged cells separately."
+    )
+    print("Job / first / skipped / retries / natural failures / recovery failures / attempts")
+    for key, values in sorted(result.items()):
+        print(
+            key,
+            *[
+                values[k]
+                for k in (
+                    "chains",
+                    "skipped",
+                    "retry",
+                    "original_invalid",
+                    "recovered_invalid",
+                    "calls",
+                )
+            ],
+        )
+    print("Total", dict(total))
+    print("Repeat mismatches requiring review", warnings)
+
+
+if __name__ == "__main__":
+    main()

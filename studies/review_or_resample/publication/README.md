@@ -1,0 +1,51 @@
+# Reproduction and interpretation
+
+[Scientific protocol](../preregistration.md) · [Companion study](../../review_value/preregistration.md) · [How to use a new task](external.md) · [Prior art](precedents.md) · [Disclosure review](privacy.md)
+
+The tools in this directory are separate from the frozen experimental implementation. During acquisition, only the invented checks and the one-task example are available. The public rebuild needs the later release of the sealed aggregates, text and manuscript sources.
+
+## Test without outcome access
+
+Run at repository root. Use Python 3.12 and [uv](https://docs.astral.sh/uv/). This does not launch inference or need model weights.
+
+```bash
+d=studies/review_or_resample
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+uv run --project "$d" --locked --python 3.12 python -m pytest "$d/publication" -q
+uv run --project "$d" --locked --python 3.12 python -m studies.review_or_resample.publication.cautions
+```
+
+The tests include a small synthetic bank exercising the production dispatch interface with mock models, the join barrier, routing, numerical ledgers, figures, tables and the public release boundary. The browser part runs if Playwright's Chromium is present. To include the complete acquisition and predictor test suite, including CPU checks for the worker, use the following command. This may download PyTorch.
+
+```bash
+uv run --project "$d" --locked --python 3.12 --with torch==2.15.0 \
+  python -m pytest -q "$d/tests" studies/review_value/tests "$d/publication"
+```
+
+## Public verification after release
+
+From the root with plain Python 3.12, verify the numerical inputs and outputs. There are no model calls.
+
+```bash
+python3 -m studies.review_or_resample.publication.technical
+python3 -m studies.review_or_resample.publication.checks
+```
+
+The first program reconciles all eight production jobs. It verifies scheduled opportunities including skipped requests and repeat checks, compares signatures on the public summaries, totals generation and price, and checks the completeness flags. It does not inspect the model outputs. The second checks both signed differences from arm totals and compares the primary intervals with independent recounts. Neither has the data needed to re-run the source bootstrap. See [what can be verified](privacy.md).
+
+After installing [Tectonic](https://tectonic-typesetting.github.io/) for the paper, this command renders the PDF, vector figures, offline website and table exports to a fresh directory. Use `TECTONIC=/path/to/tectonic` if needed. Version 0.17.0 was used for development. Tectonic may fetch TeX packages on first use. Use `--cached` with populated caches and `UV_OFFLINE=1` to avoid network access. Without Tectonic, pass `--without-paper` to regenerate the analyses and typesetting sources while omitting the manuscript PDF.
+
+```bash
+bash studies/review_or_resample/publication/reproduce.sh
+```
+
+Optional flags are `--out path/to/fresh-directory` and `--png` for additional 300-dpi raster graphics. Open `index.html` directly in the output directory. The comparison tables work offline. Copying only the HTML file preserves the interactive charts but breaks local file links. Verify the delivered directory from inside it with `shasum -a 256 -c SHA256SUMS`.
+
+## Tracing a result
+
+- [Evidence](evidence.py) checks hashes for the registered aggregate families. Sources live in the two studies' `results` directories. Read XZ files with `lzma.open(path,"rt")` followed by `json.load`. Aggregates preserve full denominators. Calibration cells and exact histograms have [disclosure limits](privacy.md).
+- [Measurements](measures.txt) maps numerical references in both result narratives to the same JSON fields. [Trace](trace.py) resolves these fields and emits `reported_numbers.csv` with the transformations and digests. [Manuscript](manuscript.py) creates additional data-driven tables. [Dictionary](dictionary.md) explains denominators and units. The paper and website show selected contrasts. Use the machine-readable reports for every prespecified arm.
+- [Implementation checks](validation) are an independent calculation on invented data for the portable tool. The principal analysis has a separate [integer replay](../recount.py), [quota recalculation](../../review_value/audit_routing.py) and [payment and request ledger](../policy_cost.py).
+- [Sensitivity](diagnostics.md) adds an exploratory contrast specified during generation. [Constructed counterexamples](cautions.md) document why neither observed overlap nor conditional resampling should be overinterpreted.
+
+Do not treat a hash match on summaries as independent verification of the labels. Private archives are required for exact replay, including the source-level draws. The [full execution record](../protocol/execution.md) explains the distinction between the frozen research run, freely reusable arithmetic and prospective work with new inputs. Do not use a new run to overwrite a missing or malformed response.
