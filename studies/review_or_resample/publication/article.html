@@ -138,6 +138,7 @@ sup{font-size:.65em}
 <h2>Three drafts, two different decisions</h2>
 <p>A language model reads a source and gives three independent answers. Each draft includes a reason and a binary verdict. If the votes split, should we ask this model again or consult three other models? And if we can afford to review just a few cases, which should we send?</p>
 <p>We sampled six drafts from each of Qwen and OLMo. Three isolated reviewers each saw every draft in a separate conversation with the original source. This gives us six possible ways to hand out any starting triple, one draft per reviewer. We average their outcomes exactly. No reader sees the other readers’ responses.</p>
+<figure><div class="chart" tabindex="0" aria-label="The two decision protocols">{{svg("design")}}</div><figcaption>Numbers denote samples, letters denote readers. The allocation rules on the right each select the highest ranked tenth of valid cases in expectation. They may select different questions.</figcaption></figure>
 <p class="explain">A correct decision earns one. A wrong answer and a deferral both earn zero. We count them separately because a system can get more right and also make more mistakes.</p>
 <p class="small">The estimates above use percentage points (pp) per original input. Brackets give paired 95% source bootstrap intervals. They describe variation across recorded sources at fixed task weights. Each question contributes once regardless of how many answers we collected.</p>
 <details id="example" class="example" hidden>

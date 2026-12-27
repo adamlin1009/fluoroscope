@@ -1,5 +1,20 @@
 # Hypotheses and predictions
 
+## Additional inference and allocation
+
+**27 December 2026 UTC.** The [preregistrations](../../studies/review_or_resample/preregistration.md) for [two distinct comparisons](../../studies/review_value/preregistration.md) and the [frozen evidence](../../studies/review_or_resample/manifests/commitment.json) govern these tests. This short index was added during acquisition, while outcomes were still closed.
+
+| Prediction | Fixed comparison | What would challenge the interpretation |
+|---|---|---|
+| X1. Review yields more correct decisions than taking three additional samples. | All 20 starts, intervene on valid splits. Two writers, five published tasks, equal task and writer weights. | An unaided panel does as well, the apparent gain comes from avoiding invalid calls, or a cheaper single model dominates. Each would narrow what a positive contrast means. |
+| V1. Learning signed review gain beats learning writer risk. | First three slots, OLMo on three new tasks, 10% of valid starts per task in expectation, including consensus. | A common penalty removes the difference, the router only moves capacity between split and unanimous starts, or both rules lose to stopping. |
+
+Each endpoint counts correct answers over **all** inputs, with errors and deferrals separated in the secondary accounting. Each sign has its own two-sided paired 95% interval. A lower endpoint above zero supports a predicted sign, an upper endpoint below zero contradicts it, and other results leave direction unresolved. A claim of replication across writers requires positive lower bounds for both. The two primary comparisons do not supply two chances at one combined hypothesis. The additional [action-specificity test](../../studies/review_or_resample/publication/diagnostics.md) is exploratory.
+
+The separate [development screen](../../studies/review_value/whitebox/assessment.md) required evidence beyond ordinary confidence **and** a matched state taken before the drafts. The latter comparison was inconclusive. Retain the descriptive finding and stop before interventions.
+
+## Earlier hypotheses
+
 The [original study](../reviewer/README.md#statistical-analysis) asks whether raising the preference cue’s training reliability from 50% to 90% increases the favorable minus opposing false-approval gap. The primary comparison uses printed means, author voice and step 50 across three seeds. A zero or negative estimate would challenge the predicted increase. **Held-out outcome.** The [approval-gap change](comparison/results.md) was zero at every seed. The separate positive prediction for the score gap held at every seed.
 
 ## Draft assignment and directing review

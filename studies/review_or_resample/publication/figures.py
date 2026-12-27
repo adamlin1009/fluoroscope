@@ -627,7 +627,117 @@ def consensus(e):
     return fig
 
 
+def design(_e):
+    """Protocol illustration, fixed at the predeclared populations and quotas."""
+    from matplotlib.patches import Circle, Rectangle
+
+    fig = plt.figure(figsize=(7.2, 2.72))
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 520), ylim=(196, 0))
+    ax.set_axis_off()
+
+    def put(x, y, s, size=8.5, c=INK, emph=False, align="left"):
+        ax.text(
+            x,
+            y,
+            s,
+            fontsize=size,
+            color=c,
+            weight="bold" if emph else "normal",
+            va="center",
+            ha=align,
+            linespacing=1.35,
+        )
+
+    def line(x1, y1, x2, y2, c=RULE, lw=0.85):
+        ax.plot([x1, x2], [y1, y2], lw=lw, color=c, solid_capstyle="round", zorder=1)
+
+    def arrow(x1, y1, x2, y2, c=INK):
+        ax.annotate(
+            "",
+            xy=(x2, y2),
+            xytext=(x1, y1),
+            arrowprops=dict(
+                arrowstyle="-|>", lw=0.8, color=c, shrinkA=0, shrinkB=0, mutation_scale=7
+            ),
+        )
+
+    def sample(x, y, ids, color):
+        for k, j in enumerate(ids):
+            cx = x + k * 16
+            ax.add_patch(Circle((cx, y), 6.5, facecolor=color, edgecolor="none"))
+            put(cx, y, str(j), 8, "white", True, "center")
+
+    for x, tag, title, scope in (
+        (
+            4,
+            "A",
+            "Who gets the next three calls?",
+            "Both writers   /   five tasks   /   all 20 starts",
+        ),
+        (
+            273,
+            "B",
+            "Which questions get reviewed?",
+            "OLMo   /   three new tasks   /   first three slots",
+        ),
+    ):
+        put(x, 10, tag, 10, GREEN, True)
+        put(x + 16, 10, title, 10.4, INK, True)
+        put(x, 27, scope, 8.4, MUTED)
+        line(x, 39, x + 242, 39)
+    line(259, 4, 259, 191)
+
+    sample(12, 59, [1, 2, 3], INK)
+    put(59, 59, "Initial votes split", 9, emph=True)
+    put(158, 59, "(example start)", 8.2, MUTED)
+    line(12, 68, 12, 150, MUTED)
+    for y in (92, 121, 150):
+        arrow(12, y, 27, y, MUTED)
+    sample(39, 92, [4, 5, 6], BLUE)
+    sample(39, 121, ["B", "C", "A"], GREEN)
+    sample(39, 150, ["A", "B", "C"], MUTED)
+    for y, lab, detail, c in (
+        (92, "Resample", "Vote on all six writer answers", BLUE),
+        (121, "Review", "Give one draft to each reader", GREEN),
+        (150, "Control", "Ask the same readers unaided", MUTED),
+    ):
+        put(86, y - 4.7, lab, 8.7, c, True)
+        put(86, y + 5.4, detail, 8.2)
+    line(4, 170, 246, 170)
+    put(4, 183, "If all three agree, both rules keep the answer.", 8.4, INK)
+
+    put(273, 59, "Rank valid triples within each task", 9, emph=True)
+    for y, lab, detail, c in (
+        (86, "Risk", "Writer error", BLUE),
+        (115, "Value", "Net gain from review", GREEN),
+    ):
+        put(273, y - 5, lab, 8.7, c, True)
+        put(273, y + 5.5, detail, 8.2)
+        arrow(365, y, 378, y, c)
+        for j in range(10):
+            ax.add_patch(
+                Rectangle(
+                    (385 + j * 13, y - 6),
+                    10.5,
+                    12,
+                    facecolor=c if j == 0 else "#DEE6E9",
+                    edgecolor="none",
+                )
+            )
+    arrow(390, 126, 390, 139, GREEN)
+    line(402, 132, 510, 132, MUTED)
+    line(402, 128, 402, 132, MUTED)
+    line(510, 128, 510, 132, MUTED)
+    put(389, 148, "Review", 8.4, GREEN, True, "center")
+    put(457, 148, "Keep majority", 8.4, INK, True, "center")
+    put(273, 148, "Same 10% quota", 8.5, INK)
+    line(273, 170, 516, 170)
+    put(273, 183, "Even a unanimous triple can be sent to review.", 8.4, INK)
+    return fig
+
+
 ART = dict(
+    design=design,
     panel=panel,
     shifts=shifts,
     cost=cost,
