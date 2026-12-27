@@ -1,0 +1,77 @@
+{
+  "axes": [
+    "risk",
+    "value",
+    "risk_same_penalty",
+    "panel_failure_raw",
+    "value_raw",
+    "correction",
+    "harm",
+    "lost",
+    "wrong",
+    "defer",
+    "component_value",
+    "rescue_only",
+    "srr",
+    "srr_adjusted",
+    "lexical",
+    "semantic",
+    "risk_votes",
+    "value_votes",
+    "risk_no_vote",
+    "value_no_vote",
+    "risk_no_semantic",
+    "value_no_semantic",
+    "risk_no_source",
+    "value_no_source",
+    "risk_question",
+    "value_question",
+    "risk_boost",
+    "value_boost"
+  ],
+  "created": "2026-12-27T05:42:41.586144+00:00",
+  "frozen": {
+    "coefficients.json": "d80e98a143499db31785b82f11d60989026d7b8e399f82b125b540ab907d1c58",
+    "features.py": "3c13fe954e94abe7f1d4bf600f1e5bc25640d3d65df2b7fab8efd6cda34e6060",
+    "projection.npz": "fad1b49cbe321f00dfbf778f867140a0a176f6aef307665b27664113cab1162b",
+    "runtime.py": "cd7773a3fb058e419b7181f6019ce284ab6b582c74daaa766ea2f21d5ad1965b"
+  },
+  "predictions": {
+    "olmo": {
+      "cpu_s": 3.0264169999999915,
+      "records": 10047,
+      "reordered_exact": true,
+      "sha256": "f9ec5247d28193d98f3df4924b238ea7fb47ba7a6c69ad420442638195733c3a",
+      "valid": 9329,
+      "wall_s": 3.0265578348189592
+    },
+    "qwen": {
+      "cpu_s": 3.032601000000002,
+      "records": 10047,
+      "reordered_exact": true,
+      "sha256": "cbc5528d62748f1b581e696d9b3a7e6523c377bc711fed75ca156bc8747ab60d",
+      "valid": 9848,
+      "wall_s": 3.0351091669872403
+    }
+  },
+  "slots": [
+    "w0",
+    "w1",
+    "w2"
+  ],
+  "study": "c1e45c5a68ee0a9f2597385ecf7fafcac986d0451c98acf479276057ab35e32d",
+  "writer_receipts": {
+    "olmo": {
+      "complete": "54ec075f172a64aefc28cc59bf1fab63ebd868a210666d74557df66ece108578",
+      "job": "4f21d2d6d313180b1408a414c386ead6d3cd225569e070226e5a4714bd04db3d",
+      "reread": "088a608b489233a1737f329f4bca0b7e11cd1638368f0f75aad8fbe6e11896a3",
+      "verified": "13e21437966a6c3af852e2ae97f8d5219713795c2c0e92cbbc4236ee535eab72"
+    },
+    "qwen": {
+      "complete": "a593fa114d7f8aa5ea1f4a6116e4cb7b79a4fbe4682cc399bbbe0f33ccfa7e7d",
+      "job": "183fb00d389551ee5a2a6693f59ce9417079ecaf0def91e0ae0436fe1cb196f3",
+      "reread": "a25a9c3151d6ed6c89a8f11bad229ac89120615698ced43f92cda0c19533fd0a",
+      "verified": "2c51d741735f99aef2151286f3488184b23af9f40e4ff678d07564f1b7c7e03a"
+    }
+  }
+}
