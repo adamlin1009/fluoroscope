@@ -377,7 +377,11 @@ def routing_tables(e, t):
 
 
 def export(e, out):
+    from .technical import availability, all_calls
+
     tables = defaultdict(list)
+    tables["grid_availability"].extend(availability(e.raw["technical"]))
+    tables["acquisition"].extend(all_calls(e.raw["technical"]))
     panel_tables(e, tables)
     routing_tables(e, tables)
     for task, key, n, m, old, new in display(e):

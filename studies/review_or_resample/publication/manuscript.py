@@ -488,6 +488,32 @@ def science(e, path):
 
 
 def manuscript(e, path, table_dir):
+    from .technical import availability
+
+    cells = {(r["task"], r["writer"]): r for r in availability(e.raw["technical"])}
+    rows = []
+    for task in (*FIVE, "stints"):
+        for w in ("qwen", "olmo"):
+            r = cells[task, w]
+            fields = (
+                "inputs",
+                "eligible",
+                "writer_incomplete_6",
+                "reader_only_6",
+                "complete_6",
+                "valid_single_text_6",
+                "valid_all_distinct_6",
+            )
+            rows.append([TASK[task], WRITER[w], *(f"{r[k]:,}" for k in fields)])
+    table(
+        path,
+        "availability",
+        r"Availability and diversity by input. Eligible requires three valid initial samples. The next three columns partition all six-draw grids into missing at least one draft, at least one missing reader answer despite complete drafts, and complete grids. The final columns count banks containing one or six distinct draft texts among six valid slots.",
+        ["Task", "Writer", "Inputs", "Eligible", "Draft", "Reader", "Full", "One", "Six"],
+        rows,
+        align="llrrrrrrr",
+        size="footnotesize",
+    )
     actions(e, path)
     rankers(e, path)
     science(e, path)

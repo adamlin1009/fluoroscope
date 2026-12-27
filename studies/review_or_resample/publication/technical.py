@@ -167,5 +167,49 @@ def main():
     print("Repeat mismatches requiring review", warnings)
 
 
+def availability(data):
+    """Disjoint stages in the attrition of a rectangular panel by writer and task."""
+    for key, row in sorted(data["coverage"].items()):
+        task, writer = key.split("/")
+        c = Counter(row)
+        yield dict(
+            task=task,
+            writer=writer,
+            inputs=c["n"],
+            eligible=c["eligible"],
+            confidence_missing=c["confidence_missing"],
+            **{
+                f"{name}_{n}": value
+                for n in (3, 6)
+                for name, value in (
+                    ("writer_incomplete", c["n"] - c[f"valid_{n}"]),
+                    ("reader_only", c[f"incomplete_reads_{n}"] - c["n"] + c[f"valid_{n}"]),
+                    ("complete", c["n"] - c[f"incomplete_reads_{n}"]),
+                    ("rescued_grid", c[f"incomplete_reads_{n}"] - c[f"incomplete_recovered_{n}"]),
+                    ("valid_single_text", c[f"unique_{n}_1"]),
+                    ("valid_all_distinct", c[f"unique_{n}_{n}"]),
+                )
+            },
+        )
+
+
+def all_calls(data):
+    for name, job in sorted(data["work"].items()):
+        for role, r in sorted(job["by_task"].items()):
+            phase, model = name.split("_")
+            task, what = role.split("/", 1)
+            fields = (
+                "chains skipped first_unparsed layout retry original_invalid constrained "
+                "step_two recovered_invalid calls input output cached seconds usd"
+            ).split()
+            yield dict(
+                phase=phase,
+                model=model,
+                task=task,
+                role=what,
+                **{field: r.get(field, 0) for field in fields},
+            )
+
+
 if __name__ == "__main__":
     main()

@@ -193,3 +193,29 @@ def test_accounting_including_skipped_slots(dummy):
     fixed["skipped"] = fixed.get("skipped", 0) + 1
     with pytest.raises(ValueError, match="opportunities"):
         reconcile(data, sizes, parts)
+
+
+def test_availability_table(dummy):
+    from .technical import all_calls, availability
+
+    data = dummy.raw["technical"]
+    cells = list(availability(data))
+    assert len(cells) == 12
+    for row in cells:
+        for n in (3, 6):
+            w, r, c, a = (
+                row[f"{k}_{n}"]
+                for k in ("writer_incomplete", "reader_only", "complete", "rescued_grid")
+            )
+            assert 0 <= a <= r
+            assert w + r + c == row["inputs"]
+            assert row[f"valid_single_text_{n}"] + row[f"valid_all_distinct_{n}"] <= r + c
+        assert row["eligible"] == row["reader_only_3"] + row["complete_3"]
+    calls = list(all_calls(data))
+    assert len({tuple(row[k] for k in ("phase", "model", "task", "role")) for row in calls}) == len(
+        calls
+    )
+    for row in calls:
+        assert row["calls"] == sum(row[k] for k in ("chains", "retry", "constrained", "step_two"))
+    assert sum(row["calls"] for row in calls) == data["totals"]["calls"]
+    assert sum(row["usd"] for row in calls) == pytest.approx(data["totals"]["hot_usd"])
