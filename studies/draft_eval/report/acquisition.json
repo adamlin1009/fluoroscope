@@ -1,0 +1,11 @@
+{
+  "acquisition_wall_s": 1049.7830588817596,
+  "attempts": 65700,
+  "dispatched": 63788,
+  "nominal": 63800,
+  "repeats": 44,
+  "retries": 1868,
+  "total_inputs": 2900,
+  "usage_per_group_usd": 0.00045230183103448277,
+  "worker_s": 2037.473363099
+}

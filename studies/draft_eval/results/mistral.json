@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "advice": {
+      "both_stop": 189,
+      "layout": 1876,
+      "rejected": 190,
+      "requests": 5800,
+      "retries": 766,
+      "single_explicit_initial": 101,
+      "single_explicit_retry": 159,
+      "two_explicit_different": 0,
+      "two_explicit_same": 98,
+      "valid_first": 3158,
+      "valid_retry": 576
+    },
+    "blind": {
+      "both_stop": 117,
+      "layout": 1222,
+      "rejected": 118,
+      "requests": 2900,
+      "retries": 450,
+      "single_explicit_initial": 69,
+      "single_explicit_retry": 99,
+      "two_explicit_different": 1,
+      "two_explicit_same": 60,
+      "valid_first": 1228,
+      "valid_retry": 332
+    },
+    "natural": {
+      "both_stop": 152,
+      "layout": 1563,
+      "rejected": 152,
+      "requests": 8697,
+      "retries": 633,
+      "single_explicit_initial": 50,
+      "single_explicit_retry": 129,
+      "two_explicit_different": 0,
+      "two_explicit_same": 50,
+      "valid_first": 6501,
+      "valid_retry": 481
+    }
+  },
+  "retry_syntax_among_rejections": {
+    "advice": {
+      "early marker": 5,
+      "embedded marker": 105,
+      "no marker": 24,
+      "other noncanonical": 5,
+      "trailing content": 51
+    },
+    "blind": {
+      "early marker": 4,
+      "embedded marker": 63,
+      "no marker": 14,
+      "other noncanonical": 5,
+      "trailing content": 32
+    },
+    "natural": {
+      "early marker": 3,
+      "embedded marker": 101,
+      "no marker": 18,
+      "other noncanonical": 5,
+      "trailing content": 25
+    }
+  },
+  "source_check": "31adf77b94117e5462b3d28e5dc6e840823d7787cf3d40345a0532cb4942e8d6"
+}

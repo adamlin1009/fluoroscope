@@ -1,0 +1,7 @@
+task,category,all_groups,complete,at_least_two,shift,llama,gemma,mistral,distribution_minus_shared_pp,review_minus_writers_pp
+tabfact,different_verdicts,165,156,119,103,69,109,137,3.2051282051282075,10.256410256410255
+tabfact,identical,527,525,0,0,0,0,0,0.0,0.0
+tabfact,same_verdict,1006,966,22,22,188,37,34,-0.27605244996549344,-0.0345065562456869
+boolq,different_verdicts,35,33,15,12,14,12,22,2.523234146875356e-16,15.151515151515149
+boolq,identical,379,373,0,0,0,0,0,0.0,2.1447721179624666
+boolq,same_verdict,785,751,15,15,97,20,14,-0.04438526409232135,-0.4438526409232137

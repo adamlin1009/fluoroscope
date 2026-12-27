@@ -1,0 +1,28 @@
+{
+  "tabfact": {
+    "verified_fields": 207,
+    "aggregate_sha256": "1893d3a14c4866246371166199bd8756bd635dfe66e6e3175534a10510f10672",
+    "incomplete_grid_bounds_sixths": {
+      "-1,0": 5,
+      "-2,-1": 2,
+      "-2,-2": 1,
+      "-2,0": 2,
+      "0,0": 32,
+      "0,1": 3,
+      "0,2": 5,
+      "1,1": 1,
+      "1,2": 2
+    }
+  },
+  "boolq": {
+    "verified_fields": 207,
+    "aggregate_sha256": "64624d91bafce9e8ca2c536c9bcccb41d41185cae057b223780a70a524dd10f3",
+    "incomplete_grid_bounds_sixths": {
+      "-2,-2": 1,
+      "-2,0": 3,
+      "-2,2": 2,
+      "0,0": 36,
+      "0,1": 1
+    }
+  }
+}

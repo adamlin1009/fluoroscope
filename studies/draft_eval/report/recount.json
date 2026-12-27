@@ -1,0 +1,70 @@
+{
+  "boolq": {
+    "adaptive_minus": {
+      "distributed": {
+        "effect_pp": 1.6111111111111187,
+        "histogram_resample_pp": [
+          0.38888888888889417,
+          2.847222222222223
+        ]
+      },
+      "random": {
+        "effect_pp": 0.4785006023538152,
+        "histogram_resample_pp": [
+          0.006453124999992456,
+          0.9784403403821139
+        ]
+      },
+      "writer": {
+        "effect_pp": 0.4444444444444473,
+        "histogram_resample_pp": [
+          -0.04166666666666208,
+          0.9583333333333277
+        ]
+      }
+    },
+    "advice_settings": 7,
+    "primary": {
+      "effect_pp": -0.02881014116969173,
+      "interval_pp": [
+        -0.3025064822817632,
+        0.23048112935753384
+      ],
+      "n": 1157
+    }
+  },
+  "tabfact": {
+    "adaptive_minus": {
+      "distributed": {
+        "effect_pp": 1.1176470588235343,
+        "histogram_resample_pp": [
+          0.1862745098039187,
+          2.039215686274509
+        ]
+      },
+      "random": {
+        "effect_pp": 0.9760271599806081,
+        "histogram_resample_pp": [
+          0.3171491424029274,
+          1.6237494866348672
+        ]
+      },
+      "writer": {
+        "effect_pp": 0.9607843137254934,
+        "histogram_resample_pp": [
+          0.23529411764706687,
+          1.6764705882352904
+        ]
+      }
+    },
+    "advice_settings": 7,
+    "primary": {
+      "effect_pp": 0.14167172637117992,
+      "interval_pp": [
+        -0.26310463468933415,
+        0.5565674964582068
+      ],
+      "n": 1647
+    }
+  }
+}

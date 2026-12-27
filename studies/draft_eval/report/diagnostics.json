@@ -1,0 +1,107 @@
+{
+  "advice_identity": {
+    "coefficients": {
+      "boolq": {
+        "A": -24,
+        "B": -4,
+        "n": 1121
+      },
+      "tabfact": {
+        "A": -23,
+        "B": -56,
+        "n": 1597
+      }
+    },
+    "exact_checks": 896
+  },
+  "monte_carlo": {
+    "boolq": {
+      "all": {
+        "adaptive_minus_random_pp": 0.47850060235381336,
+        "disputed": 35,
+        "empirical_law_quantiles_pp": [
+          0.0010772867,
+          0.98125
+        ],
+        "invalid": 1,
+        "n": 1200,
+        "probability_5000_draw_lower_endpoint_le_zero_bounds": [
+          0.42926507814455955,
+          0.4651253426499882
+        ],
+        "probability_effect_le_zero": 0.024739234541797467,
+        "rate": 0.029190992493744787,
+        "registered_5000_interval_pp": [
+          0.00920303708340009,
+          0.9799462665399022
+        ],
+        "retained_probability": 0.999999999999932
+      },
+      "complete": {
+        "adaptive_minus_random_pp": 0.40832212178098964,
+        "disputed": 33,
+        "empirical_law_quantiles_pp": [
+          -0.0802799439,
+          0.919509147
+        ],
+        "invalid": 0,
+        "n": 1157,
+        "probability_5000_draw_lower_endpoint_le_zero_bounds": [
+          1.0,
+          1.0
+        ],
+        "probability_effect_le_zero": 0.051382151427745715,
+        "rate": 0.028522039757994815,
+        "registered_5000_interval_pp": [
+          -0.0662823114946473,
+          0.9421837489389175
+        ],
+        "retained_probability": 0.9999999999999868
+      }
+    },
+    "tabfact": {
+      "all": {
+        "adaptive_minus_random_pp": 0.9760271599806,
+        "disputed": 165,
+        "empirical_law_quantiles_pp": [
+          0.3266740659,
+          1.6341370471
+        ],
+        "invalid": 2,
+        "n": 1700,
+        "probability_5000_draw_lower_endpoint_le_zero_bounds": [
+          1.4720543079263852e-104,
+          2.4790564357009893e-103
+        ],
+        "probability_effect_le_zero": 0.0015331624182227054,
+        "rate": 0.09717314487632508,
+        "registered_5000_interval_pp": [
+          0.3525291970717104,
+          1.63038619348649
+        ],
+        "retained_probability": 0.9999999999999125
+      },
+      "complete": {
+        "adaptive_minus_random_pp": 0.8813655045751156,
+        "disputed": 156,
+        "empirical_law_quantiles_pp": [
+          0.2305529474,
+          1.5408658848
+        ],
+        "invalid": 0,
+        "n": 1647,
+        "probability_5000_draw_lower_endpoint_le_zero_bounds": [
+          7.791034990547711e-59,
+          5.1936279700871015e-58
+        ],
+        "probability_effect_le_zero": 0.0038677118584798205,
+        "rate": 0.0947176684881603,
+        "registered_5000_interval_pp": [
+          0.20634792924450807,
+          1.530961367205269
+        ],
+        "retained_probability": 0.9999999999999909
+      }
+    }
+  }
+}
