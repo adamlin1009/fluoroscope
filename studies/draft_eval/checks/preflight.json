@@ -1,0 +1,34 @@
+{
+  "budget_estimate_plus_holds": 2.5797388174642317,
+  "collection_started": false,
+  "first_dispatch_ceiling": 7.3297296,
+  "host": {
+    "arch": "arm64",
+    "packages": {
+      "huggingface-hub": "2.8.0",
+      "jinja2": "3.1.6",
+      "matplotlib": "3.11.2",
+      "modal": "1.7.1",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "independent_review": "87d37e7e9e25b9c5ebfdc0efe994d4ffc102154d09a638b9f07342b478f41a48",
+  "inference_timeouts_seconds": {
+    "reader": 2100,
+    "writer": 1500
+  },
+  "lint_and_format": true,
+  "pass": true,
+  "reference_self_test": true,
+  "rehearsal": "2d04ed448a0f30191edb384b3706d040624ae2bc5fc29e6ff82b14e5afdea404",
+  "rehearsals_identical": 3,
+  "tests": 36,
+  "time": "2026-12-27T03:53:44.716080+00:00"
+}

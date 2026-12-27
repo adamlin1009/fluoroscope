@@ -30,7 +30,15 @@ def shape(text):
 
 def conflicting(text):
     return (
-        len(set(re.findall(r"(?i)\bverdict(?:[ \t]*:[ \t]*|[ \t]+)(yes|no)\b", text.lower()))) > 1
+        len(
+            set(
+                re.findall(
+                    r"(?i)\bverdict(?:[ \t]*:[ \t]*|[ \t]+)(yes|no)\b",
+                    text.replace("**", "").lower(),
+                )
+            )
+        )
+        > 1
     )
 
 

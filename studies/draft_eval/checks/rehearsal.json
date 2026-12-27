@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "sizes": {
+    "boolq": 1200,
+    "tabfact": 1700
+  },
+  "synthetic_only": true,
+  "tasks": {
+    "boolq": {
+      "analysis": "80df93c2342271a3a108a668e2b7dfe25ca2b654dca5b0785f886af7e77a322d",
+      "checks": {
+        "assignment_masses": 39600,
+        "complete_equality_cases": 855,
+        "completion_pairs": 1200,
+        "controlled_pairs": 6615,
+        "cost_values": 105600,
+        "verified": true
+      },
+      "complete": 855
+    },
+    "tabfact": {
+      "analysis": "1e27f8e96b7ce931b3b79e5b79bed9f970896282b1761f332138f20f42b64b45",
+      "checks": {
+        "assignment_masses": 56100,
+        "complete_equality_cases": 1154,
+        "completion_pairs": 1700,
+        "controlled_pairs": 9387,
+        "cost_values": 149600,
+        "verified": true
+      },
+      "complete": 1154
+    }
+  }
+}

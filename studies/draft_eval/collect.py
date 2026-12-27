@@ -52,11 +52,15 @@ def make_inputs(part, model):
 
 def job_for(part, model, rows):
     expected = None
+    bound = {}
     if part == "evaluation":
         from freeze import verify
 
-        expected = verify()["environment"][model]
+        study = verify()
+        expected = study["environment"][model]
+        bound = {"study": fingerprint(study)}
     return dict(
+        **bound,
         model=model,
         part=part,
         environment=expected,
@@ -164,13 +168,35 @@ def load(part, model):
     return result
 
 
+def recovered(part, model):
+    """An interruption can occur after durable return but before the completion marker."""
+    dst = folder(part, model)
+    final = dst / "complete.json"
+    if not final.exists():
+        notes = [json_read(f)["receipt"] for f in dst.glob("return-*.json")]
+        completed = [n for n in notes if n["complete"]]
+        if not completed:
+            return False
+        must(len(completed) == 1, "Multiple completed returns")
+        note = completed[0]
+        must(
+            note["blocks"]
+            and all(
+                digest(dst / f"block-{i:03}.json.gz") == d for i, d in enumerate(note["blocks"])
+            ),
+            "Cannot recover incomplete local transfer",
+        )
+        put(final, note)
+    check_local(part, model)
+    return True
+
+
 def dispatch(part, model, limit, app, fn, image_id):
     rows = make_inputs(part, model)
     job, data = pack(part, model, rows)
     dst = folder(part, model)
     put(dst / "job.json", job)
-    if (dst / "complete.json").exists():
-        check_local(part, model)
+    if recovered(part, model):
         return
     must(
         json_read(WORK / "private/cache" / (model + ".json"))["revision"]
@@ -230,9 +256,7 @@ def launch(part, names, limit):
         must(part == "bridge", "Invalid part")
     todo = []
     for name in names:
-        if (folder(part, name) / "complete.json").exists():
-            check_local(part, name)
-        else:
+        if not recovered(part, name):
             todo.append(name)
     if not todo:
         return
