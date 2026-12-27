@@ -49,13 +49,14 @@ export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM
 PY="$UV_PROJECT_ENVIRONMENT/bin/python"
 "$PY" "$G/commitment.py" offline
 "$PY" -m studies.review_or_resample.publication.disclosure
+"$PY" -m studies.review_or_resample.publication.raw_recount
 "$PY" -m studies.review_or_resample.publication.diagnostics
 "$PY" -m studies.review_or_resample.publication.checks
 ```
 
 Use `uv sync --project "$X" --locked --python 3.12.2` to provision an absent environment. The offline identity gate requires the original platform and versions. Differences can arise on other numerical libraries. Do not mask them by altering the gate. Original outputs are written once. Repeating the computation compares existing saved outputs with recomputed content and refuses discrepancies. Preserve the original files if an error occurs. The initial construction of the publication-only arm receipt used `publication.checks --record`. The compute snapshot used `publication.compute --record` from an existing private ledger. These receipts are checked into the release and should not be replaced by later billing measurements.
 
-The disclosure entry point verifies the study identity and reads the **already released join**. It calls the registered estimators and separate recounts, preserves the complete unabridged statistics and exports the public subset. Do not use the unfiltered estimator as the publishing command. The companion diagnostics check three extra action contrasts that were specified during acquisition. They are exploratory. None of these steps calls `release.join`, launches a job or opens a case-level key.
+The disclosure entry point verifies the study identity and reads the **already released join**. It calls the registered estimators and separate recounts, preserves the complete unabridged statistics and exports the public subset. Do not use the unfiltered estimator as the publishing command. The separate [raw recount](publication/raw_recount.py) checks every projected field used for the two main decisions against the received banks. It independently derives slot identities, natural and constrained votes, forecast linkage and structural omissions. It trusts prior decoding and context checks. It does not refit scores or determine the truth of a reference. The companion diagnostics check three extra action contrasts that were specified during acquisition. They are exploratory. None of these steps calls `release.join`, launches a job or opens a case-level key.
 
 | Local directory under `artifacts/reviewer/expansion` | Role |
 |---|---|

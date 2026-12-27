@@ -1,0 +1,32 @@
+from pathlib import Path
+
+import pytest
+
+from .evidence import ROOT
+from .supplement import files, without_brand
+
+
+def test_static_allowlist():
+    paths = [p.relative_to(ROOT) for p in files()]
+    assert len(paths) == len(set(paths))
+    assert all(
+        p.parts[:2] in (("studies", "review_or_resample"), ("studies", "review_value"))
+        for p in paths
+    )
+    assert all(
+        ("private" not in p.parts and "keys" not in p.parts and "artifacts" not in p.parts)
+        for p in paths
+    )
+    assert not any(p.suffix in (".jsonl", ".safetensors", ".pt", ".gz") for p in paths)
+    assert all(p.parent.name == "example" for p in paths if p.suffix == ".ndjson")
+    assert Path("studies/review_value/predictor/coefficients.json") in paths
+    assert Path("studies/review_or_resample/analysis.py") in paths
+
+
+def test_identity_removal():
+    article = b'<a href="https://github.com/name/repo">Code</a>Fluoroscope'
+    assert without_brand("article.html", article) == b"Review study"
+    assert b"fluoroscope" not in without_brand("pyproject.toml", b"fluoroscope-review-decision")
+    assert without_brand("paper.tex", b"No name") == b"No name"
+    with pytest.raises(ValueError):
+        without_brand("paper.tex", b"Accidental path /home/name")

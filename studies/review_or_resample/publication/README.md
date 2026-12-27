@@ -52,3 +52,14 @@ Optional flags are `--out path/to/fresh-directory` and `--png` for additional 30
 - [Sensitivity](diagnostics.md) adds an exploratory contrast specified during generation. [Constructed counterexamples](cautions.md) document why neither observed overlap nor conditional resampling should be overinterpreted.
 
 Do not treat a hash match on summaries as independent verification of the labels. Private archives are required for exact replay, including the source-level draws. The [full execution record](../protocol/execution.md) explains the distinction between the frozen research run, freely reusable arithmetic and prospective work with new inputs. Do not use a new run to overwrite a missing or malformed response.
+
+## Preparing a review copy
+
+After the report sources and aggregate receipts have been committed, build a separate ZIP for a reader who needs the numerical evidence and analysis code without project branding. Choose an unused local path outside the checkout. The command uses a full checkout with complete history for the receipt check.
+
+```bash
+uv run --project studies/review_or_resample --locked --python 3.12 \
+  python -m studies.review_or_resample.publication.supplement /path/to/new-review-package.zip
+```
+
+The [builder](supplement.py) only reads named public files from Git, compares them with the working tree and omits author-facing links. The package includes the original statistical code, fitted rankers, synthetic test suite and article build. It excludes the cloud runner and Git history. All scoring and fitting files retain their original bytes. Only project labels and the article footer change. The public paper and distinctive results remain discoverable, so this cannot promise anonymity. Check the applicable venue rules and the final archive before any external distribution. No submission is automated.
