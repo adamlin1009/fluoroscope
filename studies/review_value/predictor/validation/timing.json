@@ -1,0 +1,26 @@
+{
+  "batch_reversal_checks": 126,
+  "elapsed_s": 40.145753332879394,
+  "extraction": {
+    "cpu_s": 1.114385999999996,
+    "wall_s": 1.1197467502206564
+  },
+  "fit_code": {
+    "archive.py": "73cdf0441ae961a1b77006d7e392eb50a038412eb923ee5104560e2ed9d8c375",
+    "features.py": "3c13fe954e94abe7f1d4bf600f1e5bc25640d3d65df2b7fab8efd6cda34e6060",
+    "fit.py": "92dc71f85174697f0885de19f6c5196dcbf2a03e884f81ba53f89d673a5fccf0",
+    "runtime.py": "cd7773a3fb058e419b7181f6019ce284ab6b582c74daaa766ea2f21d5ad1965b",
+    "train.py": "bd09bba0207b94a929a73f62a3830180b7bacf857eb7e862b129f4fce7985455"
+  },
+  "n": 2897,
+  "scoring": {
+    "cpu_s": 0.006210000000002935,
+    "wall_s": 0.006207624915987253
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "python": "3.12.2",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0"
+  }
+}

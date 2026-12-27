@@ -1,0 +1,17 @@
+{
+  "omitted_invalid": 2,
+  "readers": {
+    "first": {
+      "file_sha256": "8d49c2a9aef8abd221f3d9d7175a27cd487d9198a9d096e2993e551966e619c5",
+      "reconstructed_exactly": 330
+    },
+    "second": {
+      "file_sha256": "bb1f7685011d5e6d43f01c9330e4e80b68af2fc589098634277ebfd17ad0baca",
+      "reconstructed_exactly": 330
+    }
+  },
+  "split": 165,
+  "split_incomplete": 9,
+  "unanimous": 165,
+  "unanimous_incomplete": 6
+}

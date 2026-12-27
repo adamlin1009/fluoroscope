@@ -1,0 +1,20 @@
+{
+  "design_sha256": "8253db0788b5133948cec747ece76816f09f90a896385734da971007ca6e7325",
+  "forms_sha256": {
+    "first": "8d49c2a9aef8abd221f3d9d7175a27cd487d9198a9d096e2993e551966e619c5",
+    "second": "bb1f7685011d5e6d43f01c9330e4e80b68af2fc589098634277ebfd17ad0baca"
+  },
+  "frame": {
+    "invalid": 2,
+    "split": 165,
+    "unanimous": 1533
+  },
+  "mapping_sha256": "43f279083ff824afecbcfa5efde140a8e1d59668c7eb4646fdc1e9607ce6e4ec",
+  "original_joint_sha256": "25354c6cf2f80b00b597d2123da38b6875e31dd18536721acd58af413e52ea3d",
+  "same_position": 2,
+  "seed": 730137,
+  "selected": {
+    "split": 165,
+    "unanimous": 165
+  }
+}

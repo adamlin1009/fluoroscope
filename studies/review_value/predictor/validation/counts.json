@@ -1,0 +1,26 @@
+{
+  "boolq": {
+    "disputed": 35,
+    "errors": 144,
+    "matched_histogram_cells": 31,
+    "n": 1200,
+    "unanimous_errors": 124,
+    "unanimous_fraction": 0.8611111111111112,
+    "valid": 1199
+  },
+  "clusters": {
+    "all": 2898,
+    "largest": 2,
+    "linked": 2,
+    "valid": 2895
+  },
+  "tabfact": {
+    "disputed": 165,
+    "errors": 320,
+    "matched_histogram_cells": 42,
+    "n": 1700,
+    "unanimous_errors": 232,
+    "unanimous_fraction": 0.725,
+    "valid": 1698
+  }
+}
