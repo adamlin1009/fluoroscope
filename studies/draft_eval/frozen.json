@@ -1,0 +1,117 @@
+{
+  "committed": "01c159b8436d202d567ccb81b75656cc9b97b884",
+  "frozen": {
+    "bridge": "c91bb92b255d7b302018fcf129146eb3627e382b",
+    "budget": {
+      "attempts_at_most": 3,
+      "ceiling": 25.0,
+      "hold": 1.25,
+      "rates": {
+        "H100": 0.0013509599999999998,
+        "L40S": 0.00071196,
+        "build": 0.00017584,
+        "prepare": 5.706e-05
+      },
+      "tail": 60
+    },
+    "environment": {
+      "gemma": "72cb04818bfe692dd84a0a9792bbe7006dc1c2365f45f838a1d8992b85db3baf",
+      "llama": "72cb04818bfe692dd84a0a9792bbe7006dc1c2365f45f838a1d8992b85db3baf",
+      "mistral": "72cb04818bfe692dd84a0a9792bbe7006dc1c2365f45f838a1d8992b85db3baf",
+      "qwen": "72cb04818bfe692dd84a0a9792bbe7006dc1c2365f45f838a1d8992b85db3baf"
+    },
+    "files": {
+      "studies/draft_eval/allocation.py": "d76eec1a39eba12413ce7bd60139351b7778ddcb4c8f8c2fc1674dae6707606c",
+      "studies/draft_eval/analysis.py": "72981382d76bce93a9e1b2c94f78a821436448d3cf83658356a7e799bb40d054",
+      "studies/draft_eval/audits/cost_oracle.py": "263a2b331d0dcf9446decdef7f8333a07f03bd0736904c7115b147c74c8bc375",
+      "studies/draft_eval/audits/oracle.py": "2c5e0297a619d566161c7d3f84965dcc8042a887ab9b488f3ea891e344a6358e",
+      "studies/draft_eval/audits/sampler.py": "a14c72335d2f1c67bb9d50e11ec6ec22dbd4e5a58c67c71c769eede8790c3184",
+      "studies/draft_eval/audits/test_cost_oracle.py": "c91c9ed2838fca26c61379433cf4a56093b52356ff70f1cfd305449537c0299c",
+      "studies/draft_eval/audits/test_oracle.py": "392227e5c88b39fb7d591f7369520ac9afc5c56a095897334d691f75addf86d8",
+      "studies/draft_eval/bridge.py": "993e8228cc91b7277b980066d5ecc90ad1a9caf81470fef32beb80bad3f3c681",
+      "studies/draft_eval/bridge/README.md": "184d2fc5e5cc5fd62ab5473f286ee00bdcd34cb18ce1fccc2b147977700f91e5",
+      "studies/draft_eval/bridge/decision.json": "411344e31786c5b88773ef21f4c28d5ebc88d2bedacdd83459b6751274aa1f96",
+      "studies/draft_eval/bridge/decision.md": "0a4d66cbb833e62872af68e388f89218cab7c24b66420c501ca51cd448ef81d1",
+      "studies/draft_eval/bridge/format-audit.json": "cf1c78dde9eba6bd89f74030e9fe31a0535168a5fac640069e22ebc035fb256b",
+      "studies/draft_eval/bridge/gemma.environment.json": "d1bf1c4db29d931a1c9e9d3badb38d0720ca87b3f149ce393b6e4a30021a31ab",
+      "studies/draft_eval/bridge/llama.environment.json": "d1bf1c4db29d931a1c9e9d3badb38d0720ca87b3f149ce393b6e4a30021a31ab",
+      "studies/draft_eval/bridge/mistral.environment.json": "d1bf1c4db29d931a1c9e9d3badb38d0720ca87b3f149ce393b6e4a30021a31ab",
+      "studies/draft_eval/bridge/qwen.environment.json": "d1bf1c4db29d931a1c9e9d3badb38d0720ca87b3f149ce393b6e4a30021a31ab",
+      "studies/draft_eval/bridge/summary.json": "865917dc7797ced61d105c0ac216b7097508f55246f6c891b77ff59295a0c219",
+      "studies/draft_eval/budget.py": "4f74d98bd49e9ec6d41e5ca247474dd9a605584eb5870e28a3d4bf4ae3f4c7d3",
+      "studies/draft_eval/build_check.py": "051caa7d46bde4dedc5b33bf2cddbb5e65e126eca579e94ed02f88d08d6475cf",
+      "studies/draft_eval/cache_jobs.py": "30429d83c8dbeb22ee5e44c6472c39d124cbf18c342ff529d5ba0f8032a1784d",
+      "studies/draft_eval/checks/assessment.md": "87d37e7e9e25b9c5ebfdc0efe994d4ffc102154d09a638b9f07342b478f41a48",
+      "studies/draft_eval/checks/preflight.json": "255de7ed95ea8c274f6ebb30aa9d10aae45f436c0496c42cd8310daf4ed1d0dd",
+      "studies/draft_eval/checks/rehearsal.json": "2d04ed448a0f30191edb384b3706d040624ae2bc5fc29e6ff82b14e5afdea404",
+      "studies/draft_eval/collect.py": "ecfec0516e438bd2ad76595958c248fe811df4bccaca5db7365610648e295872",
+      "studies/draft_eval/cuda_nucleus.py": "5c2b4a3a19b019a4fde3f940df2635b5496a303969bd0c0d07ccc3cea33efe58",
+      "studies/draft_eval/device.py": "713a2f9c9760b30ea42e27af7d6da734ad510f99cf76eeb1fdf9b38598a5935a",
+      "studies/draft_eval/diagnostics.py": "22685be475b75bf29d46d3886157ee2d1d366cb6a05654976d6b8e58d8cc86fa",
+      "studies/draft_eval/execution.md": "1b299a1b7054059cd1c925d8bce880f9404556bafa7752ed1bf3e8da32fd7ce1",
+      "studies/draft_eval/freeze.py": "de1ad135a4715f430dc8603ecb6807a6a484b577390dc5d2522eaacde4933f93",
+      "studies/draft_eval/hydrate.py": "92fd80636315153c413591e036e572d76bef7c0d504d8ef58ed0b98d8a04495f",
+      "studies/draft_eval/join.py": "f445946494f3b3af91d21e43fc9fecb49d45c9c4f2ec417ef7017f2dc2237b56",
+      "studies/draft_eval/mechanisms.py": "eea651bba037246196753f7fcb521406bea912858dfcac55f63d09f19cdf5cfa",
+      "studies/draft_eval/nucleus.py": "417afa2e21984dbddca3d1604eaf92a2d9cc943ccb03ca36780469a51a5e6441",
+      "studies/draft_eval/platform_jobs.py": "703ba740ff6a0322da87848bc77332c51a658bb381b3e7a7b6969bd5a5a4f7d7",
+      "studies/draft_eval/policies.py": "c28b13134be7b08832efee253f5dae6af8079469bebe17ca8f4047fc2885d777",
+      "studies/draft_eval/preregistration.md": "31619f57492210070f12028d1f2a12dd6382b7da0f33bb076528dddf89c7990b",
+      "studies/draft_eval/projection.py": "0693a93a6610a3963cdb20b19dc586aeca9e0676b695d56c93f741a3765e414f",
+      "studies/draft_eval/pyproject.toml": "86a79b281f1d99b62ef1c6abdb61ade80ace9b91a8bc9e3cd1ff1e4792b358df",
+      "studies/draft_eval/rehearse.py": "6c048a0522dd6524b669d4f9c6466aaef5af549962c55bb3e3cf8e9085e843e9",
+      "studies/draft_eval/seal_predictions.py": "dd02c3eb2e2d7d53afb314f3d8e20859724954862d05075a0e39ee5f0c950339",
+      "studies/draft_eval/study.py": "75f19bc426959ef737f470677c772959935faea52d8c95073fa8ea14bf1669f7",
+      "studies/draft_eval/tests/test_capture.py": "c7df099f8bbb4722869d93a6f46c93f23b01d4168405a9c69b515e15b945a302",
+      "studies/draft_eval/tests/test_scoring.py": "ffaf556768e4be7410b22e651aa5bc4c9e9720c45a1ba2a8947e136005f67552",
+      "studies/draft_eval/uv.lock": "3a19a45353b1eec35c33e5b9cc7515d09ec1c7309b8f511cc0ba9025924f40f6",
+      "studies/draft_eval/wire.py": "cdfdb65dcbfe67c73b726f30bdfcc94933764f753e8eabf36da5bf57ce0d950e",
+      "studies/drafts/frozen/v2.json": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+      "studies/drafts/models.json": "d5e72f247d058af430bc9d03699b96acd5ab1421e55c497c8110cd7feb8ac9c6",
+      "studies/drafts/protocol.md": "e4f2b03b6e42d603a1fecebbd303046fda2fcbca7f839b9e50b972b5075914b5",
+      "studies/drafts/reference/fluoroscope_drafts.py": "39d036627fd91d695ab66aea20389f3a09f17429de289ae3d58d5bcadb350246",
+      "studies/drafts/results/v2/boolq.proposed.jsonl": "13d5cd3fee140b3663f5e4d31ac4ee3eac0e5f5727574e70ed01f5d020182dc2",
+      "studies/drafts/results/v2/choice.json": "ae77b4744e7f4b2d29d1d84b2a730aa1cf22111a282a1c56553d3a35247a9aa6",
+      "studies/drafts/results/v2/environment.json": "4196e8fab13ccb356ead5bd703efd8aac9a3a9c1e4925f649e9a08400490cde6",
+      "studies/drafts/results/v2/manifest.json": "987194b0262ca1c5cbc373a412ac8803f4034958d6faf1ab0c489d8dd1e58985",
+      "studies/drafts/results/v2/sizes.json": "38e33d0d62766f44c579ab16ebd5c39206276870ab3532a5177e6bc836424546",
+      "studies/drafts/results/v2/tabfact.proposed.jsonl": "e9b2a654a86c3d513c9d97815632bcef500514fdba02c0de17988d0e812e3ba8"
+    },
+    "image": "im-Ai8SCLUd79ApyvQ4qRtZmI",
+    "pilot_seal": "c0d814b9bcac922bfec296c639d45ec5faaa2ff3a3ec6489d3c16909efada8b2",
+    "pooled": "gemma",
+    "proposal": "a92812aa966818af08d7558cfb05be2e65dde636",
+    "resampling": {
+      "replicates": 5000,
+      "seed": 271901
+    },
+    "rosters": {
+      "boolq": "13d5cd3fee140b3663f5e4d31ac4ee3eac0e5f5727574e70ed01f5d020182dc2",
+      "tabfact": "e9b2a654a86c3d513c9d97815632bcef500514fdba02c0de17988d0e812e3ba8"
+    },
+    "sizes": {
+      "boolq": 1200,
+      "tabfact": 1700
+    },
+    "study_seed": 20261226,
+    "worker": "35e6e0c147cb78d4704d71d3d27fa92bf16770a04c3660d13a590b222ae5c76c"
+  },
+  "host": {
+    "arch": "arm64",
+    "packages": {
+      "huggingface-hub": "2.8.0",
+      "jinja2": "3.1.6",
+      "matplotlib": "3.11.2",
+      "modal": "1.7.1",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.2",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "timestamp": "2026-12-27T03:53:54.120057+00:00"
+}
