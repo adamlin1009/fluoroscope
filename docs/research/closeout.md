@@ -1,6 +1,6 @@
 # Final research decision
 
-**Review or Resample? · 28 December 2026 UTC · Investigation complete**
+**Review or Resample? · Adam Lin · 28 December 2026 UTC · Investigation complete**
 
 [Manuscript and appendix](../../studies/review_or_resample/report/paper.pdf) · [Registered comparisons](../../studies/review_or_resample/README.md) · [Evidence ledger](claims.md) · [Research archive](archive/README.md)
 
@@ -26,4 +26,4 @@ Both registered decisions are complete. The same records can establish the measu
 
 Version 1.0.0 identifies the research repository. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
 
-The public name and repository URL changed at closeout. The manuscript title, results, figures and preregistrations are unchanged. The original Python package names, run identifiers, historical URLs and checksummed environments remain where required for replay. In particular, the [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files. The repository version is recorded in [CITATION.cff](../../CITATION.cff).
+The public name and repository URL changed at closeout. The release credits Adam Lin in the manuscript and article. The manuscript title, scientific text, results, figures and preregistrations are unchanged. The original Python package names, run identifiers, historical URLs and checksummed environments remain where required for replay. In particular, the [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files. The repository version is recorded in [CITATION.cff](../../CITATION.cff).

@@ -85,7 +85,7 @@ exact resampling need the private archive. The internal-state figure uses the
 frozen development summaries. Per-case recovery and alternative reference analyses
 are sensitivity checks conditional on the observed banks.
 
-The virtual package name, article branding and document links were adjusted
+The bylines, virtual package name, article branding and document links were adjusted
 for this review copy. Full Git history and the code for dispatch and label isolation
 remain in the public project. Source-level anonymity cannot be guaranteed.
 The investigator directed the research. AI systems assisted with development,
@@ -153,6 +153,8 @@ def files():
 
 
 def without_brand(name, data):
+    if name in ("layout.tex", "article.html"):
+        data = data.replace(b"Adam Lin", b"Anonymous author")
     if name in ("pyproject.toml", "uv.lock"):
         data = data.replace(b"fluoroscope-review-decision", b"fm-review-decision")
     elif name == "article.html":
@@ -163,7 +165,8 @@ def without_brand(name, data):
         (".tex", ".md", ".bib")
     ):
         if re.search(
-            rb"(?i)(fluoroscope|adamlin1009|/(?:Users|home|var/folders)/|[a-z]:\\Users\\)", data
+            rb"(?i)(fluoroscope|adamlin1009|adam[\s~]+lin\b|/(?:Users|home|var/folders)/|[a-z]:\\Users\\)",
+            data,
         ):
             raise ValueError("Check attribution or local path in " + name)
     return data

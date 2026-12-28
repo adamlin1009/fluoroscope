@@ -1,5 +1,7 @@
 # When should language models distrust their own consensus?
 
+**Adam Lin** · [Review or Resample?](../../README.md) · Study 2
+
 [Manuscript and appendix](../review_or_resample/report/paper.pdf) · [Assessment](assessment.md) · [Rate curves](../review_or_resample/report/value_or_risk.csv) · [Independent checks](../review_or_resample/publication/review.md) · [Rebuild](../review_or_resample/publication/README.md)
 
 [Preregistration](preregistration.md) · [Theory and proof](theory.md) · [Development fit](development.md) · [Validation plan](estimands.md) · [Shared acquisition](../review_or_resample/README.md)

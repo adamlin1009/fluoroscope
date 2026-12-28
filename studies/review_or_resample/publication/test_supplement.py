@@ -37,3 +37,15 @@ def test_identity_removal():
     assert without_brand("paper.tex", b"No name") == b"No name"
     with pytest.raises(ValueError):
         without_brand("paper.tex", b"Accidental path /home/name")
+
+
+def test_author_credit_is_public_only():
+    templates = Path(__file__).parent
+    for path in (templates / "tex/layout.tex", templates / "article.html"):
+        public = path.read_bytes()
+        assert b"Adam Lin" in public
+        blinded = without_brand(path.name, public)
+        assert b"Anonymous author" in blinded
+        assert b"Adam Lin" not in blinded
+    with pytest.raises(ValueError):
+        without_brand("elsewhere.tex", b"Adam~Lin")

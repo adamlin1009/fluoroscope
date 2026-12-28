@@ -1,5 +1,7 @@
 # When drafts disagree, who gets the next three calls?
 
+**Adam Lin** · [Review or Resample?](../../README.md) · Study 1
+
 [Manuscript and appendix](report/paper.pdf) · [Assessment](assessment.md) · [Offline article](report/index.html) · [Tables](report/tables.zip) · [Rebuild](publication/README.md) · [Review and limitations](publication/review.md)
 
 [Preregistration](preregistration.md) · [Log](log.md) · [Study 2](../review_value/README.md) · [Content lock](manifests/commitment.json) · [Reviewer objections](protocol/review.md) · [Transfer tool](publication/external.md)

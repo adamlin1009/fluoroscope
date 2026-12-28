@@ -1,6 +1,8 @@
 # Review or Resample?
 ### When should language models distrust their own consensus?
 
+**Adam Lin** · Independent research · December 2026
+
 [**Manuscript and appendix**](studies/review_or_resample/report/paper.pdf) · [Interactive article](#interactive-article) · [Figures](studies/review_or_resample/report/figures/) · [Tables](studies/review_or_resample/report/tables.zip) · [Reproduction](#reproduction) · [Research archive](docs/research/archive/README.md)
 
 Three answers from one language model split 2–1. Should the next three calls go to the same model, to reviewers who see its drafts, or to those reviewers answering independently?
@@ -54,8 +56,8 @@ After cloning or extracting the [v1.0.0 archive](https://github.com/adamlin1009/
 
 ## Citation
 
-Adam Lin (2026). *Review or Resample?* Version 1.0.0. [Citation metadata](CITATION.cff)
+Adam Lin (2026). [*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](studies/review_or_resample/report/paper.pdf). Independent research manuscript.
 
-[*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](studies/review_or_resample/report/paper.pdf) is an independent manuscript. Appendix I documents AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
+The [citation file](CITATION.cff) identifies the manuscript and the v1.0.0 research software. Appendix I documents AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
 
 [Earlier and supplementary investigations](docs/research/archive/README.md) · [Negative results](docs/research/negative-results.md) · [Research log](docs/research/log.md)
