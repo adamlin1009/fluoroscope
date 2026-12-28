@@ -143,6 +143,8 @@ def old(task):
         split_negative=int((per < 0).sum()),
         split_operational=len(w),
         split_operational_delta_W=float(w.mean()),
+        split_abs_1_in_18=int(np.sum(abs(gap[split, W]) == 3)),
+        split_abs_2_in_18=int(np.sum(abs(gap[split, W]) == 6)),
         split_delta_W_second_moment=float(w @ w / len(w)),
         split_delta_yes_second_moment=float(yes @ yes / len(yes)),
         split_delta_U=float(gap[split, U].mean() / TOTAL),
