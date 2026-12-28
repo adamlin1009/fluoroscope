@@ -1,0 +1,11 @@
+task,roster,inputs,known,unknown,truth_signed,best_order,worst_order,labels_changed,union_handoffs
+strategyqa,development,1603,-11,28,-25,9,16,490,622
+mmlu,development,1534,-32,13,-41,0,0,594,1157
+gsm8k,turnover,1319,2,0,2,0,0,38,59
+svamp,turnover,700,-2,0,-2,0,0,26,36
+gqa,turnover,2000,36,8,33,0,0,545,1424
+jigsaw,turnover,1500,-128,4,-132,0,0,332,507
+gsm8k,composition,1319,-8,0,-8,0,0,211,250
+svamp,composition,700,-5,0,-5,0,0,32,46
+gqa,composition,2000,57,11,48,0,0,673,1396
+jigsaw,composition,1500,-167,5,-172,0,0,504,690

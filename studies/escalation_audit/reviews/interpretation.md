@@ -1,0 +1,12 @@
+# EA1 · Adversarial decision review
+
+28 December 2026 UTC. Roundtable `ecb509a9b`. The [design review](design.md) and this one directed follow-up used summary-only independent answers. No discussion, model failure, raw examples or private transcripts. The second packet described the original pilot, transfer SDs, hazards, partial bounds, sign experiment, assumed costs and possible counterarguments. It asked whether to invest in a shadow study and what could falsify the case. It preceded the completion experiment. These comments are advice from AI reviewers. They are neither independent empirical replications nor human peer review.
+
+| Reviewer | Strongest objection | Response |
+|---|---|---|
+| Claude Fable, Max | Partial verification already covers much of the application. A real operator would have to forbid six-role shadowing while having very high traffic. | [Diagnostic-testing precedents](literature.md) confirm the competition. No such deployment has been demonstrated. No one was contacted. |
+| Gemini Carbon, High | Target 10% audits at discordant releases and replace 10% of handoff labels with panel majorities. Which result survives? | [New analysis](../supplement.md). The GQA completion interval survived the proposed anchoring perturbation, and the finite-batch sign already needed zero conflict labels. The weighted 10% sample is too noisy to recommend. |
+| Neon, XHigh | A general partial-monitoring theorem might recover the sample limit or variance frontier. | [Theory review](literature.md) and [completion review](extension_prior.md). Span, implicit observation weighting, calibration by disagreement and lower-bound techniques have close predecessors. No exact match found for the explicit panel limits. Priority remains uncertain. |
+| Codex 6.3 Astra, Max | Pairing the two endpoints on half the groups at equal model calls more than halved the fitted SD on each primary task. | Verified in [independent calculations](validation.md). Pairing only half the inputs is a flexible offline option. It leaves half of service requests to be handled separately. |
+
+**Disposition.** All four preferred a narrow methods or negative-result study to a new large deployment trial. They disagreed on emphasis and how much operator evidence would change the decision. The post-result tests answer some statistical objections, but cannot establish that an operator needs this protocol or that roles and trusted labels survive a change of service. Conditional designs remain unlaunched.

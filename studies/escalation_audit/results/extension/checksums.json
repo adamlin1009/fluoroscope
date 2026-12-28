@@ -1,0 +1,13 @@
+{
+  "config": "f630bcd9ed771ee0c54ef56ea92aa4bf4a5557cb8fb5952b11b67efb39daccf9",
+  "tables": {
+    "anchoring": "53398e9b3d07bd7f020277b533bc8b97d60ad0d52d42768a18bf9a6bd6c28370",
+    "centering": "9dbea541a69fea4d4f7cbd34e732ec54097a8b67abdbca4fdca3e51cff1dba8a",
+    "certify": "5d81e30f23636058e512c1d5c8efb9ae074b37476d7583fe692a0ad5407cc26e",
+    "cluster_null": "3ba832ff503ef6ce9170202874055b97bf9c6cc1205e7aff63591463f07d9d06",
+    "completion": "5ce1266d8eaf19237e7677a17b31dce9b42e725c33774d4da4d7cc489ccf811e",
+    "exposure": "2687db8b50d6aa535adaba55f5ff60ee83669080e5b5e46387fb9bce079b0b99",
+    "group_sign": "9c88da58218a02da84d7077dad492cc4254d6572a43c37b8f79749823ea5f4ad",
+    "precision": "eeeef6f29bd5f7acdc2d2fbf99080dd1e78e6059ad8fb3726e5b4a3ed5f66740"
+  }
+}
