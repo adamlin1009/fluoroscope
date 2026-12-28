@@ -1,0 +1,11 @@
+task,writer,affected_banks,incomplete,max_free_cells,local_worlds_visited
+tabfact,qwen,17,167,3,54
+tabfact,olmo,108,809,3,260
+boolq,qwen,13,141,5,90
+boolq,olmo,113,834,5,336
+semtab,qwen,1,4,1,2
+semtab,olmo,14,100,2,34
+scitail,qwen,11,119,5,82
+scitail,olmo,70,499,2,162
+ruletaker,qwen,46,422,5,206
+ruletaker,olmo,144,1105,3,348

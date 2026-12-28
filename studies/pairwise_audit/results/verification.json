@@ -1,0 +1,89 @@
+{
+  "cost_checks": 960,
+  "csv_sha256": {
+    "alignment.csv": "b2c775f52bdab3407c93ed2c5abdc4b5a17f75d96934a0263f8648590b85c580",
+    "annotation.csv": "0a52b7df5250c353863e59d4b781b09cfc1918aa6a8c6a8803b6a42bea56923c",
+    "blind_mix.csv": "ffa72e020e6683f943c5d98814485f7181f255b6b3753f7572f3fe468fd9b256",
+    "case_mix.csv": "6d631abf157c886df6c73046d0c42ae5b8fbd8f076850f5aca5aac8938f98183",
+    "completions.csv": "d3cbdbb9453fc13b4d44e591ac5bfd278688d966ad12cdb2bb365875812b32e5",
+    "contrasts.csv": "6fc25d16ae1d8128e91157073d234e76fde0641e1893234e6905f57bd4709b64",
+    "controls.csv": "60329d97008d6f06e8b48a56392c7fe258521b9d89aed29a40934fa8a1289cbf",
+    "cost_projection.csv": "70f35b0414fae4077280d831bb6c29306eba707a8d2080233a161f2367295f10",
+    "costs.csv": "732bf089d1bc8bbe49a746f55f7fd39e1b418c4290e30cbfedcde5e81aeb6a03",
+    "counts.csv": "f9261b645c98e22ca976c7e5f19be2f804142aa4c189f4cc0934a1a4d11bc38c",
+    "envelopes.csv": "36767d21fe7e5685fca432fc18ac6fa568750295a4786c1fff3cf8d1723dc9f4",
+    "exposure.csv": "9e12a90053b381d350f6472db0072df4564f5e97016482225a2123ab631aaded",
+    "fill_census.csv": "ba1880f02a0744efa65cb1fe20bbec615f569f44a13f572eb7e402699eb52baf",
+    "fourth_reader.csv": "15bcc3fbdbc608b799495fb809c429ce4122313d7acde30291cb92cc6fc7a550",
+    "heterogeneity.csv": "00713ef5663831d63a0d28a736a5bdb31af2a024fe64fab0660b289c0739ed8b",
+    "historical_units.csv": "4a0bf65cc72d94f60a1294f714464ea7b2ec244c5a4c81c36320e83e1f9fe6e7",
+    "history.csv": "1aeaaf7c52572b41ef1e46cace30c3bb2b599453f0693848b247e0894a90a2ff",
+    "label_stress.csv": "141c9295dcdae8feb30a6965e2b801c93d58a7d32a579f7196b4c285b3d4b0aa",
+    "loss.csv": "c0d8d1986af8dd23d12323102dbd1a5c9c37e6a0f1aeb25b78d418fa86626f7f",
+    "loss_bands.csv": "749b707c59f91cebba5b1d6cb04e61d60442a9e59b104dd6a4463e7f8034e6a5",
+    "matching.csv": "14fbba00dfc25339c55085b74abc59b689c3bddabb424a7408e71f4c7055b843",
+    "movement.csv": "d79150e6a9ab8ca475177bdc8f31052f19c3a5448d4bf3ed6cad4c1049780509",
+    "noncopy_mix.csv": "95870ce43e5f9645a446bacac6bae211fe171396d0f10c4c3a745caf792285d4",
+    "planning_inputs.csv": "e56cbf82c6b8a485895272e6f80a5e3d19216fc196c4a9d5206e4f983fae7db4",
+    "policies.csv": "612859522a24b7fc4238a0de32dcb284c1b5aabeb54aa690f9ed7b76b3b05a9e",
+    "power.csv": "1fddca60afb32a592599ef4b78a42f5de4d1f31ae6d23fe63a09a6b09d270a18",
+    "recovery.csv": "022ff5895a90817200e03da0c9a83fb28ef4636f5bf7a3d952026b50a930755f",
+    "regret.csv": "9faba24d4d8db2b713cd9e9ceab27c0decbf233ed449e7762f2abfa8b1bba56f",
+    "schedule.csv": "378dc5ac1aa7862234403bf16b8055b723d380752138a3fd8533426d13f26264",
+    "strata.csv": "cf62d53e4ec361a6e77774e99c3d30852d3c8a572b095c778130932133111ad7",
+    "support.csv": "0abe3d45d4a626dcd61a0ccfd7a8e6088ab058985fb1920351f750a116ce996d",
+    "width_sensitivity.csv": "4d0db7da888fe6f19f108dc97389c2377326fda2f6e47a087351b7602acc87b2",
+    "writer_regret.csv": "2d0ad0b6b272bda684f1552088970fd9ef1954a9b29d93eb819797f3b917ee87",
+    "writers.csv": "48019823ba695acbaac8fb8fdac3cf087fca58a250517a9068d413fe1996c9c2"
+  },
+  "finite": {
+    "binary": 512,
+    "binary_counts_by_gap_in_ninths": {
+      "-1": 72,
+      "-2": 36,
+      "0": 296,
+      "1": 72,
+      "2": 36
+    },
+    "binary_missed": 144,
+    "constant_row_tables": 5859,
+    "max_ternary_abs_counts_of_54": {
+      "correct": 15,
+      "coverage": 12,
+      "defer": 6,
+      "unsafe": 6,
+      "wrong": 15
+    },
+    "ternary": 19683,
+    "violations_if_binary_identity_misapplied": 11448
+  },
+  "input_receipts": {
+    "joined/decisions.jsonl": "ed93b76b454a0f12e2a49407eaae089ab10aa0ed1d7ba50ec3233019583726c0",
+    "population/links.json": "9df4717219b6586da7d59f1195bf854d5af2660946188920ad20fda6d3e54236",
+    "population/roster.jsonl": "f30fb0993adad29d5852d6ee3256fc278a47baa42686ec03c6c957ce2b62a818"
+  },
+  "raw_recount": {
+    "independent_bootstrap": {
+      "components": {
+        "boolq": 2000,
+        "ruletaker": 2000,
+        "scitail": 1222,
+        "semtab": 396,
+        "tabfact": 1999
+      },
+      "interval": [
+        -0.0006254783326469415,
+        0.0011823453097911567
+      ],
+      "reps": 10000,
+      "seed": 1731301,
+      "undefined": 0
+    },
+    "maximum_difference_below": 2e-11,
+    "observed_maximum_rounded_10_places": 0.0,
+    "point_checks": 11088,
+    "undefined_matches": 475
+  },
+  "reps": 10000,
+  "seed": 731301
+}
