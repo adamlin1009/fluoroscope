@@ -91,6 +91,11 @@ class Allocation:
             raise ValueError("budget too small")
 
 
+def budget_floor(x):
+    """Avoid losing a whole source to 3.0000000000000004 model calls."""
+    return int(np.floor(x + 1e-10))
+
+
 def allocations(bank, profiles):
     result = []
     for k, p in profiles.items():
@@ -98,15 +103,15 @@ def allocations(bank, profiles):
         if p.new != NEW:
             caps = {
                 "all": cap,
-                "three": min(cap, int(cap * 3 / p.resources()["calls"])),
+                "three": min(cap, budget_floor(cap * 3 / p.resources()["calls"])),
             }
         else:
             pilot = profiles["bridge"].resources()
             caps = {
                 "all": cap,
-                "three": int(cap * 3 / p.resources()["calls"]),
-                "pilot": int(cap * pilot["calls"] / p.resources()["calls"]),
-                "price": int(cap * pilot["price"] / p.resources()["price"]),
+                "three": budget_floor(cap * 3 / p.resources()["calls"]),
+                "pilot": budget_floor(cap * pilot["calls"] / p.resources()["calls"]),
+                "price": budget_floor(cap * pilot["price"] / p.resources()["price"]),
             }
         seen = {}
         for tag, n in caps.items():

@@ -43,7 +43,7 @@ def sign_ci(signs, method):
     q = (1.0, 1.0) if method == "eight" else cp(m, n, 0.001)
     prop = cp(k, m, 0.05 if method == "eight" else 0.049)
     scale = SCALES[method]
-    bounds = scale * np.outer(q, 2 * np.array(prop) - 1)
+    bounds = np.clip(scale * np.outer(q, 2 * np.array(prop) - 1), -1, 1)
     return (
         scale * z.mean(),
         max(-1.0, float(bounds.min())),

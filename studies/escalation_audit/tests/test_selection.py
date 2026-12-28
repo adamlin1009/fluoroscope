@@ -257,3 +257,18 @@ def test_exact_decision_boundaries():
             idx = 0 if lo > 0 else 1 if hi < 0 else 2
             prob[idx] += binom.pmf(k, n, p[0]) * binom.pmf(j, n - k, p[2] / (1 - p[0]))
     np.testing.assert_allclose(prob, exact_operating(n, 0.2, 0.5, "lean"), atol=1e-12)
+
+
+def test_rounding_and_rare_intervals():
+    from studies.escalation_audit.randomization import allocations, budget_floor
+
+    assert budget_floor(1319 * 3 / 3.0000000000000004) == 1319
+    b = universe(2)
+    z = all_profiles(b, config())
+    for budget in allocations(b, z):
+        if "three" in budget.tags and z[budget.name].resources()["calls"] <= 3 + 1e-10:
+            assert budget.ns.sum() == b.g
+    for kind in ("lean", "eight", "sparse8", "paired"):
+        for s in (-1, 1):
+            _, lo, hi = sign_ci([s] * 100, kind)
+            assert -1 <= lo <= hi <= 1
