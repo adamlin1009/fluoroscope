@@ -1,0 +1,11 @@
+{
+  "config": "f630bcd9ed771ee0c54ef56ea92aa4bf4a5557cb8fb5952b11b67efb39daccf9",
+  "tables": {
+    "certificates": "bebe53b55053c74bca4ab9988a0058149d9e562aa6a2740a12dc030eadb05b2d",
+    "contributions": "554f010da4cf085057eb2cb06d302a0d864bc4ee008b009c3ccc31c7056d7ebb",
+    "safety": "2fd793379f394d0301577384715b76eeab1e13487862f9f0273a5a3aeb6abd0d",
+    "veto": "27cee6a8535c7483f98bb5caba4459610eb1428a7512370a0fa98cfa33c9c653",
+    "veto_sign": "0fd6d5e5aec8611be61d3e28904e893bdfdabb31f2a049b280768ed12727991e",
+    "veto_upper": "d224001c9bc9e2fe7b6a0a7d383c174c0e55f3197315768a744ae5e4dcc7dea1"
+  }
+}
