@@ -1,0 +1,77 @@
+name: Publish Review or Resample v1.0.2
+on:
+  push:
+    branches: ['release/v1.0.2']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'adamlin1009/review-or-resample' && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      target: '194e20f8e66b403d095f00aec2fcc8a0f96b17d6'
+    steps:
+      - name: Package the verified public report
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch -q --depth=1 --no-tags https://github.com/adamlin1009/review-or-resample.git "$target"
+          test "$(git rev-parse FETCH_HEAD)" = "$target"
+          set -euo pipefail
+          export TZ=UTC
+          stage=$(mktemp -d)
+          mkdir "$stage/report"
+          git archive --format=tar "$target:studies/review_or_resample/report" | tar -xf - -C "$stage/report"
+          cd "$stage"
+          test "$(find report -type f | wc -l)" -eq 30
+          echo "4d3901cceba55c8b3c3337fea665ead9f44ecba828509cecabe41a30af6ce995  report/SHA256SUMS" | shasum -a 256 -c -
+          (
+            cd report
+            shasum -a 256 -c SHA256SUMS
+            find . -type f -exec touch -t 202612282034.28 {} +
+            find . -type f | LC_ALL=C sort | zip -q -X ../review-or-resample-v1.0.2-report.zip -@
+          )
+          cp report/source.zip manuscript-source.zip
+          cp report/paper.pdf report/tables.zip .
+          shasum -a 256 manuscript-source.zip paper.pdf review-or-resample-v1.0.2-report.zip tables.zip > SHA256SUMS
+          shasum -a 256 -c SHA256SUMS
+          unzip -tq review-or-resample-v1.0.2-report.zip
+          cat > notes.md <<'NOTES'
+          **Adam Lin** · *When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*
+          
+          [Manuscript](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/studies/review_or_resample/report/paper.pdf) · [Reproduction](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/studies/review_or_resample/publication/README.md) · [Citation](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/CITATION.cff) · [Correction notes](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/docs/research/closeout.md#manuscript-corrections)
+          
+          **The estimates, figures, preregistrations and conclusions are unchanged.** No new model calls were made.
+          
+          - Corrected the discussion of the Llama results in prior work. Fresh answers were weaker on their own, yet a selector did better when it could choose a fresh answer instead of a revision.
+          - Clarified how the two sides of every valid binary split contribute to the agreement analysis and which rates count all inputs.
+          - Stated both bounds of the review allocation rule and how the parser counts bytes. Clarified missing votes, the cross-writer criterion and transfer comparisons.
+          
+          For the offline article, extract `review-or-resample-v1.0.2-report.zip` and open `index.html`. The PDF, tables and manuscript sources are also available separately. `SHA256SUMS` covers all four downloads.
+          
+          This independent, AI-assisted manuscript has had no external peer review or independent human validation.
+          NOTES
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+      - name: Publish the five release assets and verify the downloads
+        shell: bash
+        env:
+          repo: 'adamlin1009/review-or-resample'
+          GH_TOKEN: ${{ github.token }}
+          directory: ${{ steps.package.outputs.stage }}
+        run: |
+          cd "$directory"
+          set -euo pipefail
+          test "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" = "$target"
+          test "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" = v1.0.1
+          test "$(gh api "repos/$repo/git/matching-refs/tags/v1.0.2" --jq length)" = 0
+          gh release create v1.0.2 -R "$repo" --target "$target" --title 'Review or Resample? v1.0.2' --latest --notes-file notes.md manuscript-source.zip paper.pdf review-or-resample-v1.0.2-report.zip tables.zip SHA256SUMS
+          test "$(gh api "repos/$repo/git/ref/tags/v1.0.2" --jq .object.sha)" = "$target"
+          gh release download v1.0.2 -R "$repo" -D downloaded
+          cmp SHA256SUMS downloaded/SHA256SUMS
+          (cd downloaded && shasum -a 256 -c SHA256SUMS)
+          test "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" = v1.0.2
