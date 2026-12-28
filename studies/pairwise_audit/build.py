@@ -30,7 +30,8 @@ from .estimates import (
     write_json,
     write_tables,
 )
-from .reviews import direct, validate_limits
+from .reviews import direct, disjoint, validate_limits
+from . import repeat
 from .verify import compare
 from .work import ledgers
 
@@ -151,11 +152,13 @@ def build(folder, tick):
     reports.update(decision.analyze(draws, reports["costs"]))
     reports.update(supplement.extras(banks, links, draws, reports["costs"]))
     reports.update(challenge.run(archive, banks, links, data, draws))
+    reports.update(repeat.analyze(banks, links))
     write_tables(folder, reports)
     tick("costs_and_challenges")
     del data, draws, banks, archive
     direct.self_test()
     details["raw_recount"] = compare(reports, direct.run())
+    details["disjoint_point_checks"] = disjoint.verify(reports)
     tick("independent_recount")
     validate_limits.compare(folder, validate_limits.calculate())
     tick("exact_integer_audit")

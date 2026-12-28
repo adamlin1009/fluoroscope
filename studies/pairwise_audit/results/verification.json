@@ -11,6 +11,9 @@
     "cost_projection.csv": "70f35b0414fae4077280d831bb6c29306eba707a8d2080233a161f2367295f10",
     "costs.csv": "732bf089d1bc8bbe49a746f55f7fd39e1b418c4290e30cbfedcde5e81aeb6a03",
     "counts.csv": "f9261b645c98e22ca976c7e5f19be2f804142aa4c189f4cc0934a1a4d11bc38c",
+    "disjoint.csv": "44d64483a77fbcbf637f33f3afe2d5a8fbe288b94abd168b7e821d6ef844311a",
+    "disjoint_stability.csv": "b7f0a4a76583a7e098a6ae0894ac424d0072feef206ffbe5780914248107137f",
+    "disjoint_support.csv": "dd18a1b6174a11d43e3856bdeab69f1042e538b8f9d238de4ee9c98c5060a8f6",
     "envelopes.csv": "36767d21fe7e5685fca432fc18ac6fa568750295a4786c1fff3cf8d1723dc9f4",
     "exposure.csv": "9e12a90053b381d350f6472db0072df4564f5e97016482225a2123ab631aaded",
     "fill_census.csv": "ba1880f02a0744efa65cb1fe20bbec615f569f44a13f572eb7e402699eb52baf",
@@ -36,6 +39,7 @@
     "writer_regret.csv": "2d0ad0b6b272bda684f1552088970fd9ef1954a9b29d93eb819797f3b917ee87",
     "writers.csv": "48019823ba695acbaac8fb8fdac3cf087fca58a250517a9068d413fe1996c9c2"
   },
+  "disjoint_point_checks": 2160,
   "finite": {
     "binary": 512,
     "binary_counts_by_gap_in_ninths": {
