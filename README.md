@@ -1,9 +1,9 @@
 # Review or Resample?
 ### When should language models distrust their own consensus?
 
-**Adam Lin** · Independent research · December 2026
+[**Adam Lin**](https://adaml.in/) · Independent research · December 2026
 
-[**Manuscript and appendix**](studies/review_or_resample/report/paper.pdf) · [Interactive article](#interactive-article) · [Figures](studies/review_or_resample/report/figures/) · [Tables](studies/review_or_resample/report/tables.zip) · [Reproduction](#reproduction) · [Research archive](docs/research/archive/README.md)
+[**Paper**](https://adamlin1009.github.io/review-or-resample/paper.pdf) · [**Interactive article**](https://adamlin1009.github.io/review-or-resample/) · [Code](#repository-map) · [Results](#principal-findings) · [Reproduction](#reproduction) · [Citation](#citation)
 
 Three answers from one language model split 2–1. Should the next three calls go to the same model, to reviewers who see its drafts, or to those reviewers answering independently?
 
@@ -34,6 +34,19 @@ Compared with independent answers, review yielded **0.68 more wrong answers** (0
 
 [Action preregistration](studies/review_or_resample/preregistration.md) · [Allocation preregistration](studies/review_value/preregistration.md) · [Compute accounting](studies/review_or_resample/costs.md) · [Final decision](docs/research/closeout.md)
 
+## Repository map
+
+| Question | Where to look |
+|---|---|
+| Who should get three more calls after a split? | [Study 1](studies/review_or_resample/) · [Scoring and recount](studies/review_or_resample/recount.py) |
+| Which questions should get a second opinion? | [Study 2](studies/review_value/) · [Routing audit](studies/review_value/audit_routing.py) |
+| Where does a reported number come from? | [Figures](studies/review_or_resample/report/figures/) · [Tables](https://adamlin1009.github.io/review-or-resample/tables.zip) · [Estimate ledger](studies/review_or_resample/report/reported_numbers.csv) · [Analysis code](studies/review_or_resample/publication/) |
+| What else was tried? | [Research archive](docs/research/archive/README.md) · [Negative results](docs/research/negative-results.md) · [Research log](docs/research/log.md) |
+
+## Research contributions
+
+Adam Lin set the research questions, directed the experiments and introduced Roundtable to challenge design choices and interpretations. In an [earlier exploratory study](docs/research/roles/README.md), a control prompted by those critiques exposed a comprehension failure that limited what could be claimed about preference tracking. [Appendix I](https://adamlin1009.github.io/review-or-resample/paper.pdf#page=28) describes AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
+
 ## Reproduction
 
 These commands reproduce [v1.0.1](https://github.com/adamlin1009/review-or-resample/releases/tag/v1.0.1), which [corrects the description of the reader prompts](docs/research/closeout.md#reader-prompt-correction) without changing the results.
@@ -52,7 +65,7 @@ bash studies/review_or_resample/publication/reproduce.sh --png --out build/repor
 
 Public aggregates suffice for verification and rebuilding without model calls. Replaying generation, reference joins or source-level resampling requires private records. [Tests and build options](studies/review_or_resample/publication/README.md) · [Verification limits](studies/review_or_resample/publication/privacy.md)
 
-### Interactive article
+### Offline article
 
 Download and extract the [v1.0.1 report](https://github.com/adamlin1009/review-or-resample/releases/download/v1.0.1/review-or-resample-v1.0.1-report.zip), then open `index.html`. In a clone, open [`studies/review_or_resample/report/index.html`](studies/review_or_resample/report/index.html) or `build/report/index.html` after rebuilding. Keep the PDF and tables alongside the HTML.
 
@@ -60,6 +73,8 @@ Download and extract the [v1.0.1 report](https://github.com/adamlin1009/review-o
 
 Adam Lin (2026). [*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](https://github.com/adamlin1009/review-or-resample/blob/v1.0.1/studies/review_or_resample/report/paper.pdf). Independent research manuscript, version 1.0.1.
 
-The [citation file](CITATION.cff) identifies the corrected manuscript and accompanying research materials. Appendix I documents the author's role, Roundtable critiques and AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
+The [citation file](CITATION.cff) identifies the corrected manuscript and accompanying research materials.
 
-[Earlier and supplementary investigations](docs/research/archive/README.md) · [Negative results](docs/research/negative-results.md) · [Research log](docs/research/log.md)
+## Licensing
+
+Original software is available under the [MIT License](LICENSE). Adam Lin’s original manuscript, article text, figures and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [licensing and attribution](LICENSING.md) for the scope of each license and exclusions for data, supplied references and third-party material.
