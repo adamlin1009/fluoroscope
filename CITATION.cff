@@ -5,7 +5,7 @@ title: "Review or Resample?"
 authors:
   - family-names: Lin
     given-names: Adam
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-28
 repository-code: "https://github.com/adamlin1009/review-or-resample"
 preferred-citation:
@@ -15,8 +15,8 @@ preferred-citation:
     - family-names: Lin
       given-names: Adam
   year: 2026
-  url: "https://github.com/adamlin1009/review-or-resample/blob/v1.0.0/studies/review_or_resample/report/paper.pdf"
-  notes: "Independent research manuscript."
+  url: "https://github.com/adamlin1009/review-or-resample/blob/v1.0.1/studies/review_or_resample/report/paper.pdf"
+  notes: "Independent research manuscript, corrected version 1.0.1."
 abstract: >-
   An empirical study of cross-model review, additional sampling and independent
   judgment in language models. This release includes the manuscript, aggregate

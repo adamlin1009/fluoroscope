@@ -36,14 +36,14 @@ Compared with independent answers, review yielded **0.68 more wrong answers** (0
 
 ## Reproduction
 
-The commands below reproduce the tagged archive. The current manuscript [corrects the description of the prompts](docs/research/closeout.md#reader-prompt-correction) without changing the results.
+These commands reproduce [v1.0.1](https://github.com/adamlin1009/review-or-resample/releases/tag/v1.0.1), which [corrects the description of the reader prompts](docs/research/closeout.md#reader-prompt-correction) without changing the results.
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/) and [Tectonic](https://tectonic-typesetting.github.io/). The provenance check requires full Git history.
 
 ```sh
 git clone https://github.com/adamlin1009/review-or-resample.git
 cd review-or-resample
-git checkout v1.0.0
+git checkout v1.0.1
 python3 -m studies.review_or_resample.publication.provenance
 python3 -m studies.review_or_resample.publication.checks
 bash studies/review_or_resample/publication/reproduce.sh --png --out build/report
@@ -54,12 +54,12 @@ Public aggregates suffice for verification and rebuilding without model calls. R
 
 ### Interactive article
 
-After cloning or extracting the [v1.0.0 archive](https://github.com/adamlin1009/review-or-resample/archive/refs/tags/v1.0.0.zip), open [`studies/review_or_resample/report/index.html`](studies/review_or_resample/report/index.html) locally, or `build/report/index.html` after rebuilding. Keep the PDF and tables alongside the HTML.
+Download and extract the [v1.0.1 report](https://github.com/adamlin1009/review-or-resample/releases/download/v1.0.1/review-or-resample-v1.0.1-report.zip), then open `index.html`. In a clone, open [`studies/review_or_resample/report/index.html`](studies/review_or_resample/report/index.html) or `build/report/index.html` after rebuilding. Keep the PDF and tables alongside the HTML.
 
 ## Citation
 
-Adam Lin (2026). [*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](studies/review_or_resample/report/paper.pdf). Independent research manuscript.
+Adam Lin (2026). [*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](https://github.com/adamlin1009/review-or-resample/blob/v1.0.1/studies/review_or_resample/report/paper.pdf). Independent research manuscript, version 1.0.1.
 
-The [citation file](CITATION.cff) identifies the manuscript and the v1.0.0 research software. Appendix I documents AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
+The [citation file](CITATION.cff) identifies the corrected manuscript and accompanying research materials. Appendix I documents the author's role, Roundtable critiques and AI assistance with design, implementation, analysis, verification and writing. The work has no external peer review or independent human validation.
 
 [Earlier and supplementary investigations](docs/research/archive/README.md) · [Negative results](docs/research/negative-results.md) · [Research log](docs/research/log.md)

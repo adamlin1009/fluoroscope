@@ -24,9 +24,9 @@ Both registered decisions are complete. The same records can establish the measu
 
 ## Release boundary
 
-Version 1.0.0 identifies the research repository. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
+Use [v1.0.1](https://github.com/adamlin1009/review-or-resample/releases/tag/v1.0.1) for citation and reproduction. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
 
-The public name and repository URL changed at closeout. The release credits Adam Lin in the manuscript and article. The manuscript title, scientific text, results, figures and preregistrations are unchanged. The original Python package names, run identifiers, historical URLs and checksummed environments remain where required for replay. In particular, the [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files. The repository version is recorded in [CITATION.cff](../../CITATION.cff).
+The original v1.0.0 tag records the repository rename and Adam Lin’s byline. Version 1.0.1 corrects the prompt description and expands Appendix I. It preserves the title, results, figures, preregistrations and original run identifiers. The [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files, and the [pre-inference commitment](../../studies/review_or_resample/manifests/commitment.json) fixes the study’s Python metadata and lockfile. [CITATION.cff](../../CITATION.cff) records the research release version separately.
 
 ## Reader prompt correction
 

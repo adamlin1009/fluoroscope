@@ -135,7 +135,7 @@ def package(source, output):
         meta += (
             "\nSuggested primary category\ncs.CL (Computation and Language)\n"
             f"\nComments\n{pages} pages, 11 figures. Code and aggregate results at "
-            "https://github.com/adamlin1009/review-or-resample/tree/v1.0.0\n"
+            "https://github.com/adamlin1009/review-or-resample/tree/v1.0.1\n"
         )
         output.mkdir(exist_ok=True, parents=True)
         (output / bundle.name).write_bytes(bundle.read_bytes())
