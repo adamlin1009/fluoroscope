@@ -160,6 +160,42 @@ def public_checks(folder):
             abs(vals["disjoint"] + vals["one_half_difference_sq"] - vals["same"]) < 3e-12,
             "Disjoint product decomposition",
         )
+    for row in all_rows["mixture"]:
+        name = row["comparison"]
+        metric = row["metric"]
+
+        def value_of(rule, tag=row["writer"], metric=metric):
+            p = by_stage["all", tag, "natural", "split", rule]
+            return {
+                "errors_avoided": p["unsafe"],
+                "extra_correct": p["coverage"] - p["unsafe"],
+                "extra_coverage": p["coverage"],
+            }[metric]
+
+        coin = (value_of("distributed") + value_of("unaided")) / 2
+        require(abs(float(row["coin"]) - coin) < 3e-12, "Invalid mixed service")
+        sign = -1 if metric == "errors_avoided" else 1
+        if name != "all_common":
+            require(
+                abs(float(row["advantage"]) - sign * (coin - value_of(name))) < 4e-12,
+                "Invalid mixed service advantage",
+            )
+        elif metric != "extra_correct":
+            extreme = "minimum" if metric == "errors_avoided" else "maximum"
+            outcome = "unsafe" if metric == "errors_avoided" else "coverage"
+            endpoints = [
+                float(r[extreme])
+                for r in all_rows["schedule"]
+                if r["scope"] == "all"
+                and r["writer"] == "both"
+                and r["stage"] == "split"
+                and r["metric"] == outcome
+            ]
+            require(
+                len(endpoints) == 1
+                and abs(float(row["advantage"]) - sign * (coin - endpoints[0])) < 4e-12,
+                "Incorrect comparison with optimized assignments",
+            )
     checks = json.loads((folder / "verification.json").read_bytes())
     require(checks["finite"] == exact(), "Finite proof tests changed")
     for k, v in checks["csv_sha256"].items():

@@ -89,3 +89,31 @@ def test_label_free_bounds_combine_both_writers_first():
     assert estimates[2]["minimum"] == estimates[2]["maximum"] == 0
     with pytest.raises(ValueError):
         bounds(data[:-1])
+
+
+def test_a_reference_independent_signed_contribution_with_failures():
+    effect = audit.change(audit.aligned(((0, 0, 1), (0, 0, 1), (0, 1, None))))
+    assert effect["unanimous_yes"] == effect["unanimous_no"] == -1
+
+
+def test_no_unrealizable_pair_tables_accepted():
+    """Check even consistent row marginals cannot license a fictitious joint."""
+    groups = {}
+    for s in product(range(9), repeat=3):
+        h = tuple(s.count(i) for i in range(9))
+        u = tuple(sum(h[k : k + 3]) for k in (0, 3, 6))
+        v = tuple(sum(h[j::3]) for j in range(3))
+        groups.setdefault((u, v), set()).add(h)
+    checks = accepted = 0
+    for (a, b), ab in groups.items():
+        for (s, c), ac in groups.items():
+            if a != s:
+                continue
+            for key in product(ab, ac, groups[b, c]):
+                checks += 1
+                try:
+                    audit.reconstruct(key)
+                except ValueError:
+                    continue
+                accepted += 1
+    assert (checks, accepted) == (6102, 3654)

@@ -50,3 +50,23 @@ def test_only_one_split_cannot_fake_a_repeated_effect():
     b = Bank(d, np.repeat(d[:, None, :], 3, axis=1), np.zeros((1, 3), int), np.ones(1, int))
     assert np.any(b.gap)
     assert not np.any(moments(b))
+
+
+def test_exchangeability_alone_is_insufficient():
+    """A fresh fair latent sign per six-slot bank can mimic persistent source effects."""
+    cases = []
+    from itertools import combinations
+
+    for bit in (0, 1):
+        for pos in combinations(range(6), 2):
+            cases.append([1 - bit if j in pos else bit for j in range(6)])
+    d = np.array(cases)
+    b = Bank(
+        d, np.repeat(d[:, None, :], 3, axis=1), np.zeros((len(d), 3), int), np.ones(len(d), int)
+    )
+    rows = moments(b).mean(axis=0)[0]
+    p, mean, _, prod = rows[METRICS.index("yes"), :4]
+    assert p == pytest.approx(0.6)
+    assert mean == pytest.approx(0)
+    assert prod / p == pytest.approx(4 / 81)
+    assert rows[METRICS.index("cycle_yes"), 3] == 0

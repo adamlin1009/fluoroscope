@@ -31,11 +31,17 @@ def common_range(banks, links, draws, costs):
             issued = (c + e) == 3
             x = np.stack([e == 3, (e == 3) | (c == 3), (e > 1) & issued, ~issued], axis=2)
             a = a + b.average(x) / len(WRITERS)
-        # Bootstrap W under all 27 deterministic assignments with PA1's original component draws.
-        summary = averages(a[:, :, 0], links[task], rng, reps)
+        # Bootstrap W and U under the original component draws.
+        summary = averages(a[:, :, :2].reshape(len(a), -1), links[task], rng, reps).reshape(
+            reps + 1, 27, 2
+        )
         suite = suite + summary / len(PUBLIC)
         overall += a.mean(0) / len(PUBLIC)
-    values = (suite @ points.T) / pooled["split/n"][:, None]
+    by_draw = (
+        np.stack([suite[:, :, j] @ points.T for j in range(2)], axis=2)
+        / pooled["split/n"][:, None, None]
+    )
+    values = by_draw[:, :, 0]
     policies = points @ overall / pooled["split/n"][0]
     require(np.allclose(values[0], policies[:, 0]), "Incompatible weights")
     # Every difference is bounded at once by the range of the *centered* empirical process.
@@ -78,7 +84,7 @@ def common_range(banks, links, draws, costs):
                         regret=min(loss) + price - best,
                     )
                 )
-    return band, checks
+    return band, checks, mixture_check(by_draw, draws, costs)
 
 
 def labels(banks):
@@ -174,11 +180,94 @@ def alignment(draws):
 
 
 def extras(banks, links, draws, costs):
-    band, checks = common_range(banks, links, draws, costs)
+    band, checks, mix = common_range(banks, links, draws, costs)
     return dict(
         width_sensitivity=[band],
+        mixture=mix[0],
+        mixture_costs=mix[1],
         regret=checks,
         annotation=labels(banks),
         blind_mix=blind_lottery(draws),
         alignment=alignment(draws),
     )
+
+
+def mixture_check(vertices_by_draw, draws, costs):
+    """Post-result fair coin versus all fixed pair-uniform laws for automatic acceptance.
+
+    W and U columns in vertices_by_draw. Positive always favors the alternative.
+    An endpoint sup norm covers every mixture weight and referral price in [0,1].
+    """
+    gaps = []
+    summaries = []
+    actions = ("distributed", "unaided")
+    for writers in (WRITERS, *[(w,) for w in WRITERS]):
+        tag = writers[0] if len(writers) == 1 else "both"
+        p = pool(draws, PUBLIC, writers, False)
+        scale = p["split/n"][:, None]
+
+        def rates(name, p=p, scale=scale):
+            return p["split/" + name][:, [W, U]] / scale
+
+        def good(a):
+            return np.stack([-a[..., 0], a[..., 1] - a[..., 0], a[..., 1]], axis=-1)
+
+        proposals = np.stack([good(rates(a)) for a in actions], axis=1)
+        coin = proposals.mean(axis=1)
+        # For priced loss, the advantage equals (1-c)*errors_avoided + c*extra_correct.
+        comparisons = ["A", "B", "blind_random"]
+        if tag == "both":
+            comparisons.append("all_common")
+            extreme = good(vertices_by_draw)
+            err = extreme[1:] - extreme[0]
+            variations = [
+                np.max(abs(q[1:, None] - q[0] - err), axis=(1, 2))
+                for q in proposals.transpose(1, 0, 2)
+            ]
+            max_deviation = np.maximum.reduce(variations)
+        c = {
+            row["arm"]: row
+            for row in costs
+            if row["stage"] == "split_extra"
+            and row["scope"] == "all"
+            and row["format"] == "natural"
+            and row["writer"] == tag
+        }
+        for method in comparisons:
+            if method == "all_common":
+                values = coin[0] - extreme[0].max(0)
+                radius = np.quantile(max_deviation, 0.95)
+            else:
+                z = good(rates(method))
+                change = coin - z
+                values = change[0]
+            for i, stat in enumerate(("errors_avoided", "extra_correct", "extra_coverage")):
+                row = dict(
+                    writer=tag,
+                    comparison=method,
+                    metric=stat,
+                    coin=(-1 if i == 0 else 1) * coin[0, i],
+                    advantage=values[i],
+                    point_low=None,
+                    point_high=None,
+                    uniform_low=None,
+                    uniform_high=None,
+                )
+                if method == "all_common":
+                    row.update(uniform_low=values[i] - radius, uniform_high=values[i] + radius)
+                else:
+                    lo, hi = np.quantile(change[1:, i], [0.025, 0.975])
+                    row.update(point_low=lo, point_high=hi)
+                gaps.append(row)
+        for metric in ("requests", "calls", "tokens", "input", "output", "latency", "usd"):
+            summaries.append(
+                dict(
+                    writer=tag,
+                    metric=metric,
+                    coin=np.mean([c[k][metric] for k in actions]),
+                    A=c["A"][metric],
+                    B=c["B"][metric],
+                    blind_random=c["blind_random"][metric],
+                )
+            )
+    return gaps, summaries
