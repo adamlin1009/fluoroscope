@@ -1,0 +1,13 @@
+task,roster,rule,votes,valid,valid_mismatches,invalid_scored_correct,old_releases,old_inconsistent,old_changed,old_wrong_low,old_wrong_high,new_releases,new_inconsistent,new_changed,new_wrong_low,new_wrong_high
+strategyqa,development,locked,9618,9598,0,6,1100,0,0,195,195,1324,0,0,170,170
+mmlu,development,locked,9204,9198,0,0,560,0,0,166,166,775,0,0,125,125
+gsm8k,turnover,locked,7914,7907,12,0,1273,0,2,22,22,1285,0,2,24,24
+svamp,turnover,locked,4200,4194,0,0,672,0,0,14,14,682,0,0,12,12
+gqa,turnover,locked,12000,11994,4,0,718,1,1,131,132,971,3,3,163,166
+jigsaw,turnover,locked,9000,9000,174,0,1163,0,25,316,316,1151,0,17,172,172
+jigsaw,turnover,strict,9000,9000,0,0,1163,0,0,316,316,1151,0,0,172,172
+gsm8k,composition,locked,7914,7907,12,0,1241,0,2,21,21,1108,0,2,13,13
+svamp,composition,locked,4200,4194,0,0,663,0,0,13,13,677,0,0,8,8
+gqa,composition,locked,12000,11993,6,0,740,0,0,175,175,1130,3,3,222,225
+jigsaw,composition,locked,9000,9000,174,0,1029,0,25,303,303,1090,0,13,117,117
+jigsaw,composition,strict,9000,9000,0,0,1029,0,0,303,303,1090,0,0,117,117

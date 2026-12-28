@@ -1,0 +1,8 @@
+{
+  "config": "f630bcd9ed771ee0c54ef56ea92aa4bf4a5557cb8fb5952b11b67efb39daccf9",
+  "tables": {
+    "decisions": "d637374aae21508afc432b565f88179e02efeeec59b66a1284f16a902baf33c1",
+    "singleton": "31751060c616e46df7cedc3b0e7ff76e4fe0de6283b98883c89b3defef85bf57",
+    "witness": "6345fffa270d7156adc83e243569c930c29e62a6e78f2737babee5963dd9b0c2"
+  }
+}
