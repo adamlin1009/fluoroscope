@@ -1,0 +1,11 @@
+task,roster,inputs,activity,within_cap,nonzero,supports_shift,illustrative_screen,compatible
+strategyqa,development,1603,0.142302627019,False,0.094198378041,True,0.0,False
+mmlu,development,1534,0.306967984934,False,0.117992177314,True,0.0,False
+gsm8k,turnover,1319,0.013351865892,True,0.00606520091,False,1.0,False
+svamp,turnover,700,0.015079365079,True,0.008571428571,False,1.0,False
+gqa,turnover,2000,0.295055555556,False,0.0755,True,0.0,False
+jigsaw,turnover,1500,0.132555555556,False,0.094666666667,True,2e-11,False
+gsm8k,composition,1319,0.034369471822,True,0.01213040182,True,0.999999849989,True
+svamp,composition,700,0.019761904762,True,0.01,True,1.0,True
+gqa,composition,2000,0.295166666667,False,0.114,True,0.0,False
+jigsaw,composition,1500,0.158481481481,False,0.12,True,0.0,False

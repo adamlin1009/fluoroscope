@@ -1,0 +1,11 @@
+{
+  "config": "f630bcd9ed771ee0c54ef56ea92aa4bf4a5557cb8fb5952b11b67efb39daccf9",
+  "tables": {
+    "applicability": "7239f8c3dcf84a61afd2fc9248c8971b4beb9de46bfc04f0869fae2d7c6bcd03",
+    "envelope": "a8e57dc7c477790cbedd11e94663b578570228048b2271ee8501cf4a257bf104",
+    "recruitment": "933b1e2abb8bb01d2f85253a376ded28664c37d96e78615ef63330f4e5199ff9",
+    "screen": "91910a1751a012a4a6c853aaf78b43d395434a1d6be4faf15823083d17b50ded",
+    "spending": "cdae1e88159439e1bab9a7eb8a7857d418587a4114c13e080ecf6a1ae87e687c",
+    "unrestricted": "523d224d1804279f7a545ce4a2fefab87cf11cec4fe3eeef41e6e1d64f6c25cb"
+  }
+}
