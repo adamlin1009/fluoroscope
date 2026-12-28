@@ -38,13 +38,13 @@ bash studies/escalation_audit/rebuild.sh --package
 bash studies/escalation_audit/rebuild.sh --check
 ```
 
-The 10,000 pilot shuffles used seeds 731310 and 731311 respectively. For independent verification see [the pilot audit](reviews/recount.md), [scalar public recount](reviews/turnover.md), [mask and statistical checks](reviews/validation.md), [completion rerun](reviews/early_recount.md) and [fixed-batch checks](reviews/coin_referee.md). The two pilots and all other public analyses can be recomputed without the investigator bundle, except verification of the investigator's exact scripts and reports.
+The 10,000 pilot shuffles used seeds 731310 and 731311 respectively. For independent verification see [the pilot audit](reviews/recount.md), [scalar public recount](reviews/turnover.md), [mask and statistical checks](reviews/validation.md), [completion rerun](reviews/early_recount.md) and [fixed-batch checks](reviews/coin_referee.md). The [two-shared-voter control](shared.md) is an exploratory check added at close. Its two aggregate tables require the same four X1 files for row-level verification. The two pilots and all other public analyses can be recomputed without the investigator bundle, except verification of the investigator's exact scripts and reports.
 
 ## Audit trail
 
 * `2a43a5c` logged the known pilot and specified a threshold. `0b8749f` fixed assessment eligibility and role sets before download. `c50fb64` and `b7ff814` recorded pilot and mathematical checks. `d2ee661` fixed [the protocol](contest.md) and [numerical choices](frozen.json) before computing transfer effects.
 * `3d30981` preserves the initial replay. `9cadd79` fixes a one-group arithmetic loss in 41 secondary quota records and an interval endpoint at the support boundary. The fitted and paired headline rows were unaffected. [Numerical review](reviews/validation.md). Sizing was deterministic. Three assessment seed integers overlap development simulation integers. These replays use different populations and draws, but should not be represented as statistically independent studies.
-* `655a3e8` and the [research log](../../docs/research/log.md) distinguish subsequent analyses from that lock. `1589624`, `360725e`, `02016af`, `2aaf101` and `9f009c6` record the extensions, protection, conditional sizing, charts and final stress tests. The prospective design is an unexecuted proposal. No changes to PA1 or other completed protocols.
+* `655a3e8` and the [research log](../../docs/research/log.md) distinguish subsequent analyses from that lock. `1589624`, `360725e`, `02016af`, `2aaf101` and `9f009c6` record the extensions, protection, conditional sizing, charts and final stress tests. `72fb954` compares conditional completion with a stronger shared-pair control, with the same assignment lottery for all three methods. The prospective design is an unexecuted proposal. No changes to PA1 or other completed protocols.
 
 ## Provenance
 
