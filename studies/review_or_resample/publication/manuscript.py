@@ -81,7 +81,7 @@ def actions(e, path):
     for k, label in [
         ("writer3", "Keep original three"),
         ("review", "Review on split"),
-        ("sample6", "Sample six"),
+        ("sample6", "Six votes on split"),
         ("stop5", "Early stopping"),
         ("fresh_panel", "Unaided on split"),
         ("fresh_gemma", "Gemma on split"),
@@ -111,7 +111,7 @@ def actions(e, path):
     table(
         path,
         "actions",
-        r"Decisions per 1,000 inputs on five tasks. Correct, wrong and deferred use the full denominator. Acc.\ is percent correct among issued decisions. Work includes retries. The final four policies start from scratch.",
+        r"Decisions per 1,000 inputs on five tasks. Correct, wrong and deferred use the full denominator. Acc.\ is percent correct among issued decisions. Work includes retries. One shared draft uses one draw and three reviews. The last four rows use no advice.",
         ["Policy", "Correct", "Wrong", "Defer", "Acc.", "Calls", "Tokens", "USD/1k"],
         rows,
         "Calls and tokens are means per input. Estimates weight writers and tasks equally. The dollar scenario uses amortized measured inference time. Rounding can affect sums.",
@@ -502,11 +502,14 @@ def science(e, path):
         rows,
     )
     rows = []
+    layouts = {}
     for name, entry in sorted(e.raw["technical"]["work"].items()):
         job = entry["book"]
         charges = Counter()
         for data in entry["by_task"].values():
             charges.update(data)
+        if name in ("evaluation_olmo", "evaluation_qwen"):
+            layouts[name] = f"{charges['layout']:,} of {charges['chains']:,}"
         seconds = sum(job["elapsed"].values())
         total = sum(job["attempts"].values())
         if charges["calls"] != total:
@@ -531,6 +534,11 @@ def science(e, path):
         r"Acquisition work for the sealed blocks. Initial, retry and constrained calls count dispatched generations. Seconds include generation waves only. Throughput is attempts per wave second. The last column uses requested GPU and host rates.",
         ["Job", "Initial", "Retry", "Constrained", "Total", "Seconds", "Rate", "USD"],
         rows,
+        note=(
+            f"The layout rule recovered an existing verdict on {layouts['evaluation_olmo']} "
+            f"initial OLMo responses and {layouts['evaluation_qwen']} Qwen responses. "
+            "These counts include synthetic groups and exclude the instruction probes."
+        ),
         size="footnotesize",
     )
 

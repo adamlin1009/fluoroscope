@@ -17,7 +17,7 @@ Three answers from one language model split 2–1. Should the next three calls g
 | Independent answers minus resampling | +1.69 | +1.27 to +2.12 |
 | Draft review minus independent answers | −0.05 | −0.34 to +0.24 |
 
-Compared with independent answers, review yielded **0.68 more wrong answers** (0.39 to 0.97) and **0.63 fewer deferrals** (0.46 to 0.81) per 100 inputs. Drafts and instructions changed together. The results establish neither a benefit from draft visibility alone nor equivalence.
+Compared with independent answers, review yielded **0.68 more wrong answers** (0.39 to 0.97) and **0.63 fewer deferrals** (0.46 to 0.81) per 100 inputs. The [reader instructions were identical](docs/research/closeout.md#reader-prompt-correction). The advice heading, content and extra context arrived together. The interval allows a modest gain or loss.
 
 [![Review versus resampling across five tasks. The mean gain was 0.19 points for Qwen, with an interval crossing zero, and 3.10 for OLMo.](studies/review_or_resample/report/figures/panel.png)](studies/review_or_resample/report/figures/panel.pdf)
 
@@ -35,6 +35,8 @@ Compared with independent answers, review yielded **0.68 more wrong answers** (0
 [Action preregistration](studies/review_or_resample/preregistration.md) · [Allocation preregistration](studies/review_value/preregistration.md) · [Compute accounting](studies/review_or_resample/costs.md) · [Final decision](docs/research/closeout.md)
 
 ## Reproduction
+
+The commands below reproduce the tagged archive. The current manuscript [corrects the description of the prompts](docs/research/closeout.md#reader-prompt-correction) without changing the results.
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/) and [Tectonic](https://tectonic-typesetting.github.io/). The provenance check requires full Git history.
 

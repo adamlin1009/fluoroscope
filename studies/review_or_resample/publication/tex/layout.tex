@@ -2,7 +2,7 @@
 \usepackage[letterpaper,textwidth=6.05in,textheight=9.0in,top=1in,headheight=13pt,headsep=15pt,footskip=30pt]{geometry}
 \usepackage[tt=false]{libertine}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,xcolor,enumitem,caption}
-\usepackage{fancyhdr,sectsty,microtype}
+\usepackage{fancyhdr,microtype}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[unicode,colorlinks=true]{hyperref}
 \definecolor{ink}{HTML}{112E42}
@@ -10,14 +10,26 @@
 \definecolor{accent}{HTML}{006957}
 \definecolor{linkblue}{HTML}{174D75}
 \newcommand{\reportauthor}{Adam Lin}
+\title{When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review}
+\author{\reportauthor}
+\date{}
 \hypersetup{pdftitle={When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review},
  pdfauthor={\reportauthor},pdfsubject={Empirical study of language model review and self-sampling},
  pdfkeywords={review, self-consistency, routing, learning to defer},
  linkcolor=linkblue,citecolor=accent,urlcolor=linkblue,bookmarksopen=false}
 \urlstyle{same}
-\sectionfont{\large\sffamily\bfseries\color{ink}}
-\subsectionfont{\normalsize\sffamily\bfseries\color{ink}}
-\paragraphfont{\normalsize\bfseries\color{ink}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\sffamily\bfseries\color{ink}}}
+\makeatother
+\renewcommand{\bibfont}{\raggedright}
+\renewenvironment{abstract}
+  {\begin{center}\textbf{Abstract}\end{center}\vspace{-5pt}\begin{quote}\small}
+  {\end{quote}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 0.5pt minus 0.4pt}
 \setlength{\abovedisplayskip}{5pt}
@@ -53,7 +65,7 @@
 \newcommand{\art}[3][t]{\begin{figure}[#1]\centering
  \includegraphics[width=\linewidth]{figures/#2.pdf}
  \caption{#3}\label{fig:#2}\end{figure}}
-\newcommand{\makereporttitle}{
+\renewcommand{\maketitle}{
 \thispagestyle{plain}
 {\color{ink}\hrule height 1.4pt}
 \vspace{8pt}

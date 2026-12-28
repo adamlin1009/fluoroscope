@@ -65,6 +65,17 @@ This includes 300-dpi raster copies of the vector plots. Omit `--png` for vector
 
 Do not treat a hash match on summaries as independent verification of the labels. Private archives are required for exact replay, including the source-level draws. The [full execution record](../protocol/execution.md) explains the distinction between the frozen research run, freely reusable arithmetic and prospective work with new inputs. Do not use a new run to overwrite a missing or malformed response.
 
+## Preparing an arXiv upload
+
+Use the source bundle from this checkout, which includes the [reader prompt correction](../../../docs/research/closeout.md#reader-prompt-correction). From the repository root, with Python 3.12 and TeX Live 2025 (`xelatex`, `bibtex` and the Libertine fonts) on the path, choose an empty output directory.
+
+```bash
+python3 -m studies.review_or_resample.publication.arxiv \
+  studies/review_or_resample/report/source.zip artifacts/reviewer/arxiv-submission
+```
+
+The [packager](arxiv.py) builds the bibliography, makes the eleven figure paths explicit and compiles the extracted upload in a clean directory. Only `review-or-resample-arxiv.zip` goes to arXiv. Use `metadata.txt` for the form and compare the server proof with `preview.pdf`. The command makes no submission.
+
 ## Preparing a review copy
 
 After the report sources and aggregate receipts have been committed, build a separate ZIP for a reader who needs the numerical evidence and analysis code without project branding. Choose an unused local path outside the checkout. The command uses a full checkout with complete history for the receipt check.

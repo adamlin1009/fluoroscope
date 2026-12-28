@@ -153,6 +153,12 @@ def files():
 
 
 def without_brand(name, data):
+    if name == "repro.tex":
+        data = re.sub(
+            rb"\\href\{https://github\.com/adamlin1009/review-or-resample/[^{}]+\}\{([^{}]+)\}",
+            rb"\1",
+            data,
+        )
     if name in ("layout.tex", "article.html"):
         data = data.replace(b"Adam Lin", b"Anonymous author")
     if name in ("pyproject.toml", "uv.lock"):

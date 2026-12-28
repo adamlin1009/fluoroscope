@@ -14,16 +14,24 @@ In the [second registered comparison](../../studies/review_value/assessment.md),
 
 ## What remains unresolved
 
-- **Draft visibility.** Instructions changed along with the context. The aggregate interval permits a small gain or loss. [Exploratory verdict switches](../../studies/draft_visibility/findings.md) document offsetting changes without identifying a cause.
+- **Draft visibility.** Both prompts used the same instructions. Content, advice framing and context length varied together. The aggregate interval permits a small gain or loss. [Exploratory verdict switches](../../studies/draft_visibility/findings.md) document offsetting changes without identifying a cause.
 - **Transfer and cost.** The intervals describe variation across sources conditional on these recorded responses. They do not cover a new model population, a new generation run or a deployment workload. [Equal call budgets](../../studies/review_or_resample/costs.md) had different token and service costs.
 - **Reference quality.** Agreement uses benchmark labels. The blinded annotation materials are designs only. There was no independent human validation. The additional implementation checks and skeptical reviews were AI-assisted work within the project. See [Appendix I](../../studies/review_or_resample/report/paper.pdf#page=27) for responsibilities and access limits.
 
 ## Why stop
 
-Both registered decisions are complete. The same records can establish the measured contrasts but cannot separate draft visibility from instructions, supply independent judgments or establish generality across writers. The [pairwise](../../studies/pairwise_audit/assessment.md) and [escalation](../../studies/escalation_audit/README.md) audits retain their own stopping decisions. Their examples do not strengthen the primary claim. Proposals recorded earlier are historical. No further collection or analysis is scheduled.
+Both registered decisions are complete. The same records can establish the measured contrasts but cannot separate the content of the draft from its framing and length, supply independent judgments or establish generality across writers. The [pairwise](../../studies/pairwise_audit/assessment.md) and [escalation](../../studies/escalation_audit/README.md) audits retain their own stopping decisions. Their examples do not strengthen the primary claim. Proposals recorded earlier are historical. No further collection or analysis is scheduled.
 
 ## Release boundary
 
 Version 1.0.0 identifies the research repository. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
 
 The public name and repository URL changed at closeout. The release credits Adam Lin in the manuscript and article. The manuscript title, scientific text, results, figures and preregistrations are unchanged. The original Python package names, run identifiers, historical URLs and checksummed environments remain where required for replay. In particular, the [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files. The repository version is recorded in [CITATION.cff](../../CITATION.cff).
+
+## Reader prompt correction
+
+**28 December 2026 UTC · Manuscript preparation.** The [v1.0.0 archive](https://github.com/adamlin1009/review-or-resample/tree/v1.0.0) incorrectly describes the unaided readers as receiving different instructions in some summaries. That wording also appears in earlier exploratory notes about draft visibility and the blind reviewer control. This correction applies wherever those descriptions refer to the same generation bank.
+
+The [frozen prompt function](../../studies/drafts/prompts.py#L53-L59) uses the same reader instruction, task, evidence and output format for both conditions. The [evaluation worker](../../studies/review_or_resample/engine/slot_wire.py#L87-L91) inserts one block with the heading `Anonymous advice:` and the assigned draft only for the advised condition. The worker [bundled these files](../../studies/review_or_resample/engine/binding.py#L139-L146). Both digests match the [pre-inference commitment](../../studies/review_or_resample/manifests/commitment.json). A [regression test](../../studies/review_or_resample/publication/test_arxiv.py) checks both rendered messages for all three readers on invented input.
+
+The comparison estimates the change under the complete advice block. It cannot distinguish the influence of the verdict, rationale, heading or additional context. The separate instruction-order probe changed the writer prompt. This clarification affects no recorded response, numerical estimate, hypothesis or decision. The versioned archive remains available unchanged.

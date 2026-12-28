@@ -8,7 +8,7 @@ These summaries preserve the results and interpretation recorded at the time. Th
 
 [Read the paper and appendix](../../../studies/review_or_resample/report/paper.pdf) · [Interactive article](../../../studies/review_or_resample/report/index.html) · [Tables](../../../studies/review_or_resample/report/tables.zip) · [Methods and reproduction](../../../studies/review_or_resample/publication/README.md) · [Adversarial review](../../../studies/review_or_resample/publication/review.md)
 
-**If three drafts disagree, try asking the other models without showing them the drafts.** On 7,647 questions across five tasks, we compared drawing three more answers from the writer with sending one draft each to Llama, Gemma and Mistral. Review beat more sampling on average. We found no clear advantage over asking those three models to answer independently. Providing drafts and review instructions increased [wrong answers by 0.68 per 100 inputs](../../../studies/review_or_resample/assessment.md#what-changes-under-the-controls) and reduced deferrals.
+**If three drafts disagree, try asking the other models without showing them the drafts.** On 7,647 questions across five tasks, we compared drawing three more answers from the writer with sending one draft each to Llama, Gemma and Mistral. Review beat more sampling on average. We found no clear advantage over asking those three models to answer independently. Adding the anonymous draft block increased [wrong answers by 0.68 per 100 inputs](../../../studies/review_or_resample/assessment.md#what-changes-under-the-controls) and reduced deferrals.
 
 | Paired comparison | Change in correct decisions per 100 inputs | 95% source interval |
 |---|---:|---:|
@@ -33,7 +33,7 @@ bash studies/review_or_resample/publication/reproduce.sh --png
 
 ## Same explanation, opposite verdict
 
-The near-zero change in correct answers concealed frequent reversals. For every 100 cases where the writer’s drafts split 2–1, switching from independent answers to draft review [corrected 11.10 mistakes and spoiled 13.25 correct decisions](../../../studies/draft_visibility/findings.md) on average. Fewer deferrals offset much of the loss in correct answers. Both the instructions and the presence of drafts changed.
+The near-zero change in correct answers concealed frequent reversals. For every 100 cases where the writer’s drafts split 2–1, switching from independent answers to draft review [corrected 11.10 mistakes and spoiled 13.25 correct decisions](../../../studies/draft_visibility/findings.md) on average. Fewer deferrals offset much of the loss in correct answers. The [reader instructions stayed fixed](../closeout.md#reader-prompt-correction).
 
 An exploratory replay allowed a tighter comparison. Sometimes a writer produced the **same explanation word for word** twice, ending once in YES and once in NO. We held the question, reviewers, instructions and two other drafts fixed, then compared the recorded votes when only the final word of the third draft differed.
 
