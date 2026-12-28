@@ -31,7 +31,7 @@ from .estimates import (
     write_tables,
 )
 from .reviews import direct, disjoint, validate_limits
-from . import repeat
+from . import repeat, coassignment
 from .verify import compare
 from .work import ledgers
 
@@ -123,6 +123,43 @@ def public_checks(folder):
                     == bool(int(r["undefined"]) or r["estimate"] == ""),
                     "Undefined-draw convention",
                 )
+    weights = {x["resolved"]: x["remaining_width"] for x in all_rows["annotation"]}
+    for arm, actual in (
+        ("A", by_stage["all", "both", "natural", "split", "A"]["unsafe"]),
+        ("B", by_stage["all", "both", "natural", "split", "B"]["unsafe"]),
+        (
+            "A_minus_B",
+            by_stage["all", "both", "natural", "split", "A"]["unsafe"]
+            - by_stage["all", "both", "natural", "split", "B"]["unsafe"],
+        ),
+    ):
+        pool = [x for x in all_rows["coassignment"] if x["arm"] == arm]
+        require(
+            float(pool[0]["minimum"]) <= actual <= float(pool[0]["maximum"]),
+            "Observed risk outside unlabeled range",
+        )
+        require(float(pool[-1]["remaining_width"]) == 0, "Unresolved audit mass")
+        if arm == "A_minus_B":
+            require(
+                {x["resolved"]: x["remaining_width"] for x in pool} == weights,
+                "Adjudication leverage mismatch",
+            )
+    family = defaultdict(dict)
+    for row in all_rows["disjoint"]:
+        family[tuple(row[k] for k in ("scope", "writer", "subset", "metric"))][row["term"]] = value(
+            row["estimate"]
+        )
+    for vals in family.values():
+        if not np.isfinite(vals["disjoint"]):
+            continue
+        require(
+            abs(vals["disjoint"] * vals["double_split"] - vals["all_screens_product"]) < 3e-12,
+            "Disjoint product denominator",
+        )
+        require(
+            abs(vals["disjoint"] + vals["one_half_difference_sq"] - vals["same"]) < 3e-12,
+            "Disjoint product decomposition",
+        )
     checks = json.loads((folder / "verification.json").read_bytes())
     require(checks["finite"] == exact(), "Finite proof tests changed")
     for k, v in checks["csv_sha256"].items():
@@ -153,6 +190,7 @@ def build(folder, tick):
     reports.update(supplement.extras(banks, links, draws, reports["costs"]))
     reports.update(challenge.run(archive, banks, links, data, draws))
     reports.update(repeat.analyze(banks, links))
+    reports["coassignment"] = coassignment.audit(reports["annotation"])
     write_tables(folder, reports)
     tick("costs_and_challenges")
     del data, draws, banks, archive
