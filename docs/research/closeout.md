@@ -24,9 +24,17 @@ Both registered decisions are complete. The same records can establish the measu
 
 ## Release boundary
 
-Use [v1.0.1](https://github.com/adamlin1009/review-or-resample/releases/tag/v1.0.1) for citation and reproduction. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
+Use the [v1.0.2 manuscript](../../studies/review_or_resample/report/paper.pdf) and its [correction notes](#manuscript-corrections) for citation and reproduction. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
 
 The original v1.0.0 tag records the repository rename and Adam Lin’s byline. Version 1.0.1 corrects the prompt description and expands Appendix I. It preserves the title, results, figures, preregistrations and original run identifiers. The [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files, and the [pre-inference commitment](../../studies/review_or_resample/manifests/commitment.json) fixes the study’s Python metadata and lockfile. [CITATION.cff](../../CITATION.cff) records the research release version separately.
+
+## Manuscript corrections
+
+**28 December 2026 UTC · v1.0.2.** Section 2 and Appendix A distinguish the accuracy of a fresh answer from the performance of a policy that can choose it. For Llama in [Kashani Motlagh et al., Table 4](https://arxiv.org/pdf/2609.30087v1#page=9), fresh answers scored below revisions on their own. A selector choosing between the draft and a fresh answer outperformed the same selector choosing between the draft and a revision.
+
+Section 5 and the interactive article clarify how splits contribute to draft agreement. Every valid binary split contains both a correct and an incorrect draft. The majority contributes two drafts, and only pairs with both reader answers issued enter the agreement comparison. The article distinguishes rates per original input from rates per split.
+
+Appendix B bounds the inclusion probability between zero and one, as the [registered rule](../../studies/review_value/estimands.md) and [implementation](../../studies/review_value/evaluation/ranking.py) already did. Appendix C states how the [parser](../../studies/drafts/prompts.py) counts bytes. Further edits clarify missing votes, the cross-writer criterion, timing and transfer comparisons, and correct punctuation and references. The release preserves every estimate, figure, preregistration and decision. No new model calls were made.
 
 ## Reader prompt correction
 

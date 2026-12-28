@@ -7,16 +7,16 @@ For a question with reference $Y\in\{0,1\}$ a \emph{writer} samples six drafts i
 \end{equation}
 A missing vote defers that assignment even if the other two agree. We keep the denominator six. Incorrect and deferred mass sum with $R$ to one. \emph{Correct yield} counts correct decisions per original input. Comparing accuracy only among issued answers can obscure changes in coverage.
 
-\term{Decision 1. What should replace a split vote?}
-Both policies defer on invalid starts, stop on unanimous ones, and continue on a split. Compare review with drawing the other three writer responses and voting on all six ($S$, fair coin on a valid tie). Use the same three readers voting without advice ($B$) to separate two steps. Write $\langle\cdot\rangle$ for the average over all 20 starts, two writers within input, inputs within task and finally five equally weighted tasks. Our first registered difference, in percentage points, is
+\questionterm{Decision 1. What should replace a split vote?}
+Both policies defer on invalid starts, stop on unanimous ones, and continue on a split. We compare review with a majority vote over all six writer samples (correct mass $S$). Our control takes the majority of the three unaided readers (correct mass $B$). Each rule defers if any required vote is missing. A valid 3--3 tie gives $S=1/2$. Write $\langle\cdot\rangle$ for the average over all 20 starts, two writers within input, inputs within task and finally five equally weighted tasks. Our first registered difference, in percentage points, is
 \begin{equation}\label{eq:x}
  D_{\mathrm{calls}}=100\langle T(R-S)\rangle
  =100\langle T(R-B)\rangle+100\langle T(B-S)\rangle .
 \end{equation}
 Only valid splits contribute. The first term compares reading conditions. The second includes changes in model identity, decoding and aggregation. Equal numbers of initial requests can require different numbers of tokens and retries. Stopping as soon as three votes agree costs fewer calls. On complete banks its yield equals that of $S$ after averaging over starts and unused-slot orders (Appendix~\ref{app:proof}).
 
-\term{Decision 2. Which questions merit review?}
-Now fix the first three slots, including unanimous cases. A policy reviews a valid case with probability $a_i$ and otherwise keeps the writer verdict. It defers on invalid starts and sets $a_i=0$ there. Write $\Delta_i=R_i-W_i$ on valid triples. Within each task, each rule fills 10\% of valid triples in expectation, spreading residual mass uniformly at the cutoff. Let $h_i=a^{\mathrm{value}}_i-a^{\mathrm{risk}}_i$. Our second registered difference uses OLMo on the three new tasks $\mathcal N$. Denominators $n_c$ count \emph{all} inputs in task $c$.
+\questionterm{Decision 2. Which questions merit review?}
+Now fix the first three slots, including unanimous cases. A policy reviews a valid case with probability $a_i$ and otherwise keeps the writer verdict. It defers on invalid starts and sets $a_i=0$ there. Write $\Delta_i=R_i-W_i$ on valid triples. Within each task, each rule fills 10\% of valid triples in expectation, spreading residual mass uniformly at the cutoff. Let $h_i=a^{\mathrm{value}}_i-a^{\mathrm{risk}}_i$. Our second registered difference uses OLMo on the three new tasks $\mathcal N$. Each $n_c$ counts \emph{all} inputs in task~$c$.
 \begin{equation}\label{eq:v}
  D_{\mathrm{route}}=\frac{100}{3}\sum_{c\in\mathcal N}
  \frac{1}{n_c}\sum_{i\in c,\,\mathrm{valid}}h_i\Delta_i .

@@ -126,7 +126,7 @@ sup{font-size:.65em}
 <div class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 30"><path d="M0 5h17l8 10h15M0 15h40M0 25h17l8-10" stroke="#00705e" fill="none" stroke-width="2.4"/><circle cx="36" cy="15" r="4" fill="#112e42"/></svg>Review or Resample?</div>
 <nav aria-label="Contents"><a href="#calls">Three calls</a><a href="#route">Routing</a><a href="#controls">Controls</a><a href="#limits">Limits</a>{% if include_paper %}<a href="paper.pdf">Read the PDF ↗</a>{% endif %}</nav></div>
 <div class="hero"><div>
-<span class="eyebrow">Research report &nbsp; / &nbsp; December 2026</span>
+<span class="eyebrow">Research report &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; v1.0.2</span>
 <h1>When should language models distrust <em>their own consensus?</em></h1>
 <p class="byline">Adam Lin</p>
 <p class="dek">{{ copy.intro }}</p></div>
@@ -143,7 +143,7 @@ sup{font-size:.65em}
 <p>We sampled six drafts from each of Qwen and OLMo. Three isolated reviewers each saw every draft in a separate conversation with the original source. This gives us six possible ways to hand out any starting triple, one draft per reviewer. We average their outcomes exactly. No reader sees the other readers’ responses.</p>
 <figure><div class="chart" tabindex="0" aria-label="The two decision protocols">{{svg("design")}}</div><figcaption>Numbers denote samples, letters denote readers. The allocation rules on the right each select the highest ranked tenth of valid cases in expectation. They may select different questions.</figcaption></figure>
 <p class="explain">A correct decision earns one. A wrong answer and a deferral both earn zero. We count them separately because a system can get more right and also make more mistakes.</p>
-<p class="small">The estimates above use percentage points (pp) per original input. Brackets give paired 95% source bootstrap intervals. They describe variation across recorded sources at fixed task weights. Each question contributes once regardless of how many answers we collected.</p>
+<p class="small">The estimates above use percentage points (pp) per original input. Brackets give paired 95% source bootstrap intervals. They describe variation across recorded sources at fixed task weights. The first comparison gives equal weight to each writer and task. Within each task, questions contribute equally regardless of how many answers we collected.</p>
 <details id="example" class="example" hidden>
 <summary>Try the six assignments on an invented example</summary>
 <p>Suppose the correct answer is Yes and the three drafts say Yes, Yes and No. Each cell shows how one reader votes after seeing a particular draft. Change any vote by clicking it. A missing vote defers that assignment, even if its other two votes match.</p>
@@ -201,7 +201,7 @@ sup{font-size:.65em}
 {{ selector('b',[('new','New tasks'),('old','Original tasks'),('published','All five tasks')],[('olmo','OLMo'),('qwen','Qwen')],false,true) }}
 <div class="result" id="bsummary" aria-live="polite"></div>
 <div class="scroller" tabindex="0"><table aria-label="Routing results per 1,000 inputs"><thead><tr><th scope="col">Ranking</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Defer</th><th scope="col">USD / 1k</th><th scope="col">Gain over stopping (pp)</th></tr></thead><tbody id="btable"></tbody></table></div>
-<p class="small">All rankings refer the same expected fraction of valid triples. Ties share the remaining places uniformly. The gain column uses paired 95% intervals. The three outcome columns count decisions per 1,000 original inputs. Rounding can affect totals.</p>{{ loss('b') }}</div>
+<p class="small">All rankings refer the same expected fraction of valid triples. Cases above the cutoff receive review and those below it keep the writer’s answer. At the cutoff, tied cases share the remaining quota equally in expectation. The gain column uses paired 95% intervals. The three outcome columns count decisions per 1,000 original inputs. Rounding can affect totals.</p>{{ loss('b') }}</div>
 {{ graph('routing','The main transfer comparison is OLMo on the three new tasks at 10%. The other cells help separate changes in writer and task. The first two rows use fresh groups from the original tasks.') }}
 {{ graph('budgets','OLMo on new tasks. Points are the six tested capacities on a logarithmic axis. Shading shows the paired 95% interval for the value versus risk comparison. At full review both policies select everyone eligible by construction.') }}
 <h3>When every draft agrees</h3><p>{{copy.unanimity}}</p>
@@ -221,7 +221,7 @@ sup{font-size:.65em}
 <p>{{copy.verdict}}</p>
 <p>{{copy.limits}}</p>
 <details><summary>What was frozen, and what remains exploratory?</summary>
-<p>We committed the two protocols, scoring code, models, roster, predictor weights and decision rules before generating evaluation answers. We committed the routing forecast receipt before any reviewer ran. Both studies use one sealed acquisition. The assignment comparison and the allocation comparison were separate, and all other intervals are pointwise. The additional action-specificity check was specified during generation before the outcomes were seen.</p>
+<p>We committed the two protocols, scoring code, models, roster, predictor weights and decision rules before generating evaluation answers. We committed the routing forecast receipt before any reviewer ran. Both studies use one sealed acquisition. Review versus resampling and value versus risk were separate registered comparisons. Secondary intervals shown here are pointwise. The additional action-specificity check was specified during generation before the outcomes were seen.</p>
 <p>We resampled source groups together across arms and writers 10,000 times. The three edited questions in each synthetic group stayed together. We refilled quotas within every resample. These intervals do not include fitting uncertainty or generalization to new task collections. Very few contributing groups or an abrupt change near a tied cutoff can limit their interpretation.</p></details>
 <details><summary>Sources, oversight and reproducibility</summary>
 <p>TabFact and BoolQ provide the original tasks. SEM-TAB-FACTS, SciTail and RuleTaker provide the new tasks. RuleTaker is a published rule generator. The edited Stints cases form a separate stress test. The reference answers are dataset judgments. We have prepared a blinded human audit of the earlier table data, with no annotations yet.</p>

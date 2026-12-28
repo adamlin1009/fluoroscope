@@ -67,7 +67,7 @@ Do not treat a hash match on summaries as independent verification of the labels
 
 ## Preparing an arXiv upload
 
-Use the source bundle from this checkout, which includes the [reader prompt correction](../../../docs/research/closeout.md#reader-prompt-correction). From the repository root, with Python 3.12 and TeX Live 2025 (`xelatex`, `bibtex` and the Libertine fonts) on the path, choose an empty output directory.
+Use the source bundle from this checkout, which includes the [manuscript corrections](../../../docs/research/closeout.md#manuscript-corrections) and the earlier [reader prompt correction](../../../docs/research/closeout.md#reader-prompt-correction). From the repository root, with Python 3.12 and TeX Live 2025 (`xelatex`, `bibtex` and the Libertine fonts) on the path, choose an empty output directory.
 
 ```bash
 python3 -m studies.review_or_resample.publication.arxiv \
