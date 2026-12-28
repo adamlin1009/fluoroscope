@@ -46,7 +46,7 @@ The [second estimator](../../../src/fluoroscope/judgefolio/recount.py) uses a se
 
 ## Verification of the external run
 
-The [frozen revision](https://github.com/adamlin1009/fluoroscope/commit/0667f47b71a62ae750db765eb60f949435d24c1c) includes the independent recount. [All original decisions agreed](results/recount.csv), including V and the no-prior vote across 1,200 fits. On the 480,000 joint refits the largest absolute difference between saved scores and a **direct recount with the saved weights** was $1.25\times10^{-14}$ or less in agreement units.
+The [frozen revision](https://github.com/adamlin1009/review-or-resample/commit/0667f47b71a62ae750db765eb60f949435d24c1c) includes the independent recount. [All original decisions agreed](results/recount.csv), including V and the no-prior vote across 1,200 fits. On the 480,000 joint refits the largest absolute difference between saved scores and a **direct recount with the saved weights** was $1.25\times10^{-14}$ or less in agreement units.
 
 We added two diagnostics **after the freeze**. They inspect retained arrays without changing the original optimizer, calls, fits, stopping rule or reported results.
 

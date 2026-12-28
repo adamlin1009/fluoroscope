@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research software and accompanying study materials."
+type: software
+title: "Review or Resample?"
+authors:
+  - family-names: Lin
+    given-names: Adam
+version: 1.0.0
+date-released: 2026-12-28
+repository-code: "https://github.com/adamlin1009/review-or-resample"
+abstract: >-
+  An empirical study of cross-model review, additional sampling and independent
+  judgment in language models. This release includes the manuscript, aggregate
+  evidence and reproduction code for two preregistered comparisons.
+keywords:
+  - language models
+  - model evaluation
+  - test-time compute
+  - multi-agent systems
+  - AI safety

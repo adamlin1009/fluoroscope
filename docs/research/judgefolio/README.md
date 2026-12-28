@@ -36,7 +36,7 @@ No measured budget cleared H on average. The [full pilot](results/calls.csv) con
 
 All 30 anonymous judges, 10,661 labeled items, 5,957 clusters and 12 binary sources. Each source contributes equally after averaging the authors’ 20 overlapping cluster splits. Audits use nested prefixes in disagreement order. We rebuilt the historical prior from 75 released binary training tasks and retained three upstream constants. Unavailable labels preclude full replication of the original prior.
 
-[Five-member recount](archive/README.md) · [Adversarial review](review.md) · [Closest prior work](related.md) · [Rehearsal across 56 training sources](training/README.md) · [Pre-access commit](https://github.com/adamlin1009/fluoroscope/commit/0667f47b71a62ae750db765eb60f949435d24c1c)
+[Five-member recount](archive/README.md) · [Adversarial review](review.md) · [Closest prior work](related.md) · [Rehearsal across 56 training sources](training/README.md) · [Pre-access commit](https://github.com/adamlin1009/review-or-resample/commit/0667f47b71a62ae750db765eb60f949435d24c1c)
 
 From the repository root, use Python 3.12. Once synced, these commands check the sealed files, verify the summaries and rebuild the figures and tables offline. [Full instructions](files.md) cover replication from pinned public ballots in a new output directory.
 

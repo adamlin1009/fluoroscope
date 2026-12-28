@@ -20,7 +20,7 @@ Qwen3-8B wrote three drafts. Llama, Gemma and Mistral each reviewed each availab
 
 The last three rows measure correct decisions per original input, with missing assignments deferred. The intervals are pointwise. The [BoolQ random comparison](report/diagnostics.json) is sensitive to resampling noise. Against always distributing, targeted review used 45.48% and 49.33% fewer calls. Much of its apparent advantage came from fewer deferrals. [Mistral’s formatting failures](results/mistral.json) explain why that distinction matters. Wrong answers per input rose slightly on both point estimates.
 
-Rebuild the report, offline explorer, tables and figures with Python 3.12 and uv. From the [repository root](https://github.com/adamlin1009/fluoroscope) or the folder containing the two study trees, run
+Rebuild the report, offline explorer, tables and figures with Python 3.12 and uv. From the [repository root](https://github.com/adamlin1009/review-or-resample) or the folder containing the two study trees, run
 
 ```sh
 bash studies/draft_eval/reproduce.sh
@@ -34,14 +34,14 @@ The [original pilot](../drafts/review.md) used MLX 8-bit. Its natural and contro
 
 | Step | Public checkpoint |
 |---|---|
-| 384-source feasibility pilot | [fa58d7f](https://github.com/adamlin1009/fluoroscope/tree/fa58d7f/studies/drafts) |
-| Hypotheses, adaptive policy and execution amendment | [a92812a](https://github.com/adamlin1009/fluoroscope/tree/a92812a/studies/draft_eval) |
-| CUDA bridge and comparison with saved drafts | [c91bb92](https://github.com/adamlin1009/fluoroscope/tree/c91bb92/studies/draft_eval/bridge) |
-| Scorers, independent checks, recovery, cost and label gates | [01c159b](https://github.com/adamlin1009/fluoroscope/tree/01c159b/studies/draft_eval) |
-| Pre-inference receipt for the 1,700 and 1,200 groups | [35123b7](https://github.com/adamlin1009/fluoroscope/blob/35123b7/studies/draft_eval/frozen.json) |
-| Both prediction banks sealed before the reference join | [da27ee1](https://github.com/adamlin1009/fluoroscope/blob/da27ee1/studies/draft_eval/predictions/joint.json) |
-| Frozen estimates, deferrals and acquisition costs | [6ef992e](https://github.com/adamlin1009/fluoroscope/tree/6ef992e/studies/draft_eval/results) |
-| Report, figures, explorer and additional checks | [a681b81](https://github.com/adamlin1009/fluoroscope/tree/a681b81/studies/draft_eval/report) |
+| 384-source feasibility pilot | [fa58d7f](https://github.com/adamlin1009/review-or-resample/tree/fa58d7f/studies/drafts) |
+| Hypotheses, adaptive policy and execution amendment | [a92812a](https://github.com/adamlin1009/review-or-resample/tree/a92812a/studies/draft_eval) |
+| CUDA bridge and comparison with saved drafts | [c91bb92](https://github.com/adamlin1009/review-or-resample/tree/c91bb92/studies/draft_eval/bridge) |
+| Scorers, independent checks, recovery, cost and label gates | [01c159b](https://github.com/adamlin1009/review-or-resample/tree/01c159b/studies/draft_eval) |
+| Pre-inference receipt for the 1,700 and 1,200 groups | [35123b7](https://github.com/adamlin1009/review-or-resample/blob/35123b7/studies/draft_eval/frozen.json) |
+| Both prediction banks sealed before the reference join | [da27ee1](https://github.com/adamlin1009/review-or-resample/blob/da27ee1/studies/draft_eval/predictions/joint.json) |
+| Frozen estimates, deferrals and acquisition costs | [6ef992e](https://github.com/adamlin1009/review-or-resample/tree/6ef992e/studies/draft_eval/results) |
+| Report, figures, explorer and additional checks | [a681b81](https://github.com/adamlin1009/review-or-resample/tree/a681b81/studies/draft_eval/report) |
 
 ## Run a synthetic study without model access
 

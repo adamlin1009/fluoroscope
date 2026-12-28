@@ -1,0 +1,29 @@
+# Final research decision
+
+**Review or Resample? · 28 December 2026 UTC · Investigation complete**
+
+[Manuscript and appendix](../../studies/review_or_resample/report/paper.pdf) · [Registered comparisons](../../studies/review_or_resample/README.md) · [Evidence ledger](claims.md) · [Research archive](archive/README.md)
+
+## What the evidence supports
+
+On the five-task average, asking three other models to review drafts after a 2–1 split yielded **1.64 additional correct decisions per 100 original inputs** compared with taking three more samples from the writer (95% paired source interval 1.37 to 1.93). This met the [primary decision rule](../../studies/review_or_resample/preregistration.md). The gain was clear for OLMo and inconclusive for Qwen. The prespecified cross-writer criterion failed.
+
+The [same readers answering independently](../../studies/review_or_resample/assessment.md) also outperformed further sampling. Compared with independent answers, review changed correct decisions by **−0.05 per 100** (−0.34 to +0.24), increased errors by 0.68 and reduced deferrals by 0.63. These are secondary comparisons. A comparison against resampling alone cannot say how much of the gain comes from reading the drafts. The informative control was to keep the alternative models fixed and measure both mistakes and abstentions.
+
+In the [second registered comparison](../../studies/review_value/assessment.md), a learned estimate of net review benefit did not clearly improve on a learned estimate of writer error at the 10% quota. The difference was **+0.18 correct decisions per 100 inputs** (−0.26 to +0.56). Neither policy used this quota on unanimous cases. Many errors were unanimous, but that count alone cannot establish whether a reviewer would correct them.
+
+## What remains unresolved
+
+- **Draft visibility.** Instructions changed along with the context. The aggregate interval permits a small gain or loss. [Exploratory verdict switches](../../studies/draft_visibility/findings.md) document offsetting changes without identifying a cause.
+- **Transfer and cost.** The intervals describe variation across sources conditional on these recorded responses. They do not cover a new model population, a new generation run or a deployment workload. [Equal call budgets](../../studies/review_or_resample/costs.md) had different token and service costs.
+- **Reference quality.** Agreement uses benchmark labels. The blinded annotation materials are designs only. There was no independent human validation. The additional implementation checks and skeptical reviews were AI-assisted work within the project. See [Appendix I](../../studies/review_or_resample/report/paper.pdf#page=27) for responsibilities and access limits.
+
+## Why stop
+
+Both registered decisions are complete. The same records can establish the measured contrasts but cannot separate draft visibility from instructions, supply independent judgments or establish generality across writers. The [pairwise](../../studies/pairwise_audit/assessment.md) and [escalation](../../studies/escalation_audit/README.md) audits retain their own stopping decisions. Their examples do not strengthen the primary claim. Proposals recorded earlier are historical. No further collection or analysis is scheduled.
+
+## Release boundary
+
+Version 1.0.0 identifies the research repository. The [public build](../../studies/review_or_resample/publication/README.md) uses the committed summaries, and the [disclosure record](../../studies/review_or_resample/publication/privacy.md) describes what remains private. Raw model responses, private reference files, unregistered protocol drafts, model caches and individual annotation packets stay outside the release. The pilot’s natural-draft and controlled-advice outcomes remain blinded.
+
+The public name and repository URL changed at closeout. The manuscript title, results, figures and preregistrations are unchanged. The original Python package names, run identifiers, historical URLs and checksummed environments remain where required for replay. In particular, the [JudgeFolio manifest](judgefolio/frozen.sha256) fixes both root packaging files. The repository version is recorded in [CITATION.cff](../../CITATION.cff).

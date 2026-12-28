@@ -157,7 +157,8 @@ def without_brand(name, data):
         data = data.replace(b"fluoroscope-review-decision", b"fm-review-decision")
     elif name == "article.html":
         data = re.sub(rb'<a href="https://github.com/[^"]+">[^<]+</a>', b"", data)
-        data = data.replace(b"Fluoroscope", b"Review study")
+        for brand in (b"Fluoroscope", b"Review or Resample?"):
+            data = data.replace(brand, b"Review study")
     if name in ("article.html", "pyproject.toml", "uv.lock") or name.endswith(
         (".tex", ".md", ".bib")
     ):

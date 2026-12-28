@@ -28,7 +28,7 @@ The [independent calculation](recount.csv) rebuilt all source exclusions, poster
 
 ## Reproduction check
 
-A fresh run from [addab3a](https://github.com/adamlin1009/fluoroscope/commit/addab3ab416798fbb6af5d86067554f5b26e03fc) finished in 160.91 seconds on the local CPU. The incremental rehearsal and this clean replay produced byte-identical content for all 450 raw analysis files, 18 data and table files and ten PDF/PNG files. The [clean provenance record](provenance.json) lists stage times, environment and raw checksums. The operating system reported a maximum resident set size of 838,336,512 bytes. A peak per process is not the combined footprint of the entire process tree.
+A fresh run from [addab3a](https://github.com/adamlin1009/review-or-resample/commit/addab3ab416798fbb6af5d86067554f5b26e03fc) finished in 160.91 seconds on the local CPU. The incremental rehearsal and this clean replay produced byte-identical content for all 450 raw analysis files, 18 data and table files and ten PDF/PNG files. The [clean provenance record](provenance.json) lists stage times, environment and raw checksums. The operating system reported a maximum resident set size of 838,336,512 bytes. A peak per process is not the combined footprint of the entire process tree.
 
 ```sh
 bash scripts/judgefolio.sh train

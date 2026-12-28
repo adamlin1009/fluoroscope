@@ -1,10 +1,8 @@
-# Fluoroscope
+# Review or Resample?
 
-Before experiments, read and update [the research log](docs/research/log.md). Preserve raw artifacts and the held-out endpoint. Defer the paper during research.
+**Research closed.** Preserve all records and seals. Use the [public build](studies/review_or_resample/publication/README.md) for verification. Do not launch experiments, live calls or reviews.
 
-Fluoroscope has standing permission for independent Roundtable reviews at consequential decisions. Use `ask codex --review --summary`. Verify objections.
-
-[HQ and runner](docs/research/hq.md) · [Decisions](docs/research/decisions.md) · [Review](docs/research/reviews/README.md). Run uv from the root with Python 3.12.
+[Decision](docs/research/closeout.md) · [Archive](docs/research/archive/README.md) · [Log](docs/research/log.md). The historical commands below assume Python 3.12 at the repository root.
 
 ## Verify
 

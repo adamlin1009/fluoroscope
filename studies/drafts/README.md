@@ -1,6 +1,6 @@
 # When three reviewers read the same draft
 
-This is the local Fluoroscope pilot. All paths below start at the repository root. The pilot asks whether three AI reviewers change their collective judgment when they receive one shared draft or three sampled drafts. Every reviewer still sees the source. The same nine recorded reviews support both comparisons, so the average individual accuracy is identical by construction on a complete grid.
+This local feasibility pilot is complete. All paths below start at the repository root. The pilot asks whether three AI reviewers change their collective judgment when they receive one shared draft or three sampled drafts. Every reviewer still sees the source. The same nine recorded reviews support both comparisons, so the average individual accuracy is identical by construction on a complete grid.
 
 [Read the review brief](review.md) · [Blind feasibility and sizes](results/v2/sizes.json) · [Protocol](protocol.md) · [Log](log.md)
 
@@ -24,6 +24,8 @@ echo "$report_dir"
 These checks establish consistency of the published evidence. Verifying that the counts match the original model responses requires the private cache. The hash commitment is local and precedes the GitHub snapshot. No external certification of the timing is implied.
 
 ## Local replay without generation or reference labels
+
+Two tests in the local suite require the original unlabeled input files. In a public-only checkout, use the aggregate checker above. To run the portable subset from `studies/drafts` after installing its dependencies, use `python -m pytest -q tests audits --deselect tests/test_design.py::test_planned_ids_and_split_boundaries --deselect tests/test_preflight.py::test_writer_seeds_unique_in_pilot`.
 
 ```bash
 bash studies/drafts/run.sh replay
@@ -51,7 +53,7 @@ The final command performs a full 384-item rehearsal with a fake backend and inv
 For an outside reviewer, use the GitHub link or the **public** archive from a clean committed version. Open `studies/drafts/review.md` first. The public checker works after extraction. The two earlier studies linked as background are available in the repository.
 
 ```bash
-git archive --format=zip --output="/tmp/fluoroscope-public-$(git rev-parse --short HEAD).zip" HEAD studies/drafts
+git archive --format=zip --output="/tmp/draft-pilot-public-$(git rev-parse --short HEAD).zip" HEAD studies/drafts
 ```
 
 For the investigator only, `artifacts/reviewer/drafts/venv/bin/python studies/drafts/bundle.py` builds a separate **private** replay kit from the local cache. It contains raw model text, pilot prompts, per-question votes and traces, including the failed technical run. Keep this archive local. It excludes answer keys, future inputs, weight files and the virtual environment. The kit refuses to replace an existing archive.

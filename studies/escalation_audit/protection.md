@@ -54,7 +54,7 @@ This changes the escalation rule. Run old on every input. On an incumbent handof
 $$
 q=t\{1-\tbinom{3-k}r/\tbinom3r\}.
 $$
-On an original handoff it is one. Use $HD/q$ on its support and zero on survivors. If $k=0$ no difference is possible. The weighting is established [adaptive sampling](https://www.asasrms.org/Proceedings/papers/1998_003.pdf). See the [independent proof and adversarial examples](reviews/veto_referee.md) for cost conditions where either design wins.
+On an original handoff it is one. Use $HD/q$ on its support and zero on survivors. If $k=0$ no difference is possible. The weighting is established [adaptive sampling](https://web.archive.org/web/20241119204122id_/http://www.asasrms.org/Proceedings/papers/1998_003.pdf). See the [independent proof and adversarial examples](reviews/veto_referee.md) for cost conditions where either design wins.
 
 [Matched comparisons](results/protection/veto.csv). Primary turnover, activation one for a single challenger, and the other rates **calculated retrospectively** to match its expected incremental resource price (review 1, response .01). All score the same difference. Matching uses `extra_price` beyond old plus completing N on every original handoff. `loss_delta` instead compares with serving old alone, so charges those completions too. SD and veto consequences per 1,000 inputs.
 

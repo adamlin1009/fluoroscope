@@ -80,7 +80,7 @@ The example assumes 4% disagreement. It is independent of the normal-score simul
 (3^k + 3^(d−k)) / 2^(d+1).
 ```
 
-By the [Neyman–Pearson lemma](https://online.stat.psu.edu/stat415/lesson/26/26.1), spending the 5% probability under Q on the smallest ratios first, randomizing at the last ratio, gives an upper bound for any such procedure. [Exact count calculation](power.csv) with a conservative allowance for more than 192 disagreements gives the following ceilings.
+By the Neyman–Pearson lemma[^course], spending the 5% probability under Q on the smallest ratios first, randomizing at the last ratio, gives an upper bound for any such procedure. [Exact count calculation](power.csv) with a conservative allowance for more than 192 disagreements gives the following ceilings.
 
 | Independent observations | Power ceiling, rounded |
 | ---: | ---: |
@@ -117,3 +117,5 @@ uv run --locked pytest -q tests/test_writer_design.py
 The [tests](../../../tests/test_writer_design.py) check the balance, disjointness, tie treatment, absence of evaluation refitting, known counterexamples and power bound. Python Random uses seed 840277 for table construction. NumPy uses seed 840278 for the simulation. The outputs contain generated summary statistics only.
 
 The proposed 576 families × four states × three introductions × 24 fits would require 165,888 judgments. At the [preceding scoring rate](../evidence/results/performance.csv) of 92.53 judgments per second and the [historical worker rate](../log.md#2026-12-23--evidence-v1-before-scoring) of USD 2.4352 per hour, scoring alone would take about 29.9 minutes and USD 1.21, excluding setup, pilot, loading, transfers and storage. This estimate incurred no worker expenditure.
+
+[^course]: The original Penn State STAT 415 lesson 26.1 URL now redirects to the course index. The cited lesson was unavailable at closeout.

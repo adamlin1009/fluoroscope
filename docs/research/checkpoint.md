@@ -1,5 +1,7 @@
 # Development checkpoint
 
+**Closed on 28 December 2026 UTC.** [Final research decision](closeout.md) · [Release and reproduction](../../README.md) · [Earlier studies](archive/README.md). The checkpoints below describe earlier stages.
+
 **27 December 2026 UTC · Both prospective studies complete.** [Paper and appendix](../../studies/review_or_resample/report/paper.pdf) · [Action decision](../../studies/review_or_resample/assessment.md) · [Routing decision](../../studies/review_value/assessment.md) · [Reproduction](../../studies/review_or_resample/publication/README.md)
 
 The strongest evidence favors asking a capable alternative over drawing more samples from OLMo after a split. The draft itself has no established benefit. The Qwen estimate and the learned routing comparison remain inconclusive. For an independent follow-up, choose the alternative on development data and compare it with and without a draft on independently judged sources. Include stop and continuation controls. Define the relative cost of errors and deferrals first.

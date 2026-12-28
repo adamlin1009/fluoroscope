@@ -1,5 +1,9 @@
 # Research decisions
 
+## 28 December 2026 · Final decision
+
+[Close the investigation](closeout.md) with both preregistered comparisons, their controls and the [negative results](negative-results.md). Preserve the earlier decisions below as a historical record.
+
 ## 27 December 2026 · Test the alternative before training another router
 
 Close the full registered [action](../../studies/review_or_resample/assessment.md) and [allocation](../../studies/review_value/assessment.md) comparisons. Keep the positive mixture effect, the failed cross-writer criterion and the unresolved transfer difference together. The same three readers supplied no clear incremental correct yield from drafts. Keep the natural failures, the forced interface sensitivity and the exploratory [loss analysis](../../studies/review_or_resample/publication/loss.md) separate. The [internal-state screen](../../studies/review_value/whitebox/assessment.md) stopped before intervention.

@@ -32,6 +32,7 @@ def test_static_allowlist():
 def test_identity_removal():
     article = b'<a href="https://github.com/name/repo">Code</a>Fluoroscope'
     assert without_brand("article.html", article) == b"Review study"
+    assert without_brand("article.html", b"Review or Resample?") == b"Review study"
     assert b"fluoroscope" not in without_brand("pyproject.toml", b"fluoroscope-review-decision")
     assert without_brand("paper.tex", b"No name") == b"No name"
     with pytest.raises(ValueError):

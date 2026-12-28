@@ -1,4 +1,6 @@
-# Fluoroscope HQ
+# Development workspace and runner
+
+**Historical workspace guide.** The [investigation is complete](closeout.md). Workspace, runner and package names below describe the original environment. These procedures are outside the public reproduction path.
 
 Read [decisions](decisions.md), [claims](claims.md), [hypotheses](hypotheses.md) and the latest [log](log.md) entry at handoff. The investigator sets direction. Lead Codex coordinates the work. The [original result](comparison/results.md) is now observed. Preserve the archive and keep any future confirmatory data separate. The paper is deferred.
 
