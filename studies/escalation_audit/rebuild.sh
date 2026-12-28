@@ -57,7 +57,7 @@ PY
     exit 0
 fi
 
-for module in run supplement protection prospective x1_cost curves batch_replay sensitivity; do
+for module in run supplement protection prospective x1_cost curves batch_replay sensitivity shared; do
     study "$module" --aggregates
 done
 "$py" -m pytest -q -p no:cacheprovider "$B/tests"
@@ -82,6 +82,7 @@ if [[ "$mode" != --aggregates ]]; then
     study reviews.early_recount
     if [[ "$mode" == --check ]]; then
         study x1_cost --check
+        study shared --check
     fi
 fi
 study figures --out "$cache/rendered"
