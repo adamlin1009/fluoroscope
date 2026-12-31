@@ -3,7 +3,7 @@
 
 [**Adam Lin**](https://adaml.in/) · Independent research · December 2026
 
-[**Paper**](https://adamlin1009.github.io/review-or-resample/paper.pdf) · [**Interactive article**](https://adamlin1009.github.io/review-or-resample/) · [Code](#repository-map) · [Results](#principal-findings) · [Reproduction](#reproduction) · [Citation](#citation)
+[**Zenodo preprint**](https://doi.org/10.5281/zenodo.25822701) · [**PDF**](https://adamlin1009.github.io/review-or-resample/paper.pdf) · [**Interactive article**](https://adamlin1009.github.io/review-or-resample/) · [Code](#repository-map) · [Results](#principal-findings) · [Reproduction](#reproduction) · [Citation](#citation)
 
 Three answers from one language model split 2–1. Should the next three calls go to the same model, to reviewers who see its drafts, or to those reviewers answering independently?
 
@@ -71,9 +71,9 @@ Extract the [v1.0.2 report](https://github.com/adamlin1009/review-or-resample/re
 
 ## Citation
 
-Adam Lin (2026). [*When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review*](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/studies/review_or_resample/report/paper.pdf). Independent research manuscript, version 1.0.2.
+Lin, A. (2026). *When Should Language Models Distrust Their Own Consensus? Predicting the Value of External Review* [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25822701](https://doi.org/10.5281/zenodo.25822701)
 
-The [citation file](CITATION.cff) identifies the corrected manuscript and accompanying research materials.
+[Corrected manuscript (v1.0.2)](https://github.com/adamlin1009/review-or-resample/blob/v1.0.2/studies/review_or_resample/report/paper.pdf) · [Citation metadata](CITATION.cff)
 
 ## Licensing
 
